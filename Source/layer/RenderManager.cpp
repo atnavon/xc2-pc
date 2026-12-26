@@ -277,8 +277,8 @@ void layer::RenderManager::RenderBegin(const ml::DrDrawWorkInfo* InDrawWorkInfo)
 	float InvAspect = RenderScreenSize.X / RenderScreenSize.Y;
 
 	RenderScale = mm::Math::Min(RenderScreenSize.X / InternalScreenSize.X, RenderScreenSize.Y / InternalScreenSize.Y);
-	ScreenSpaceScale.X = 2.0f * RenderScale;
-	ScreenSpaceScale.Y = -2.0f * RenderScale * InvAspect;
+	ScreenSpaceScale.X = 2.0f * (RenderScreenSize.X / InternalScreenSize.X);
+	ScreenSpaceScale.Y = -2.0f * (RenderScreenSize.Y / InternalScreenSize.Y) * InvAspect;
 
 	ViewMatrix = InDrawWorkInfo->ViewMatrix;
 	ProjMatrix = InDrawWorkInfo->ProjMatrixNoJitter;

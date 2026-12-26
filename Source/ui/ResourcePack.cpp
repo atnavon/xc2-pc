@@ -249,7 +249,6 @@ void ui::ResourcePack::Load(ui::BuildInfo* InBuildInfo, mm::MemHandle InMemHandl
 			RenderViewParams.ClearColor = mm::Col4::White;
 			RenderViewParams.bClear = true;
 			RenderViewParams.bOffscreenAlpha = false;
-			RenderViewParams.bOverlay = false;
 
 			ml::SceneAccSystem SceneAcc;
 

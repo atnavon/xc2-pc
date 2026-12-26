@@ -849,7 +849,7 @@ void ml::DrPixelManager::AddView(uint8 InViewIndex)
 		View.Flags.Set(ml::DrPixelManagerViewFlag_OffscreenAlpha);
 	}
 
-	if (InViewIndex != 0 and not RenderView.Flags.Test(ml::DrRenderViewFlag_Overlay))
+	if (InViewIndex != 0)
 	{
 		View.OutputTarget = mm::New<grlib::ColorTarget>(MM_TAG_ALLOC(DrawManager->GetSysMem()));
 		View.OutputTarget->InitializeColorTarget(RenderView.OutputWidth, RenderView.OutputHeight, grlib::Format_RGBA8, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture | grlib::TextureUsageFlag_Clear | grlib::TextureUsageFlag_Copy);

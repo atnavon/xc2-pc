@@ -12,7 +12,7 @@
 
 #include "ml/SceneAccSystem.h"
 
-ui::ObjScreen* ui::ObjScreen::Create(ui::ObjLayout* InLayoutObj, grlib::Texture* InTexture, fw::ModelObj* InModelObj, const ui::Name& InName)
+ui::ObjScreen* ui::ObjScreen::Create(ui::ObjLayout* InLayoutObj, grlib::Texture* InTexture, const mm::Vec2i16& InPixelSize, fw::ModelObj* InModelObj, const ui::Name& InName)
 {
 	layer::AccLayoutObj LayoutAcc(InLayoutObj->GetLayerObj());
 	layer::Obj* LayerObj = LayoutAcc.CreateTexObj(InTexture);
@@ -21,6 +21,8 @@ ui::ObjScreen* ui::ObjScreen::Create(ui::ObjLayout* InLayoutObj, grlib::Texture*
 	{
 		return nullptr;
 	}
+
+	LayerObj->SetPixelSize(InPixelSize);
 
 	layer::AccObj ObjAcc(LayerObj);
 

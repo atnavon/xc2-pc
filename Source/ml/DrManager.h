@@ -46,7 +46,6 @@ enum DrViewResizeState : uint32
 enum DrRenderViewFlag : uint8
 {
 	DrRenderViewFlag_Active,
-	DrRenderViewFlag_Overlay,
 	DrRenderViewFlag_OffscreenAlpha,
 	DrRenderViewFlag_New,
 	DrRenderViewFlag_COUNT,
@@ -93,7 +92,6 @@ struct DrRenderViewParams
 	uint32 Width = 0;
 	uint32 Height = 0;
 	bool bOffscreenAlpha = false;
-	bool bOverlay = false;
 	bool bClear = false;
 	mm::Col4 ClearColor = mm::Col4::Black;
 	uint32 Handle = 0;
@@ -187,7 +185,7 @@ public:
 	bool IsViewRenderSkip(uint8 InViewIndex) const;
 	void SetOutputView(uint8 InViewIndex);
 	bool IsOutputView(uint8 InViewIndex) const;
-	bool IsDisplayView(uint8 InViewIndex) const;
+	bool IsUpscaleView(uint8 InViewIndex) const;
 	void UpdateView(uint8 InViewIndex);
 	void UpdateViewOffScreen(uint8 InViewIndex);
 	void RenderView(uint8 InViewIndex);

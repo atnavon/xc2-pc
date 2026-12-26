@@ -398,7 +398,7 @@ void ui::ObjFactory::SetupChildObjects(ui::ObjHandle InRootObjHandle, const ui::
 
 					ModelObj = fw::ModelObj::Create(ModelParams);
 
-					ui::ObjScreen* ScreenObj = ui::ObjScreen::Create(ParentLayoutObj, RenderViewInfo->ColorTarget, ModelObj, ObjBuildInfo.Name);
+					ui::ObjScreen* ScreenObj = ui::ObjScreen::Create(ParentLayoutObj, RenderViewInfo->ColorTarget, mm::Vec2i16(ObjBuildInfo.ScreenWidth, ObjBuildInfo.ScreenHeight), ModelObj, ObjBuildInfo.Name);
 
 					ModelObj->Release();
 

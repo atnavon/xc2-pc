@@ -61,7 +61,6 @@ void event::OffscreenManager::CreateView(uint32 InIndex)
 	Params.Width = 256;
 	Params.Height = 256;
 	Params.bOffscreenAlpha = true;
-	Params.bOverlay = false;
 	Params.ClearColor = mm::Col4::Transparent;
 	Params.bClear = true;
 

@@ -194,6 +194,8 @@ void ml::SceneAccSystem::SetUpscaleParams(const ml::DrUpscaleParams& InParams)
 void ml::SceneAccSystem::SetFrameGeneration(bool bInEnable)
 {
 	PostParams->bFrameGeneration = bInEnable;
+
+	DrawManager->GetIniManager().GetDefaultPostParams().bFrameGeneration = bInEnable;
 }
 
 void ml::SceneAccSystem::SetHDRParams(const ml::DrHDRParams& InParams)

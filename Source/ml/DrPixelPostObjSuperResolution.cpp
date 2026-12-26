@@ -440,7 +440,7 @@ void ml::DrPixelPostObjSuperResolution::Update()
 
 	if (IsSupportFrameGeneration() and PostParams.bFrameGeneration and grlib::Display::Get().IsAcquired())
 	{
-		if (DrawManager->IsDisplayView(ViewIndex))
+		if (DrawManager->IsOutputView(ViewIndex))
 		{
 			bNewFrameGeneration = true;
 		}
@@ -989,7 +989,9 @@ uint32 ml::DrPixelPostObjSuperResolution::GetUpscaleQuality() const
 {
 	const ml::DrPostParams& PostParams = DrawManager->GetPostParams();
 
-	if (not PostParams.bTMAA or GetValidUpscaleMethod(PostParams.TMAAUpscaleMethod) == ml::DrUpscaleMethod_TAA)
+	if (not PostParams.bTMAA
+		or not DrawManager->IsUpscaleView(DrawManager->GetActiveViewIndex())
+		or GetValidUpscaleMethod(PostParams.TMAAUpscaleMethod) == ml::DrUpscaleMethod_TAA)
 	{
 		return 0;
 	}

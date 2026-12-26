@@ -243,18 +243,7 @@ void ml::DrManager::Render()
 		uint8 ViewIndex = RENDER_VIEW_MAX - i - 1;
 		ml::DrRenderView& View = Views[ViewIndex];
 
-		if (View.Flags.Test(ml::DrRenderViewFlag_Active) and not View.Flags.Test(ml::DrRenderViewFlag_Overlay))
-		{
-			RenderView(ViewIndex);
-		}
-	}
-
-	for (uint8 i = 0; i < RENDER_VIEW_MAX; ++i)
-	{
-		uint8 ViewIndex = RENDER_VIEW_MAX - i - 1;
-		ml::DrRenderView& View = Views[ViewIndex];
-
-		if (View.Flags.Test(ml::DrRenderViewFlag_Active) and View.Flags.Test(ml::DrRenderViewFlag_Overlay))
+		if (View.Flags.Test(ml::DrRenderViewFlag_Active))
 		{
 			RenderView(ViewIndex);
 		}
@@ -292,7 +281,14 @@ void ml::DrManager::BeginSetup()
 
 	if (bPendingUpscaleParams_Dbl[ml::DrDblNow])
 	{
-		ApplyUpscaleParams(GetPostParams(0), PendingUpscaleParams_Dbl[ml::DrDblNow]);
+		for (uint8 i = 0; i < RENDER_VIEW_MAX; ++i)
+		{
+			if (Views[i].Flags.Test(ml::DrRenderViewFlag_Active))
+			{
+				ApplyUpscaleParams(GetPostParams(i), PendingUpscaleParams_Dbl[ml::DrDblNow]);
+			}
+		}
+
 		ApplyUpscaleParams(IniManager->GetDefaultPostParams(), PendingUpscaleParams_Dbl[ml::DrDblNow]);
 
 		bPendingUpscaleParams_Dbl[ml::DrDblNow] = false;
@@ -352,31 +348,12 @@ void ml::DrManager::BeginSetup()
 
 			View.ViewIndex = Params.ViewIndex;
 
-			uint32 Width;
-			uint32 Height;
-
-			if (Params.bOverlay)
-			{
-				Width = Views[0].OutputWidth;
-				Height = Views[0].OutputHeight;
-			}
-			else
-			{
-				Width = Params.Width;
-				Height = Params.Height;
-			}
-
-			View.OutputWidth = Width;
-			View.OutputHeight = Height;
-			View.RenderWidth = Width;
-			View.RenderHeight = Height;
-			View.PixelCount = Width * Height;
+			View.OutputWidth = Params.Width;
+			View.OutputHeight = Params.Height;
+			View.RenderWidth = Params.Width;
+			View.RenderHeight = Params.Height;
+			View.PixelCount = Params.Width * Params.Height;
 			View.Flags.Set(ml::DrRenderViewFlag_Active);
-
-			if (Params.bOverlay)
-			{
-				View.Flags.Set(ml::DrRenderViewFlag_Overlay);
-			}
 
 			if (Params.bOffscreenAlpha)
 			{
@@ -455,15 +432,14 @@ void ml::DrManager::BeginSetup()
 		ml::DrPostParams& PostParams = GetPostParams(i);
 		uint16 OutputWidth = View.OutputWidth;
 		uint16 OutputHeight = View.OutputHeight;
-		bool bHDR = false;
+		bool bHDR = i == 0 and grlib::Display::Get().IsHDREnable();
 
-		if (i == 0 or View.Flags.Test(ml::DrRenderViewFlag_Overlay))
+		if (i == 0 or IsOutputView(i))
 		{
 			grlib::ColorTarget* MainRenderTarget = grlib::State::GetMainColorTarget();
 
 			OutputWidth = MainRenderTarget->GetWidth();
 			OutputHeight = MainRenderTarget->GetHeight();
-			bHDR = grlib::Display::Get().IsHDREnable();
 		}
 
 		if (not OutputWidth or not OutputHeight)
@@ -484,7 +460,7 @@ void ml::DrManager::BeginSetup()
 			RenderScale.Y = mm::Math::FDiv(RenderHeight, OutputHeight);
 			LodBias = mm::Math::Log2(RenderScale.X) - 1.0f + FLT_EPSILON;
 		}
-		else if (i == 0 and PostParams.bTMAA and SuperResolution.GetValidUpscaleMethod(PostParams.TMAAUpscaleMethod) == ml::DrUpscaleMethod_TAA)
+		else if (IsUpscaleView(i) and PostParams.bTMAA and SuperResolution.GetValidUpscaleMethod(PostParams.TMAAUpscaleMethod) == ml::DrUpscaleMethod_TAA)
 		{
 			switch (PostParams.TMAAUpscaleQuality)
 			{
@@ -782,9 +758,9 @@ bool ml::DrManager::IsOutputView(uint8 InViewIndex) const
 	return OutputViewIndex == InViewIndex;
 }
 
-bool ml::DrManager::IsDisplayView(uint8 InViewIndex) const
+bool ml::DrManager::IsUpscaleView(uint8 InViewIndex) const
 {
-	return IsOutputView(InViewIndex) or Views[InViewIndex].Flags.Test(ml::DrRenderViewFlag_Overlay);
+	return InViewIndex == 0 or IsOutputView(InViewIndex);
 }
 
 void ml::DrManager::UpdateView(uint8 InViewIndex)
@@ -1507,7 +1483,7 @@ uint8 ml::DrManager::GetActiveViewIndex() const
 
 ml::DrDebugRenderMode ml::DrManager::GetDebugRenderMode() const
 {
-	return IsDisplayView(ActiveViewIndex) ? DebugRenderMode : ml::DrDebugRenderMode_None;
+	return IsOutputView(ActiveViewIndex) ? DebugRenderMode : ml::DrDebugRenderMode_None;
 }
 
 bool ml::DrManager::IsAutoResetScene() const
