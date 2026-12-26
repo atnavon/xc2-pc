@@ -1,0 +1,1479 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="Manager.cpp" />
+    <ClCompile Include="ScriptPluginSetup.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPlugin.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginObject.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginCharacter.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginCamera.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjectManager.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Object.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjectCamera.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjectList.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjectTree.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraManager.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraBase.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraHands.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraMotion.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraField.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="Camera.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjectCharacter.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaManager.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="Chara.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="Model.cpp">
+      <Filter>Model</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelManager.cpp">
+      <Filter>Model</Filter>
+    </ClCompile>
+    <ClCompile Include="Extend.cpp" />
+    <ClCompile Include="ResourceManager.cpp">
+      <Filter>Resource</Filter>
+    </ClCompile>
+    <ClCompile Include="DataManager.cpp">
+      <Filter>Data</Filter>
+    </ClCompile>
+    <ClCompile Include="TarAxis.cpp">
+      <Filter>Data</Filter>
+    </ClCompile>
+    <ClCompile Include="RotAxis.cpp">
+      <Filter>Data</Filter>
+    </ClCompile>
+    <ClCompile Include="PosAxis.cpp">
+      <Filter>Data</Filter>
+    </ClCompile>
+    <ClCompile Include="EnvManager.cpp">
+      <Filter>Env</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdPlayMotionABC.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdSetRotation.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdSetPosition.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdPlayMotion.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraCmdSetEnable.cpp">
+      <Filter>Camera\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraCmdSetPositionTarget.cpp">
+      <Filter>Camera\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraCmdSetFov.cpp">
+      <Filter>Camera\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraCmdSetNearFar.cpp">
+      <Filter>Camera\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqInfo.cpp">
+      <Filter>Seq</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqManager.cpp">
+      <Filter>Seq</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdPlayStart.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdStart.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdStartFadeOut.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdStartAreaJump.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdStartNotice.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdStartLoading.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdStartOther.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdStartWeather.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdExec.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourcePackManager.cpp">
+      <Filter>Resource</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaDynamicsUpdater.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaIkUpdater.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginText.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginEffect.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginBgm.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginSe.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="MotionStreamManager.cpp">
+      <Filter>MotionStream</Filter>
+    </ClCompile>
+    <ClCompile Include="StreamPackMemory.cpp">
+      <Filter>MotionStream</Filter>
+    </ClCompile>
+    <ClCompile Include="StreamPackHeader.cpp">
+      <Filter>MotionStream</Filter>
+    </ClCompile>
+    <ClCompile Include="StreamPackData.cpp">
+      <Filter>MotionStream</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdStartStreaming.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdStartStreamingWait.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraEffEvaPlayer.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraEvaPlayer.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdLinearPos.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdWalkPos.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaEvaPlayer.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdPlayEva.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdEndStream.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdEndAreaJump.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdEndWait.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdPlayNext.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdEndFadeIn.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdEndFadeWait.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdEndNotice.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdEnd.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="FadeManager.cpp">
+      <Filter>Fade</Filter>
+    </ClCompile>
+    <ClCompile Include="FadePlanner.cpp">
+      <Filter>Fade</Filter>
+    </ClCompile>
+    <ClCompile Include="FadeControl.cpp">
+      <Filter>Fade</Filter>
+    </ClCompile>
+    <ClCompile Include="FadeUpdater.cpp">
+      <Filter>Fade</Filter>
+    </ClCompile>
+    <ClCompile Include="UIManager.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdEndFadeOut.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginStatus.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginPost.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginVolume.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="BgmManager.cpp">
+      <Filter>Bgm</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginUI.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginEnv.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="SeamlessManager.cpp">
+      <Filter>Seamless</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaWeightPlayer.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdPlayFacial.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaFacialUtil.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaWeightItem.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaUtil.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdSetIdle.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="AnmBase.cpp">
+      <Filter>Anm</Filter>
+    </ClCompile>
+    <ClCompile Include="event.cpp" />
+    <ClCompile Include="AnmScalar.cpp">
+      <Filter>Anm</Filter>
+    </ClCompile>
+    <ClCompile Include="AnmVector.cpp">
+      <Filter>Anm</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginVoice.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="VoiceManager.cpp">
+      <Filter>Voice</Filter>
+    </ClCompile>
+    <ClCompile Include="VoicePlayer.cpp">
+      <Filter>Voice</Filter>
+    </ClCompile>
+    <ClCompile Include="VoicePlayerOneshot.cpp">
+      <Filter>Voice</Filter>
+    </ClCompile>
+    <ClCompile Include="TextManager.cpp">
+      <Filter>Text</Filter>
+    </ClCompile>
+    <ClCompile Include="TextWindow.cpp">
+      <Filter>Text</Filter>
+    </ClCompile>
+    <ClCompile Include="TextCaption.cpp">
+      <Filter>Text</Filter>
+    </ClCompile>
+    <ClCompile Include="MstxtManager.cpp">
+      <Filter>Mstxt</Filter>
+    </ClCompile>
+    <ClCompile Include="MstxtResource.cpp">
+      <Filter>Mstxt</Filter>
+    </ClCompile>
+    <ClCompile Include="CutsceneSoundManager.cpp">
+      <Filter>CutsceneSound</Filter>
+    </ClCompile>
+    <ClCompile Include="CpuManager.cpp">
+      <Filter>Cpu</Filter>
+    </ClCompile>
+    <ClCompile Include="FrameManager.cpp">
+      <Filter>Frame</Filter>
+    </ClCompile>
+    <ClCompile Include="SkipManager.cpp">
+      <Filter>Skip</Filter>
+    </ClCompile>
+    <ClCompile Include="MemoryManager.cpp">
+      <Filter>Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="DebugManager.cpp">
+      <Filter>Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelStreamManager.cpp">
+      <Filter>ModelStream</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelStreamObj.cpp">
+      <Filter>ModelStream</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginMovie.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaPartUpdater.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdPlayFade.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="AlphaManager.cpp">
+      <Filter>Alpha</Filter>
+    </ClCompile>
+    <ClCompile Include="AlphaObj.cpp">
+      <Filter>Alpha</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdTurnRot.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdLinearRot.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdSetTarget.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdPlayHead.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdPlayTalk.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="LipsyncManager.cpp">
+      <Filter>Lipsync</Filter>
+    </ClCompile>
+    <ClCompile Include="LipsyncResource.cpp">
+      <Filter>Lipsync</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdPlayWink.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaWinkPlayer.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaLensPlayer.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaTargetUtil.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="AttachActor.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="AttachActorGame.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="AttachActorCutscene.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraFree.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaWeaponAsm.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdPlayAction.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdPlayActionAuto.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdMount.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaTargetPlayer.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaTargetMotionPlayer.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaWalkCalculator.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="DepthOfFieldManager.cpp">
+      <Filter>DepthOfField</Filter>
+    </ClCompile>
+    <ClCompile Include="StatusManager.cpp">
+      <Filter>Status</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjectEffect.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectManager.cpp">
+      <Filter>Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectEvaPlayer.cpp">
+      <Filter>Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectControl.cpp">
+      <Filter>Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="Effect.cpp">
+      <Filter>Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectCmdPlayEva.cpp">
+      <Filter>Effect\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectCmdPlay.cpp">
+      <Filter>Effect\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectCmdLinearPos.cpp">
+      <Filter>Effect\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectCmdLinearRot.cpp">
+      <Filter>Effect\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectCmdLinearColor.cpp">
+      <Filter>Effect\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectResource.cpp">
+      <Filter>Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdStartChange.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdEndChange.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="HideManager.cpp">
+      <Filter>Hide</Filter>
+    </ClCompile>
+    <ClCompile Include="HideObj.cpp">
+      <Filter>Hide</Filter>
+    </ClCompile>
+    <ClCompile Include="AttachUtil.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="AnmColor.cpp">
+      <Filter>Anm</Filter>
+    </ClCompile>
+    <ClCompile Include="OffscreenManager.cpp">
+      <Filter>Offscreen</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaEffEvaPlayer.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdPlayEffEva.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaEffectPlayer.cpp">
+      <Filter>Chara</Filter>
+    </ClCompile>
+    <ClCompile Include="MovieManager.cpp">
+      <Filter>Movie</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginMap.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginSelect.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdPlayTalkAuto.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SelectManager.cpp">
+      <Filter>Select</Filter>
+    </ClCompile>
+    <ClCompile Include="SelectWindow.cpp">
+      <Filter>Select</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjectPartyList.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="ScheduleManager.cpp">
+      <Filter>Schedule</Filter>
+    </ClCompile>
+    <ClCompile Include="SchedulerItem.cpp">
+      <Filter>Schedule</Filter>
+    </ClCompile>
+    <ClCompile Include="Scheduler.cpp">
+      <Filter>Schedule</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginRand.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="SeManager.cpp">
+      <Filter>Se</Filter>
+    </ClCompile>
+    <ClCompile Include="SeObj.cpp">
+      <Filter>Se</Filter>
+    </ClCompile>
+    <ClCompile Include="VolumeManager.cpp">
+      <Filter>Volume</Filter>
+    </ClCompile>
+    <ClCompile Include="VolumeSeamless.cpp">
+      <Filter>Volume</Filter>
+    </ClCompile>
+    <ClCompile Include="VolumePlayer.cpp">
+      <Filter>Volume</Filter>
+    </ClCompile>
+    <ClCompile Include="VolumeSkip.cpp">
+      <Filter>Volume</Filter>
+    </ClCompile>
+    <ClCompile Include="FormUtil.cpp">
+      <Filter>Form</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdEndEffect.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdStartFormation.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="ShakeManager.cpp">
+      <Filter>Shake</Filter>
+    </ClCompile>
+    <ClCompile Include="Shaker.cpp">
+      <Filter>Shake</Filter>
+    </ClCompile>
+    <ClCompile Include="ShakerResource.cpp">
+      <Filter>Shake</Filter>
+    </ClCompile>
+    <ClCompile Include="ShakerCmdUpdate.cpp">
+      <Filter>Shake\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="QuestManager.cpp">
+      <Filter>Quest</Filter>
+    </ClCompile>
+    <ClCompile Include="RandManager.cpp">
+      <Filter>Rand</Filter>
+    </ClCompile>
+    <ClCompile Include="RandPlayer.cpp">
+      <Filter>Rand</Filter>
+    </ClCompile>
+    <ClCompile Include="RandCmdWait.cpp">
+      <Filter>Rand\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="RandCmdReset.cpp">
+      <Filter>Rand\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="RandCmdReply.cpp">
+      <Filter>Rand\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="RandCmdWarp.cpp">
+      <Filter>Rand\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="RandUtil.cpp">
+      <Filter>Rand</Filter>
+    </ClCompile>
+    <ClCompile Include="SeqCmdEndGlassBreak.cpp">
+      <Filter>Seq\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="OutsiderManager.cpp">
+      <Filter>Outsider</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginLight.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginPay.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginEx.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="LightManager.cpp">
+      <Filter>Light</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjectLight.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Light.cpp">
+      <Filter>Light</Filter>
+    </ClCompile>
+    <ClCompile Include="LodManager.cpp">
+      <Filter>Lod</Filter>
+    </ClCompile>
+    <ClCompile Include="LodObj.cpp">
+      <Filter>Lod</Filter>
+    </ClCompile>
+    <ClCompile Include="CharaCmdHideWeapon.cpp">
+      <Filter>Chara\Cmd</Filter>
+    </ClCompile>
+    <ClCompile Include="RchaCameraEff.cpp">
+      <Filter>Rcha</Filter>
+    </ClCompile>
+    <ClCompile Include="RchaChara.cpp">
+      <Filter>Rcha</Filter>
+    </ClCompile>
+    <ClCompile Include="RchaCharaEff.cpp">
+      <Filter>Rcha</Filter>
+    </ClCompile>
+    <ClCompile Include="RchaEffect.cpp">
+      <Filter>Rcha</Filter>
+    </ClCompile>
+    <ClCompile Include="RchaNode.cpp">
+      <Filter>Rcha</Filter>
+    </ClCompile>
+    <ClCompile Include="RchaCamera.cpp">
+      <Filter>Rcha</Filter>
+    </ClCompile>
+    <ClCompile Include="EnvTransfer.cpp" />
+    <ClCompile Include="EnvTransferEvent.cpp" />
+    <ClCompile Include="LightObj.cpp" />
+    <ClCompile Include="SeqCmdEndEnvSeam.cpp" />
+    <ClCompile Include="SeqCmdStartEnvSeam.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="event.h" />
+    <ClInclude Include="Manager.h" />
+    <ClInclude Include="IManager.h" />
+    <ClInclude Include="ScriptPluginSetup.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPlugin.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginObject.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginCharacter.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginCamera.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectManager.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Object.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectCamera.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectList.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectTree.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraManager.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraBase.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraHands.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraMotion.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraField.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Camera.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectCharacter.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaManager.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="Chara.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="Model.h">
+      <Filter>Model</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelManager.h">
+      <Filter>Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Extend.h" />
+    <ClInclude Include="ResourceManager.h">
+      <Filter>Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="IResourceListener.h">
+      <Filter>Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="DataManager.h">
+      <Filter>Data</Filter>
+    </ClInclude>
+    <ClInclude Include="TarAxis.h">
+      <Filter>Data</Filter>
+    </ClInclude>
+    <ClInclude Include="RotAxis.h">
+      <Filter>Data</Filter>
+    </ClInclude>
+    <ClInclude Include="PosAxis.h">
+      <Filter>Data</Filter>
+    </ClInclude>
+    <ClInclude Include="EnvManager.h">
+      <Filter>Env</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdPlayMotionABC.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdSetRotation.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdSetPosition.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdPlayMotion.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraCmdSetEnable.h">
+      <Filter>Camera\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraCmdSetPositionTarget.h">
+      <Filter>Camera\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraCmdSetFov.h">
+      <Filter>Camera\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraCmdSetNearFar.h">
+      <Filter>Camera\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqInfo.h">
+      <Filter>Seq</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqManager.h">
+      <Filter>Seq</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdPlayStart.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdStart.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdStartFadeOut.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdStartAreaJump.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdStartNotice.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdStartLoading.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdStartOther.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdStartWeather.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdExec.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourcePackManager.h">
+      <Filter>Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="IResourcePackListener.h">
+      <Filter>Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourcePackBinary.h">
+      <Filter>Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaDynamicsUpdater.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaIkUpdater.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginText.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginEffect.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginBgm.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginSe.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="MotionStreamManager.h">
+      <Filter>MotionStream</Filter>
+    </ClInclude>
+    <ClInclude Include="StreamPackMemory.h">
+      <Filter>MotionStream</Filter>
+    </ClInclude>
+    <ClInclude Include="StreamPackHeader.h">
+      <Filter>MotionStream</Filter>
+    </ClInclude>
+    <ClInclude Include="StreamPackData.h">
+      <Filter>MotionStream</Filter>
+    </ClInclude>
+    <ClInclude Include="StreamBinary.h">
+      <Filter>MotionStream</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdStartStreaming.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdStartStreamingWait.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraEvaPlayer.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraEffEvaPlayer.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdWalkPos.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdLinearPos.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaEvaPlayer.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdPlayEva.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdEndStream.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdEndAreaJump.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdEndWait.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdPlayNext.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdEndFadeIn.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdEndFadeWait.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdEndNotice.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdEnd.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="FadeManager.h">
+      <Filter>Fade</Filter>
+    </ClInclude>
+    <ClInclude Include="FadePlanner.h">
+      <Filter>Fade</Filter>
+    </ClInclude>
+    <ClInclude Include="FadeControl.h">
+      <Filter>Fade</Filter>
+    </ClInclude>
+    <ClInclude Include="FadeUpdater.h">
+      <Filter>Fade</Filter>
+    </ClInclude>
+    <ClInclude Include="UIManager.h">
+      <Filter>UI</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdEndFadeOut.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginStatus.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginPost.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginVolume.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="BgmManager.h">
+      <Filter>Bgm</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginUI.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginEnv.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="SeamlessManager.h">
+      <Filter>Seamless</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaWeightPlayer.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdPlayFacial.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaFacialUtil.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaWeightItem.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaUtil.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdSetIdle.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="AnmBase.h">
+      <Filter>Anm</Filter>
+    </ClInclude>
+    <ClInclude Include="AnmScalar.h">
+      <Filter>Anm</Filter>
+    </ClInclude>
+    <ClInclude Include="AnmVector.h">
+      <Filter>Anm</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginVoice.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="VoiceManager.h">
+      <Filter>Voice</Filter>
+    </ClInclude>
+    <ClInclude Include="VoicePlayer.h">
+      <Filter>Voice</Filter>
+    </ClInclude>
+    <ClInclude Include="VoicePlayerOneshot.h">
+      <Filter>Voice</Filter>
+    </ClInclude>
+    <ClInclude Include="ICmd.h">
+      <Filter>Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="Var.h">
+      <Filter>Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CmdQueue.h">
+      <Filter>Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="TextManager.h">
+      <Filter>Text</Filter>
+    </ClInclude>
+    <ClInclude Include="TextWindow.h">
+      <Filter>Text</Filter>
+    </ClInclude>
+    <ClInclude Include="TextCaption.h">
+      <Filter>Text</Filter>
+    </ClInclude>
+    <ClInclude Include="MstxtManager.h">
+      <Filter>Mstxt</Filter>
+    </ClInclude>
+    <ClInclude Include="MstxtResource.h">
+      <Filter>Mstxt</Filter>
+    </ClInclude>
+    <ClInclude Include="CutsceneSoundManager.h">
+      <Filter>CutsceneSound</Filter>
+    </ClInclude>
+    <ClInclude Include="CpuManager.h">
+      <Filter>Cpu</Filter>
+    </ClInclude>
+    <ClInclude Include="FrameManager.h">
+      <Filter>Frame</Filter>
+    </ClInclude>
+    <ClInclude Include="SkipManager.h">
+      <Filter>Skip</Filter>
+    </ClInclude>
+    <ClInclude Include="MemoryManager.h">
+      <Filter>Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="DebugManager.h">
+      <Filter>Debug</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelStreamManager.h">
+      <Filter>ModelStream</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelStreamObj.h">
+      <Filter>ModelStream</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginMovie.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaPartUpdater.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdPlayFade.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="AlphaManager.h">
+      <Filter>Alpha</Filter>
+    </ClInclude>
+    <ClInclude Include="AlphaObj.h">
+      <Filter>Alpha</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdTurnRot.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdLinearRot.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdSetTarget.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdPlayHead.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdPlayTalk.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="LipsyncManager.h">
+      <Filter>Lipsync</Filter>
+    </ClInclude>
+    <ClInclude Include="LipsyncResource.h">
+      <Filter>Lipsync</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdPlayWink.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaWinkPlayer.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaLensPlayer.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaTargetUtil.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="AttachActor.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="AttachActorGame.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="AttachActorCutscene.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraFree.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaWeaponAsm.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdPlayAction.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdPlayActionAuto.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdMount.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaTargetPlayer.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaTargetMotionPlayer.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaWalkCalculator.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="DepthOfFieldManager.h">
+      <Filter>DepthOfField</Filter>
+    </ClInclude>
+    <ClInclude Include="StatusManager.h">
+      <Filter>Status</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectEffect.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectManager.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectEvaPlayer.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectControl.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="Effect.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectCmdPlayEva.h">
+      <Filter>Effect\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectCmdPlay.h">
+      <Filter>Effect\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectCmdLinearPos.h">
+      <Filter>Effect\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectCmdLinearRot.h">
+      <Filter>Effect\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectCmdLinearColor.h">
+      <Filter>Effect\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectResource.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdStartChange.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdEndChange.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="HideManager.h">
+      <Filter>Hide</Filter>
+    </ClInclude>
+    <ClInclude Include="HideObj.h">
+      <Filter>Hide</Filter>
+    </ClInclude>
+    <ClInclude Include="AttachUtil.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="AnmColor.h">
+      <Filter>Anm</Filter>
+    </ClInclude>
+    <ClInclude Include="OffscreenManager.h">
+      <Filter>Offscreen</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaEffEvaPlayer.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdPlayEffEva.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaEffectPlayer.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="MovieManager.h">
+      <Filter>Movie</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginMap.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginSelect.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdPlayTalkAuto.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SelectManager.h">
+      <Filter>Select</Filter>
+    </ClInclude>
+    <ClInclude Include="SelectWindow.h">
+      <Filter>Select</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectPartyList.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="ScheduleManager.h">
+      <Filter>Schedule</Filter>
+    </ClInclude>
+    <ClInclude Include="SchedulerItem.h">
+      <Filter>Schedule</Filter>
+    </ClInclude>
+    <ClInclude Include="Scheduler.h">
+      <Filter>Schedule</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCommon.h">
+      <Filter>Chara</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginRand.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="SeManager.h">
+      <Filter>Se</Filter>
+    </ClInclude>
+    <ClInclude Include="SeObj.h">
+      <Filter>Se</Filter>
+    </ClInclude>
+    <ClInclude Include="VolumeManager.h">
+      <Filter>Volume</Filter>
+    </ClInclude>
+    <ClInclude Include="VolumeSeamless.h">
+      <Filter>Volume</Filter>
+    </ClInclude>
+    <ClInclude Include="VolumePlayer.h">
+      <Filter>Volume</Filter>
+    </ClInclude>
+    <ClInclude Include="VolumeSkip.h">
+      <Filter>Volume</Filter>
+    </ClInclude>
+    <ClInclude Include="FormUtil.h">
+      <Filter>Form</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdEndEffect.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdStartFormation.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="ShakeManager.h">
+      <Filter>Shake</Filter>
+    </ClInclude>
+    <ClInclude Include="Shaker.h">
+      <Filter>Shake</Filter>
+    </ClInclude>
+    <ClInclude Include="ShakerResource.h">
+      <Filter>Shake</Filter>
+    </ClInclude>
+    <ClInclude Include="ShakerCmdUpdate.h">
+      <Filter>Shake\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="QuestManager.h">
+      <Filter>Quest</Filter>
+    </ClInclude>
+    <ClInclude Include="RandManager.h">
+      <Filter>Rand</Filter>
+    </ClInclude>
+    <ClInclude Include="RandPlayer.h">
+      <Filter>Rand</Filter>
+    </ClInclude>
+    <ClInclude Include="RandCmdWait.h">
+      <Filter>Rand\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="RandCmdReset.h">
+      <Filter>Rand\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="RandCmdReply.h">
+      <Filter>Rand\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="RandCmdWarp.h">
+      <Filter>Rand\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="RandUtil.h">
+      <Filter>Rand</Filter>
+    </ClInclude>
+    <ClInclude Include="SeqCmdEndGlassBreak.h">
+      <Filter>Seq\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="OutsiderManager.h">
+      <Filter>Outsider</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginLight.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginPay.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginEx.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="LightManager.h">
+      <Filter>Light</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectLight.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Light.h">
+      <Filter>Light</Filter>
+    </ClInclude>
+    <ClInclude Include="LodManager.h">
+      <Filter>Lod</Filter>
+    </ClInclude>
+    <ClInclude Include="LodObj.h">
+      <Filter>Lod</Filter>
+    </ClInclude>
+    <ClInclude Include="CharaCmdHideWeapon.h">
+      <Filter>Chara\Cmd</Filter>
+    </ClInclude>
+    <ClInclude Include="RchaNode.h">
+      <Filter>Rcha</Filter>
+    </ClInclude>
+    <ClInclude Include="RchaCamera.h">
+      <Filter>Rcha</Filter>
+    </ClInclude>
+    <ClInclude Include="RchaCameraEff.h">
+      <Filter>Rcha</Filter>
+    </ClInclude>
+    <ClInclude Include="RchaChara.h">
+      <Filter>Rcha</Filter>
+    </ClInclude>
+    <ClInclude Include="RchaCharaEff.h">
+      <Filter>Rcha</Filter>
+    </ClInclude>
+    <ClInclude Include="RchaEffect.h">
+      <Filter>Rcha</Filter>
+    </ClInclude>
+    <ClInclude Include="RchaBinary.h">
+      <Filter>Rcha</Filter>
+    </ClInclude>
+    <ClInclude Include="LightObj.h" />
+    <ClInclude Include="EnvTransfer.h" />
+    <ClInclude Include="EnvTransferEvent.h" />
+    <ClInclude Include="EnvTransferField.h" />
+    <ClInclude Include="SeqCmdEndEnvSeam.h" />
+    <ClInclude Include="SeqCmdStartEnvSeam.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Script">
+      <UniqueIdentifier>{4504317d-57ad-48bf-a485-ed0b3dd10eb9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Object">
+      <UniqueIdentifier>{237ba08a-32b3-43bb-a621-57204ab06937}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Camera">
+      <UniqueIdentifier>{e42b40fc-a58f-4a83-8fce-a87ee33e19aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Model">
+      <UniqueIdentifier>{1204956d-8b74-476e-86c4-04f4d63868d1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource">
+      <UniqueIdentifier>{79f93f66-39a3-4aaf-9108-7b218bb12208}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Data">
+      <UniqueIdentifier>{e8a55d4a-95a9-4a55-9b52-92aa67c0d567}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Env">
+      <UniqueIdentifier>{0f54af1f-299e-41c4-903e-8c2e8bd01177}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Camera\Cmd">
+      <UniqueIdentifier>{efb5db6f-f1a1-43a5-8e4c-f78cc58ddfae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Seq">
+      <UniqueIdentifier>{a4e53cf0-5b9c-46c5-ae07-7dafae7287e2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Seq\Cmd">
+      <UniqueIdentifier>{af2727ca-776c-420e-9041-7116d391213a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Chara">
+      <UniqueIdentifier>{e8c68c41-6a29-4057-a701-cfdb4223baff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Chara\Cmd">
+      <UniqueIdentifier>{29696151-4b6a-4017-8b7b-b38e4649c2b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fade">
+      <UniqueIdentifier>{374421bc-4e3e-4f4e-802d-c492437c7d75}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{11a6c412-abff-41b0-8824-f8c69fc7e684}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Bgm">
+      <UniqueIdentifier>{e1958339-2b57-4fd7-bd45-6b357af01147}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Seamless">
+      <UniqueIdentifier>{4d302e23-24a8-45b9-8623-b480d8d44ad1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Anm">
+      <UniqueIdentifier>{6aa80a63-2ce3-4c94-b94f-fe9b99db9c2a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Voice">
+      <UniqueIdentifier>{85c1bc46-7c41-4d3e-b8e5-888378135cbc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Cmd">
+      <UniqueIdentifier>{eb7f7f9d-e474-4e0f-b0b8-fcf18c28244d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Text">
+      <UniqueIdentifier>{13e57a47-2c40-475e-b721-b71c672e6121}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Mstxt">
+      <UniqueIdentifier>{cf47fda1-4503-430a-b384-76fa1df26edc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="CutsceneSound">
+      <UniqueIdentifier>{6c28dc86-3f4a-4829-acc0-c0985d36f8fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Frame">
+      <UniqueIdentifier>{7841c651-8916-4279-86c1-ec8e3f3e9782}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Cpu">
+      <UniqueIdentifier>{67e56394-f4ef-43bc-a4a6-536bd862d90e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Skip">
+      <UniqueIdentifier>{a4d281b5-0f12-4759-aaf2-2dcc86a3c8b2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Memory">
+      <UniqueIdentifier>{7341c20d-75cb-4bc4-b289-a6a4a0106e68}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Debug">
+      <UniqueIdentifier>{198a1177-f85d-420b-aa26-e87985a5379f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ModelStream">
+      <UniqueIdentifier>{0ec67087-d9ae-47a3-97f9-5d6cb81fd909}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MotionStream">
+      <UniqueIdentifier>{d4304379-0bc5-4c9d-a54d-d5560d46e840}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Alpha">
+      <UniqueIdentifier>{f5c8fb74-cdba-41eb-8ade-42094f194156}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Lipsync">
+      <UniqueIdentifier>{e2bfaaaa-ba73-4324-8ac0-993156e8c460}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="DepthOfField">
+      <UniqueIdentifier>{ed4a49f8-76c8-4f12-aaae-13a1e6c3870c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Effect">
+      <UniqueIdentifier>{e421f8e3-0d3f-4a5f-bd83-a6549d8be4d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Effect\Cmd">
+      <UniqueIdentifier>{665d7df2-8368-42a2-8b12-2a736da1053c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Status">
+      <UniqueIdentifier>{06036fc8-3b4c-4ad9-8bb9-cec11f13b02e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Hide">
+      <UniqueIdentifier>{4f525dba-9308-4811-8eda-dab35afd5f16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Offscreen">
+      <UniqueIdentifier>{35066a0d-a8ea-4a06-8685-1aa5da283542}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Movie">
+      <UniqueIdentifier>{ff2651dc-c37b-4b3a-bc27-214be9f3dc55}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Select">
+      <UniqueIdentifier>{2241a74e-77c8-478a-b0a2-7438162a53cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Schedule">
+      <UniqueIdentifier>{04804662-a2b3-4750-ad85-73257bf31d0a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Se">
+      <UniqueIdentifier>{ad3428af-58fc-4483-afd6-9796724602ae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Volume">
+      <UniqueIdentifier>{4d5638f5-bba2-489e-be90-51b092e9d95d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form">
+      <UniqueIdentifier>{e3254458-2865-4300-a25f-dd1d4a2aceaf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shake">
+      <UniqueIdentifier>{ba7c9559-d182-4c6f-b3e7-ac1aec52ca68}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shake\Cmd">
+      <UniqueIdentifier>{6fe948be-851a-43bb-94d7-b185da261add}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Quest">
+      <UniqueIdentifier>{261485c1-aa03-4da9-be48-484863b74e09}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Rand">
+      <UniqueIdentifier>{23e01f43-f168-448d-8e24-d4d958d797b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Rand\Cmd">
+      <UniqueIdentifier>{48af8a3d-0dfc-412e-a477-1c1e37829f17}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Outsider">
+      <UniqueIdentifier>{ad76db7c-a6d2-4620-8205-a558f9cf2f9a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Light">
+      <UniqueIdentifier>{6557c195-8e73-41b8-a473-1ae00a85d9b2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Lod">
+      <UniqueIdentifier>{c52ba1e3-583a-4f72-a459-edc744756b3d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Rcha">
+      <UniqueIdentifier>{97468e75-e4ac-4ef0-a0e4-7423a6443c32}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="event.natvis" />
+  </ItemGroup>
+</Project>

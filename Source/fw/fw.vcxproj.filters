@@ -1,0 +1,739 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClInclude Include="Framework.h" />
+    <ClInclude Include="fw.h" />
+    <ClInclude Include="FrameworkLauncherApp.h" />
+    <ClInclude Include="Applet.h" />
+    <ClInclude Include="BdatManager.h" />
+    <ClInclude Include="Manager.h" />
+    <ClInclude Include="ManagerRegistry.h" />
+    <ClInclude Include="Language.h" />
+    <ClInclude Include="LayerManager.h" />
+    <ClInclude Include="ResourceManager.h">
+      <Filter>Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource.h">
+      <Filter>Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="CommonResource.h">
+      <Filter>Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="AssetLoader.h">
+      <Filter>Asset</Filter>
+    </ClInclude>
+    <ClInclude Include="AssetManager.h">
+      <Filter>Asset</Filter>
+    </ClInclude>
+    <ClInclude Include="Asset.h">
+      <Filter>Asset</Filter>
+    </ClInclude>
+    <ClInclude Include="PointerMap.h" />
+    <ClInclude Include="RenderResource.h">
+      <Filter>Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="LocalizeResource.h">
+      <Filter>Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptManager.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="Script.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+    <ClInclude Include="UpdatableObj.h">
+      <Filter>Updatable</Filter>
+    </ClInclude>
+    <ClInclude Include="UpdatableObjManager.h">
+      <Filter>Updatable</Filter>
+    </ClInclude>
+    <ClInclude Include="UpdatableGroup.h">
+      <Filter>Updatable</Filter>
+    </ClInclude>
+    <ClInclude Include="ComponentObj.h">
+      <Filter>Updatable</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelObj.h">
+      <Filter>Model</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelManager.h">
+      <Filter>Model</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraManager.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraLayer.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Camera.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="ReferenceFrame.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="Transform.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="TransformManager.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="TransformUpdater.h">
+      <Filter>Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="RenderParam.h" />
+    <ClInclude Include="AnimationManager.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="DynamicsManager.h">
+      <Filter>Dynamics</Filter>
+    </ClInclude>
+    <ClInclude Include="IAnimControlUpdater.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="IAnimPoseSampler.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="IAnimPoseModifier.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="IAnimAfterModifier.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimIkResolver.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimResAsmResolver.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimPoseModifier.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimPoseSampler.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimBlenderUpdater.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="PadManager.h">
+      <Filter>Pad</Filter>
+    </ClInclude>
+    <ClInclude Include="PadRelay.h">
+      <Filter>Pad</Filter>
+    </ClInclude>
+    <ClInclude Include="PadResEventManager.h">
+      <Filter>Pad</Filter>
+    </ClInclude>
+    <ClInclude Include="PadResEvent.h">
+      <Filter>Pad</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundManager.h">
+      <Filter>Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundDriver.h">
+      <Filter>Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundBank.h">
+      <Filter>Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundCommon.h">
+      <Filter>Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundResource.h">
+      <Filter>Resource</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundPack.h">
+      <Filter>Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundResSourceManager.h">
+      <Filter>Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundResSource.h">
+      <Filter>Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundSource.h">
+      <Filter>Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundPlayer.h">
+      <Filter>Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimAsmUpdater.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimAsmPoseSampler.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="MessageManager.h">
+      <Filter>Message</Filter>
+    </ClInclude>
+    <ClInclude Include="MessageObj.h">
+      <Filter>Message</Filter>
+    </ClInclude>
+    <ClInclude Include="Message.h">
+      <Filter>Message</Filter>
+    </ClInclude>
+    <ClInclude Include="RotateLocalIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="FadeIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="RotateIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="IkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="TranslateIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="TranslateLocalIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="DynamicsUpdater.h">
+      <Filter>Dynamics</Filter>
+    </ClInclude>
+    <ClInclude Include="DynamicsCollisionUpdater.h">
+      <Filter>Dynamics</Filter>
+    </ClInclude>
+    <ClInclude Include="IDynamicsUpdater.h">
+      <Filter>Dynamics</Filter>
+    </ClInclude>
+    <ClInclude Include="IDynamicsCollisionUpdater.h">
+      <Filter>Dynamics</Filter>
+    </ClInclude>
+    <ClInclude Include="DynamicsForceCalculator.h">
+      <Filter>Dynamics</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimControlUpdater.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimSinglePoseSampler.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="SpineIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="LookAtIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="LookIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="ParamBinary.h">
+      <Filter>Param</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectManager.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectPack.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectPointPack.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectCaster.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectData.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectMapManager.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="ColiManager.h">
+      <Filter>Coli</Filter>
+    </ClInclude>
+    <ClInclude Include="ColiObj.h">
+      <Filter>Coli</Filter>
+    </ClInclude>
+    <ClInclude Include="ColiQuery.h">
+      <Filter>Coli</Filter>
+    </ClInclude>
+    <ClInclude Include="ColiUserData.h">
+      <Filter>Coli</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectNotifyPack.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectResNotify.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundResNotifyPack.h">
+      <Filter>Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundVariableTable.h">
+      <Filter>Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundUpdater.h">
+      <Filter>Sound</Filter>
+    </ClInclude>
+    <ClInclude Include="MovieManager.h">
+      <Filter>Movie</Filter>
+    </ClInclude>
+    <ClInclude Include="ColiObjUserData.h">
+      <Filter>Coli</Filter>
+    </ClInclude>
+    <ClInclude Include="ColiMoveObj.h">
+      <Filter>Coli</Filter>
+    </ClInclude>
+    <ClInclude Include="ColiCommon.h">
+      <Filter>Coli</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraTarget.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="SensorManager.h">
+      <Filter>Sensor</Filter>
+    </ClInclude>
+    <ClInclude Include="SensorUpdater.h">
+      <Filter>Sensor</Filter>
+    </ClInclude>
+    <ClInclude Include="IColiContactListener.h">
+      <Filter>Coli</Filter>
+    </ClInclude>
+    <ClInclude Include="ParamList.h">
+      <Filter>Param</Filter>
+    </ClInclude>
+    <ClInclude Include="ColiCharacterProxy.h">
+      <Filter>Coli</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimColiModifier.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="NaviManager.h">
+      <Filter>Navi</Filter>
+    </ClInclude>
+    <ClInclude Include="NaviUtil.h">
+      <Filter>Navi</Filter>
+    </ClInclude>
+    <ClInclude Include="VisibleObj.h">
+      <Filter>Model</Filter>
+    </ClInclude>
+    <ClInclude Include="PlacementGroundIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="FootIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="IGroundIkInterface.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="SlopeGroundIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="TwoCharaGroundIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="WindManager.h">
+      <Filter>Wind</Filter>
+    </ClInclude>
+    <ClInclude Include="WindProbe.h">
+      <Filter>Wind</Filter>
+    </ClInclude>
+    <ClInclude Include="WindForceCalculator.h">
+      <Filter>Wind</Filter>
+    </ClInclude>
+    <ClInclude Include="WindImpulse.h">
+      <Filter>Wind</Filter>
+    </ClInclude>
+    <ClInclude Include="WindResource.h">
+      <Filter>Wind</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimVolumeFadeModifier.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraPlugin.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="EffectKizunaManager.h">
+      <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="BlowRotateIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="SpineRotateIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="SphericalCoordinatesIkSolver.h">
+      <Filter>Animation\IK</Filter>
+    </ClInclude>
+    <ClInclude Include="IScriptEvent.h">
+      <Filter>Script</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Framework.cpp" />
+    <ClCompile Include="FrameworkLauncherApp.cpp" />
+    <ClCompile Include="Applet.cpp" />
+    <ClCompile Include="BdatManager.cpp" />
+    <ClCompile Include="Manager.cpp" />
+    <ClCompile Include="ManagerRegistry.cpp" />
+    <ClCompile Include="Language.cpp" />
+    <ClCompile Include="LayerManager.cpp" />
+    <ClCompile Include="ResourceManager.cpp">
+      <Filter>Resource</Filter>
+    </ClCompile>
+    <ClCompile Include="Resource.cpp">
+      <Filter>Resource</Filter>
+    </ClCompile>
+    <ClCompile Include="CommonResource.cpp">
+      <Filter>Resource</Filter>
+    </ClCompile>
+    <ClCompile Include="AssetManager.cpp">
+      <Filter>Asset</Filter>
+    </ClCompile>
+    <ClCompile Include="AssetLoader.cpp">
+      <Filter>Asset</Filter>
+    </ClCompile>
+    <ClCompile Include="Asset.cpp">
+      <Filter>Asset</Filter>
+    </ClCompile>
+    <ClCompile Include="PointerMap.cpp" />
+    <ClCompile Include="RenderResource.cpp">
+      <Filter>Resource</Filter>
+    </ClCompile>
+    <ClCompile Include="LocalizeResource.cpp">
+      <Filter>Resource</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptManager.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="Script.cpp">
+      <Filter>Script</Filter>
+    </ClCompile>
+    <ClCompile Include="UpdatableObj.cpp">
+      <Filter>Updatable</Filter>
+    </ClCompile>
+    <ClCompile Include="UpdatableObjManager.cpp">
+      <Filter>Updatable</Filter>
+    </ClCompile>
+    <ClCompile Include="UpdatableGroup.cpp">
+      <Filter>Updatable</Filter>
+    </ClCompile>
+    <ClCompile Include="ComponentObj.cpp">
+      <Filter>Updatable</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelObj.cpp">
+      <Filter>Model</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelManager.cpp">
+      <Filter>Model</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraLayer.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraManager.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="Camera.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="ReferenceFrame.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="Transform.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="TransformManager.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="TransformUpdater.cpp">
+      <Filter>Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="RenderParam.cpp" />
+    <ClCompile Include="AnimationManager.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="DynamicsManager.cpp">
+      <Filter>Dynamics</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimResAsmResolver.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimPoseModifier.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimPoseSampler.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimBlenderUpdater.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="PadManager.cpp">
+      <Filter>Pad</Filter>
+    </ClCompile>
+    <ClCompile Include="PadRelay.cpp">
+      <Filter>Pad</Filter>
+    </ClCompile>
+    <ClCompile Include="PadResEventManager.cpp">
+      <Filter>Pad</Filter>
+    </ClCompile>
+    <ClCompile Include="PadResEvent.cpp">
+      <Filter>Pad</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundManager.cpp">
+      <Filter>Sound</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundDriver.cpp">
+      <Filter>Sound</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundBank.cpp">
+      <Filter>Sound</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundResource.cpp">
+      <Filter>Resource</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundPack.cpp">
+      <Filter>Sound</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundResSourceManager.cpp">
+      <Filter>Sound</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundResSource.cpp">
+      <Filter>Sound</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundSource.cpp">
+      <Filter>Sound</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundPlayer.cpp">
+      <Filter>Sound</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimAsmUpdater.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimAsmPoseSampler.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="MessageManager.cpp">
+      <Filter>Message</Filter>
+    </ClCompile>
+    <ClCompile Include="MessageObj.cpp">
+      <Filter>Message</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimIkResolver.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="RotateLocalIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="FadeIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="RotateIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="IkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="TranslateIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="TranslateLocalIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="DynamicsUpdater.cpp">
+      <Filter>Dynamics</Filter>
+    </ClCompile>
+    <ClCompile Include="DynamicsCollisionUpdater.cpp">
+      <Filter>Dynamics</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimControlUpdater.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimSinglePoseSampler.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="SpineIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="LookAtIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="LookIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectManager.cpp">
+      <Filter>Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectPack.cpp">
+      <Filter>Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectPointPack.cpp">
+      <Filter>Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectCaster.cpp">
+      <Filter>Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectData.cpp">
+      <Filter>Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectMapManager.cpp">
+      <Filter>Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="ColiManager.cpp">
+      <Filter>Coli</Filter>
+    </ClCompile>
+    <ClCompile Include="ColiObj.cpp">
+      <Filter>Coli</Filter>
+    </ClCompile>
+    <ClCompile Include="ColiQuery.cpp">
+      <Filter>Coli</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectNotifyPack.cpp">
+      <Filter>Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundResNotifyPack.cpp">
+      <Filter>Sound</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundVariableTable.cpp">
+      <Filter>Sound</Filter>
+    </ClCompile>
+    <ClCompile Include="SoundUpdater.cpp">
+      <Filter>Sound</Filter>
+    </ClCompile>
+    <ClCompile Include="MovieManager.cpp">
+      <Filter>Movie</Filter>
+    </ClCompile>
+    <ClCompile Include="ColiObjUserData.cpp">
+      <Filter>Coli</Filter>
+    </ClCompile>
+    <ClCompile Include="ColiMoveObj.cpp">
+      <Filter>Coli</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraTarget.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="SensorManager.cpp">
+      <Filter>Sensor</Filter>
+    </ClCompile>
+    <ClCompile Include="SensorUpdater.cpp">
+      <Filter>Sensor</Filter>
+    </ClCompile>
+    <ClCompile Include="ParamList.cpp">
+      <Filter>Param</Filter>
+    </ClCompile>
+    <ClCompile Include="ColiCharacterProxy.cpp">
+      <Filter>Coli</Filter>
+    </ClCompile>
+    <ClCompile Include="fw.cpp" />
+    <ClCompile Include="AnimColiModifier.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="NaviManager.cpp">
+      <Filter>Navi</Filter>
+    </ClCompile>
+    <ClCompile Include="NaviUtil.cpp">
+      <Filter>Navi</Filter>
+    </ClCompile>
+    <ClCompile Include="VisibleObj.cpp">
+      <Filter>Model</Filter>
+    </ClCompile>
+    <ClCompile Include="PlacementGroundIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="FootIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="SlopeGroundIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="TwoCharaGroundIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="WindManager.cpp">
+      <Filter>Wind</Filter>
+    </ClCompile>
+    <ClCompile Include="WindProbe.cpp">
+      <Filter>Wind</Filter>
+    </ClCompile>
+    <ClCompile Include="WindForceCalculator.cpp">
+      <Filter>Wind</Filter>
+    </ClCompile>
+    <ClCompile Include="WindImpulse.cpp">
+      <Filter>Wind</Filter>
+    </ClCompile>
+    <ClCompile Include="WindResource.cpp">
+      <Filter>Wind</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimVolumeFadeModifier.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraPlugin.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="EffectKizunaManager.cpp">
+      <Filter>Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="BlowRotateIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="SpineRotateIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+    <ClCompile Include="SphericalCoordinatesIkSolver.cpp">
+      <Filter>Animation\IK</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Resource">
+      <UniqueIdentifier>{25952279-1ece-4c09-b046-8fd703a6c868}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Asset">
+      <UniqueIdentifier>{231a8773-04f1-4430-8446-d5656e9d8d80}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Script">
+      <UniqueIdentifier>{e7fe8d0c-deb2-4881-85e6-aa62e30caf7a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Model">
+      <UniqueIdentifier>{03538710-bc3f-451c-9a27-3c021fd6353a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Camera">
+      <UniqueIdentifier>{0b8f263f-ecad-4eb7-b810-39443981538c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Transform">
+      <UniqueIdentifier>{a6d3573e-e9a4-44a3-9736-1292a611f7b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Animation">
+      <UniqueIdentifier>{cb93d7b5-d41d-42f2-87e3-dd94d795de1d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Dynamics">
+      <UniqueIdentifier>{e258876b-62b9-4fac-ab4d-00e0487c67c1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Pad">
+      <UniqueIdentifier>{e89d6960-afde-4a6f-92b2-54434203fbee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sound">
+      <UniqueIdentifier>{5c66182e-cf1b-4879-95c2-3f0c851c10cb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Message">
+      <UniqueIdentifier>{235fd1ab-c3c1-48da-80b0-f3de9d43ece3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Animation\IK">
+      <UniqueIdentifier>{78e63869-9670-4c2a-8933-3407f4d65077}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Param">
+      <UniqueIdentifier>{97a564c9-94c0-403d-aacc-1ef4b2fb8bb6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Effect">
+      <UniqueIdentifier>{77395eb3-e242-470a-805f-6d7fb86d3e47}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Movie">
+      <UniqueIdentifier>{0aa65d3b-49d6-4319-be55-4c5e66967f77}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sensor">
+      <UniqueIdentifier>{5214a918-35b7-4d63-91ba-042cad8445e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Navi">
+      <UniqueIdentifier>{44826f04-2818-4501-854f-62f0e1a9e548}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Coli">
+      <UniqueIdentifier>{4a58dc27-5891-48a7-b887-2e26d84a234a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Updatable">
+      <UniqueIdentifier>{08044c8e-95a0-469d-9fb6-21f079d9181b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Wind">
+      <UniqueIdentifier>{1e86fef0-646e-4dc4-9094-788aae3116e4}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

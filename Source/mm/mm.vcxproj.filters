@@ -1,0 +1,325 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClInclude Include="mm.h" />
+    <ClInclude Include="PtrSingleton.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="Algorithm.h" />
+    <ClInclude Include="Log.h" />
+    <ClInclude Include="InlineList.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="InlineQueue.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="InlineString.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="InlineVector.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="RefObj.h" />
+    <ClInclude Include="IntrusiveList.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="Bitmap.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="PackedBufferBuilder.h" />
+    <ClInclude Include="Math.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Vec3.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Mat44.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="String.h" />
+    <ClInclude Include="Function.h" />
+    <ClInclude Include="InlineBitmap.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="Semaphore.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="Vec4.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Vec2.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Col4.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="dlmalloc.h" />
+    <ClInclude Include="Plane.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Rect.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Quat.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Col3.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="Path.h" />
+    <ClInclude Include="Vector.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="MemManager.h">
+      <Filter>Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="List.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="CallStackManager.h">
+      <Filter>Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="Col4b.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="FixedList.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="FixedVector.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="FixedArray.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="Map.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="Col3b.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="RTTI.h" />
+    <ClInclude Include="Ref.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="Pair.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="Singleton.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="Thread.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="ManualResetEvent.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="Threading.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="Queue.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="SpinLock.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="Atomic.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="Bit.h" />
+    <ClInclude Include="BinaryImporterBinary.h">
+      <Filter>Binary</Filter>
+    </ClInclude>
+    <ClInclude Include="BinaryRefObj.h">
+      <Filter>Binary</Filter>
+    </ClInclude>
+    <ClInclude Include="BinaryArray.h">
+      <Filter>Binary</Filter>
+    </ClInclude>
+    <ClInclude Include="BinaryImporter.h">
+      <Filter>Binary</Filter>
+    </ClInclude>
+    <ClInclude Include="Time.h" />
+    <ClInclude Include="Rand.h" />
+    <ClInclude Include="UniquePtr.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="InlineArray.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="DlAllocator.h">
+      <Filter>Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="IMemAllocator.h">
+      <Filter>Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="RWLock.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="BlockAllocator.h">
+      <Filter>Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="MemCommon.h">
+      <Filter>Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="NullAllocator.h">
+      <Filter>Memory</Filter>
+    </ClInclude>
+    <ClInclude Include="HashMap.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="ThreadPool.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="JobQueue.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="Class.h" />
+    <ClInclude Include="Mem.h" />
+    <ClInclude Include="Alloc.h" />
+    <ClInclude Include="IntrusivePool.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="PlatformWindows.h" />
+    <ClInclude Include="Flag.h" />
+    <ClInclude Include="AutoFreePtr.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="Range.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="EnumBitmap.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="ScopeExit.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="InlinePool.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="FixedPool.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="Counter.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="Lock.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="AutoResetEvent.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="IAllocator.h">
+      <Filter>Memory</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="mm.cpp" />
+    <ClCompile Include="Log.cpp" />
+    <ClCompile Include="Lock.cpp">
+      <Filter>Threading</Filter>
+    </ClCompile>
+    <ClCompile Include="Math.cpp">
+      <Filter>Math</Filter>
+    </ClCompile>
+    <ClCompile Include="String.cpp" />
+    <ClCompile Include="Semaphore.cpp">
+      <Filter>Threading</Filter>
+    </ClCompile>
+    <ClCompile Include="Mat44.cpp">
+      <Filter>Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Vec3.cpp">
+      <Filter>Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Vec4.cpp">
+      <Filter>Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Vec2.cpp">
+      <Filter>Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Col4.cpp">
+      <Filter>Math</Filter>
+    </ClCompile>
+    <ClCompile Include="dlmalloc.c" />
+    <ClCompile Include="Quat.cpp">
+      <Filter>Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Col3.cpp">
+      <Filter>Math</Filter>
+    </ClCompile>
+    <ClCompile Include="MemManager.cpp">
+      <Filter>Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="CallStackManager.cpp">
+      <Filter>Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="Thread.cpp">
+      <Filter>Threading</Filter>
+    </ClCompile>
+    <ClCompile Include="ManualResetEvent.cpp">
+      <Filter>Threading</Filter>
+    </ClCompile>
+    <ClCompile Include="Threading.cpp">
+      <Filter>Threading</Filter>
+    </ClCompile>
+    <ClCompile Include="SpinLock.cpp">
+      <Filter>Threading</Filter>
+    </ClCompile>
+    <ClCompile Include="BinaryRefObj.cpp">
+      <Filter>Binary</Filter>
+    </ClCompile>
+    <ClCompile Include="BinaryImporter.cpp">
+      <Filter>Binary</Filter>
+    </ClCompile>
+    <ClCompile Include="Time.cpp" />
+    <ClCompile Include="Rand.cpp" />
+    <ClCompile Include="DlAllocator.cpp">
+      <Filter>Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="RWLock.cpp">
+      <Filter>Threading</Filter>
+    </ClCompile>
+    <ClCompile Include="BlockAllocator.cpp">
+      <Filter>Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="NullAllocator.cpp">
+      <Filter>Memory</Filter>
+    </ClCompile>
+    <ClCompile Include="Plane.cpp">
+      <Filter>Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Rect.cpp">
+      <Filter>Math</Filter>
+    </ClCompile>
+    <ClCompile Include="ThreadPool.cpp">
+      <Filter>Threading</Filter>
+    </ClCompile>
+    <ClCompile Include="JobQueue.cpp">
+      <Filter>Threading</Filter>
+    </ClCompile>
+    <ClCompile Include="Alloc.cpp" />
+    <ClCompile Include="AutoResetEvent.cpp">
+      <Filter>Threading</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="mm.natvis" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Templates">
+      <UniqueIdentifier>{d62d63b8-2421-4664-9479-1c1030cda2c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Threading">
+      <UniqueIdentifier>{d696c27f-00c9-47da-a92b-2be3c9ddf117}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Math">
+      <UniqueIdentifier>{02ed891e-c829-493a-8f35-2b944002b9ef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Memory">
+      <UniqueIdentifier>{1f287fd5-318b-4cf2-b5cf-2499ad0da72f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Binary">
+      <UniqueIdentifier>{f747100b-e032-4b7a-8866-b00bd5cafb7b}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

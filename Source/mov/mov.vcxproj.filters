@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClInclude Include="mov.h" />
+    <ClInclude Include="Movie.h" />
+    <ClInclude Include="MoviePlayer.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Movie.cpp" />
+    <ClCompile Include="MoviePlayer.cpp" />
+  </ItemGroup>
+</Project>

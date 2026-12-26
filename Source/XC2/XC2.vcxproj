@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{c13840b9-f961-45fe-9c05-7ca9c1487ea8}</ProjectGuid>
+    <RootNamespace>XC2</RootNamespace>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+    <_GetChildProjectCopyToOutputDirectoryItems>false</_GetChildProjectCopyToOutputDirectoryItems>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <LibraryPath>$(OutDir);$(LibraryPath)</LibraryPath>
+    <TargetName>XC2d</TargetName>
+    <OutDir>$(SolutionDir)..\Game\</OutDir>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <LibraryPath>$(OutDir);$(LibraryPath)</LibraryPath>
+    <OutDir>$(SolutionDir)..\Game\</OutDir>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(SolutionDir)</AdditionalIncludeDirectories>
+      <PrecompiledHeaderFile />
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <SupportJustMyCode>false</SupportJustMyCode>
+      <Optimization>
+      </Optimization>
+      <UseFullPaths>
+      </UseFullPaths>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <AdditionalOptions>/vmg /vmv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalOptions>/ignore:4099 %(AdditionalOptions)</AdditionalOptions>
+      <IgnoreSpecificDefaultLibraries>libcmt.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(SolutionDir)</AdditionalIncludeDirectories>
+      <PrecompiledHeaderFile />
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <UseFullPaths>
+      </UseFullPaths>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <ProgramDataBaseFileName>$(IntDir)$(TargetName).pdb</ProgramDataBaseFileName>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <AdditionalOptions>/vmg /vmv /Gw %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>libcmt.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="XC2.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ai\ai.vcxproj">
+      <Project>{da1771ed-7679-47f8-9d5c-06ec9343a02e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\anm\anm.vcxproj">
+      <Project>{3857c868-9aab-4863-b613-76fb3c9a14e8}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\arc\arc.vcxproj">
+      <Project>{bf036cbe-d106-421f-b11d-f9e9b24d1b32}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\bdat\bdat.vcxproj">
+      <Project>{57cbe9c8-9230-4611-ab9c-6607163cff61}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\btl\btl.vcxproj">
+      <Project>{dba193ec-39d3-57b6-cbd8-a7027a8d4277}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\BuildTools\BuildTools.csproj">
+      <Project>{01839131-ba34-4898-acf8-0cc217ef3d12}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="..\cloud\cloud.vcxproj">
+      <Project>{24edc8b4-556e-40f1-b45f-7dcc28ef3245}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\csvb\csvb.vcxproj">
+      <Project>{49665d22-0981-413a-a043-b23e47a09ff2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\event\event.vcxproj">
+      <Project>{94b85a23-e11f-45d9-a36f-d58e9e547c37}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\fw\fw.vcxproj">
+      <Project>{3016f408-053f-45b2-b5ea-78de9720a194}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\gf\gf.vcxproj">
+      <Project>{e68c9ab2-bc4a-4476-aa71-3106fe64b5ef}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\grlib\grlib.vcxproj">
+      <Project>{1bee0120-f5b6-4a52-8083-a2403796c442}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\idcoli\idcoli.vcxproj">
+      <Project>{5f033714-33eb-447e-86ae-58b88e2dd025}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\layer\layer.vcxproj">
+      <Project>{6748d279-7ad5-4431-8902-e423ebf621b0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ml\ml.vcxproj">
+      <Project>{b7d70288-fa07-4b81-bc8e-82f97c02c0d2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\mm\mm.vcxproj">
+      <Project>{e00a81f9-22f7-4996-9a38-77f93395fc04}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\mov\mov.vcxproj">
+      <Project>{ee699de3-0420-4843-9e11-8eccce6cbd6f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ms\ms.vcxproj">
+      <Project>{c57e25fa-5490-4c59-a6a8-739ae74db779}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ptlib\ptlib.vcxproj">
+      <Project>{020b692c-222f-4e2d-b9e5-709d4ed25e39}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\skd\skd.vcxproj">
+      <Project>{92800df7-e1d5-4c5a-8bbf-b4f75c42c933}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ssd\ssd.vcxproj">
+      <Project>{8542cb23-9a5c-492a-bd05-900788d02579}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\tl\tl.vcxproj">
+      <Project>{1c6895f7-f5ae-4788-b478-b4eb01d1dcfd}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\tt\tt.vcxproj">
+      <Project>{dec74898-4bd9-4a6d-8d28-fcf914b93f92}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ui\ui.vcxproj">
+      <Project>{2f5dfc04-358e-478d-b9e9-92e46d58d53b}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\vm\vm.vcxproj">
+      <Project>{72f2ffb4-46a0-4272-aae1-8203c8086e27}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <Import Condition="Exists('$(SolutionDir)\XC2.props')" Project="$(SolutionDir)\XC2.props" />
+</Project>

@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="Animation.cpp" />
+    <ClCompile Include="Binding.cpp" />
+    <ClCompile Include="Blender.cpp" />
+    <ClCompile Include="Control.cpp" />
+    <ClCompile Include="ExtraTrackAnimation.cpp" />
+    <ClCompile Include="ExtraTrackBuffer.cpp" />
+    <ClCompile Include="Factory.cpp" />
+    <ClCompile Include="Pose.cpp" />
+    <ClCompile Include="AsmData.cpp" />
+    <ClCompile Include="AsmClipData.cpp" />
+    <ClCompile Include="ResAsmStateArray.cpp" />
+    <ClCompile Include="AsmStateData.cpp" />
+    <ClCompile Include="Skeleton.cpp" />
+    <ClCompile Include="Util.cpp" />
+    <ClCompile Include="AsmSimplexState.cpp" />
+    <ClCompile Include="AsmSpeedLerpBlendTree.cpp" />
+    <ClCompile Include="AsmLerpBlendTree.cpp" />
+    <ClCompile Include="AsmAddBlendTree.cpp" />
+    <ClCompile Include="AsmLerpAddBlendTree.cpp" />
+    <ClCompile Include="AsmFrozenState.cpp" />
+    <ClCompile Include="AsmBlender.cpp" />
+    <ClCompile Include="AsmControl.cpp" />
+    <ClCompile Include="AsmState.cpp" />
+    <ClCompile Include="StateMachine.cpp" />
+    <ClCompile Include="AsmVariable.cpp" />
+    <ClCompile Include="AsmClip.cpp" />
+    <ClCompile Include="anm.cpp" />
+    <ClCompile Include="AsmAdditiveState.cpp" />
+    <ClCompile Include="ExtraTrackSlot.cpp" />
+    <ClCompile Include="BlendUtil.cpp" />
+    <ClCompile Include="RetargetMapper.cpp" />
+    <ClCompile Include="SpaceUtil.cpp" />
+    <ClCompile Include="RetargetAnimation.cpp" />
+    <ClCompile Include="Locomotion.cpp" />
+    <ClCompile Include="AsmCallbackDetector.cpp" />
+    <ClCompile Include="MirrorMapper.cpp" />
+    <ClCompile Include="MirrorAnimation.cpp" />
+    <ClCompile Include="ReferencePoseAnimation.cpp" />
+    <ClCompile Include="Transform.cpp" />
+    <ClCompile Include="LookAtIkSolver.cpp">
+      <Filter>Ik</Filter>
+    </ClCompile>
+    <ClCompile Include="SphericalCoordinatesIkSolver.cpp">
+      <Filter>Ik</Filter>
+    </ClCompile>
+    <ClCompile Include="SpineIkSolver.cpp">
+      <Filter>Ik</Filter>
+    </ClCompile>
+    <ClCompile Include="FootIkSolver.cpp">
+      <Filter>Ik</Filter>
+    </ClCompile>
+    <ClCompile Include="TwoJointIkSolver.cpp">
+      <Filter>Ik</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Animation.h" />
+    <ClInclude Include="anm.h" />
+    <ClInclude Include="Binding.h" />
+    <ClInclude Include="Blender.h" />
+    <ClInclude Include="Control.h" />
+    <ClInclude Include="ExtraTrackAnimation.h" />
+    <ClInclude Include="ExtraTrackBuffer.h" />
+    <ClInclude Include="Factory.h" />
+    <ClInclude Include="IResResolver.h" />
+    <ClInclude Include="Pose.h" />
+    <ClInclude Include="AsmData.h" />
+    <ClInclude Include="AsmClipData.h" />
+    <ClInclude Include="ResAsmStateArray.h" />
+    <ClInclude Include="AsmStateData.h" />
+    <ClInclude Include="Skeleton.h" />
+    <ClInclude Include="Transform.h" />
+    <ClInclude Include="Util.h" />
+    <ClInclude Include="AsmSimplexState.h" />
+    <ClInclude Include="AsmSpeedLerpBlendTree.h" />
+    <ClInclude Include="AsmLerpBlendTree.h" />
+    <ClInclude Include="AsmAddBlendTree.h" />
+    <ClInclude Include="AsmLerpAddBlendTree.h" />
+    <ClInclude Include="AsmFrozenState.h" />
+    <ClInclude Include="AsmBlender.h" />
+    <ClInclude Include="AsmControl.h" />
+    <ClInclude Include="AsmState.h" />
+    <ClInclude Include="StateMachine.h" />
+    <ClInclude Include="AsmVariable.h" />
+    <ClInclude Include="AsmClip.h" />
+    <ClInclude Include="IAsmListener.h" />
+    <ClInclude Include="AsmAdditiveState.h" />
+    <ClInclude Include="AsmCommon.h" />
+    <ClInclude Include="ExtraTrackSlot.h" />
+    <ClInclude Include="BlendUtil.h" />
+    <ClInclude Include="RetargetMapper.h" />
+    <ClInclude Include="SpaceUtil.h" />
+    <ClInclude Include="RetargetAnimation.h" />
+    <ClInclude Include="Locomotion.h" />
+    <ClInclude Include="AsmCallbackDetector.h" />
+    <ClInclude Include="MirrorMapper.h" />
+    <ClInclude Include="MirrorAnimation.h" />
+    <ClInclude Include="ReferencePoseAnimation.h" />
+    <ClInclude Include="LookAtIkSolver.h">
+      <Filter>Ik</Filter>
+    </ClInclude>
+    <ClInclude Include="SphericalCoordinatesIkSolver.h">
+      <Filter>Ik</Filter>
+    </ClInclude>
+    <ClInclude Include="SpineIkSolver.h">
+      <Filter>Ik</Filter>
+    </ClInclude>
+    <ClInclude Include="FootIkSolver.h">
+      <Filter>Ik</Filter>
+    </ClInclude>
+    <ClInclude Include="IRaycastInterface.h" />
+    <ClInclude Include="TwoJointIkSolver.h">
+      <Filter>Ik</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Ik">
+      <UniqueIdentifier>{9d036147-a65a-47fe-a461-271c1150d702}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

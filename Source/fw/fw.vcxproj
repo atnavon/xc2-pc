@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{3016f408-053f-45b2-b5ea-78de9720a194}</ProjectGuid>
+    <RootNamespace>fw</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)..\Temp\Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <PublicIncludeDirectories>
+    </PublicIncludeDirectories>
+    <AllProjectIncludesArePublic>false</AllProjectIncludesArePublic>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)..\Temp\Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <PublicIncludeDirectories>
+    </PublicIncludeDirectories>
+    <AllProjectIncludesArePublic>false</AllProjectIncludesArePublic>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <AdditionalIncludeDirectories>$(SolutionDir)</AdditionalIncludeDirectories>
+      <PrecompiledHeaderFile>fw.h</PrecompiledHeaderFile>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <SupportJustMyCode>false</SupportJustMyCode>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <ForcedIncludeFiles>fw.h</ForcedIncludeFiles>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <AdditionalOptions>/vmg /vmv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>$(SolutionDir)..\Temp\Build\BuildTools\bin\Release\net9.0\BuildTools.exe $(ProjectDir)</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <AdditionalIncludeDirectories>$(SolutionDir)</AdditionalIncludeDirectories>
+      <PrecompiledHeaderFile>fw.h</PrecompiledHeaderFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <ForcedIncludeFiles>fw.h</ForcedIncludeFiles>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <AdditionalOptions>/vmg /vmv /Gw %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>$(SolutionDir)..\Temp\Build\BuildTools\bin\Release\net9.0\BuildTools.exe $(ProjectDir)</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="AnimAsmPoseSampler.h" />
+    <ClInclude Include="AnimAsmUpdater.h" />
+    <ClInclude Include="AnimationManager.h" />
+    <ClInclude Include="AnimBlenderUpdater.h" />
+    <ClInclude Include="AnimColiModifier.h" />
+    <ClInclude Include="AnimControlUpdater.h" />
+    <ClInclude Include="AnimPoseModifier.h" />
+    <ClInclude Include="AnimPoseSampler.h" />
+    <ClInclude Include="AnimResAsmResolver.h" />
+    <ClInclude Include="AnimSinglePoseSampler.h" />
+    <ClInclude Include="AnimVolumeFadeModifier.h" />
+    <ClInclude Include="Applet.h" />
+    <ClInclude Include="Asset.h" />
+    <ClInclude Include="AssetLoader.h" />
+    <ClInclude Include="AssetManager.h" />
+    <ClInclude Include="BdatManager.h" />
+    <ClInclude Include="BlowRotateIkSolver.h" />
+    <ClInclude Include="Camera.h" />
+    <ClInclude Include="CameraLayer.h" />
+    <ClInclude Include="CameraManager.h" />
+    <ClInclude Include="CameraPlugin.h" />
+    <ClInclude Include="CameraTarget.h" />
+    <ClInclude Include="ColiCharacterProxy.h" />
+    <ClInclude Include="ColiCommon.h" />
+    <ClInclude Include="ColiManager.h" />
+    <ClInclude Include="ColiObj.h" />
+    <ClInclude Include="ColiQuery.h" />
+    <ClInclude Include="ColiUserData.h" />
+    <ClInclude Include="ColiObjUserData.h" />
+    <ClInclude Include="CommonResource.h" />
+    <ClInclude Include="DynamicsCollisionUpdater.h" />
+    <ClInclude Include="DynamicsForceCalculator.h" />
+    <ClInclude Include="DynamicsManager.h" />
+    <ClInclude Include="DynamicsUpdater.h" />
+    <ClInclude Include="EffectKizunaManager.h" />
+    <ClInclude Include="EffectNotifyPack.h" />
+    <ClInclude Include="EffectCaster.h" />
+    <ClInclude Include="EffectData.h" />
+    <ClInclude Include="EffectManager.h" />
+    <ClInclude Include="EffectMapManager.h" />
+    <ClInclude Include="EffectPack.h" />
+    <ClInclude Include="EffectPointPack.h" />
+    <ClInclude Include="EffectResNotify.h" />
+    <ClInclude Include="FadeIkSolver.h" />
+    <ClInclude Include="IGroundIkInterface.h" />
+    <ClInclude Include="FootIkSolver.h" />
+    <ClInclude Include="Framework.h" />
+    <ClInclude Include="FrameworkLauncherApp.h" />
+    <ClInclude Include="fw.h" />
+    <ClInclude Include="IAnimAfterModifier.h" />
+    <ClInclude Include="IAnimControlUpdater.h" />
+    <ClInclude Include="AnimIkResolver.h" />
+    <ClInclude Include="IColiContactListener.h" />
+    <ClInclude Include="IDynamicsCollisionUpdater.h" />
+    <ClInclude Include="IDynamicsUpdater.h" />
+    <ClInclude Include="IkSolver.h" />
+    <ClInclude Include="IAnimPoseModifier.h" />
+    <ClInclude Include="IAnimPoseSampler.h" />
+    <ClInclude Include="IScriptEvent.h" />
+    <ClInclude Include="Language.h" />
+    <ClInclude Include="LayerManager.h" />
+    <ClInclude Include="LocalizeResource.h" />
+    <ClInclude Include="LookAtIkSolver.h" />
+    <ClInclude Include="LookIkSolver.h" />
+    <ClInclude Include="Manager.h" />
+    <ClInclude Include="ManagerRegistry.h" />
+    <ClInclude Include="Message.h" />
+    <ClInclude Include="MessageManager.h" />
+    <ClInclude Include="MessageObj.h" />
+    <ClInclude Include="ModelObj.h" />
+    <ClInclude Include="ModelManager.h" />
+    <ClInclude Include="ColiMoveObj.h" />
+    <ClInclude Include="MovieManager.h" />
+    <ClInclude Include="NaviManager.h" />
+    <ClInclude Include="NaviUtil.h" />
+    <ClInclude Include="ComponentObj.h" />
+    <ClInclude Include="PlacementGroundIkSolver.h" />
+    <ClInclude Include="SlopeGroundIkSolver.h" />
+    <ClInclude Include="SphericalCoordinatesIkSolver.h" />
+    <ClInclude Include="SpineRotateIkSolver.h" />
+    <ClInclude Include="TwoCharaGroundIkSolver.h" />
+    <ClInclude Include="UpdatableGroup.h" />
+    <ClInclude Include="PadManager.h" />
+    <ClInclude Include="PadRelay.h" />
+    <ClInclude Include="PadResEvent.h" />
+    <ClInclude Include="PadResEventManager.h" />
+    <ClInclude Include="ParamBinary.h" />
+    <ClInclude Include="ParamList.h" />
+    <ClInclude Include="PointerMap.h" />
+    <ClInclude Include="ReferenceFrame.h" />
+    <ClInclude Include="RenderParam.h" />
+    <ClInclude Include="RenderResource.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="ResourceManager.h" />
+    <ClInclude Include="RotateIkSolver.h" />
+    <ClInclude Include="RotateLocalIkSolver.h" />
+    <ClInclude Include="Script.h" />
+    <ClInclude Include="ScriptManager.h" />
+    <ClInclude Include="UpdatableObj.h" />
+    <ClInclude Include="UpdatableObjManager.h" />
+    <ClInclude Include="SensorManager.h" />
+    <ClInclude Include="SensorUpdater.h" />
+    <ClInclude Include="SoundBank.h" />
+    <ClInclude Include="SoundCommon.h" />
+    <ClInclude Include="SoundDriver.h" />
+    <ClInclude Include="SoundManager.h" />
+    <ClInclude Include="SoundPack.h" />
+    <ClInclude Include="SoundPlayer.h" />
+    <ClInclude Include="SoundResNotifyPack.h" />
+    <ClInclude Include="SoundResource.h" />
+    <ClInclude Include="SoundResSource.h" />
+    <ClInclude Include="SoundResSourceManager.h" />
+    <ClInclude Include="SoundSource.h" />
+    <ClInclude Include="SoundUpdater.h" />
+    <ClInclude Include="SoundVariableTable.h" />
+    <ClInclude Include="SpineIkSolver.h" />
+    <ClInclude Include="Transform.h" />
+    <ClInclude Include="TransformManager.h" />
+    <ClInclude Include="TransformUpdater.h" />
+    <ClInclude Include="TranslateIkSolver.h" />
+    <ClInclude Include="TranslateLocalIkSolver.h" />
+    <ClInclude Include="VisibleObj.h" />
+    <ClInclude Include="WindForceCalculator.h" />
+    <ClInclude Include="WindImpulse.h" />
+    <ClInclude Include="WindManager.h" />
+    <ClInclude Include="WindProbe.h" />
+    <ClInclude Include="WindResource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="AnimAsmPoseSampler.cpp" />
+    <ClCompile Include="AnimAsmUpdater.cpp" />
+    <ClCompile Include="AnimationManager.cpp" />
+    <ClCompile Include="AnimBlenderUpdater.cpp" />
+    <ClCompile Include="AnimColiModifier.cpp" />
+    <ClCompile Include="AnimControlUpdater.cpp" />
+    <ClCompile Include="AnimIkResolver.cpp" />
+    <ClCompile Include="AnimSinglePoseSampler.cpp" />
+    <ClCompile Include="AnimVolumeFadeModifier.cpp" />
+    <ClCompile Include="BlowRotateIkSolver.cpp" />
+    <ClCompile Include="CameraPlugin.cpp" />
+    <ClCompile Include="CameraTarget.cpp" />
+    <ClCompile Include="ColiCharacterProxy.cpp" />
+    <ClCompile Include="ColiManager.cpp" />
+    <ClCompile Include="ColiObj.cpp" />
+    <ClCompile Include="ColiQuery.cpp" />
+    <ClCompile Include="ColiObjUserData.cpp" />
+    <ClCompile Include="DynamicsCollisionUpdater.cpp" />
+    <ClCompile Include="DynamicsUpdater.cpp" />
+    <ClCompile Include="EffectKizunaManager.cpp" />
+    <ClCompile Include="EffectNotifyPack.cpp" />
+    <ClCompile Include="EffectCaster.cpp" />
+    <ClCompile Include="EffectData.cpp" />
+    <ClCompile Include="EffectManager.cpp" />
+    <ClCompile Include="EffectMapManager.cpp" />
+    <ClCompile Include="EffectPack.cpp" />
+    <ClCompile Include="EffectPointPack.cpp" />
+    <ClCompile Include="FootIkSolver.cpp" />
+    <ClCompile Include="fw.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="IkSolver.cpp" />
+    <ClCompile Include="AnimPoseModifier.cpp" />
+    <ClCompile Include="AnimPoseSampler.cpp" />
+    <ClCompile Include="AnimResAsmResolver.cpp" />
+    <ClCompile Include="Applet.cpp" />
+    <ClCompile Include="Asset.cpp" />
+    <ClCompile Include="AssetLoader.cpp" />
+    <ClCompile Include="AssetManager.cpp" />
+    <ClCompile Include="BdatManager.cpp" />
+    <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="CameraLayer.cpp" />
+    <ClCompile Include="CameraManager.cpp" />
+    <ClCompile Include="CommonResource.cpp" />
+    <ClCompile Include="DynamicsManager.cpp" />
+    <ClCompile Include="FadeIkSolver.cpp" />
+    <ClCompile Include="Framework.cpp" />
+    <ClCompile Include="FrameworkLauncherApp.cpp" />
+    <ClCompile Include="Language.cpp" />
+    <ClCompile Include="LayerManager.cpp" />
+    <ClCompile Include="LocalizeResource.cpp" />
+    <ClCompile Include="LookAtIkSolver.cpp" />
+    <ClCompile Include="LookIkSolver.cpp" />
+    <ClCompile Include="Manager.cpp" />
+    <ClCompile Include="ManagerRegistry.cpp" />
+    <ClCompile Include="MessageManager.cpp" />
+    <ClCompile Include="MessageObj.cpp" />
+    <ClCompile Include="ModelObj.cpp" />
+    <ClCompile Include="ModelManager.cpp" />
+    <ClCompile Include="ColiMoveObj.cpp" />
+    <ClCompile Include="MovieManager.cpp" />
+    <ClCompile Include="NaviManager.cpp" />
+    <ClCompile Include="NaviUtil.cpp" />
+    <ClCompile Include="ComponentObj.cpp" />
+    <ClCompile Include="PlacementGroundIkSolver.cpp" />
+    <ClCompile Include="SlopeGroundIkSolver.cpp" />
+    <ClCompile Include="SphericalCoordinatesIkSolver.cpp" />
+    <ClCompile Include="SpineRotateIkSolver.cpp" />
+    <ClCompile Include="TwoCharaGroundIkSolver.cpp" />
+    <ClCompile Include="UpdatableGroup.cpp" />
+    <ClCompile Include="UpdatableObjManager.cpp" />
+    <ClCompile Include="PadManager.cpp" />
+    <ClCompile Include="PadRelay.cpp" />
+    <ClCompile Include="PadResEvent.cpp" />
+    <ClCompile Include="PadResEventManager.cpp" />
+    <ClCompile Include="ParamList.cpp" />
+    <ClCompile Include="PointerMap.cpp" />
+    <ClCompile Include="ReferenceFrame.cpp" />
+    <ClCompile Include="RenderParam.cpp" />
+    <ClCompile Include="RenderResource.cpp" />
+    <ClCompile Include="Resource.cpp" />
+    <ClCompile Include="ResourceManager.cpp" />
+    <ClCompile Include="RotateIkSolver.cpp" />
+    <ClCompile Include="RotateLocalIkSolver.cpp" />
+    <ClCompile Include="Script.cpp" />
+    <ClCompile Include="ScriptManager.cpp" />
+    <ClCompile Include="UpdatableObj.cpp" />
+    <ClCompile Include="SensorManager.cpp" />
+    <ClCompile Include="SensorUpdater.cpp" />
+    <ClCompile Include="SoundBank.cpp" />
+    <ClCompile Include="SoundDriver.cpp" />
+    <ClCompile Include="SoundManager.cpp" />
+    <ClCompile Include="SoundPack.cpp" />
+    <ClCompile Include="SoundPlayer.cpp" />
+    <ClCompile Include="SoundResNotifyPack.cpp" />
+    <ClCompile Include="SoundResource.cpp" />
+    <ClCompile Include="SoundResSource.cpp" />
+    <ClCompile Include="SoundResSourceManager.cpp" />
+    <ClCompile Include="SoundSource.cpp" />
+    <ClCompile Include="SoundUpdater.cpp" />
+    <ClCompile Include="SoundVariableTable.cpp" />
+    <ClCompile Include="SpineIkSolver.cpp" />
+    <ClCompile Include="Transform.cpp" />
+    <ClCompile Include="TransformManager.cpp" />
+    <ClCompile Include="TransformUpdater.cpp" />
+    <ClCompile Include="TranslateIkSolver.cpp" />
+    <ClCompile Include="TranslateLocalIkSolver.cpp" />
+    <ClCompile Include="VisibleObj.cpp" />
+    <ClCompile Include="WindForceCalculator.cpp" />
+    <ClCompile Include="WindImpulse.cpp" />
+    <ClCompile Include="WindManager.cpp" />
+    <ClCompile Include="WindProbe.cpp" />
+    <ClCompile Include="WindResource.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\anm\anm.vcxproj">
+      <Project>{3857c868-9aab-4863-b613-76fb3c9a14e8}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\bdat\bdat.vcxproj">
+      <Project>{57cbe9c8-9230-4611-ab9c-6607163cff61}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\BuildTools\BuildTools.csproj">
+      <Project>{01839131-ba34-4898-acf8-0cc217ef3d12}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\idcoli\idcoli.vcxproj">
+      <Project>{5f033714-33eb-447e-86ae-58b88e2dd025}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\layer\layer.vcxproj">
+      <Project>{6748d279-7ad5-4431-8902-e423ebf621b0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ml\ml.vcxproj">
+      <Project>{b7d70288-fa07-4b81-bc8e-82f97c02c0d2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\mm\mm.vcxproj">
+      <Project>{e00a81f9-22f7-4996-9a38-77f93395fc04}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\mov\mov.vcxproj">
+      <Project>{ee699de3-0420-4843-9e11-8eccce6cbd6f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\navi\navi.vcxproj">
+      <Project>{0ddf1006-8c68-4dbd-8b3d-557110ca1439}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ptlib\ptlib.vcxproj">
+      <Project>{020b692c-222f-4e2d-b9e5-709d4ed25e39}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\skd\skd.vcxproj">
+      <Project>{92800df7-e1d5-4c5a-8bbf-b4f75c42c933}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ssd\ssd.vcxproj">
+      <Project>{8542cb23-9a5c-492a-bd05-900788d02579}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\wnd\wnd.vcxproj">
+      <Project>{65f2db9c-4886-4813-b3bd-ebcbf2f1dbe8}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <Import Condition="Exists('$(SolutionDir)\XC2.props')" Project="$(SolutionDir)\XC2.props" />
+</Project>

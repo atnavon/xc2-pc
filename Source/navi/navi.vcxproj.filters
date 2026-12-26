@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClInclude Include="navi.h" />
+    <ClInclude Include="Manager.h" />
+    <ClInclude Include="Obj.h" />
+    <ClInclude Include="ResourceManager.h" />
+    <ClInclude Include="ObjManager.h" />
+    <ClInclude Include="Binary.h" />
+    <ClInclude Include="ReadMemManager.h" />
+    <ClInclude Include="AccUtil.h" />
+    <ClInclude Include="UtilQuery.h" />
+    <ClInclude Include="Common.h" />
+    <ClInclude Include="UtilConnect.h" />
+    <ClInclude Include="Util.h" />
+    <ClInclude Include="UtilSearch.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="navi.cpp" />
+    <ClCompile Include="Manager.cpp" />
+    <ClCompile Include="Obj.cpp" />
+    <ClCompile Include="ResourceManager.cpp" />
+    <ClCompile Include="ObjManager.cpp" />
+    <ClCompile Include="ReadMemManager.cpp" />
+    <ClCompile Include="AccUtil.cpp" />
+    <ClCompile Include="UtilQuery.cpp" />
+    <ClCompile Include="UtilConnect.cpp" />
+    <ClCompile Include="Util.cpp" />
+    <ClCompile Include="UtilSearch.cpp" />
+  </ItemGroup>
+</Project>

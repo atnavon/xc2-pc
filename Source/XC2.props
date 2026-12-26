@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<ItemDefinitionGroup Condition="'$(PlatformToolset)'=='ClangCL'">
+		<ClCompile>
+			<AdditionalOptions>
+				-fno-delete-null-pointer-checks
+				-Wno-undefined-bool-conversion
+				-Wno-unused-command-line-argument
+				-Wno-switch
+				-Wno-expansion-to-defined
+				-Wno-missing-declarations
+				-Wno-format-security
+				-Wno-format
+				-Wno-undefined-var-template
+				-Wno-multichar
+				%(AdditionalOptions)
+			</AdditionalOptions>
+		</ClCompile>
+	</ItemDefinitionGroup>
+		
+	<PropertyGroup>
+		<XC2Streamline>False</XC2Streamline>
+		<XC2Streamline Condition="Exists('$(SolutionDir)External\Streamline\lib\sl.interposer.lib')">True</XC2Streamline>
+		<XC2FidelityFX>False</XC2FidelityFX>
+		<XC2FidelityFX Condition="Exists('$(SolutionDir)External\FidelityFX\lib\amd_fidelityfx_loader_vk.lib')">True</XC2FidelityFX>
+	</PropertyGroup>
+
+	<ItemDefinitionGroup>
+		<ClCompile>
+			<DisableSpecificWarnings>4200;4244;26451;26495;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+		</ClCompile>
+	</ItemDefinitionGroup>
+
+	<PropertyGroup>
+		<IncludePath>$(SolutionDir)External\Vulkan\include\;$(IncludePath)</IncludePath>
+	</PropertyGroup>
+
+	<ItemDefinitionGroup Condition="'$(XC2Streamline)'=='True'">
+		<ClCompile>
+			<PreprocessorDefinitions>GRLIB_STREAMLINE=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+		</ClCompile>
+	</ItemDefinitionGroup>
+	<PropertyGroup Condition="'$(XC2Streamline)'=='True'">
+		<IncludePath>$(SolutionDir)External\Streamline\include\;$(IncludePath)</IncludePath>
+		<LibraryPath>$(SolutionDir)External\Streamline\lib\;$(LibraryPath)</LibraryPath>
+	</PropertyGroup>
+	<Target Name="CopyStreamlineBinaries" AfterTargets="Build" Condition="'$(XC2Streamline)'=='True' And '$(ConfigurationType)' == 'Application'">
+		<ItemGroup Condition="">
+			<StreamlineBinaries Include="$(SolutionDir)External\Streamline\bin\$(Configuration)\*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(StreamlineBinaries)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+	</Target>
+
+	<ItemDefinitionGroup Condition="'$(XC2FidelityFX)'=='True'">
+		<ClCompile>
+			<PreprocessorDefinitions>GRLIB_FIDELITYFX=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+		</ClCompile>
+	</ItemDefinitionGroup>
+	<PropertyGroup Condition="'$(XC2FidelityFX)'=='True'">
+		<IncludePath>$(SolutionDir)External\FidelityFX\include\;$(IncludePath)</IncludePath>
+		<LibraryPath>$(SolutionDir)External\FidelityFX\lib\;$(LibraryPath)</LibraryPath>
+	</PropertyGroup>
+	<Target Name="CopyFidelityFXBinaries" AfterTargets="Build" Condition="'$(XC2FidelityFX)'=='True' And '$(ConfigurationType)' == 'Application'">
+		<ItemGroup Condition="">
+			<FidelityFXBinaries Include="$(SolutionDir)External\FidelityFX\bin\*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(FidelityFXBinaries)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+	</Target>
+</Project>

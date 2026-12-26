@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClInclude Include="grlib.h" />
+    <ClInclude Include="Device.h" />
+    <ClInclude Include="SystemContext.h" />
+    <ClInclude Include="ColorTarget.h" />
+    <ClInclude Include="Common.h" />
+    <ClInclude Include="Texture.h" />
+    <ClInclude Include="State.h" />
+    <ClInclude Include="Display.h" />
+    <ClInclude Include="Viewport.h" />
+    <ClInclude Include="VertexBuffer.h" />
+    <ClInclude Include="IndexBuffer.h" />
+    <ClInclude Include="ShaderList.h" />
+    <ClInclude Include="Shader.h" />
+    <ClInclude Include="ShaderBinary.h" />
+    <ClInclude Include="ShaderProgram.h" />
+    <ClInclude Include="VertexFetch.h" />
+    <ClInclude Include="ShaderTable.h" />
+    <ClInclude Include="Buffer1.h" />
+    <ClInclude Include="Buffer2.h" />
+    <ClInclude Include="Buffer3.h" />
+    <ClInclude Include="BaseBuffer.h" />
+    <ClInclude Include="BufferWriter.h" />
+    <ClInclude Include="Helpers.h" />
+    <ClInclude Include="TextureBinary.h" />
+    <ClInclude Include="TextureConversion.h" />
+    <ClInclude Include="Sampler.h" />
+    <ClInclude Include="DepthStencilTarget.h" />
+    <ClInclude Include="Debug.h" />
+    <ClInclude Include="BufferArray.h" />
+    <ClInclude Include="InstanceBuffer2.h" />
+    <ClInclude Include="InstanceBuffer1.h" />
+    <ClInclude Include="ImmediateUniformBlock.h" />
+    <ClInclude Include="UniformUtility.h" />
+    <ClInclude Include="TextureReadBuffer.h" />
+    <ClInclude Include="OcclusionQuery.h" />
+    <ClInclude Include="PipelineVk.h" />
+    <ClInclude Include="ShaderCompiler.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Device.cpp" />
+    <ClCompile Include="SystemContext.cpp" />
+    <ClCompile Include="ColorTarget.cpp" />
+    <ClCompile Include="Texture.cpp" />
+    <ClCompile Include="State.cpp" />
+    <ClCompile Include="Display.cpp" />
+    <ClCompile Include="VertexBuffer.cpp" />
+    <ClCompile Include="IndexBuffer.cpp" />
+    <ClCompile Include="Shader.cpp" />
+    <ClCompile Include="ShaderProgram.cpp" />
+    <ClCompile Include="VertexFetch.cpp" />
+    <ClCompile Include="ShaderTable.cpp" />
+    <ClCompile Include="BaseBuffer.cpp" />
+    <ClCompile Include="Buffer3.cpp" />
+    <ClCompile Include="Buffer2.cpp" />
+    <ClCompile Include="Buffer1.cpp" />
+    <ClCompile Include="Helpers.cpp" />
+    <ClCompile Include="TextureConversion.cpp" />
+    <ClCompile Include="Sampler.cpp" />
+    <ClCompile Include="DepthStencilTarget.cpp" />
+    <ClCompile Include="Debug.cpp" />
+    <ClCompile Include="InstanceBuffer2.cpp" />
+    <ClCompile Include="InstanceBuffer1.cpp" />
+    <ClCompile Include="ImmediateUniformBlock.cpp" />
+    <ClCompile Include="UniformUtility.cpp" />
+    <ClCompile Include="TextureReadBuffer.cpp" />
+    <ClCompile Include="OcclusionQuery.cpp" />
+    <ClCompile Include="grlib.cpp" />
+    <ClCompile Include="PipelineVk.cpp" />
+    <ClCompile Include="ShaderCompiler.cpp" />
+  </ItemGroup>
+</Project>

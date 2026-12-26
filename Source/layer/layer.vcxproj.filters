@@ -1,0 +1,292 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="SecondTextureParams.cpp" />
+    <ClCompile Include="Manager.cpp" />
+    <ClCompile Include="AccManager.cpp">
+      <Filter>Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="AccMemObj.cpp">
+      <Filter>Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="RenderManager.cpp" />
+    <ClCompile Include="SortManager.cpp" />
+    <ClCompile Include="SortObj.cpp" />
+    <ClCompile Include="AccLayoutObj.cpp">
+      <Filter>Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="AccObj.cpp">
+      <Filter>Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="AccDefObj.cpp">
+      <Filter>Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="AccLayoutBinary.cpp">
+      <Filter>Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="Obj.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjActDef.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjDef.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjDraw.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjLayout.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjList.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPlace.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjTopDef.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjTopLayout.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjTopMem.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjMesh.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjTopMask.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="AccActObj.cpp">
+      <Filter>Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="AccFontObj.cpp">
+      <Filter>Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjTopFont.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjFont.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="FontBase.cpp">
+      <Filter>Font</Filter>
+    </ClCompile>
+    <ClCompile Include="FontFamily.cpp">
+      <Filter>Font</Filter>
+    </ClCompile>
+    <ClCompile Include="FontManager.cpp">
+      <Filter>Font</Filter>
+    </ClCompile>
+    <ClCompile Include="GeometryData.cpp">
+      <Filter>Geometry</Filter>
+    </ClCompile>
+    <ClCompile Include="GeometryManager.cpp">
+      <Filter>Geometry</Filter>
+    </ClCompile>
+    <ClCompile Include="TextureData.cpp">
+      <Filter>Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="TextureList.cpp">
+      <Filter>Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="TextureManager.cpp">
+      <Filter>Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjManager.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjUtil.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="FontStyleSet.cpp">
+      <Filter>Font</Filter>
+    </ClCompile>
+    <ClCompile Include="FontIconSet.cpp">
+      <Filter>Font</Filter>
+    </ClCompile>
+    <ClCompile Include="AccFontStyleSet.cpp">
+      <Filter>Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="FontPlotter.cpp">
+      <Filter>Font</Filter>
+    </ClCompile>
+    <ClCompile Include="TagParserString.cpp">
+      <Filter>Font</Filter>
+    </ClCompile>
+    <ClCompile Include="TagParser.cpp">
+      <Filter>Font</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjTopPoly.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="AccPolyObj.cpp">
+      <Filter>Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjTopTex.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="layer.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Manager.h" />
+    <ClInclude Include="layer.h" />
+    <ClInclude Include="AccManager.h">
+      <Filter>Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="AccMemObj.h">
+      <Filter>Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="RenderManager.h" />
+    <ClInclude Include="SortManager.h" />
+    <ClInclude Include="Base.h" />
+    <ClInclude Include="SortObj.h" />
+    <ClInclude Include="AccLayoutObj.h">
+      <Filter>Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="AccObj.h">
+      <Filter>Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="AccDefObj.h">
+      <Filter>Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="AccLayoutBinary.h">
+      <Filter>Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="Obj.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjActDef.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjDef.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjDraw.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjLayout.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjList.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPlace.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjTopDef.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjTopLayout.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjTopMem.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjMesh.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjTopMask.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="SecondTextureParams.h" />
+    <ClInclude Include="AccActObj.h">
+      <Filter>Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="AccFontObj.h">
+      <Filter>Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjTopFont.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjFont.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="FontBase.h">
+      <Filter>Font</Filter>
+    </ClInclude>
+    <ClInclude Include="FontFamily.h">
+      <Filter>Font</Filter>
+    </ClInclude>
+    <ClInclude Include="FontManager.h">
+      <Filter>Font</Filter>
+    </ClInclude>
+    <ClInclude Include="GeometryData.h">
+      <Filter>Geometry</Filter>
+    </ClInclude>
+    <ClInclude Include="GeometryManager.h">
+      <Filter>Geometry</Filter>
+    </ClInclude>
+    <ClInclude Include="TextureManager.h">
+      <Filter>Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="TextureData.h">
+      <Filter>Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="TextureList.h">
+      <Filter>Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjBinary.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjManager.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjUtil.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="FontBinary.h">
+      <Filter>Font</Filter>
+    </ClInclude>
+    <ClInclude Include="FontStyleSet.h">
+      <Filter>Font</Filter>
+    </ClInclude>
+    <ClInclude Include="FontIconSet.h">
+      <Filter>Font</Filter>
+    </ClInclude>
+    <ClInclude Include="AccFontStyleSet.h">
+      <Filter>Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="FontPlotter.h">
+      <Filter>Font</Filter>
+    </ClInclude>
+    <ClInclude Include="TagParser.h">
+      <Filter>Font</Filter>
+    </ClInclude>
+    <ClInclude Include="TagParserString.h">
+      <Filter>Font</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjTopPoly.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="AccPolyObj.h">
+      <Filter>Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjTopTex.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Accessor">
+      <UniqueIdentifier>{0173354d-10a5-4551-949c-ee0fef3ad9f4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Obj">
+      <UniqueIdentifier>{a47931b1-e9aa-46ac-811c-a7a65ee6631e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Font">
+      <UniqueIdentifier>{c7c7d439-ec81-4d4b-91f5-544774302a7d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Texture">
+      <UniqueIdentifier>{1302ee19-80e2-4295-bfa5-6dfeeeaedb8d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Geometry">
+      <UniqueIdentifier>{6432275e-56b3-4fbd-b1c2-dbde285f17df}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="layer.natvis" />
+  </ItemGroup>
+</Project>

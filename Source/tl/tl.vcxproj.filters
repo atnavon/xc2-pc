@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClInclude Include="tl.h" />
+    <ClInclude Include="TitleApp.h" />
+    <ClInclude Include="TitleApplet.h" />
+    <ClInclude Include="TitleMain.h" />
+    <ClInclude Include="TitleStateLoad.h" />
+    <ClInclude Include="TitleStateMainScreen.h" />
+    <ClInclude Include="TitleStateSelectEvent.h" />
+    <ClInclude Include="TitleStateSelectOption.h" />
+    <ClInclude Include="TitleStatePlayGame.h" />
+    <ClInclude Include="TitleStatePlayEvent.h" />
+    <ClInclude Include="TitleStateReturnToTitle.h" />
+    <ClInclude Include="TitleStateDestroy.h" />
+    <ClInclude Include="TitleMenu.h" />
+    <ClInclude Include="TitleStateBase.h" />
+    <ClInclude Include="TitleTheaterUtil.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="TitleApp.cpp" />
+    <ClCompile Include="TitleApplet.cpp" />
+    <ClCompile Include="TitleMain.cpp" />
+    <ClCompile Include="TitleStateLoad.cpp" />
+    <ClCompile Include="TitleStateMainScreen.cpp" />
+    <ClCompile Include="TitleStateSelectOption.cpp" />
+    <ClCompile Include="TitleStateSelectEvent.cpp" />
+    <ClCompile Include="TitleStatePlayEvent.cpp" />
+    <ClCompile Include="TitleStatePlayGame.cpp" />
+    <ClCompile Include="TitleStateReturnToTitle.cpp" />
+    <ClCompile Include="TitleStateDestroy.cpp" />
+    <ClCompile Include="TitleMenu.cpp" />
+    <ClCompile Include="tl.cpp" />
+    <ClCompile Include="TitleTheaterUtil.cpp" />
+  </ItemGroup>
+</Project>

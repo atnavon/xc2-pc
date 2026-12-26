@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClInclude Include="btl.h" />
+    <ClInclude Include="BattleGlobal.h" />
+    <ClInclude Include="BattleManager.h" />
+    <ClInclude Include="EffectManager.h" />
+    <ClInclude Include="UIManager.h" />
+    <ClInclude Include="TalkManager.h" />
+    <ClInclude Include="CharacterManager.h" />
+    <ClInclude Include="CharacterParameter.h" />
+    <ClInclude Include="PlayerParameter.h" />
+    <ClInclude Include="Character.h" />
+    <ClInclude Include="Utility.h" />
+    <ClInclude Include="Common.h" />
+    <ClInclude Include="BattleChallengeManager.h" />
+    <ClInclude Include="EnemyParameter.h" />
+    <ClInclude Include="BladeChangeManager.h" />
+    <ClInclude Include="ChainAttackManager.h" />
+    <ClInclude Include="BladeArtsManager.h" />
+    <ClInclude Include="SpAttackManager.h" />
+    <ClInclude Include="EffectMoveComponent.h" />
+    <ClInclude Include="Effect.h" />
+    <ClInclude Include="ShakeCameraElementRandom.h">
+      <Filter>ShakeCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="ShakeCameraElement.h">
+      <Filter>ShakeCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="ShakeCameraElementAxis.h">
+      <Filter>ShakeCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="ShakeCameraManager.h">
+      <Filter>ShakeCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="ArtsData.h">
+      <Filter>Data</Filter>
+    </ClInclude>
+    <ClInclude Include="ArtsPaletteData.h">
+      <Filter>Data</Filter>
+    </ClInclude>
+    <ClInclude Include="ArtsSlotData.h">
+      <Filter>Data</Filter>
+    </ClInclude>
+    <ClInclude Include="KizunaGaugeData.h">
+      <Filter>Data</Filter>
+    </ClInclude>
+    <ClInclude Include="GroupBladeData.h">
+      <Filter>Data</Filter>
+    </ClInclude>
+    <ClInclude Include="GroupData.h">
+      <Filter>Data</Filter>
+    </ClInclude>
+    <ClInclude Include="DataManager.h">
+      <Filter>Data</Filter>
+    </ClInclude>
+    <ClInclude Include="AIManager.h">
+      <Filter>AI</Filter>
+    </ClInclude>
+    <ClInclude Include="AIData.h">
+      <Filter>AI</Filter>
+    </ClInclude>
+    <ClInclude Include="AIScriptManager.h">
+      <Filter>AI</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptPluginAI.h">
+      <Filter>AI</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptObjectAI.h">
+      <Filter>AI</Filter>
+    </ClInclude>
+    <ClInclude Include="AIUtility.h">
+      <Filter>AI</Filter>
+    </ClInclude>
+    <ClInclude Include="ElementalComboManager.h" />
+    <ClInclude Include="ButtonChallenge.h" />
+    <ClInclude Include="BalanceAccess.h" />
+    <ClInclude Include="HateRingManager.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="btl.cpp" />
+    <ClCompile Include="BattleManager.cpp" />
+    <ClCompile Include="BattleGlobal.cpp" />
+    <ClCompile Include="EffectManager.cpp" />
+    <ClCompile Include="UIManager.cpp" />
+    <ClCompile Include="TalkManager.cpp" />
+    <ClCompile Include="CharacterManager.cpp" />
+    <ClCompile Include="CharacterParameter.cpp" />
+    <ClCompile Include="PlayerParameter.cpp" />
+    <ClCompile Include="Character.cpp" />
+    <ClCompile Include="Utility.cpp" />
+    <ClCompile Include="BattleChallengeManager.cpp" />
+    <ClCompile Include="EnemyParameter.cpp" />
+    <ClCompile Include="BladeChangeManager.cpp" />
+    <ClCompile Include="ChainAttackManager.cpp" />
+    <ClCompile Include="BladeArtsManager.cpp" />
+    <ClCompile Include="SpAttackManager.cpp" />
+    <ClCompile Include="EffectMoveComponent.cpp" />
+    <ClCompile Include="Effect.cpp" />
+    <ClCompile Include="ShakeCameraElement.cpp">
+      <Filter>ShakeCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="ShakeCameraElementAxis.cpp">
+      <Filter>ShakeCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="ShakeCameraElementRandom.cpp">
+      <Filter>ShakeCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="ShakeCameraManager.cpp">
+      <Filter>ShakeCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="ArtsData.cpp">
+      <Filter>Data</Filter>
+    </ClCompile>
+    <ClCompile Include="ArtsPaletteData.cpp">
+      <Filter>Data</Filter>
+    </ClCompile>
+    <ClCompile Include="ArtsSlotData.cpp">
+      <Filter>Data</Filter>
+    </ClCompile>
+    <ClCompile Include="KizunaGaugeData.cpp">
+      <Filter>Data</Filter>
+    </ClCompile>
+    <ClCompile Include="GroupBladeData.cpp">
+      <Filter>Data</Filter>
+    </ClCompile>
+    <ClCompile Include="GroupData.cpp">
+      <Filter>Data</Filter>
+    </ClCompile>
+    <ClCompile Include="DataManager.cpp">
+      <Filter>Data</Filter>
+    </ClCompile>
+    <ClCompile Include="AIManager.cpp">
+      <Filter>AI</Filter>
+    </ClCompile>
+    <ClCompile Include="AIData.cpp">
+      <Filter>AI</Filter>
+    </ClCompile>
+    <ClCompile Include="AIScriptManager.cpp">
+      <Filter>AI</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptPluginAI.cpp">
+      <Filter>AI</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptObjectAI.cpp">
+      <Filter>AI</Filter>
+    </ClCompile>
+    <ClCompile Include="AIUtility.cpp">
+      <Filter>AI</Filter>
+    </ClCompile>
+    <ClCompile Include="ElementalComboManager.cpp" />
+    <ClCompile Include="ButtonChallenge.cpp" />
+    <ClCompile Include="BalanceAccess.cpp" />
+    <ClCompile Include="HateRingManager.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="ShakeCamera">
+      <UniqueIdentifier>{0487b3d3-660e-4374-81de-8b10f51ebb3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Data">
+      <UniqueIdentifier>{fa8ac5ba-f935-43ed-9488-bf5bbdd8e573}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AI">
+      <UniqueIdentifier>{b65c34ee-1d05-4834-8ee2-294b99df42db}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

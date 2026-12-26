@@ -1,0 +1,1524 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="WorkRoot.cpp">
+      <Filter>Work</Filter>
+    </ClCompile>
+    <ClCompile Include="DeviceGraphics.cpp">
+      <Filter>Device</Filter>
+    </ClCompile>
+    <ClCompile Include="WorkRootState.cpp">
+      <Filter>Work</Filter>
+    </ClCompile>
+    <ClCompile Include="WorkCpu.cpp">
+      <Filter>Work</Filter>
+    </ClCompile>
+    <ClCompile Include="WorkControl.cpp">
+      <Filter>Work</Filter>
+    </ClCompile>
+    <ClCompile Include="WorkSystem.cpp">
+      <Filter>Work</Filter>
+    </ClCompile>
+    <ClCompile Include="WorkCpuThread.cpp">
+      <Filter>Work</Filter>
+    </ClCompile>
+    <ClCompile Include="Device.cpp">
+      <Filter>Device</Filter>
+    </ClCompile>
+    <ClCompile Include="WorkObj.cpp">
+      <Filter>Work</Filter>
+    </ClCompile>
+    <ClCompile Include="DrManager.cpp">
+      <Filter>Draw</Filter>
+    </ClCompile>
+    <ClCompile Include="Scene.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="MicroThread.cpp">
+      <Filter>Threading</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneRenderer.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneObjModel.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlAnim.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtl.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlRender.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlNom.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlMat.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlNode.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlObj.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoManager.cpp">
+      <Filter>Draw\Models</Filter>
+    </ClCompile>
+    <ClCompile Include="DrStreamingManager.cpp">
+      <Filter>Draw\Models\Streaming</Filter>
+    </ClCompile>
+    <ClCompile Include="DrStreamingList.cpp">
+      <Filter>Draw\Models\Streaming</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoMaterial.cpp">
+      <Filter>Draw\Models\Material</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoZSortManager.cpp">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoZSortObj.cpp">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoZSortObjNom.cpp">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoGeometryData.cpp">
+      <Filter>Draw\Models\Geometry</Filter>
+    </ClCompile>
+    <ClCompile Include="DeviceFile.cpp">
+      <Filter>Device\File</Filter>
+    </ClCompile>
+    <ClCompile Include="ArchiveManifest.cpp">
+      <Filter>Device\File</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoGeometryManager.cpp">
+      <Filter>Draw\Models\Geometry</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoPartData.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoPart.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdManager.cpp">
+      <Filter>Draw\Shader</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdVertexFetch.cpp">
+      <Filter>Draw\Shader</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdVertexFetchManager.cpp">
+      <Filter>Draw\Shader</Filter>
+    </ClCompile>
+    <ClCompile Include="DrVertexFetch.cpp">
+      <Filter>Draw</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoShaderParamData.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrAPCache.cpp">
+      <Filter>Draw</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoMorphParamsData.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoEtcParamData.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoLodData.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoLodGroup.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoLodLevel.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdDataManager.cpp">
+      <Filter>Draw\Shader\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdDataShader.cpp">
+      <Filter>Draw\Shader\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdModelManager.cpp">
+      <Filter>Draw\Shader\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdModelShader.cpp">
+      <Filter>Draw\Shader\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdModelShaderData.cpp">
+      <Filter>Draw\Shader\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdModelShaderParamTable.cpp">
+      <Filter>Draw\Shader\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdModelShaderParamTableData.cpp">
+      <Filter>Draw\Shader\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdDataStreamOutShader.cpp">
+      <Filter>Draw\Shader\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoTextureManager.cpp">
+      <Filter>Draw\Models\Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoTextureData.cpp">
+      <Filter>Draw\Models\Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSamplerManager.cpp">
+      <Filter>Draw\Models\Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSamplerData.cpp">
+      <Filter>Draw\Models\Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoAlphaTableData.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdDataDepthPassShader.cpp">
+      <Filter>Draw\Shader\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="DrIniManager.cpp">
+      <Filter>Draw</Filter>
+    </ClCompile>
+    <ClCompile Include="File.cpp" />
+    <ClCompile Include="DrMdoCtlSeamAll.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlSeamRead.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlSeamLight.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlSeamLow.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlSeamMpf.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlSeamInst.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlSeamBase.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlSeamEnv.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlSeam.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamReadFileManager.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamReadMemManager.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamReadManager.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamBaseChunk.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoZSortObjSeam.cpp">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoZSortObjSeamEnv.cpp">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClCompile>
+    <ClCompile Include="DrCalcManager.cpp">
+      <Filter>Draw\Calc</Filter>
+    </ClCompile>
+    <ClCompile Include="DrCalcViewManager.cpp">
+      <Filter>Draw\Calc</Filter>
+    </ClCompile>
+    <ClCompile Include="DrCalcClipManager.cpp">
+      <Filter>Draw\Calc</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamTextureList.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamTexture.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamResource.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrCalcClipPlaneList.cpp">
+      <Filter>Draw\Calc</Filter>
+    </ClCompile>
+    <ClCompile Include="DrCalcClipVolumeList.cpp">
+      <Filter>Draw\Calc</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneObjCamera.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneObjPool.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneObj.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamInstChunk.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrCalcClipList.cpp">
+      <Filter>Draw\Calc</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoPosInstance.cpp">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamInstInstanceList.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamGeometryList.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamLodFadeInstanceManager.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrCalcViewFrustumClipper.cpp">
+      <Filter>Draw\Calc</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoPosPartData.cpp">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoPosPartAnim.cpp">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoPosPart.cpp">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoPosInstanceAnim.cpp">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoEtcBufferManager.cpp">
+      <Filter>Draw\Models</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoPosNodeAnim.cpp">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoParticleMesh.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneAccParticleMesh.cpp">
+      <Filter>Draw\Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneAccModel.cpp">
+      <Filter>Draw\Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneAccSystem.cpp">
+      <Filter>Draw\Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoVolumeFadeData.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneAccVolumeFade.cpp">
+      <Filter>Draw\Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoPosBillboardData.cpp">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoPosOcclusionData.cpp">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoBillboardData.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoOcclusionData.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamChildModelData.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamChildModelInstance.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneAccSeamParts.cpp">
+      <Filter>Draw\Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneAccSeamPart.cpp">
+      <Filter>Draw\Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoClipData.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrOccQueryObj.cpp">
+      <Filter>Draw\Query</Filter>
+    </ClCompile>
+    <ClCompile Include="DrOccQueryManager.cpp">
+      <Filter>Draw\Query</Filter>
+    </ClCompile>
+    <ClCompile Include="DrOccQueryObjGroup.cpp">
+      <Filter>Draw\Query</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneAccEtcParams.cpp">
+      <Filter>Draw\Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoRimBloomData.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneAccRimBloom.cpp">
+      <Filter>Draw\Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneAccModelParts.cpp">
+      <Filter>Draw\Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamLowChunk.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrGlobalIBLPack.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrGlobalIBLManager.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrLightObj.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrLightManager.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrLightObjGlobalIBL.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrEnvManager.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrEnvLightPack.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrFogManager.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamLightChunk.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrLightObjAmbient.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrLightObjDirectional.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrLightObjSpot.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrLightObjPoint.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrFogObj.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrEnvTime.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrEnvAnim.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdLightManager.cpp">
+      <Filter>Draw\Shader\Light</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdLightClustered.cpp">
+      <Filter>Draw\Shader\Light</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdLightShader.cpp">
+      <Filter>Draw\Shader\Light</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelDeferredManager.cpp">
+      <Filter>Draw\Pixel</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelManager.cpp">
+      <Filter>Draw\Pixel</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelToonGrad.cpp">
+      <Filter>Draw\Pixel</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdLightGlobalIBL.cpp">
+      <Filter>Draw\Shader\Light</Filter>
+    </ClCompile>
+    <ClCompile Include="DrOccQuery.cpp">
+      <Filter>Draw\Query</Filter>
+    </ClCompile>
+    <ClCompile Include="DrEnvVolumeManager.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrEnvVolumePack.cpp">
+      <Filter>Draw\Lighting</Filter>
+    </ClCompile>
+    <ClCompile Include="DrFilterLutManager.cpp">
+      <Filter>Draw\Lut</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelSkydome.cpp">
+      <Filter>Draw\Pixel</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostManager.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObj.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjCubeMapMultiIBL.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjHistogram.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjLuminance.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjLut3D.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjTMAA.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjUnbranchToDepth.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelShadowManager.cpp">
+      <Filter>Draw\Pixel\Shadow</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelShadowObj.cpp">
+      <Filter>Draw\Pixel\Shadow</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelShadowCacheManager.cpp">
+      <Filter>Draw\Pixel\Shadow</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelShadowCacheObj.cpp">
+      <Filter>Draw\Pixel\Shadow</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelShadowObjDirectional.cpp">
+      <Filter>Draw\Pixel\Shadow</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdDataShadowPassShader.cpp">
+      <Filter>Draw\Shader\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="DrCalcLightFrustumClipper.cpp">
+      <Filter>Draw\Calc</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoZSortObjNomEarlyAlpha.cpp">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoZSortObjNomLateAlpha.cpp">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoZSortObjNomCloudBackAlpha.cpp">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoLightData.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamEtcPartData.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjCubeMapIBL.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjBloom.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjVolume.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrCalcFrustumLineClipper.cpp">
+      <Filter>Draw\Calc</Filter>
+    </ClCompile>
+    <ClCompile Include="DrCalcShadowFrustumClipper.cpp">
+      <Filter>Draw\Calc</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamEnvChunk.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoOccMatrixManager.cpp">
+      <Filter>Draw\Models</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjShadowRaytrace.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjMotionBlur.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjTSSAO.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjSSR.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjRain.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamMpfChunk.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoMpfSamplerData.cpp">
+      <Filter>Draw\Models\Mpf</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoMpfRenderData.cpp">
+      <Filter>Draw\Models\Mpf</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoMpfInstData.cpp">
+      <Filter>Draw\Models\Mpf</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoMpfAutoData.cpp">
+      <Filter>Draw\Models\Mpf</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamMpfInstanceList.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoPointerAlphaManager.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoMpfManager.cpp">
+      <Filter>Draw\Models\Mpf</Filter>
+    </ClCompile>
+    <ClCompile Include="DrShdDataMpfShader.cpp">
+      <Filter>Draw\Shader\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjPersist.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjGlassBreak.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoAfterImage.cpp">
+      <Filter>Draw\Models\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoQuery.cpp">
+      <Filter>Draw\Models</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoQueryRenderer.cpp">
+      <Filter>Draw\Models</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneAccOccQuery.cpp">
+      <Filter>Draw\Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjDepthOfField.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoStreamObj.cpp">
+      <Filter>Draw\Models</Filter>
+    </ClCompile>
+    <ClCompile Include="AttrTransform.cpp">
+      <Filter>Draw</Filter>
+    </ClCompile>
+    <ClCompile Include="Timer.cpp" />
+    <ClCompile Include="SceneAccNode.cpp">
+      <Filter>Draw\Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="DeviceKeyboard.cpp">
+      <Filter>Device</Filter>
+    </ClCompile>
+    <ClCompile Include="DeviceMouse.cpp">
+      <Filter>Device</Filter>
+    </ClCompile>
+    <ClCompile Include="App.cpp" />
+    <ClCompile Include="DrMdoCtlGrp.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoZSortObjGrp.cpp">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneAccSeamEtcParts.cpp">
+      <Filter>Draw\Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneAccSeamEtcPart.cpp">
+      <Filter>Draw\Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoSeamEtcPart.cpp">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneAccEnvVolume.cpp">
+      <Filter>Draw\Accessor</Filter>
+    </ClCompile>
+    <ClCompile Include="DrMdoCtlDummy.cpp">
+      <Filter>Draw\Models\Control</Filter>
+    </ClCompile>
+    <ClCompile Include="FileDictionary.cpp">
+      <Filter>Device\File</Filter>
+    </ClCompile>
+    <ClCompile Include="ml.cpp" />
+    <ClCompile Include="DevicePad.cpp">
+      <Filter>Device\Pad</Filter>
+    </ClCompile>
+    <ClCompile Include="VibrationPlayer.cpp">
+      <Filter>Device\Pad</Filter>
+    </ClCompile>
+    <ClCompile Include="DrPixelPostObjSuperResolution.cpp">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneObjLight.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneObjGlobalIBL.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ml.h" />
+    <ClInclude Include="WorkRoot.h">
+      <Filter>Work</Filter>
+    </ClInclude>
+    <ClInclude Include="DeviceGraphics.h">
+      <Filter>Device</Filter>
+    </ClInclude>
+    <ClInclude Include="WorkRootState.h">
+      <Filter>Work</Filter>
+    </ClInclude>
+    <ClInclude Include="WorkUtil.h">
+      <Filter>Work</Filter>
+    </ClInclude>
+    <ClInclude Include="WorkCpu.h">
+      <Filter>Work</Filter>
+    </ClInclude>
+    <ClInclude Include="WorkControl.h">
+      <Filter>Work</Filter>
+    </ClInclude>
+    <ClInclude Include="WorkSystem.h">
+      <Filter>Work</Filter>
+    </ClInclude>
+    <ClInclude Include="WorkCpuThread.h">
+      <Filter>Work</Filter>
+    </ClInclude>
+    <ClInclude Include="Device.h">
+      <Filter>Device</Filter>
+    </ClInclude>
+    <ClInclude Include="WorkObj.h">
+      <Filter>Work</Filter>
+    </ClInclude>
+    <ClInclude Include="IThreadValue.h">
+      <Filter>Work</Filter>
+    </ClInclude>
+    <ClInclude Include="DrManager.h">
+      <Filter>Draw</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="MicroThread.h">
+      <Filter>Threading</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneRenderer.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPostParams.h">
+      <Filter>Draw</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneObjModel.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlAnim.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtl.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlRender.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlNom.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlMat.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlNode.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlObj.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoManager.h">
+      <Filter>Draw\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="DrStreamingManager.h">
+      <Filter>Draw\Models\Streaming</Filter>
+    </ClInclude>
+    <ClInclude Include="DrStreamingList.h">
+      <Filter>Draw\Models\Streaming</Filter>
+    </ClInclude>
+    <ClInclude Include="DrStreamingBinary.h">
+      <Filter>Draw\Models\Streaming</Filter>
+    </ClInclude>
+    <ClInclude Include="DrTextureBinary.h">
+      <Filter>Draw\Models\Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoGeometryBinary.h">
+      <Filter>Draw\Models\Geometry</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoMaterialBinary.h">
+      <Filter>Draw\Models\Material</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlBinary.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoModelBinary.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoMaterial.h">
+      <Filter>Draw\Models\Material</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoZSortManager.h">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoZSortObj.h">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoZSortObjNom.h">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoGeometryData.h">
+      <Filter>Draw\Models\Geometry</Filter>
+    </ClInclude>
+    <ClInclude Include="DeviceFile.h">
+      <Filter>Device\File</Filter>
+    </ClInclude>
+    <ClInclude Include="ArchiveBinary.h">
+      <Filter>Device\File</Filter>
+    </ClInclude>
+    <ClInclude Include="ArchiveManifest.h">
+      <Filter>Device\File</Filter>
+    </ClInclude>
+    <ClInclude Include="IDeviceFileEvent.h">
+      <Filter>Device\File</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoGeometryManager.h">
+      <Filter>Draw\Models\Geometry</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoPartData.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoPart.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdManager.h">
+      <Filter>Draw\Shader</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdVertexFetch.h">
+      <Filter>Draw\Shader</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdVertexFetchManager.h">
+      <Filter>Draw\Shader</Filter>
+    </ClInclude>
+    <ClInclude Include="DrVertexFetch.h">
+      <Filter>Draw</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoShaderParamData.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrAPCache.h">
+      <Filter>Draw</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoMorphParamsData.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoEtcParamData.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoLodData.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoLodLevel.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoLodGroup.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdDataManager.h">
+      <Filter>Draw\Shader\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdDataShader.h">
+      <Filter>Draw\Shader\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdModelManager.h">
+      <Filter>Draw\Shader\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdModelShader.h">
+      <Filter>Draw\Shader\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdModelShaderData.h">
+      <Filter>Draw\Shader\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdModelShaderParamTable.h">
+      <Filter>Draw\Shader\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdModelShaderParamTableData.h">
+      <Filter>Draw\Shader\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdDataStreamOutShader.h">
+      <Filter>Draw\Shader\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoTextureManager.h">
+      <Filter>Draw\Models\Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoTextureData.h">
+      <Filter>Draw\Models\Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSamplerManager.h">
+      <Filter>Draw\Models\Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSamplerData.h">
+      <Filter>Draw\Models\Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoAlphaTableData.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdDataDepthPassShader.h">
+      <Filter>Draw\Shader\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="DrIniManager.h">
+      <Filter>Draw</Filter>
+    </ClInclude>
+    <ClInclude Include="File.h" />
+    <ClInclude Include="DrMdoCtlSeamAll.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlSeamRead.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlSeamLight.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlSeamLow.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlSeamMpf.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlSeamInst.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlSeamBase.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlSeamEnv.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlSeam.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlSeamBinary.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlNomBinary.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlMatBinary.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamReadFileManager.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamReadMemManager.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamBaseBinary.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamReadManager.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamBaseChunk.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoZSortObjSeam.h">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoZSortObjSeamEnv.h">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClInclude>
+    <ClInclude Include="DrCalcManager.h">
+      <Filter>Draw\Calc</Filter>
+    </ClInclude>
+    <ClInclude Include="DrCalcViewManager.h">
+      <Filter>Draw\Calc</Filter>
+    </ClInclude>
+    <ClInclude Include="DrCalcClipManager.h">
+      <Filter>Draw\Calc</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamTextureList.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamTexture.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamGeometryList.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamResource.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrCalcClipVolumeList.h">
+      <Filter>Draw\Calc</Filter>
+    </ClInclude>
+    <ClInclude Include="DrCalcClipPlaneList.h">
+      <Filter>Draw\Calc</Filter>
+    </ClInclude>
+    <ClInclude Include="DrCalcClipPlaneListBinary.h">
+      <Filter>Draw\Calc</Filter>
+    </ClInclude>
+    <ClInclude Include="DrCalcClipVolumeListBinary.h">
+      <Filter>Draw\Calc</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneObjCamera.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneObjPool.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneObj.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="ThreadValue.h">
+      <Filter>Templates</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamInstChunk.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamInstBinary.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrCalcClipList.h">
+      <Filter>Draw\Calc</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoPosInstance.h">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoPosBinary.h">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamInstInstanceList.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamTextureBinary.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamGeometryBinary.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamLodFadeInstanceManager.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrCalcViewFrustumClipper.h">
+      <Filter>Draw\Calc</Filter>
+    </ClInclude>
+    <ClInclude Include="DrCalcClipListBinary.h">
+      <Filter>Draw\Calc</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoPosPartData.h">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoPosPartAnim.h">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoPosPart.h">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoPosInstanceAnim.h">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoEtcBufferManager.h">
+      <Filter>Draw\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoPosNodeAnim.h">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoParticleMesh.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneAccParticleMesh.h">
+      <Filter>Draw\Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneAccModel.h">
+      <Filter>Draw\Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneAccSystem.h">
+      <Filter>Draw\Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoVolumeFadeData.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneAccVolumeFade.h">
+      <Filter>Draw\Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoPosBillboardData.h">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoPosOcclusionData.h">
+      <Filter>Draw\Models\Pos</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoBillboardData.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoOcclusionData.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamChildModelData.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamChildModelInstance.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneAccSeamParts.h">
+      <Filter>Draw\Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneAccSeamPart.h">
+      <Filter>Draw\Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoClipData.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrOccQueryObj.h">
+      <Filter>Draw\Query</Filter>
+    </ClInclude>
+    <ClInclude Include="DrOccQueryManager.h">
+      <Filter>Draw\Query</Filter>
+    </ClInclude>
+    <ClInclude Include="DrOccQueryObjGroup.h">
+      <Filter>Draw\Query</Filter>
+    </ClInclude>
+    <ClInclude Include="IDrDrawCallback.h">
+      <Filter>Draw</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneAccEtcParams.h">
+      <Filter>Draw\Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoRimBloomData.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneAccRimBloom.h">
+      <Filter>Draw\Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneAccModelParts.h">
+      <Filter>Draw\Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamLowChunk.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamLowBinary.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrGlobalIBLPack.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrGlobalIBLManager.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrGlobalIBLPackBinary.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrLightObj.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrLightManager.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrLightObjGlobalIBL.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrEnvManager.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrEnvLightPack.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrFogManager.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrEnvLightPackBinary.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamLightChunk.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrLightObjAmbient.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrLightObjDirectional.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrLightObjSpot.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrLightObjPoint.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrFogObj.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrEnvTime.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrEnvAnim.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdLightManager.h">
+      <Filter>Draw\Shader\Light</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdLightClustered.h">
+      <Filter>Draw\Shader\Light</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdLightShader.h">
+      <Filter>Draw\Shader\Light</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelDeferredManager.h">
+      <Filter>Draw\Pixel</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelManager.h">
+      <Filter>Draw\Pixel</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelToonGrad.h">
+      <Filter>Draw\Pixel</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdLightGlobalIBL.h">
+      <Filter>Draw\Shader\Light</Filter>
+    </ClInclude>
+    <ClInclude Include="DrOccQuery.h">
+      <Filter>Draw\Query</Filter>
+    </ClInclude>
+    <ClInclude Include="DrEnvVolumeManager.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrEnvVolumeBinary.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrEnvVolumePack.h">
+      <Filter>Draw\Lighting</Filter>
+    </ClInclude>
+    <ClInclude Include="DrFilterLutManager.h">
+      <Filter>Draw\Lut</Filter>
+    </ClInclude>
+    <ClInclude Include="DrFilterLutBinary.h">
+      <Filter>Draw\Lut</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelSkydome.h">
+      <Filter>Draw\Pixel</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostManager.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObj.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjCubeMapMultiIBL.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjHistogram.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjLuminance.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjLut3D.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjTMAA.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjUnbranchToDepth.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelShadowManager.h">
+      <Filter>Draw\Pixel\Shadow</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelShadowObj.h">
+      <Filter>Draw\Pixel\Shadow</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelShadowCacheManager.h">
+      <Filter>Draw\Pixel\Shadow</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelShadowCacheObj.h">
+      <Filter>Draw\Pixel\Shadow</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelShadowObjDirectional.h">
+      <Filter>Draw\Pixel\Shadow</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdDataShadowPassShader.h">
+      <Filter>Draw\Shader\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="DrCalcLightFrustumClipper.h">
+      <Filter>Draw\Calc</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoZSortObjNomEarlyAlpha.h">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoZSortObjNomLateAlpha.h">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoZSortObjNomCloudBackAlpha.h">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoLightData.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamEtcPartData.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjCubeMapIBL.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjBloom.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjVolume.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrCalcFrustumLineClipper.h">
+      <Filter>Draw\Calc</Filter>
+    </ClInclude>
+    <ClInclude Include="DrCalcShadowFrustumClipper.h">
+      <Filter>Draw\Calc</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamEnvChunk.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamEnvBinary.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoOccMatrixManager.h">
+      <Filter>Draw\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjShadowRaytrace.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjMotionBlur.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjTSSAO.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjSSR.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjRain.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrDrawWorkInfo.h">
+      <Filter>Draw</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamMpfChunk.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamMpfBinary.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoMpfBinary.h">
+      <Filter>Draw\Models\Mpf</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoMpfSamplerData.h">
+      <Filter>Draw\Models\Mpf</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoMpfRenderData.h">
+      <Filter>Draw\Models\Mpf</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoMpfInstData.h">
+      <Filter>Draw\Models\Mpf</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoMpfAutoData.h">
+      <Filter>Draw\Models\Mpf</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamMpfInstanceList.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoPointerAlphaManager.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoMpfManager.h">
+      <Filter>Draw\Models\Mpf</Filter>
+    </ClInclude>
+    <ClInclude Include="DrShdDataMpfShader.h">
+      <Filter>Draw\Shader\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjPersist.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjGlassBreak.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjGlassBreakBinary.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoAfterImage.h">
+      <Filter>Draw\Models\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoQuery.h">
+      <Filter>Draw\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoQueryRenderer.h">
+      <Filter>Draw\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneAccOccQuery.h">
+      <Filter>Draw\Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjDepthOfField.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoStreamObj.h">
+      <Filter>Draw\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="AttrTransform.h">
+      <Filter>Draw</Filter>
+    </ClInclude>
+    <ClInclude Include="Timer.h" />
+    <ClInclude Include="IWorkBackground.h">
+      <Filter>Work</Filter>
+    </ClInclude>
+    <ClInclude Include="IWorkCpuCallback.h">
+      <Filter>Work</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneAccNode.h">
+      <Filter>Draw\Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="Input.h" />
+    <ClInclude Include="DeviceKeyboard.h">
+      <Filter>Device</Filter>
+    </ClInclude>
+    <ClInclude Include="DeviceMouse.h">
+      <Filter>Device</Filter>
+    </ClInclude>
+    <ClInclude Include="App.h" />
+    <ClInclude Include="DrMdoCtlGrp.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoZSortObjGrp.h">
+      <Filter>Draw\Models\Sort</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneAccSeamEtcParts.h">
+      <Filter>Draw\Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneAccSeamEtcPart.h">
+      <Filter>Draw\Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoSeamEtcPart.h">
+      <Filter>Draw\Models\Seam</Filter>
+    </ClInclude>
+    <ClInclude Include="DrSHUtil.h">
+      <Filter>Draw</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneAccEnvVolume.h">
+      <Filter>Draw\Accessor</Filter>
+    </ClInclude>
+    <ClInclude Include="DrMdoCtlDummy.h">
+      <Filter>Draw\Models\Control</Filter>
+    </ClInclude>
+    <ClInclude Include="FileDictionary.h">
+      <Filter>Device\File</Filter>
+    </ClInclude>
+    <ClInclude Include="DevicePad.h">
+      <Filter>Device\Pad</Filter>
+    </ClInclude>
+    <ClInclude Include="VibrationPlayer.h">
+      <Filter>Device\Pad</Filter>
+    </ClInclude>
+    <ClInclude Include="VibrationBinary.h">
+      <Filter>Device\Pad</Filter>
+    </ClInclude>
+    <ClInclude Include="DrPixelPostObjSuperResolution.h">
+      <Filter>Draw\Pixel\Post</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneObjLight.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneObjGlobalIBL.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Work">
+      <UniqueIdentifier>{502b2ddd-b6f1-4141-b767-7ed4959a1bb2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Device">
+      <UniqueIdentifier>{9cb24e7a-cd5a-48cf-b1cb-f1f22661606f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Threading">
+      <UniqueIdentifier>{92ce9f4b-09ec-43eb-a7a9-840bab35133b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Templates">
+      <UniqueIdentifier>{6017f6af-68f6-4fe8-ad92-263a5bf993d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw">
+      <UniqueIdentifier>{62ed7853-0b94-4c69-be6c-9dbc2a96cdf0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scene">
+      <UniqueIdentifier>{0bda7228-52ae-44c5-9ae5-8c530ec55ab3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Models">
+      <UniqueIdentifier>{0f93f453-3c03-49fa-a8ad-11c6293fb989}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Models\Geometry">
+      <UniqueIdentifier>{49f825c8-0849-4c15-b60a-06cdf73a3302}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Models\Texture">
+      <UniqueIdentifier>{3a47d789-9007-407d-937a-e1862a08ae40}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Models\Streaming">
+      <UniqueIdentifier>{64eb675d-4e36-429b-b4fe-afe6f7d554eb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Models\Material">
+      <UniqueIdentifier>{427219eb-2381-4b1c-8e1c-16d7ab826b04}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Models\Model">
+      <UniqueIdentifier>{bf4d014a-d8ca-466d-956d-cab2f3289d1c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Models\Control">
+      <UniqueIdentifier>{44c3e845-9520-4e43-88fe-ca5f226428e2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Models\Sort">
+      <UniqueIdentifier>{34e7b4a3-b86e-4964-b233-8227fd806323}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Device\File">
+      <UniqueIdentifier>{ba8ae6b6-423c-44fd-940a-cc790bfee9d6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Shader">
+      <UniqueIdentifier>{47c59b44-0ba5-47ed-8cc6-0b18ffb54a5e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Shader\Data">
+      <UniqueIdentifier>{438fdd8a-4620-4755-bed0-57168f59832e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Shader\Model">
+      <UniqueIdentifier>{8938e072-90f1-4b89-bf06-00d0c31ce842}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Models\Seam">
+      <UniqueIdentifier>{fec0c7a8-c813-47e8-ace8-c0aeff7aafdc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Calc">
+      <UniqueIdentifier>{1b768260-4af7-498a-8393-4bc6291b966f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Models\Pos">
+      <UniqueIdentifier>{6011948e-b4ee-4804-ab67-72d6dd4c3107}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Accessor">
+      <UniqueIdentifier>{c7203ebb-7861-4946-8e5f-43f241c4193a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Query">
+      <UniqueIdentifier>{c2fd9d4c-585f-497f-9a60-d4932e5c7a76}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Lighting">
+      <UniqueIdentifier>{bfae309f-a70a-4ef4-964a-6475b98137ae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Shader\Light">
+      <UniqueIdentifier>{7c773af5-efb8-46fa-95e6-cacd89542cdb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Pixel">
+      <UniqueIdentifier>{cd7121f5-4241-4d78-b927-3f54247946b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Lut">
+      <UniqueIdentifier>{584164da-9bfd-46f8-a093-0e747c6c8d9b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Pixel\Post">
+      <UniqueIdentifier>{759c026d-9e89-4509-8bbf-8e99f51bc9fb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Pixel\Shadow">
+      <UniqueIdentifier>{505d05dc-fd66-4646-9add-993d2327e0f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Draw\Models\Mpf">
+      <UniqueIdentifier>{f91dbdb1-daab-4b09-9c5c-69115426606c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Device\Pad">
+      <UniqueIdentifier>{2ac34036-2c4c-4708-86ec-cf0505b1b8b2}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="ml.natvis" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,191 @@
+#pragma once
+
+#include "mm/mm.h"
+#include "ml/ml.h"
+
+MM_NAMESPACE(layer)
+
+inline mm::MemHandle Mem_Data;
+inline mm::MemHandle Mem_Work;
+inline mm::MemHandle Mem_Graphics;
+
+inline uint8 DblNow = 0;
+inline uint8 DblNext = 1;
+
+static constexpr float CLIP_MIN = -100000.0f;
+static constexpr float CLIP_MAX = 100000.0f;
+
+MM_NAMESPACE_END()
+
+// FWDECL_START
+MM_NAMESPACE(layer)
+enum BlendMode : uint8;
+enum BlendType : uint8;
+enum CenterMode : uint8;
+enum FontAlignHor : uint8;
+enum FontAlignVert : uint8;
+enum FontDirection : uint8;
+enum FontUpdateFlag : uint8;
+enum GaugeMode : uint32;
+enum IndexType : uint8;
+enum LayoutAnchorMode : uint8;
+enum LayoutRenderTargetFlag : uint8;
+enum ManagerFlag : uint8;
+enum MemObjFlag : uint8;
+enum NodeFlag : uint8;
+enum ObjActFlag : uint8;
+enum ObjFlag : uint8;
+enum ObjUpdateFlag : uint8;
+enum PolyFlag : uint8;
+enum PolyPrimitive : uint8;
+enum RenderGroup : uint8;
+enum SamplerType : uint8;
+enum ShaderType : uint8;
+enum Space : uint8;
+enum TextureListItemFlag : uint8;
+enum Type : uint32;
+enum VertexFetchType : uint8;
+enum VertexType : uint8;
+enum ViewportFlag : uint8;
+struct ClipRect;
+struct Color;
+struct FontDrawData;
+struct FontLineData;
+struct FontStyleColor;
+struct FontStyleIcon;
+struct LayoutRenderTarget;
+struct Matrix;
+struct MeshUniformUpdateParams;
+struct Node;
+struct NumberData;
+struct NumberInstance;
+struct ObjActWork;
+struct ObjDefWork;
+struct RenderParams;
+struct SecondTextureParams;
+struct ShaderDeclarations;
+struct TagProperty;
+struct TextureListItem;
+struct Timer;
+struct Transform;
+struct UpdateInfo;
+struct UvParams;
+struct View;
+class AccActObj;
+class AccDefObj;
+class AccFontObj;
+class AccFontStyleSet;
+class AccLayoutBinary;
+class AccLayoutObj;
+class AccManager;
+class AccMemObj;
+class AccObj;
+class AccPolyObj;
+class Base;
+class FontBase;
+class FontFamily;
+class FontIconSet;
+class FontManager;
+class FontPlotter;
+class FontStyleSet;
+class GeometryData;
+class GeometryManager;
+class Manager;
+class Obj;
+class ObjActDef;
+class ObjDef;
+class ObjDraw;
+class ObjFont;
+class ObjLayout;
+class ObjList;
+class ObjManager;
+class ObjMesh;
+class ObjPlace;
+class ObjTopDef;
+class ObjTopFont;
+class ObjTopLayout;
+class ObjTopMask;
+class ObjTopMem;
+class ObjTopPoly;
+class ObjTopTex;
+class ObjUtil;
+class RenderManager;
+class SortManager;
+class SortObj;
+class TagParser;
+class TagParserString;
+class TextureData;
+class TextureList;
+class TextureManager;
+MM_NAMESPACE(bin)
+enum ActionCommandType : uint16;
+enum ActionDataFlags : uint32;
+enum ActionFlags : uint32;
+enum DefDrawFlags : uint32;
+enum DefDrawSamplerType : uint8;
+enum DefDrawType : uint8;
+enum DefFlags : uint32;
+enum DefMeshFlags : uint16;
+enum DefMeshUniformBlockUpdate : uint8;
+enum DefNodeFlags : uint8;
+enum DefNodeResetType : uint8;
+enum DefPlaceChannelFormat : uint8;
+enum DefPlaceChannelType : uint8;
+enum DefPlaceFlags : uint16;
+enum DefPlaceKeyFrameFlags : uint16;
+enum FontStyleFlags : uint32;
+enum LayoutSlotFlags : uint32;
+struct Action;
+struct ActionCommand;
+struct ActionCommandColorAdd;
+struct ActionCommandColorMul;
+struct ActionCommandControlSpeed;
+struct ActionCommandIcon;
+struct ActionCommandIconAnim;
+struct ActionCommandNone;
+struct ActionCommandPosition;
+struct ActionCommandPriority;
+struct ActionCommandRotation;
+struct ActionCommandRotationAdd;
+struct ActionCommandScale;
+struct ActionCommandTimerReset;
+struct ActionCommandTimerSet;
+struct ActionCommandWait;
+struct ActionData;
+struct Def;
+struct DefDraw;
+struct DefDrawData;
+struct DefIcon;
+struct DefIconData;
+struct DefInfoData;
+struct DefMesh;
+struct DefNode;
+struct DefNodeData;
+struct DefPart;
+struct DefPartData;
+struct DefPlace;
+struct DefPlaceData;
+struct DefPlaceKeyFrame;
+struct DefTexture;
+struct DefWindowPart;
+struct Font;
+struct FontFamily;
+struct FontGlyph;
+struct FontInfoData;
+struct FontLookupTableEntry;
+struct FontStyle;
+struct FontStyleSet;
+struct GeometryData;
+struct IndexBuffer;
+struct Layout;
+struct LayoutResource;
+struct LayoutResourceData;
+struct LayoutRoot;
+struct LayoutSlot;
+struct Obj;
+struct Texture;
+struct TextureData;
+struct VertexBuffer;
+MM_NAMESPACE_END()
+MM_NAMESPACE_END()
+// FWDECL_END

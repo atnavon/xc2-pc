@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+	<Type Name="event::Var">
+		<DisplayString Condition="Type == event::VarType_None">{{ None }}</DisplayString>
+		<DisplayString Condition="Type == event::VarType_Int">{{ {Int} }}</DisplayString>
+		<DisplayString Condition="Type == event::VarType_Float">{{ {Float} }}</DisplayString>
+		<DisplayString Condition="Type == event::VarType_String">{{ {String,s} }}</DisplayString>
+		<DisplayString Condition="Type == event::VarType_Bool">{{ {Bool} }}</DisplayString>
+		<DisplayString Condition="Type == event::VarType_Ptr">{{ {Ptr} }}</DisplayString>
+	</Type>
+</AutoVisualizer>

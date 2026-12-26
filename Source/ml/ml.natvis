@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+	<Type Name="ml::WorkObj">
+		<DisplayString>{Name}</DisplayString>
+		<Expand>
+			<Item Name="[State]">StandbyState</Item>
+			<Item Name="[Parent]">Parent</Item>
+			<Item Name="[Children]">Children</Item>
+		</Expand>
+	</Type>
+</AutoVisualizer>

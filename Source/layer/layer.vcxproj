@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>layer</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectGuid>{6748D279-7AD5-4431-8902-E423EBF621B0}</ProjectGuid>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)..\Temp\Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <PublicIncludeDirectories>
+    </PublicIncludeDirectories>
+    <AllProjectIncludesArePublic>false</AllProjectIncludesArePublic>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)..\Temp\Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <PublicIncludeDirectories>
+    </PublicIncludeDirectories>
+    <AllProjectIncludesArePublic>false</AllProjectIncludesArePublic>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <AdditionalIncludeDirectories>$(SolutionDir)</AdditionalIncludeDirectories>
+      <PrecompiledHeaderFile>layer.h</PrecompiledHeaderFile>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <SupportJustMyCode>false</SupportJustMyCode>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <ForcedIncludeFiles>layer.h</ForcedIncludeFiles>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <AdditionalOptions>/vmg /vmv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>$(SolutionDir)..\Temp\Build\BuildTools\bin\Release\net9.0\BuildTools.exe $(ProjectDir)</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <AdditionalIncludeDirectories>$(SolutionDir)</AdditionalIncludeDirectories>
+      <PrecompiledHeaderFile>layer.h</PrecompiledHeaderFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <ForcedIncludeFiles>layer.h</ForcedIncludeFiles>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <AdditionalOptions>/vmg /vmv /Gw %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>$(SolutionDir)..\Temp\Build\BuildTools\bin\Release\net9.0\BuildTools.exe $(ProjectDir)</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="SecondTextureParams.h" />
+    <ClInclude Include="AccActObj.h" />
+    <ClInclude Include="AccDefObj.h" />
+    <ClInclude Include="AccFontObj.h" />
+    <ClInclude Include="AccFontStyleSet.h" />
+    <ClInclude Include="AccLayoutBinary.h" />
+    <ClInclude Include="AccLayoutObj.h" />
+    <ClInclude Include="AccManager.h" />
+    <ClInclude Include="AccMemObj.h" />
+    <ClInclude Include="AccObj.h" />
+    <ClInclude Include="AccPolyObj.h" />
+    <ClInclude Include="FontBinary.h" />
+    <ClInclude Include="FontIconSet.h" />
+    <ClInclude Include="FontPlotter.h" />
+    <ClInclude Include="FontStyleSet.h" />
+    <ClInclude Include="ObjBinary.h" />
+    <ClInclude Include="FontBase.h" />
+    <ClInclude Include="FontFamily.h" />
+    <ClInclude Include="FontManager.h" />
+    <ClInclude Include="GeometryData.h" />
+    <ClInclude Include="GeometryManager.h" />
+    <ClInclude Include="Manager.h" />
+    <ClInclude Include="layer.h" />
+    <ClInclude Include="Obj.h" />
+    <ClInclude Include="Base.h" />
+    <ClInclude Include="ObjActDef.h" />
+    <ClInclude Include="ObjDef.h" />
+    <ClInclude Include="ObjDraw.h" />
+    <ClInclude Include="ObjFont.h" />
+    <ClInclude Include="ObjLayout.h" />
+    <ClInclude Include="ObjList.h" />
+    <ClInclude Include="ObjManager.h" />
+    <ClInclude Include="ObjMesh.h" />
+    <ClInclude Include="ObjPlace.h" />
+    <ClInclude Include="ObjTopDef.h" />
+    <ClInclude Include="ObjTopFont.h" />
+    <ClInclude Include="ObjTopLayout.h" />
+    <ClInclude Include="ObjTopMask.h" />
+    <ClInclude Include="ObjTopMem.h" />
+    <ClInclude Include="ObjTopPoly.h" />
+    <ClInclude Include="ObjTopTex.h" />
+    <ClInclude Include="ObjUtil.h" />
+    <ClInclude Include="RenderManager.h" />
+    <ClInclude Include="SortManager.h" />
+    <ClInclude Include="SortObj.h" />
+    <ClInclude Include="TagParser.h" />
+    <ClInclude Include="TagParserString.h" />
+    <ClInclude Include="TextureData.h" />
+    <ClInclude Include="TextureList.h" />
+    <ClInclude Include="TextureManager.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="layer.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="AccActObj.cpp" />
+    <ClCompile Include="AccDefObj.cpp" />
+    <ClCompile Include="AccFontObj.cpp" />
+    <ClCompile Include="AccFontStyleSet.cpp" />
+    <ClCompile Include="AccLayoutBinary.cpp" />
+    <ClCompile Include="AccLayoutObj.cpp" />
+    <ClCompile Include="AccManager.cpp" />
+    <ClCompile Include="AccMemObj.cpp" />
+    <ClCompile Include="AccObj.cpp" />
+    <ClCompile Include="AccPolyObj.cpp" />
+    <ClCompile Include="FontBase.cpp" />
+    <ClCompile Include="FontFamily.cpp" />
+    <ClCompile Include="FontIconSet.cpp" />
+    <ClCompile Include="FontManager.cpp" />
+    <ClCompile Include="FontPlotter.cpp" />
+    <ClCompile Include="FontStyleSet.cpp" />
+    <ClCompile Include="GeometryData.cpp" />
+    <ClCompile Include="GeometryManager.cpp" />
+    <ClCompile Include="SecondTextureParams.cpp" />
+    <ClCompile Include="Manager.cpp" />
+    <ClCompile Include="Obj.cpp" />
+    <ClCompile Include="ObjActDef.cpp" />
+    <ClCompile Include="ObjDef.cpp" />
+    <ClCompile Include="ObjDraw.cpp" />
+    <ClCompile Include="ObjFont.cpp" />
+    <ClCompile Include="ObjLayout.cpp" />
+    <ClCompile Include="ObjList.cpp" />
+    <ClCompile Include="ObjManager.cpp" />
+    <ClCompile Include="ObjMesh.cpp" />
+    <ClCompile Include="ObjPlace.cpp" />
+    <ClCompile Include="ObjTopDef.cpp" />
+    <ClCompile Include="ObjTopFont.cpp" />
+    <ClCompile Include="ObjTopLayout.cpp" />
+    <ClCompile Include="ObjTopMask.cpp" />
+    <ClCompile Include="ObjTopMem.cpp" />
+    <ClCompile Include="ObjTopPoly.cpp" />
+    <ClCompile Include="ObjTopTex.cpp" />
+    <ClCompile Include="ObjUtil.cpp" />
+    <ClCompile Include="RenderManager.cpp" />
+    <ClCompile Include="SortManager.cpp" />
+    <ClCompile Include="SortObj.cpp" />
+    <ClCompile Include="TagParser.cpp" />
+    <ClCompile Include="TagParserString.cpp" />
+    <ClCompile Include="TextureData.cpp" />
+    <ClCompile Include="TextureList.cpp" />
+    <ClCompile Include="TextureManager.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BuildTools\BuildTools.csproj">
+      <Project>{01839131-ba34-4898-acf8-0cc217ef3d12}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ml\ml.vcxproj">
+      <Project>{b7d70288-fa07-4b81-bc8e-82f97c02c0d2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\mm\mm.vcxproj">
+      <Project>{e00a81f9-22f7-4996-9a38-77f93395fc04}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="layer.natvis" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <Import Condition="Exists('$(SolutionDir)\XC2.props')" Project="$(SolutionDir)\XC2.props" />
+</Project>

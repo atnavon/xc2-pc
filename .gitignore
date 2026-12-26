@@ -1,0 +1,10 @@
+.vs/
+*.user
+/Game/
+/Temp/
+/Source/External/FidelityFX/
+/Source/External/Streamline/
+/Source/External/Vulkan/
+/Source/gf/GfBdat_*
+/Source/gf/UIO_*
+/Source/XC2/XC2.ico

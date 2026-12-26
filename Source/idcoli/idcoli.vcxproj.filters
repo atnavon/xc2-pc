@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClInclude Include="idcoli.h" />
+    <ClInclude Include="Obj.h" />
+    <ClInclude Include="Manager.h" />
+    <ClInclude Include="ObjGrand.h" />
+    <ClInclude Include="GrandBinary.h" />
+    <ClInclude Include="Tree.h" />
+    <ClInclude Include="Query.h" />
+    <ClInclude Include="QueryGrand.h" />
+    <ClInclude Include="InputUtil.h" />
+    <ClInclude Include="ObjBase.h" />
+    <ClInclude Include="ObjChar.h" />
+    <ClInclude Include="MoveQuery.h" />
+    <ClInclude Include="ObjPhantom.h" />
+    <ClInclude Include="ObjData.h" />
+    <ClInclude Include="Primitive.h" />
+    <ClInclude Include="AABB.h" />
+    <ClInclude Include="ObjGrandChar.h" />
+    <ClInclude Include="DataBinary.h" />
+    <ClInclude Include="QueryPhantom.h" />
+    <ClInclude Include="QueryObj.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Obj.cpp" />
+    <ClCompile Include="Manager.cpp" />
+    <ClCompile Include="ObjGrand.cpp" />
+    <ClCompile Include="Tree.cpp" />
+    <ClCompile Include="Query.cpp" />
+    <ClCompile Include="QueryGrand.cpp" />
+    <ClCompile Include="InputUtil.cpp" />
+    <ClCompile Include="ObjBase.cpp" />
+    <ClCompile Include="ObjChar.cpp" />
+    <ClCompile Include="MoveQuery.cpp" />
+    <ClCompile Include="ObjPhantom.cpp" />
+    <ClCompile Include="ObjData.cpp" />
+    <ClCompile Include="Primitive.cpp" />
+    <ClCompile Include="AABB.cpp" />
+    <ClCompile Include="idcoli.cpp" />
+    <ClCompile Include="ObjGrandChar.cpp" />
+    <ClCompile Include="QueryPhantom.cpp" />
+    <ClCompile Include="QueryObj.cpp" />
+  </ItemGroup>
+</Project>

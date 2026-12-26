@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Algorithm.h" />
+    <ClInclude Include="Alloc.h" />
+    <ClInclude Include="AutoResetEvent.h" />
+    <ClInclude Include="BinaryArray.h" />
+    <ClInclude Include="BinaryImporter.h" />
+    <ClInclude Include="BinaryRefObj.h" />
+    <ClInclude Include="BinaryImporterBinary.h" />
+    <ClInclude Include="Bit.h" />
+    <ClInclude Include="Bitmap.h" />
+    <ClInclude Include="BlockAllocator.h" />
+    <ClInclude Include="CallStackManager.h" />
+    <ClInclude Include="Class.h" />
+    <ClInclude Include="Col3.h" />
+    <ClInclude Include="Col3b.h" />
+    <ClInclude Include="Col4.h" />
+    <ClInclude Include="Col4b.h" />
+    <ClInclude Include="Counter.h" />
+    <ClInclude Include="EnumBitmap.h" />
+    <ClInclude Include="Flag.h" />
+    <ClInclude Include="Lock.h" />
+    <ClInclude Include="DlAllocator.h" />
+    <ClInclude Include="dlmalloc.h" />
+    <ClInclude Include="FixedPool.h" />
+    <ClInclude Include="FixedArray.h" />
+    <ClInclude Include="FixedList.h" />
+    <ClInclude Include="FixedVector.h" />
+    <ClInclude Include="Function.h" />
+    <ClInclude Include="HashMap.h" />
+    <ClInclude Include="IAllocator.h" />
+    <ClInclude Include="IMemAllocator.h" />
+    <ClInclude Include="InlinePool.h" />
+    <ClInclude Include="InlineArray.h" />
+    <ClInclude Include="InlineBitmap.h" />
+    <ClInclude Include="InlineQueue.h" />
+    <ClInclude Include="InlineVector.h" />
+    <ClInclude Include="Atomic.h" />
+    <ClInclude Include="IntrusiveList.h" />
+    <ClInclude Include="IntrusivePool.h" />
+    <ClInclude Include="JobQueue.h" />
+    <ClInclude Include="List.h" />
+    <ClInclude Include="Log.h" />
+    <ClInclude Include="Map.h" />
+    <ClInclude Include="Mat44.h" />
+    <ClInclude Include="Mem.h" />
+    <ClInclude Include="MemCommon.h" />
+    <ClInclude Include="NullAllocator.h" />
+    <ClInclude Include="Pair.h" />
+    <ClInclude Include="Path.h" />
+    <ClInclude Include="Plane.h" />
+    <ClInclude Include="Math.h" />
+    <ClInclude Include="MemManager.h" />
+    <ClInclude Include="mm.h" />
+    <ClInclude Include="InlineList.h" />
+    <ClInclude Include="InlineString.h" />
+    <ClInclude Include="PlatformWindows.h" />
+    <ClInclude Include="Range.h" />
+    <ClInclude Include="RWLock.h" />
+    <ClInclude Include="AutoFreePtr.h" />
+    <ClInclude Include="ScopeExit.h" />
+    <ClInclude Include="ThreadPool.h" />
+    <ClInclude Include="UniquePtr.h" />
+    <ClInclude Include="PtrSingleton.h" />
+    <ClInclude Include="Quat.h" />
+    <ClInclude Include="Queue.h" />
+    <ClInclude Include="Rand.h" />
+    <ClInclude Include="Rect.h" />
+    <ClInclude Include="Ref.h" />
+    <ClInclude Include="RefObj.h" />
+    <ClInclude Include="RTTI.h" />
+    <ClInclude Include="Semaphore.h" />
+    <ClInclude Include="PackedBufferBuilder.h" />
+    <ClInclude Include="Singleton.h" />
+    <ClInclude Include="SpinLock.h" />
+    <ClInclude Include="String.h" />
+    <ClInclude Include="Thread.h" />
+    <ClInclude Include="Threading.h" />
+    <ClInclude Include="Time.h" />
+    <ClInclude Include="Vec2.h" />
+    <ClInclude Include="Vec3.h" />
+    <ClInclude Include="Vec4.h" />
+    <ClInclude Include="Vector.h" />
+    <ClInclude Include="ManualResetEvent.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Alloc.cpp" />
+    <ClCompile Include="AutoResetEvent.cpp" />
+    <ClCompile Include="BinaryImporter.cpp" />
+    <ClCompile Include="BinaryRefObj.cpp" />
+    <ClCompile Include="BlockAllocator.cpp" />
+    <ClCompile Include="CallStackManager.cpp" />
+    <ClCompile Include="Col3.cpp" />
+    <ClCompile Include="Col4.cpp" />
+    <ClCompile Include="Lock.cpp" />
+    <ClCompile Include="DlAllocator.cpp" />
+    <ClCompile Include="dlmalloc.c">
+      <CompileAs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">CompileAsC</CompileAs>
+      <CompileAs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">CompileAsC</CompileAs>
+      <ForcedIncludeFiles>
+      </ForcedIncludeFiles>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="JobQueue.cpp" />
+    <ClCompile Include="Log.cpp" />
+    <ClCompile Include="Mat44.cpp" />
+    <ClCompile Include="Math.cpp" />
+    <ClCompile Include="MemManager.cpp" />
+    <ClCompile Include="mm.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="NullAllocator.cpp" />
+    <ClCompile Include="Plane.cpp" />
+    <ClCompile Include="Quat.cpp" />
+    <ClCompile Include="Rand.cpp" />
+    <ClCompile Include="Rect.cpp" />
+    <ClCompile Include="RWLock.cpp" />
+    <ClCompile Include="Semaphore.cpp" />
+    <ClCompile Include="SpinLock.cpp" />
+    <ClCompile Include="String.cpp" />
+    <ClCompile Include="Thread.cpp" />
+    <ClCompile Include="ThreadPool.cpp" />
+    <ClCompile Include="Threading.cpp" />
+    <ClCompile Include="Time.cpp" />
+    <ClCompile Include="Vec2.cpp" />
+    <ClCompile Include="Vec3.cpp" />
+    <ClCompile Include="Vec4.cpp" />
+    <ClCompile Include="ManualResetEvent.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="mm.natvis" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BuildTools\BuildTools.csproj">
+      <Project>{01839131-ba34-4898-acf8-0cc217ef3d12}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{e00a81f9-22f7-4996-9a38-77f93395fc04}</ProjectGuid>
+    <RootNamespace>mm</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>mm</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <AllProjectIncludesArePublic>false</AllProjectIncludesArePublic>
+    <PublicIncludeDirectories>
+    </PublicIncludeDirectories>
+    <OutDir>$(SolutionDir)..\Temp\Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <AllProjectIncludesArePublic>false</AllProjectIncludesArePublic>
+    <PublicIncludeDirectories>
+    </PublicIncludeDirectories>
+    <OutDir>$(SolutionDir)..\Temp\Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>ONLY_MSPACES=1;_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>mm.h</PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <SupportJustMyCode>false</SupportJustMyCode>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <ForcedIncludeFiles>mm.h</ForcedIncludeFiles>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <AdditionalOptions>/vmg /vmv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>$(SolutionDir)..\Temp\Build\BuildTools\bin\Release\net9.0\BuildTools.exe $(ProjectDir)</Command>
+    </PreBuildEvent>
+    <Lib>
+      <AdditionalDependencies>synchronization.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>ONLY_MSPACES=1;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>mm.h</PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <ForcedIncludeFiles>mm.h</ForcedIncludeFiles>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <AdditionalOptions>/vmg /vmv /Gw %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>$(SolutionDir)..\Temp\Build\BuildTools\bin\Release\net9.0\BuildTools.exe $(ProjectDir)</Command>
+    </PreBuildEvent>
+    <Lib>
+      <AdditionalDependencies>synchronization.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Lib>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <Import Condition="Exists('$(SolutionDir)\XC2.props')" Project="$(SolutionDir)\XC2.props" />
+</Project>

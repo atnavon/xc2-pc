@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="wnd.cpp" />
+    <ClCompile Include="World.cpp" />
+    <ClCompile Include="BroadphaseOctree.cpp" />
+    <ClCompile Include="AreaWind.cpp" />
+    <ClCompile Include="LocalWind.cpp" />
+    <ClCompile Include="Object.cpp" />
+    <ClCompile Include="Probe.cpp" />
+    <ClCompile Include="Blender.cpp" />
+    <ClCompile Include="CompoundWind.cpp" />
+    <ClCompile Include="GlobalWind.cpp" />
+    <ClCompile Include="Node.cpp" />
+    <ClCompile Include="SphereShape.cpp" />
+    <ClCompile Include="BoxShape.cpp" />
+    <ClCompile Include="Shape.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="wnd.h" />
+    <ClInclude Include="ResWind.h" />
+    <ClInclude Include="World.h" />
+    <ClInclude Include="BroadphaseOctree.h" />
+    <ClInclude Include="AreaWind.h" />
+    <ClInclude Include="LocalWind.h" />
+    <ClInclude Include="Shape.h" />
+    <ClInclude Include="Object.h" />
+    <ClInclude Include="Probe.h" />
+    <ClInclude Include="Blender.h" />
+    <ClInclude Include="Node.h" />
+    <ClInclude Include="CompoundWind.h" />
+    <ClInclude Include="GlobalWind.h" />
+    <ClInclude Include="SphereShape.h" />
+    <ClInclude Include="BoxShape.h" />
+    <ClInclude Include="Common.h" />
+  </ItemGroup>
+</Project>

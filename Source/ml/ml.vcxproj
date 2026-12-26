@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="App.cpp" />
+    <ClCompile Include="AttrTransform.cpp" />
+    <ClCompile Include="Device.cpp" />
+    <ClCompile Include="DeviceFile.cpp" />
+    <ClCompile Include="ArchiveManifest.cpp" />
+    <ClCompile Include="DeviceGraphics.cpp" />
+    <ClCompile Include="DeviceKeyboard.cpp" />
+    <ClCompile Include="DeviceMouse.cpp" />
+    <ClCompile Include="DevicePad.cpp" />
+    <ClCompile Include="DrCalcClipList.cpp" />
+    <ClCompile Include="DrCalcClipManager.cpp" />
+    <ClCompile Include="DrCalcClipVolumeList.cpp" />
+    <ClCompile Include="DrCalcClipPlaneList.cpp" />
+    <ClCompile Include="DrCalcFrustumLineClipper.cpp" />
+    <ClCompile Include="DrCalcLightFrustumClipper.cpp" />
+    <ClCompile Include="DrCalcShadowFrustumClipper.cpp" />
+    <ClCompile Include="DrCalcViewFrustumClipper.cpp" />
+    <ClCompile Include="DrAPCache.cpp" />
+    <ClCompile Include="DrEnvAnim.cpp" />
+    <ClCompile Include="DrEnvManager.cpp" />
+    <ClCompile Include="DrEnvLightPack.cpp" />
+    <ClCompile Include="DrEnvTime.cpp" />
+    <ClCompile Include="DrEnvVolumeManager.cpp" />
+    <ClCompile Include="DrEnvVolumePack.cpp" />
+    <ClCompile Include="DrFogManager.cpp" />
+    <ClCompile Include="DrFogObj.cpp" />
+    <ClCompile Include="DrGlobalIBLManager.cpp" />
+    <ClCompile Include="DrGlobalIBLPack.cpp" />
+    <ClCompile Include="DrIniManager.cpp" />
+    <ClCompile Include="DrMdoAfterImage.cpp" />
+    <ClCompile Include="DrMdoCtlDummy.cpp" />
+    <ClCompile Include="DrMdoCtlGrp.cpp" />
+    <ClCompile Include="DrMdoQuery.cpp" />
+    <ClCompile Include="DrMdoQueryRenderer.cpp" />
+    <ClCompile Include="DrMdoMpfAutoData.cpp" />
+    <ClCompile Include="DrMdoMpfManager.cpp" />
+    <ClCompile Include="DrMdoMpfRenderData.cpp" />
+    <ClCompile Include="DrMdoMpfInstData.cpp" />
+    <ClCompile Include="DrMdoMpfSamplerData.cpp" />
+    <ClCompile Include="DrMdoOccMatrixManager.cpp" />
+    <ClCompile Include="DrMdoSeamEnvChunk.cpp" />
+    <ClCompile Include="DrMdoSeamEtcPart.cpp" />
+    <ClCompile Include="DrMdoSeamMpfChunk.cpp" />
+    <ClCompile Include="DrMdoSeamMpfInstanceList.cpp" />
+    <ClCompile Include="DrMdoStreamObj.cpp" />
+    <ClCompile Include="DrMdoZSortObjGrp.cpp" />
+    <ClCompile Include="DrPixelPostObjDepthOfField.cpp" />
+    <ClCompile Include="DrPixelPostObjSuperResolution.cpp" />
+    <ClCompile Include="DrPixelPostObjMotionBlur.cpp" />
+    <ClCompile Include="DrPixelPostObjPersist.cpp" />
+    <ClCompile Include="DrPixelPostObjShadowRaytrace.cpp" />
+    <ClCompile Include="DrPixelPostObjSSR.cpp" />
+    <ClCompile Include="DrPixelPostObjRain.cpp" />
+    <ClCompile Include="DrShdDataMpfShader.cpp" />
+    <ClCompile Include="DrVertexFetch.cpp" />
+    <ClCompile Include="DrLightManager.cpp" />
+    <ClCompile Include="DrLightObj.cpp" />
+    <ClCompile Include="DrLightObjAmbient.cpp" />
+    <ClCompile Include="DrLightObjDirectional.cpp" />
+    <ClCompile Include="DrLightObjGlobalIBL.cpp" />
+    <ClCompile Include="DrLightObjPoint.cpp" />
+    <ClCompile Include="DrLightObjSpot.cpp" />
+    <ClCompile Include="DrFilterLutManager.cpp" />
+    <ClCompile Include="DrMdoAlphaTableData.cpp" />
+    <ClCompile Include="DrMdoBillboardData.cpp" />
+    <ClCompile Include="DrMdoClipData.cpp" />
+    <ClCompile Include="DrMdoCtlSeam.cpp" />
+    <ClCompile Include="DrMdoCtlSeamAll.cpp" />
+    <ClCompile Include="DrMdoCtlSeamBase.cpp" />
+    <ClCompile Include="DrMdoCtlSeamEnv.cpp" />
+    <ClCompile Include="DrMdoCtlSeamInst.cpp" />
+    <ClCompile Include="DrMdoCtlSeamLight.cpp" />
+    <ClCompile Include="DrMdoCtlSeamLow.cpp" />
+    <ClCompile Include="DrMdoCtlSeamMpf.cpp" />
+    <ClCompile Include="DrMdoCtlSeamRead.cpp" />
+    <ClCompile Include="DrMdoEtcBufferManager.cpp" />
+    <ClCompile Include="DrMdoEtcParamData.cpp" />
+    <ClCompile Include="DrMdoLightData.cpp" />
+    <ClCompile Include="DrMdoLodData.cpp" />
+    <ClCompile Include="DrMdoLodGroup.cpp" />
+    <ClCompile Include="DrMdoLodLevel.cpp" />
+    <ClCompile Include="DrMdoMorphParamsData.cpp" />
+    <ClCompile Include="DrMdoOcclusionData.cpp" />
+    <ClCompile Include="DrMdoParticleMesh.cpp" />
+    <ClCompile Include="DrMdoPosBillboardData.cpp" />
+    <ClCompile Include="DrMdoPosInstanceAnim.cpp" />
+    <ClCompile Include="DrMdoPosInstance.cpp" />
+    <ClCompile Include="DrMdoPosNodeAnim.cpp" />
+    <ClCompile Include="DrMdoPosOcclusionData.cpp" />
+    <ClCompile Include="DrMdoPosPart.cpp" />
+    <ClCompile Include="DrMdoPosPartAnim.cpp" />
+    <ClCompile Include="DrMdoPosPartData.cpp" />
+    <ClCompile Include="DrMdoRimBloomData.cpp" />
+    <ClCompile Include="DrMdoSamplerData.cpp" />
+    <ClCompile Include="DrMdoSamplerManager.cpp" />
+    <ClCompile Include="DrMdoSeamBaseChunk.cpp" />
+    <ClCompile Include="DrMdoSeamChildModelInstance.cpp" />
+    <ClCompile Include="DrMdoSeamChildModelData.cpp" />
+    <ClCompile Include="DrMdoSeamEtcPartData.cpp" />
+    <ClCompile Include="DrMdoSeamGeometryList.cpp" />
+    <ClCompile Include="DrMdoSeamInstChunk.cpp" />
+    <ClCompile Include="DrMdoSeamInstInstanceList.cpp" />
+    <ClCompile Include="DrMdoSeamLightChunk.cpp" />
+    <ClCompile Include="DrMdoSeamLowChunk.cpp" />
+    <ClCompile Include="DrMdoPointerAlphaManager.cpp" />
+    <ClCompile Include="DrMdoSeamReadFileManager.cpp" />
+    <ClCompile Include="DrMdoSeamReadManager.cpp" />
+    <ClCompile Include="DrMdoSeamReadMemManager.cpp" />
+    <ClCompile Include="DrMdoSeamResource.cpp" />
+    <ClCompile Include="DrMdoSeamLodFadeInstanceManager.cpp" />
+    <ClCompile Include="DrMdoSeamTexture.cpp" />
+    <ClCompile Include="DrMdoSeamTextureList.cpp" />
+    <ClCompile Include="DrMdoShaderParamData.cpp" />
+    <ClCompile Include="DrMdoTextureData.cpp" />
+    <ClCompile Include="DrMdoTextureManager.cpp" />
+    <ClCompile Include="DrMdoVolumeFadeData.cpp" />
+    <ClCompile Include="DrMdoZSortObjNomCloudBackAlpha.cpp" />
+    <ClCompile Include="DrMdoZSortObjNomEarlyAlpha.cpp" />
+    <ClCompile Include="DrMdoZSortObjNomLateAlpha.cpp" />
+    <ClCompile Include="DrMdoZSortObjSeam.cpp" />
+    <ClCompile Include="DrMdoZSortObjSeamEnv.cpp" />
+    <ClCompile Include="DrOccQuery.cpp" />
+    <ClCompile Include="DrPixelDeferredManager.cpp" />
+    <ClCompile Include="DrPixelPostObjBloom.cpp" />
+    <ClCompile Include="DrPixelPostManager.cpp" />
+    <ClCompile Include="DrPixelPostObj.cpp" />
+    <ClCompile Include="DrPixelPostObjCubeMapIBL.cpp" />
+    <ClCompile Include="DrPixelPostObjHistogram.cpp" />
+    <ClCompile Include="DrPixelPostObjLut3D.cpp" />
+    <ClCompile Include="DrPixelPostObjTMAA.cpp" />
+    <ClCompile Include="DrPixelPostObjLuminance.cpp" />
+    <ClCompile Include="DrPixelPostObjUnbranchToDepth.cpp" />
+    <ClCompile Include="DrPixelPostObjVolume.cpp" />
+    <ClCompile Include="DrPixelShadowCacheManager.cpp" />
+    <ClCompile Include="DrPixelShadowCacheObj.cpp" />
+    <ClCompile Include="DrPixelShadowManager.cpp" />
+    <ClCompile Include="DrPixelShadowObj.cpp" />
+    <ClCompile Include="DrPixelShadowObjDirectional.cpp" />
+    <ClCompile Include="DrPixelSkydome.cpp" />
+    <ClCompile Include="DrPixelToonGrad.cpp" />
+    <ClCompile Include="DrPixelPostObjCubeMapMultiIBL.cpp" />
+    <ClCompile Include="DrOccQueryObjGroup.cpp" />
+    <ClCompile Include="DrOccQueryManager.cpp" />
+    <ClCompile Include="DrOccQueryObj.cpp" />
+    <ClCompile Include="DrShdDataDepthPassShader.cpp" />
+    <ClCompile Include="DrShdDataShader.cpp" />
+    <ClCompile Include="DrShdDataShadowPassShader.cpp" />
+    <ClCompile Include="DrShdDataStreamOutShader.cpp" />
+    <ClCompile Include="DrShdVertexFetch.cpp" />
+    <ClCompile Include="DrShdVertexFetchManager.cpp" />
+    <ClCompile Include="DrManager.cpp" />
+    <ClCompile Include="DrMdoCtlAnim.cpp" />
+    <ClCompile Include="DrMdoCtl.cpp" />
+    <ClCompile Include="DrMdoCtlRender.cpp" />
+    <ClCompile Include="DrMdoCtlNom.cpp" />
+    <ClCompile Include="DrMdoGeometryData.cpp" />
+    <ClCompile Include="DrMdoGeometryManager.cpp" />
+    <ClCompile Include="DrMdoMaterial.cpp" />
+    <ClCompile Include="DrMdoPart.cpp" />
+    <ClCompile Include="DrShdLightClustered.cpp" />
+    <ClCompile Include="DrShdLightGlobalIBL.cpp" />
+    <ClCompile Include="DrShdLightManager.cpp" />
+    <ClCompile Include="DrShdLightShader.cpp" />
+    <ClCompile Include="DrShdModelShader.cpp" />
+    <ClCompile Include="DrShdModelShaderData.cpp" />
+    <ClCompile Include="DrShdModelManager.cpp" />
+    <ClCompile Include="DrMdoZSortObjNom.cpp" />
+    <ClCompile Include="DrMdoManager.cpp" />
+    <ClCompile Include="DrMdoCtlMat.cpp" />
+    <ClCompile Include="DrMdoCtlNode.cpp" />
+    <ClCompile Include="DrMdoCtlObj.cpp" />
+    <ClCompile Include="DrMdoZSortManager.cpp" />
+    <ClCompile Include="DrMdoZSortObj.cpp" />
+    <ClCompile Include="DrMdoPartData.cpp" />
+    <ClCompile Include="DrPixelManager.cpp" />
+    <ClCompile Include="DrShdManager.cpp" />
+    <ClCompile Include="DrShdModelShaderParamTable.cpp" />
+    <ClCompile Include="DrShdModelShaderParamTableData.cpp" />
+    <ClCompile Include="DrShdDataManager.cpp" />
+    <ClCompile Include="DrStreamingList.cpp" />
+    <ClCompile Include="DrStreamingManager.cpp" />
+    <ClCompile Include="DrCalcViewManager.cpp" />
+    <ClCompile Include="DrCalcManager.cpp" />
+    <ClCompile Include="File.cpp" />
+    <ClCompile Include="FileDictionary.cpp" />
+    <ClCompile Include="MicroThread.cpp" />
+    <ClCompile Include="DrPixelPostObjTSSAO.cpp" />
+    <ClCompile Include="DrPixelPostObjGlassBreak.cpp" />
+    <ClCompile Include="ml.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="Scene.cpp" />
+    <ClCompile Include="SceneAccEnvVolume.cpp" />
+    <ClCompile Include="SceneAccEtcParams.cpp" />
+    <ClCompile Include="SceneAccSeamEtcPart.cpp" />
+    <ClCompile Include="SceneAccSeamEtcParts.cpp" />
+    <ClCompile Include="SceneAccSeamPart.cpp" />
+    <ClCompile Include="SceneAccSeamParts.cpp" />
+    <ClCompile Include="SceneAccModelParts.cpp" />
+    <ClCompile Include="SceneAccNode.cpp" />
+    <ClCompile Include="SceneAccOccQuery.cpp" />
+    <ClCompile Include="SceneAccRimBloom.cpp" />
+    <ClCompile Include="SceneAccSystem.cpp" />
+    <ClCompile Include="SceneAccVolumeFade.cpp" />
+    <ClCompile Include="SceneObj.cpp" />
+    <ClCompile Include="SceneAccModel.cpp" />
+    <ClCompile Include="SceneAccParticleMesh.cpp" />
+    <ClCompile Include="SceneObjCamera.cpp" />
+    <ClCompile Include="SceneObjLight.cpp" />
+    <ClCompile Include="SceneObjGlobalIBL.cpp" />
+    <ClCompile Include="SceneObjModel.cpp" />
+    <ClCompile Include="SceneObjPool.cpp" />
+    <ClCompile Include="SceneRenderer.cpp" />
+    <ClCompile Include="Timer.cpp" />
+    <ClCompile Include="VibrationPlayer.cpp" />
+    <ClCompile Include="WorkControl.cpp" />
+    <ClCompile Include="WorkCpu.cpp" />
+    <ClCompile Include="WorkCpuThread.cpp" />
+    <ClCompile Include="WorkObj.cpp" />
+    <ClCompile Include="WorkRoot.cpp" />
+    <ClCompile Include="WorkRootState.cpp" />
+    <ClCompile Include="WorkSystem.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="App.h" />
+    <ClInclude Include="AttrTransform.h" />
+    <ClInclude Include="Device.h" />
+    <ClInclude Include="DeviceFile.h" />
+    <ClInclude Include="ArchiveManifest.h" />
+    <ClInclude Include="ArchiveBinary.h" />
+    <ClInclude Include="DeviceGraphics.h" />
+    <ClInclude Include="DeviceKeyboard.h" />
+    <ClInclude Include="DeviceMouse.h" />
+    <ClInclude Include="DevicePad.h" />
+    <ClInclude Include="DrCalcClipList.h" />
+    <ClInclude Include="DrCalcClipListBinary.h" />
+    <ClInclude Include="DrCalcClipManager.h" />
+    <ClInclude Include="DrCalcClipVolumeList.h" />
+    <ClInclude Include="DrCalcClipVolumeListBinary.h" />
+    <ClInclude Include="DrCalcClipPlaneList.h" />
+    <ClInclude Include="DrCalcClipPlaneListBinary.h" />
+    <ClInclude Include="DrCalcFrustumLineClipper.h" />
+    <ClInclude Include="DrCalcLightFrustumClipper.h" />
+    <ClInclude Include="DrCalcShadowFrustumClipper.h" />
+    <ClInclude Include="DrCalcViewFrustumClipper.h" />
+    <ClInclude Include="DrAPCache.h" />
+    <ClInclude Include="DrDrawWorkInfo.h" />
+    <ClInclude Include="DrEnvAnim.h" />
+    <ClInclude Include="DrEnvManager.h" />
+    <ClInclude Include="DrEnvLightPack.h" />
+    <ClInclude Include="DrEnvLightPackBinary.h" />
+    <ClInclude Include="DrEnvTime.h" />
+    <ClInclude Include="DrEnvVolumeBinary.h" />
+    <ClInclude Include="DrEnvVolumeManager.h" />
+    <ClInclude Include="DrEnvVolumePack.h" />
+    <ClInclude Include="DrFogManager.h" />
+    <ClInclude Include="DrFogObj.h" />
+    <ClInclude Include="DrGlobalIBLManager.h" />
+    <ClInclude Include="DrGlobalIBLPack.h" />
+    <ClInclude Include="DrGlobalIBLPackBinary.h" />
+    <ClInclude Include="DrIniManager.h" />
+    <ClInclude Include="DrMdoAfterImage.h" />
+    <ClInclude Include="DrMdoCtlDummy.h" />
+    <ClInclude Include="DrMdoCtlGrp.h" />
+    <ClInclude Include="DrMdoQuery.h" />
+    <ClInclude Include="DrMdoQueryRenderer.h" />
+    <ClInclude Include="DrMdoMpfAutoData.h" />
+    <ClInclude Include="DrMdoMpfBinary.h" />
+    <ClInclude Include="DrMdoMpfManager.h" />
+    <ClInclude Include="DrMdoMpfRenderData.h" />
+    <ClInclude Include="DrMdoMpfInstData.h" />
+    <ClInclude Include="DrMdoMpfSamplerData.h" />
+    <ClInclude Include="DrMdoOccMatrixManager.h" />
+    <ClInclude Include="DrMdoSeamEnvBinary.h" />
+    <ClInclude Include="DrMdoSeamEnvChunk.h" />
+    <ClInclude Include="DrMdoSeamEtcPart.h" />
+    <ClInclude Include="DrMdoSeamMpfBinary.h" />
+    <ClInclude Include="DrMdoSeamMpfChunk.h" />
+    <ClInclude Include="DrMdoSeamMpfInstanceList.h" />
+    <ClInclude Include="DrMdoStreamObj.h" />
+    <ClInclude Include="DrMdoZSortObjGrp.h" />
+    <ClInclude Include="DrPixelPostObjDepthOfField.h" />
+    <ClInclude Include="DrPixelPostObjSuperResolution.h" />
+    <ClInclude Include="DrPixelPostObjGlassBreakBinary.h" />
+    <ClInclude Include="DrPixelPostObjMotionBlur.h" />
+    <ClInclude Include="DrPixelPostObjPersist.h" />
+    <ClInclude Include="DrPixelPostObjShadowRaytrace.h" />
+    <ClInclude Include="DrPixelPostObjSSR.h" />
+    <ClInclude Include="DrPixelPostObjRain.h" />
+    <ClInclude Include="DrShdDataMpfShader.h" />
+    <ClInclude Include="DrSHUtil.h" />
+    <ClInclude Include="DrVertexFetch.h" />
+    <ClInclude Include="DrLightManager.h" />
+    <ClInclude Include="DrLightObj.h" />
+    <ClInclude Include="DrLightObjAmbient.h" />
+    <ClInclude Include="DrLightObjDirectional.h" />
+    <ClInclude Include="DrLightObjGlobalIBL.h" />
+    <ClInclude Include="DrLightObjPoint.h" />
+    <ClInclude Include="DrLightObjSpot.h" />
+    <ClInclude Include="DrFilterLutBinary.h" />
+    <ClInclude Include="DrFilterLutManager.h" />
+    <ClInclude Include="DrMdoAlphaTableData.h" />
+    <ClInclude Include="DrMdoBillboardData.h" />
+    <ClInclude Include="DrMdoClipData.h" />
+    <ClInclude Include="DrMdoCtlMatBinary.h" />
+    <ClInclude Include="DrMdoCtlNomBinary.h" />
+    <ClInclude Include="DrMdoCtlSeam.h" />
+    <ClInclude Include="DrMdoCtlSeamAll.h" />
+    <ClInclude Include="DrMdoCtlSeamBase.h" />
+    <ClInclude Include="DrMdoCtlSeamBinary.h" />
+    <ClInclude Include="DrMdoCtlSeamEnv.h" />
+    <ClInclude Include="DrMdoCtlSeamInst.h" />
+    <ClInclude Include="DrMdoCtlSeamLight.h" />
+    <ClInclude Include="DrMdoCtlSeamLow.h" />
+    <ClInclude Include="DrMdoCtlSeamMpf.h" />
+    <ClInclude Include="DrMdoCtlSeamRead.h" />
+    <ClInclude Include="DrMdoEtcBufferManager.h" />
+    <ClInclude Include="DrMdoEtcParamData.h" />
+    <ClInclude Include="DrMdoLightData.h" />
+    <ClInclude Include="DrMdoLodData.h" />
+    <ClInclude Include="DrMdoLodGroup.h" />
+    <ClInclude Include="DrMdoLodLevel.h" />
+    <ClInclude Include="DrMdoMorphParamsData.h" />
+    <ClInclude Include="DrMdoOcclusionData.h" />
+    <ClInclude Include="DrMdoParticleMesh.h" />
+    <ClInclude Include="DrMdoPosBillboardData.h" />
+    <ClInclude Include="DrMdoPosInstanceAnim.h" />
+    <ClInclude Include="DrMdoPosBinary.h" />
+    <ClInclude Include="DrMdoPosNodeAnim.h" />
+    <ClInclude Include="DrMdoPosOcclusionData.h" />
+    <ClInclude Include="DrMdoPosPart.h" />
+    <ClInclude Include="DrMdoPosPartAnim.h" />
+    <ClInclude Include="DrMdoPosInstance.h" />
+    <ClInclude Include="DrMdoPosPartData.h" />
+    <ClInclude Include="DrMdoRimBloomData.h" />
+    <ClInclude Include="DrMdoSamplerData.h" />
+    <ClInclude Include="DrMdoSamplerManager.h" />
+    <ClInclude Include="DrMdoSeamBaseBinary.h" />
+    <ClInclude Include="DrMdoSeamBaseChunk.h" />
+    <ClInclude Include="DrMdoSeamChildModelInstance.h" />
+    <ClInclude Include="DrMdoSeamChildModelData.h" />
+    <ClInclude Include="DrMdoSeamEtcPartData.h" />
+    <ClInclude Include="DrMdoSeamGeometryBinary.h" />
+    <ClInclude Include="DrMdoSeamGeometryList.h" />
+    <ClInclude Include="DrMdoSeamInstBinary.h" />
+    <ClInclude Include="DrMdoSeamInstChunk.h" />
+    <ClInclude Include="DrMdoSeamInstInstanceList.h" />
+    <ClInclude Include="DrMdoSeamLightChunk.h" />
+    <ClInclude Include="DrMdoSeamLowBinary.h" />
+    <ClInclude Include="DrMdoSeamLowChunk.h" />
+    <ClInclude Include="DrMdoPointerAlphaManager.h" />
+    <ClInclude Include="DrMdoSeamReadFileManager.h" />
+    <ClInclude Include="DrMdoSeamReadManager.h" />
+    <ClInclude Include="DrMdoSeamReadMemManager.h" />
+    <ClInclude Include="DrMdoSeamResource.h" />
+    <ClInclude Include="DrMdoSeamLodFadeInstanceManager.h" />
+    <ClInclude Include="DrMdoSeamTexture.h" />
+    <ClInclude Include="DrMdoSeamTextureBinary.h" />
+    <ClInclude Include="DrMdoSeamTextureList.h" />
+    <ClInclude Include="DrMdoShaderParamData.h" />
+    <ClInclude Include="DrMdoTextureData.h" />
+    <ClInclude Include="DrMdoTextureManager.h" />
+    <ClInclude Include="DrMdoVolumeFadeData.h" />
+    <ClInclude Include="DrMdoZSortObjNomCloudBackAlpha.h" />
+    <ClInclude Include="DrMdoZSortObjNomEarlyAlpha.h" />
+    <ClInclude Include="DrMdoZSortObjNomLateAlpha.h" />
+    <ClInclude Include="DrMdoZSortObjSeam.h" />
+    <ClInclude Include="DrMdoZSortObjSeamEnv.h" />
+    <ClInclude Include="DrOccQuery.h" />
+    <ClInclude Include="DrPixelDeferredManager.h" />
+    <ClInclude Include="DrPixelPostObjBloom.h" />
+    <ClInclude Include="DrPixelPostManager.h" />
+    <ClInclude Include="DrPixelPostObj.h" />
+    <ClInclude Include="DrPixelPostObjCubeMapIBL.h" />
+    <ClInclude Include="DrPixelPostObjHistogram.h" />
+    <ClInclude Include="DrPixelPostObjLut3D.h" />
+    <ClInclude Include="DrPixelPostObjTMAA.h" />
+    <ClInclude Include="DrPixelPostObjLuminance.h" />
+    <ClInclude Include="DrPixelPostObjUnbranchToDepth.h" />
+    <ClInclude Include="DrPixelPostObjVolume.h" />
+    <ClInclude Include="DrPixelShadowCacheManager.h" />
+    <ClInclude Include="DrPixelShadowCacheObj.h" />
+    <ClInclude Include="DrPixelShadowManager.h" />
+    <ClInclude Include="DrPixelShadowObj.h" />
+    <ClInclude Include="DrPixelShadowObjDirectional.h" />
+    <ClInclude Include="DrPixelSkydome.h" />
+    <ClInclude Include="DrPixelToonGrad.h" />
+    <ClInclude Include="DrPixelPostObjCubeMapMultiIBL.h" />
+    <ClInclude Include="DrOccQueryObjGroup.h" />
+    <ClInclude Include="DrOccQueryManager.h" />
+    <ClInclude Include="DrOccQueryObj.h" />
+    <ClInclude Include="DrShdDataDepthPassShader.h" />
+    <ClInclude Include="DrShdDataShader.h" />
+    <ClInclude Include="DrShdDataShadowPassShader.h" />
+    <ClInclude Include="DrShdDataStreamOutShader.h" />
+    <ClInclude Include="DrShdVertexFetch.h" />
+    <ClInclude Include="DrMdoGeometryData.h" />
+    <ClInclude Include="DrMdoGeometryBinary.h" />
+    <ClInclude Include="DrMdoGeometryManager.h" />
+    <ClInclude Include="DrMdoMaterial.h" />
+    <ClInclude Include="DrMdoMaterialBinary.h" />
+    <ClInclude Include="DrMdoPart.h" />
+    <ClInclude Include="DrShdLightClustered.h" />
+    <ClInclude Include="DrShdLightGlobalIBL.h" />
+    <ClInclude Include="DrShdLightManager.h" />
+    <ClInclude Include="DrShdLightShader.h" />
+    <ClInclude Include="DrShdModelShader.h" />
+    <ClInclude Include="DrShdModelShaderData.h" />
+    <ClInclude Include="DrShdModelManager.h" />
+    <ClInclude Include="DrMdoZSortObjNom.h" />
+    <ClInclude Include="DrMdoModelBinary.h" />
+    <ClInclude Include="DrMdoCtlBinary.h" />
+    <ClInclude Include="DrManager.h" />
+    <ClInclude Include="DrMdoCtlAnim.h" />
+    <ClInclude Include="DrMdoCtl.h" />
+    <ClInclude Include="DrMdoCtlRender.h" />
+    <ClInclude Include="DrMdoCtlNom.h" />
+    <ClInclude Include="DrMdoManager.h" />
+    <ClInclude Include="DrMdoCtlMat.h" />
+    <ClInclude Include="DrMdoCtlNode.h" />
+    <ClInclude Include="DrMdoCtlObj.h" />
+    <ClInclude Include="DrMdoZSortManager.h" />
+    <ClInclude Include="DrMdoZSortObj.h" />
+    <ClInclude Include="DrMdoPartData.h" />
+    <ClInclude Include="DrPixelManager.h" />
+    <ClInclude Include="DrPostParams.h" />
+    <ClInclude Include="DrShdVertexFetchManager.h" />
+    <ClInclude Include="DrShdManager.h" />
+    <ClInclude Include="DrShdModelShaderParamTable.h" />
+    <ClInclude Include="DrShdModelShaderParamTableData.h" />
+    <ClInclude Include="DrShdDataManager.h" />
+    <ClInclude Include="DrStreamingBinary.h" />
+    <ClInclude Include="DrStreamingList.h" />
+    <ClInclude Include="DrStreamingManager.h" />
+    <ClInclude Include="DrTextureBinary.h" />
+    <ClInclude Include="DrCalcViewManager.h" />
+    <ClInclude Include="DrCalcManager.h" />
+    <ClInclude Include="File.h" />
+    <ClInclude Include="FileDictionary.h" />
+    <ClInclude Include="IDeviceFileEvent.h" />
+    <ClInclude Include="IDrDrawCallback.h" />
+    <ClInclude Include="IThreadValue.h" />
+    <ClInclude Include="IWorkBackground.h" />
+    <ClInclude Include="IWorkCpuCallback.h" />
+    <ClInclude Include="MicroThread.h" />
+    <ClInclude Include="ml.h" />
+    <ClInclude Include="DrPixelPostObjTSSAO.h" />
+    <ClInclude Include="DrPixelPostObjGlassBreak.h" />
+    <ClInclude Include="Input.h" />
+    <ClInclude Include="Scene.h" />
+    <ClInclude Include="SceneAccEnvVolume.h" />
+    <ClInclude Include="SceneAccEtcParams.h" />
+    <ClInclude Include="SceneAccSeamEtcPart.h" />
+    <ClInclude Include="SceneAccSeamEtcParts.h" />
+    <ClInclude Include="SceneAccSeamPart.h" />
+    <ClInclude Include="SceneAccSeamParts.h" />
+    <ClInclude Include="SceneAccModelParts.h" />
+    <ClInclude Include="SceneAccNode.h" />
+    <ClInclude Include="SceneAccOccQuery.h" />
+    <ClInclude Include="SceneAccRimBloom.h" />
+    <ClInclude Include="SceneAccVolumeFade.h" />
+    <ClInclude Include="SceneObj.h" />
+    <ClInclude Include="SceneAccModel.h" />
+    <ClInclude Include="SceneAccParticleMesh.h" />
+    <ClInclude Include="SceneObjCamera.h" />
+    <ClInclude Include="SceneObjLight.h" />
+    <ClInclude Include="SceneObjGlobalIBL.h" />
+    <ClInclude Include="SceneObjModel.h" />
+    <ClInclude Include="SceneObjPool.h" />
+    <ClInclude Include="SceneAccSystem.h" />
+    <ClInclude Include="SceneRenderer.h" />
+    <ClInclude Include="ThreadValue.h" />
+    <ClInclude Include="Timer.h" />
+    <ClInclude Include="VibrationBinary.h" />
+    <ClInclude Include="VibrationPlayer.h" />
+    <ClInclude Include="WorkControl.h" />
+    <ClInclude Include="WorkCpu.h" />
+    <ClInclude Include="WorkCpuThread.h" />
+    <ClInclude Include="WorkObj.h" />
+    <ClInclude Include="WorkRoot.h" />
+    <ClInclude Include="WorkRootState.h" />
+    <ClInclude Include="WorkSystem.h" />
+    <ClInclude Include="WorkUtil.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="ml.natvis" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BuildTools\BuildTools.csproj">
+      <Project>{01839131-ba34-4898-acf8-0cc217ef3d12}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\grlib\grlib.vcxproj">
+      <Project>{1bee0120-f5b6-4a52-8083-a2403796c442}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\mm\mm.vcxproj">
+      <Project>{e00a81f9-22f7-4996-9a38-77f93395fc04}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{b7d70288-fa07-4b81-bc8e-82f97c02c0d2}</ProjectGuid>
+    <RootNamespace>ml</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>ml</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <PublicIncludeDirectories>
+    </PublicIncludeDirectories>
+    <AllProjectIncludesArePublic>false</AllProjectIncludesArePublic>
+    <OutDir>$(SolutionDir)..\Temp\Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <LibraryPath>$(SolutionDir)External\zlib-ng\lib\Debug\;$(LibraryPath)</LibraryPath>
+    <ExternalIncludePath>$(SolutionDir)External\zlib-ng\include\;$(ExternalIncludePath)</ExternalIncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <PublicIncludeDirectories>
+    </PublicIncludeDirectories>
+    <AllProjectIncludesArePublic>false</AllProjectIncludesArePublic>
+    <OutDir>$(SolutionDir)..\Temp\Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <LibraryPath>$(SolutionDir)External\zlib-ng\lib\Release\;$(LibraryPath)</LibraryPath>
+    <ExternalIncludePath>$(SolutionDir)External\zlib-ng\include\;$(ExternalIncludePath)</ExternalIncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>ml.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(SolutionDir)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <SupportJustMyCode>false</SupportJustMyCode>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <ForcedIncludeFiles>ml.h</ForcedIncludeFiles>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <AdditionalOptions>/vmg /vmv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>$(SolutionDir)..\Temp\Build\BuildTools\bin\Release\net9.0\BuildTools.exe $(ProjectDir)</Command>
+    </PreBuildEvent>
+    <Lib>
+      <AdditionalDependencies>zlibstatic-ngd.lib;Winmm.lib;Ktmw32.lib;xinput.lib</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4006 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>ml.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>$(SolutionDir)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <DisableSpecificWarnings>
+      </DisableSpecificWarnings>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <ForcedIncludeFiles>ml.h</ForcedIncludeFiles>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <AdditionalOptions>/vmg /vmv /Gw %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>$(SolutionDir)..\Temp\Build\BuildTools\bin\Release\net9.0\BuildTools.exe $(ProjectDir)</Command>
+    </PreBuildEvent>
+    <Lib>
+      <AdditionalDependencies>zlibstatic-ng.lib;Winmm.lib;Ktmw32.lib;xinput.lib</AdditionalDependencies>
+      <AdditionalOptions>/ignore:4006 %(AdditionalOptions)</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <Import Condition="Exists('$(SolutionDir)\XC2.props')" Project="$(SolutionDir)\XC2.props" />
+</Project>

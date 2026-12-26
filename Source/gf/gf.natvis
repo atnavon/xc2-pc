@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+	<Type Name="gf::GfObjHandle">
+		<Intrinsic Name="IsValidObjInfo" Expression="gf::GfObjManager::This->ObjInfoPool.Bitmap[Index / 32] &amp; (1ULL &lt;&lt; Index % 32)"/>
+		<Intrinsic Name="ObjInfo" Expression="reinterpret_cast&lt;gf::GfObjInfo*&gt;(gf::GfObjManager::This->ObjInfoPool.Buffer) + Index"/>
+		<Intrinsic Name="Obj" Expression="ObjInfo()->Obj"/>
+		<Intrinsic Name="ObjSetup" Expression="ObjInfo()->Setup"/>
+		<Intrinsic Name="IsNull" Expression="Value == 0"/>
+		<Intrinsic Name="IsStale" Expression="Value != 0 &amp;&amp; !IsValidObjInfo() || ObjInfo()->Handle.Counter != Counter"/>
+		<DisplayString Condition="IsNull()">{{ Null }}</DisplayString>
+		<DisplayString Condition="IsStale()">{{ Stale }}</DisplayString>
+		<DisplayString Condition="ObjInfo()->DebugName.Text[0] != '\0'">{{ [{Index}] {ObjInfo()->DebugName.Text,s} }}</DisplayString>
+		<DisplayString>{{ [{Index}] }}</DisplayString>
+		<Expand>
+			<Item Name="[Obj]" Condition="!IsNull() &amp;&amp; !IsStale()">Obj()</Item>
+			<Item Name="[Info]" Condition="!IsNull() &amp;&amp; !IsStale()">ObjInfo()</Item>
+			<Item Name="[Setup]" Condition="!IsNull() &amp;&amp; !IsStale()">ObjSetup()</Item>
+		</Expand>
+	</Type>
+	<Type Name="gf::GfAssetHandle">
+		<Intrinsic Name="IsValidPackInfo" Expression="gf::GfAssetManager::This->AssetPackInfoPool.Bitmap[Index / 32] &amp; (1ULL &lt;&lt; Index % 32)"/>
+		<Intrinsic Name="PackInfo" Expression="reinterpret_cast&lt;gf::GfAssetPackInfo*&gt;(gf::GfAssetManager::This->AssetPackInfoPool.Buffer) + Index"/>
+		<Intrinsic Name="IsNull" Expression="Value == 0"/>
+		<Intrinsic Name="IsStale" Expression="Value != 0 &amp;&amp; !IsValidPackInfo() || PackInfo()->AssetHandle.Counter != Counter"/>
+		<DisplayString Condition="IsNull()">{{ Null }}</DisplayString>
+		<DisplayString Condition="IsStale()">{{ Stale }}</DisplayString>
+		<DisplayString>{{ [{Index}] }}</DisplayString>
+		<Expand>
+			<Item Name="[PackInfo]" Condition="!IsNull() &amp;&amp; !IsStale()">PackInfo()</Item>
+		</Expand>
+	</Type>
+	<Type Name="gf::GfSlotHandle">
+		<Intrinsic Name="IsNull" Expression="Value == 0"/>
+		<DisplayString Condition="IsNull()">{{ Null }}</DisplayString>
+		<DisplayString>{{ {(gf::GfAssetType)AssetType}[{Index}] }}</DisplayString>
+	</Type>
+</AutoVisualizer>

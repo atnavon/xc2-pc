@@ -1,0 +1,604 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AlphaManager.h" />
+    <ClInclude Include="AlphaObj.h" />
+    <ClInclude Include="AnmBase.h" />
+    <ClInclude Include="AnmColor.h" />
+    <ClInclude Include="AnmScalar.h" />
+    <ClInclude Include="AnmVector.h" />
+    <ClInclude Include="AttachActor.h" />
+    <ClInclude Include="AttachActorCutscene.h" />
+    <ClInclude Include="AttachActorGame.h" />
+    <ClInclude Include="AttachUtil.h" />
+    <ClInclude Include="CameraFree.h" />
+    <ClInclude Include="CharaCmdHideWeapon.h" />
+    <ClInclude Include="CharaCmdMount.h" />
+    <ClInclude Include="CharaCmdPlayAction.h" />
+    <ClInclude Include="CharaCmdPlayActionAuto.h" />
+    <ClInclude Include="CharaCmdPlayEffEva.h" />
+    <ClInclude Include="CharaCmdPlayFacial.h" />
+    <ClInclude Include="CharaCmdPlayFade.h" />
+    <ClInclude Include="CharaCmdPlayHead.h" />
+    <ClInclude Include="CharaCmdPlayTalk.h" />
+    <ClInclude Include="CharaCmdPlayTalkAuto.h" />
+    <ClInclude Include="CharaCmdPlayWink.h" />
+    <ClInclude Include="CharaCmdLinearRot.h" />
+    <ClInclude Include="CharaCmdSetIdle.h" />
+    <ClInclude Include="CharaCmdSetTarget.h" />
+    <ClInclude Include="CharaCmdTurnRot.h" />
+    <ClInclude Include="CharaCommon.h" />
+    <ClInclude Include="CharaEffectPlayer.h" />
+    <ClInclude Include="CharaEffEvaPlayer.h" />
+    <ClInclude Include="CharaFacialUtil.h" />
+    <ClInclude Include="CharaLensPlayer.h" />
+    <ClInclude Include="CharaPartUpdater.h" />
+    <ClInclude Include="CharaTargetPlayer.h" />
+    <ClInclude Include="CharaTargetMotionPlayer.h" />
+    <ClInclude Include="CharaTargetUtil.h" />
+    <ClInclude Include="CharaUtil.h" />
+    <ClInclude Include="CharaWalkCalculator.h" />
+    <ClInclude Include="CharaWeaponAsm.h" />
+    <ClInclude Include="CharaWeightItem.h" />
+    <ClInclude Include="CharaWeightPlayer.h" />
+    <ClInclude Include="CharaWinkPlayer.h" />
+    <ClInclude Include="DebugManager.h" />
+    <ClInclude Include="DepthOfFieldManager.h" />
+    <ClInclude Include="Effect.h" />
+    <ClInclude Include="EffectCmdLinearColor.h" />
+    <ClInclude Include="EffectCmdLinearPos.h" />
+    <ClInclude Include="EffectCmdLinearRot.h" />
+    <ClInclude Include="EffectCmdPlay.h" />
+    <ClInclude Include="EffectCmdPlayEva.h" />
+    <ClInclude Include="EffectControl.h" />
+    <ClInclude Include="EffectEvaPlayer.h" />
+    <ClInclude Include="EffectManager.h" />
+    <ClInclude Include="EffectResource.h" />
+    <ClInclude Include="FormUtil.h" />
+    <ClInclude Include="HideManager.h" />
+    <ClInclude Include="HideObj.h" />
+    <ClInclude Include="Light.h" />
+    <ClInclude Include="LightObj.h" />
+    <ClInclude Include="LightManager.h" />
+    <ClInclude Include="LipsyncManager.h" />
+    <ClInclude Include="LipsyncResource.h" />
+    <ClInclude Include="LodManager.h" />
+    <ClInclude Include="LodObj.h" />
+    <ClInclude Include="ModelStreamManager.h" />
+    <ClInclude Include="ModelStreamObj.h" />
+    <ClInclude Include="MovieManager.h" />
+    <ClInclude Include="MstxtManager.h" />
+    <ClInclude Include="MstxtResource.h" />
+    <ClInclude Include="ObjectEffect.h" />
+    <ClInclude Include="ObjectLight.h" />
+    <ClInclude Include="ObjectPartyList.h" />
+    <ClInclude Include="OffscreenManager.h" />
+    <ClInclude Include="OutsiderManager.h" />
+    <ClInclude Include="QuestManager.h" />
+    <ClInclude Include="RandCmdReply.h" />
+    <ClInclude Include="RandCmdReset.h" />
+    <ClInclude Include="RandCmdWait.h" />
+    <ClInclude Include="RandCmdWarp.h" />
+    <ClInclude Include="RandManager.h" />
+    <ClInclude Include="RandPlayer.h" />
+    <ClInclude Include="RandUtil.h" />
+    <ClInclude Include="ScriptPluginEx.h" />
+    <ClInclude Include="ScriptPluginPay.h" />
+    <ClInclude Include="ScriptPluginLight.h" />
+    <ClInclude Include="ScriptPluginMap.h" />
+    <ClInclude Include="ScriptPluginMovie.h" />
+    <ClInclude Include="ScriptPluginRand.h" />
+    <ClInclude Include="ScriptPluginSelect.h" />
+    <ClInclude Include="ScriptPluginVoice.h" />
+    <ClInclude Include="SeamlessManager.h" />
+    <ClInclude Include="CutsceneSoundManager.h" />
+    <ClInclude Include="BgmManager.h" />
+    <ClInclude Include="CameraEffEvaPlayer.h" />
+    <ClInclude Include="CameraEvaPlayer.h" />
+    <ClInclude Include="CharaCmdLinearPos.h" />
+    <ClInclude Include="CharaCmdPlayEva.h" />
+    <ClInclude Include="CharaCmdWalkPos.h" />
+    <ClInclude Include="CharaEvaPlayer.h" />
+    <ClInclude Include="CpuManager.h" />
+    <ClInclude Include="event.h" />
+    <ClInclude Include="CameraCmdSetEnable.h" />
+    <ClInclude Include="CameraCmdSetFov.h" />
+    <ClInclude Include="CameraCmdSetNearFar.h" />
+    <ClInclude Include="CameraCmdSetPositionTarget.h" />
+    <ClInclude Include="CharaCmdPlayMotion.h" />
+    <ClInclude Include="CharaCmdPlayMotionABC.h" />
+    <ClInclude Include="CharaCmdSetPosition.h" />
+    <ClInclude Include="CharaCmdSetRotation.h" />
+    <ClInclude Include="CharaDynamicsUpdater.h" />
+    <ClInclude Include="CharaIkUpdater.h" />
+    <ClInclude Include="EnvManager.h" />
+    <ClInclude Include="EnvTransfer.h" />
+    <ClInclude Include="EnvTransferEvent.h" />
+    <ClInclude Include="EnvTransferField.h" />
+    <ClInclude Include="FadeControl.h" />
+    <ClInclude Include="FadeManager.h" />
+    <ClInclude Include="FadePlanner.h" />
+    <ClInclude Include="FadeUpdater.h" />
+    <ClInclude Include="MotionStreamManager.h" />
+    <ClInclude Include="ResourcePackBinary.h" />
+    <ClInclude Include="ResourcePackManager.h" />
+    <ClInclude Include="ScriptPluginBgm.h" />
+    <ClInclude Include="ScriptPluginEffect.h" />
+    <ClInclude Include="ScriptPluginEnv.h" />
+    <ClInclude Include="ScriptPluginPost.h" />
+    <ClInclude Include="ScriptPluginSe.h" />
+    <ClInclude Include="ScriptPluginText.h" />
+    <ClInclude Include="ScriptPluginUI.h" />
+    <ClInclude Include="ScriptPluginVolume.h" />
+    <ClInclude Include="SelectManager.h" />
+    <ClInclude Include="SelectWindow.h" />
+    <ClInclude Include="SeManager.h" />
+    <ClInclude Include="SeObj.h" />
+    <ClInclude Include="SeqCmdEnd.h" />
+    <ClInclude Include="SeqCmdEndAreaJump.h" />
+    <ClInclude Include="SeqCmdEndChange.h" />
+    <ClInclude Include="SeqCmdEndEffect.h" />
+    <ClInclude Include="SeqCmdEndEnvSeam.h" />
+    <ClInclude Include="SeqCmdEndFadeIn.h" />
+    <ClInclude Include="SeqCmdEndFadeWait.h" />
+    <ClInclude Include="SeqCmdEndGlassBreak.h" />
+    <ClInclude Include="SeqCmdEndNotice.h" />
+    <ClInclude Include="SeqCmdEndStream.h" />
+    <ClInclude Include="SeqCmdEndWait.h" />
+    <ClInclude Include="SeqCmdEndFadeOut.h" />
+    <ClInclude Include="SeqCmdPlayNext.h" />
+    <ClInclude Include="SeqCmdStartAreaJump.h" />
+    <ClInclude Include="SeqCmdExec.h" />
+    <ClInclude Include="SeqCmdStartChange.h" />
+    <ClInclude Include="SeqCmdStartEnvSeam.h" />
+    <ClInclude Include="SeqCmdStartFadeOut.h" />
+    <ClInclude Include="SeqCmdStartFormation.h" />
+    <ClInclude Include="SeqCmdStartLoading.h" />
+    <ClInclude Include="SeqCmdStartNotice.h" />
+    <ClInclude Include="SeqCmdStartOther.h" />
+    <ClInclude Include="SeqCmdPlayStart.h" />
+    <ClInclude Include="SeqCmdStart.h" />
+    <ClInclude Include="SeqCmdStartStreaming.h" />
+    <ClInclude Include="SeqCmdStartStreamingWait.h" />
+    <ClInclude Include="SeqCmdStartWeather.h" />
+    <ClInclude Include="ScriptPluginStatus.h" />
+    <ClInclude Include="ShakeManager.h" />
+    <ClInclude Include="Shaker.h" />
+    <ClInclude Include="ShakerCmdUpdate.h" />
+    <ClInclude Include="ShakerResource.h" />
+    <ClInclude Include="StatusManager.h" />
+    <ClInclude Include="StreamBinary.h" />
+    <ClInclude Include="StreamPackData.h" />
+    <ClInclude Include="StreamPackHeader.h" />
+    <ClInclude Include="StreamPackMemory.h" />
+    <ClInclude Include="TextCaption.h" />
+    <ClInclude Include="TextManager.h" />
+    <ClInclude Include="TextWindow.h" />
+    <ClInclude Include="CameraBase.h" />
+    <ClInclude Include="Camera.h" />
+    <ClInclude Include="CameraField.h" />
+    <ClInclude Include="CameraHands.h" />
+    <ClInclude Include="CameraMotion.h" />
+    <ClInclude Include="Chara.h" />
+    <ClInclude Include="CharaManager.h" />
+    <ClInclude Include="DataManager.h" />
+    <ClInclude Include="Extend.h" />
+    <ClInclude Include="FrameManager.h" />
+    <ClInclude Include="Model.h" />
+    <ClInclude Include="ModelManager.h" />
+    <ClInclude Include="ObjectCharacter.h" />
+    <ClInclude Include="PosAxis.h" />
+    <ClInclude Include="ResourceManager.h" />
+    <ClInclude Include="RotAxis.h" />
+    <ClInclude Include="SkipManager.h" />
+    <ClInclude Include="TarAxis.h" />
+    <ClInclude Include="UIManager.h" />
+    <ClInclude Include="Var.h" />
+    <ClInclude Include="CameraManager.h" />
+    <ClInclude Include="MemoryManager.h" />
+    <ClInclude Include="Object.h" />
+    <ClInclude Include="ObjectCamera.h" />
+    <ClInclude Include="ObjectList.h" />
+    <ClInclude Include="ObjectManager.h" />
+    <ClInclude Include="ObjectTree.h" />
+    <ClInclude Include="ScriptPlugin.h" />
+    <ClInclude Include="ScriptPluginCamera.h" />
+    <ClInclude Include="ScriptPluginCharacter.h" />
+    <ClInclude Include="ScriptPluginObject.h" />
+    <ClInclude Include="ScriptPluginSetup.h" />
+    <ClInclude Include="CmdQueue.h" />
+    <ClInclude Include="Manager.h" />
+    <ClInclude Include="SeqInfo.h" />
+    <ClInclude Include="SeqManager.h" />
+    <ClInclude Include="VoiceManager.h" />
+    <ClInclude Include="VoicePlayer.h" />
+    <ClInclude Include="VolumeManager.h" />
+    <ClInclude Include="VolumePlayer.h" />
+    <ClInclude Include="VolumeSeamless.h" />
+    <ClInclude Include="VolumeSkip.h" />
+    <ClInclude Include="ICmd.h" />
+    <ClInclude Include="IManager.h" />
+    <ClInclude Include="IResourceListener.h" />
+    <ClInclude Include="IResourcePackListener.h" />
+    <ClInclude Include="RchaBinary.h" />
+    <ClInclude Include="RchaCamera.h" />
+    <ClInclude Include="RchaCameraEff.h" />
+    <ClInclude Include="RchaChara.h" />
+    <ClInclude Include="RchaCharaEff.h" />
+    <ClInclude Include="RchaEffect.h" />
+    <ClInclude Include="RchaNode.h" />
+    <ClInclude Include="VoicePlayerOneshot.h" />
+    <ClInclude Include="SchedulerItem.h" />
+    <ClInclude Include="ScheduleManager.h" />
+    <ClInclude Include="Scheduler.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BuildTools\BuildTools.csproj">
+      <Project>{01839131-ba34-4898-acf8-0cc217ef3d12}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\gf\gf.vcxproj">
+      <Project>{e68c9ab2-bc4a-4476-aa71-3106fe64b5ef}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ml\ml.vcxproj">
+      <Project>{b7d70288-fa07-4b81-bc8e-82f97c02c0d2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\mm\mm.vcxproj">
+      <Project>{e00a81f9-22f7-4996-9a38-77f93395fc04}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="CharaCmdHideWeapon.cpp" />
+    <ClCompile Include="CharaCmdPlayEffEva.cpp" />
+    <ClCompile Include="CharaCmdPlayTalkAuto.cpp" />
+    <ClCompile Include="CharaEffectPlayer.cpp" />
+    <ClCompile Include="CharaEffEvaPlayer.cpp" />
+    <ClCompile Include="AlphaManager.cpp" />
+    <ClCompile Include="AlphaObj.cpp" />
+    <ClCompile Include="AnmBase.cpp" />
+    <ClCompile Include="AnmColor.cpp" />
+    <ClCompile Include="AnmScalar.cpp" />
+    <ClCompile Include="event.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="AnmVector.cpp" />
+    <ClCompile Include="AttachActor.cpp" />
+    <ClCompile Include="AttachActorCutscene.cpp" />
+    <ClCompile Include="AttachActorGame.cpp" />
+    <ClCompile Include="BgmManager.cpp" />
+    <ClCompile Include="CameraBase.cpp" />
+    <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="CameraCmdSetEnable.cpp" />
+    <ClCompile Include="CameraCmdSetFov.cpp" />
+    <ClCompile Include="CameraCmdSetNearFar.cpp" />
+    <ClCompile Include="CameraCmdSetPositionTarget.cpp" />
+    <ClCompile Include="CameraEffEvaPlayer.cpp" />
+    <ClCompile Include="CameraEvaPlayer.cpp" />
+    <ClCompile Include="CameraField.cpp" />
+    <ClCompile Include="CameraFree.cpp" />
+    <ClCompile Include="CameraHands.cpp" />
+    <ClCompile Include="CameraMotion.cpp" />
+    <ClCompile Include="CameraManager.cpp" />
+    <ClCompile Include="Chara.cpp" />
+    <ClCompile Include="CharaCmdMount.cpp" />
+    <ClCompile Include="CharaCmdLinearPos.cpp" />
+    <ClCompile Include="CharaCmdPlayAction.cpp" />
+    <ClCompile Include="CharaCmdPlayActionAuto.cpp" />
+    <ClCompile Include="CharaCmdPlayEva.cpp" />
+    <ClCompile Include="CharaCmdPlayFacial.cpp" />
+    <ClCompile Include="CharaCmdPlayFade.cpp" />
+    <ClCompile Include="CharaCmdPlayHead.cpp" />
+    <ClCompile Include="CharaCmdPlayMotion.cpp" />
+    <ClCompile Include="CharaCmdPlayMotionABC.cpp" />
+    <ClCompile Include="CharaCmdPlayTalk.cpp" />
+    <ClCompile Include="CharaCmdPlayWink.cpp" />
+    <ClCompile Include="CharaCmdLinearRot.cpp" />
+    <ClCompile Include="CharaCmdSetIdle.cpp" />
+    <ClCompile Include="CharaCmdSetPosition.cpp" />
+    <ClCompile Include="CharaCmdSetRotation.cpp" />
+    <ClCompile Include="CharaCmdSetTarget.cpp" />
+    <ClCompile Include="CharaCmdTurnRot.cpp" />
+    <ClCompile Include="CharaCmdWalkPos.cpp" />
+    <ClCompile Include="CharaEvaPlayer.cpp" />
+    <ClCompile Include="CharaFacialUtil.cpp" />
+    <ClCompile Include="CharaIkUpdater.cpp" />
+    <ClCompile Include="CharaLensPlayer.cpp" />
+    <ClCompile Include="CharaManager.cpp" />
+    <ClCompile Include="CharaDynamicsUpdater.cpp" />
+    <ClCompile Include="CharaPartUpdater.cpp" />
+    <ClCompile Include="CharaTargetMotionPlayer.cpp" />
+    <ClCompile Include="CharaTargetPlayer.cpp" />
+    <ClCompile Include="CharaTargetUtil.cpp" />
+    <ClCompile Include="CharaUtil.cpp" />
+    <ClCompile Include="CharaWalkCalculator.cpp" />
+    <ClCompile Include="CharaWeaponAsm.cpp" />
+    <ClCompile Include="CharaWeightItem.cpp" />
+    <ClCompile Include="CharaWeightPlayer.cpp" />
+    <ClCompile Include="CharaWinkPlayer.cpp" />
+    <ClCompile Include="CpuManager.cpp" />
+    <ClCompile Include="CutsceneSoundManager.cpp" />
+    <ClCompile Include="DataManager.cpp" />
+    <ClCompile Include="DebugManager.cpp" />
+    <ClCompile Include="DepthOfFieldManager.cpp" />
+    <ClCompile Include="Effect.cpp" />
+    <ClCompile Include="EffectCmdLinearColor.cpp" />
+    <ClCompile Include="EffectCmdLinearPos.cpp" />
+    <ClCompile Include="EffectCmdLinearRot.cpp" />
+    <ClCompile Include="EffectCmdPlay.cpp" />
+    <ClCompile Include="EffectCmdPlayEva.cpp" />
+    <ClCompile Include="EffectControl.cpp" />
+    <ClCompile Include="EffectEvaPlayer.cpp" />
+    <ClCompile Include="EffectManager.cpp" />
+    <ClCompile Include="EffectResource.cpp" />
+    <ClCompile Include="AttachUtil.cpp" />
+    <ClCompile Include="EnvManager.cpp" />
+    <ClCompile Include="EnvTransfer.cpp" />
+    <ClCompile Include="EnvTransferEvent.cpp" />
+    <ClCompile Include="Extend.cpp" />
+    <ClCompile Include="FadeControl.cpp" />
+    <ClCompile Include="FadeManager.cpp" />
+    <ClCompile Include="FadePlanner.cpp" />
+    <ClCompile Include="FadeUpdater.cpp" />
+    <ClCompile Include="FormUtil.cpp" />
+    <ClCompile Include="FrameManager.cpp" />
+    <ClCompile Include="HideManager.cpp" />
+    <ClCompile Include="HideObj.cpp" />
+    <ClCompile Include="Light.cpp" />
+    <ClCompile Include="LightObj.cpp" />
+    <ClCompile Include="LightManager.cpp" />
+    <ClCompile Include="LipsyncManager.cpp" />
+    <ClCompile Include="LipsyncResource.cpp" />
+    <ClCompile Include="LodManager.cpp" />
+    <ClCompile Include="MemoryManager.cpp" />
+    <ClCompile Include="Model.cpp" />
+    <ClCompile Include="ModelManager.cpp" />
+    <ClCompile Include="ModelStreamManager.cpp" />
+    <ClCompile Include="ModelStreamObj.cpp" />
+    <ClCompile Include="MotionStreamManager.cpp" />
+    <ClCompile Include="MovieManager.cpp" />
+    <ClCompile Include="MstxtManager.cpp" />
+    <ClCompile Include="MstxtResource.cpp" />
+    <ClCompile Include="Object.cpp" />
+    <ClCompile Include="ObjectCamera.cpp" />
+    <ClCompile Include="ObjectCharacter.cpp" />
+    <ClCompile Include="ObjectEffect.cpp" />
+    <ClCompile Include="ObjectLight.cpp" />
+    <ClCompile Include="ObjectList.cpp" />
+    <ClCompile Include="ObjectManager.cpp" />
+    <ClCompile Include="ObjectPartyList.cpp" />
+    <ClCompile Include="ObjectTree.cpp" />
+    <ClCompile Include="OffscreenManager.cpp" />
+    <ClCompile Include="OutsiderManager.cpp" />
+    <ClCompile Include="PosAxis.cpp" />
+    <ClCompile Include="QuestManager.cpp" />
+    <ClCompile Include="RandCmdReply.cpp" />
+    <ClCompile Include="RandCmdReset.cpp" />
+    <ClCompile Include="RandCmdWait.cpp" />
+    <ClCompile Include="RandCmdWarp.cpp" />
+    <ClCompile Include="RandManager.cpp" />
+    <ClCompile Include="RandPlayer.cpp" />
+    <ClCompile Include="RandUtil.cpp" />
+    <ClCompile Include="ResourceManager.cpp" />
+    <ClCompile Include="ResourcePackManager.cpp" />
+    <ClCompile Include="RotAxis.cpp" />
+    <ClCompile Include="ScriptPluginEx.cpp" />
+    <ClCompile Include="ScriptPluginPay.cpp" />
+    <ClCompile Include="ScriptPluginLight.cpp" />
+    <ClCompile Include="ScriptPluginMap.cpp" />
+    <ClCompile Include="ScriptPluginMovie.cpp" />
+    <ClCompile Include="ScriptPluginBgm.cpp" />
+    <ClCompile Include="ScriptPluginEffect.cpp" />
+    <ClCompile Include="ScriptPluginEnv.cpp" />
+    <ClCompile Include="ScriptPluginPost.cpp" />
+    <ClCompile Include="ScriptPluginRand.cpp" />
+    <ClCompile Include="ScriptPluginSe.cpp" />
+    <ClCompile Include="ScriptPluginSelect.cpp" />
+    <ClCompile Include="ScriptPluginText.cpp" />
+    <ClCompile Include="ScriptPluginUI.cpp" />
+    <ClCompile Include="ScriptPluginVoice.cpp" />
+    <ClCompile Include="ScriptPluginVolume.cpp" />
+    <ClCompile Include="SeamlessManager.cpp" />
+    <ClCompile Include="SelectManager.cpp" />
+    <ClCompile Include="SelectWindow.cpp" />
+    <ClCompile Include="SeManager.cpp" />
+    <ClCompile Include="SeObj.cpp" />
+    <ClCompile Include="SeqCmdEnd.cpp" />
+    <ClCompile Include="SeqCmdEndAreaJump.cpp" />
+    <ClCompile Include="SeqCmdEndChange.cpp" />
+    <ClCompile Include="SeqCmdEndEffect.cpp" />
+    <ClCompile Include="SeqCmdEndEnvSeam.cpp" />
+    <ClCompile Include="SeqCmdEndFadeIn.cpp" />
+    <ClCompile Include="SeqCmdEndFadeWait.cpp" />
+    <ClCompile Include="SeqCmdEndGlassBreak.cpp" />
+    <ClCompile Include="SeqCmdEndNotice.cpp" />
+    <ClCompile Include="SeqCmdEndStream.cpp" />
+    <ClCompile Include="SeqCmdEndWait.cpp" />
+    <ClCompile Include="SeqCmdEndFadeOut.cpp" />
+    <ClCompile Include="SeqCmdPlayNext.cpp" />
+    <ClCompile Include="SeqCmdStartAreaJump.cpp" />
+    <ClCompile Include="SeqCmdExec.cpp" />
+    <ClCompile Include="SeqCmdStartChange.cpp" />
+    <ClCompile Include="SeqCmdStartEnvSeam.cpp" />
+    <ClCompile Include="SeqCmdStartFadeOut.cpp" />
+    <ClCompile Include="SeqCmdStartFormation.cpp" />
+    <ClCompile Include="SeqCmdStartLoading.cpp" />
+    <ClCompile Include="SeqCmdStartNotice.cpp" />
+    <ClCompile Include="SeqCmdStartOther.cpp" />
+    <ClCompile Include="SeqCmdPlayStart.cpp" />
+    <ClCompile Include="SeqCmdStart.cpp" />
+    <ClCompile Include="SeqCmdStartStreaming.cpp" />
+    <ClCompile Include="SeqCmdStartStreamingWait.cpp" />
+    <ClCompile Include="SeqCmdStartWeather.cpp" />
+    <ClCompile Include="ShakeManager.cpp" />
+    <ClCompile Include="Shaker.cpp" />
+    <ClCompile Include="ShakerCmdUpdate.cpp" />
+    <ClCompile Include="ShakerResource.cpp" />
+    <ClCompile Include="SkipManager.cpp" />
+    <ClCompile Include="ScriptPluginStatus.cpp" />
+    <ClCompile Include="StatusManager.cpp" />
+    <ClCompile Include="StreamPackData.cpp" />
+    <ClCompile Include="StreamPackHeader.cpp" />
+    <ClCompile Include="StreamPackMemory.cpp" />
+    <ClCompile Include="TextCaption.cpp" />
+    <ClCompile Include="TextManager.cpp" />
+    <ClCompile Include="TextWindow.cpp" />
+    <ClCompile Include="ScriptPlugin.cpp" />
+    <ClCompile Include="ScriptPluginCamera.cpp" />
+    <ClCompile Include="ScriptPluginCharacter.cpp" />
+    <ClCompile Include="ScriptPluginObject.cpp" />
+    <ClCompile Include="ScriptPluginSetup.cpp" />
+    <ClCompile Include="Manager.cpp" />
+    <ClCompile Include="SeqInfo.cpp" />
+    <ClCompile Include="SeqManager.cpp" />
+    <ClCompile Include="TarAxis.cpp" />
+    <ClCompile Include="UIManager.cpp" />
+    <ClCompile Include="VoiceManager.cpp" />
+    <ClCompile Include="VoicePlayer.cpp" />
+    <ClCompile Include="VoicePlayerOneshot.cpp" />
+    <ClCompile Include="VolumeManager.cpp" />
+    <ClCompile Include="VolumePlayer.cpp" />
+    <ClCompile Include="VolumeSeamless.cpp" />
+    <ClCompile Include="VolumeSkip.cpp" />
+    <ClCompile Include="LodObj.cpp" />
+    <ClCompile Include="RchaCamera.cpp" />
+    <ClCompile Include="RchaCameraEff.cpp" />
+    <ClCompile Include="RchaChara.cpp" />
+    <ClCompile Include="RchaCharaEff.cpp" />
+    <ClCompile Include="RchaEffect.cpp" />
+    <ClCompile Include="RchaNode.cpp" />
+    <ClCompile Include="SchedulerItem.cpp" />
+    <ClCompile Include="ScheduleManager.cpp" />
+    <ClCompile Include="Scheduler.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="event.natvis" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>event</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectGuid>{94B85A23-E11F-45D9-A36F-D58E9E547C37}</ProjectGuid>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)..\Temp\Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <PublicIncludeDirectories>
+    </PublicIncludeDirectories>
+    <AllProjectIncludesArePublic>false</AllProjectIncludesArePublic>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)..\Temp\Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <PublicIncludeDirectories>
+    </PublicIncludeDirectories>
+    <AllProjectIncludesArePublic>false</AllProjectIncludesArePublic>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>event.h</PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <SupportJustMyCode>false</SupportJustMyCode>
+      <AdditionalIncludeDirectories>$(SolutionDir)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <ForcedIncludeFiles>event.h</ForcedIncludeFiles>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <AdditionalOptions>/vmg /vmv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>$(SolutionDir)..\Temp\Build\BuildTools\bin\Release\net9.0\BuildTools.exe $(ProjectDir)</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>event.h</PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <AdditionalIncludeDirectories>$(SolutionDir)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <ForcedIncludeFiles>event.h</ForcedIncludeFiles>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <AdditionalOptions>/vmg /vmv /Gw %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>$(SolutionDir)..\Temp\Build\BuildTools\bin\Release\net9.0\BuildTools.exe $(ProjectDir)</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <Import Condition="Exists('$(SolutionDir)\XC2.props')" Project="$(SolutionDir)\XC2.props" />
+</Project>

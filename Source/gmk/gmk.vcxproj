@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="gmk.h" />
+    <ClInclude Include="Acc.h" />
+    <ClInclude Include="AccManager.h" />
+    <ClInclude Include="ActiveList.h" />
+    <ClInclude Include="Camera.h" />
+    <ClInclude Include="DmgPhantomManager.h" />
+    <ClInclude Include="DoorPhantomManager.h" />
+    <ClInclude Include="Enemy.h" />
+    <ClInclude Include="LandmarkManager.h" />
+    <ClInclude Include="ListGrave.h" />
+    <ClInclude Include="ListKizunaTalk.h" />
+    <ClInclude Include="Form.h" />
+    <ClInclude Include="ListBattleChallengePortal.h" />
+    <ClInclude Include="ListBattleChallenge.h" />
+    <ClInclude Include="ListBattleLock.h" />
+    <ClInclude Include="ListBlade.h" />
+    <ClInclude Include="ListCollection.h" />
+    <ClInclude Include="ListDmgEffect.h" />
+    <ClInclude Include="ListDmgGimmick.h" />
+    <ClInclude Include="ListDmgPhantom.h" />
+    <ClInclude Include="ListDmgSe.h" />
+    <ClInclude Include="ListDoor.h" />
+    <ClInclude Include="ListEffect.h" />
+    <ClInclude Include="ListEffectLocator.h" />
+    <ClInclude Include="ListElevator.h" />
+    <ClInclude Include="ListElevatorLocator.h" />
+    <ClInclude Include="ListEnemyWave.h" />
+    <ClInclude Include="ListEvent.h" />
+    <ClInclude Include="ListJump.h" />
+    <ClInclude Include="ListLandmark.h" />
+    <ClInclude Include="ListFormNpc.h" />
+    <ClInclude Include="ListFormNpcEvent.h" />
+    <ClInclude Include="ListFormPc.h" />
+    <ClInclude Include="ListFormPcEvent.h" />
+    <ClInclude Include="ListMapGimmick.h" />
+    <ClInclude Include="ListMapJump.h" />
+    <ClInclude Include="ListRoutedFootPrint.h" />
+    <ClInclude Include="ListRoutedFootPrintPoint.h" />
+    <ClInclude Include="ListBattleChallengeReward.h" />
+    <ClInclude Include="ListRoutedMapObj.h" />
+    <ClInclude Include="ListFieldVolume.h" />
+    <ClInclude Include="ListClimbing.h" />
+    <ClInclude Include="ListFieldLock.h" />
+    <ClInclude Include="ListSeLine.h" />
+    <ClInclude Include="ListSeLinePoint.h" />
+    <ClInclude Include="ListPrecious.h" />
+    <ClInclude Include="ListRoutedEnemy.h" />
+    <ClInclude Include="ListRoutedEnemyPoint.h" />
+    <ClInclude Include="ListSalvage.h" />
+    <ClInclude Include="ListSalvageLocator.h" />
+    <ClInclude Include="ListSe.h" />
+    <ClInclude Include="ListSquadLeader.h" />
+    <ClInclude Include="ListSquadMember.h" />
+    <ClInclude Include="ListTargetPoint.h" />
+    <ClInclude Include="ListTreasureBox.h" />
+    <ClInclude Include="ListTrigger.h" />
+    <ClInclude Include="ListWarp.h" />
+    <ClInclude Include="Obj.h" />
+    <ClInclude Include="Bdat.h" />
+    <ClInclude Include="Binary.h" />
+    <ClInclude Include="Common.h" />
+    <ClInclude Include="ObjGrave.h" />
+    <ClInclude Include="ObjKizunaTalk.h" />
+    <ClInclude Include="ObjBattleChallenge.h" />
+    <ClInclude Include="ObjBattleChallengePortal.h" />
+    <ClInclude Include="ObjBattleLock.h" />
+    <ClInclude Include="ObjBlade.h" />
+    <ClInclude Include="ObjCollection.h" />
+    <ClInclude Include="ObjDmgEffect.h" />
+    <ClInclude Include="ObjDmgGimmick.h" />
+    <ClInclude Include="ObjDmgPhantom.h" />
+    <ClInclude Include="ObjDmgSe.h" />
+    <ClInclude Include="ObjDoor.h" />
+    <ClInclude Include="ObjEffect.h" />
+    <ClInclude Include="ObjEffectLocator.h" />
+    <ClInclude Include="ObjElevator.h" />
+    <ClInclude Include="ObjElevatorLocator.h" />
+    <ClInclude Include="ObjEnemy.h" />
+    <ClInclude Include="ListEnemy.h" />
+    <ClInclude Include="GameObjListener.h" />
+    <ClInclude Include="Manager.h" />
+    <ClInclude Include="AntiBladeAreaManager.h" />
+    <ClInclude Include="ObjAntiBladeArea.h" />
+    <ClInclude Include="ListAntiBladeArea.h" />
+    <ClInclude Include="ObjAreaBgm.h" />
+    <ClInclude Include="ObjAreaWeather.h" />
+    <ClInclude Include="ObjTutorial.h" />
+    <ClInclude Include="ListAreaBgm.h" />
+    <ClInclude Include="ListAreaWeather.h" />
+    <ClInclude Include="ListTutorial.h" />
+    <ClInclude Include="BgmManager.h" />
+    <ClInclude Include="ObjEnemyWave.h" />
+    <ClInclude Include="ObjEvent.h" />
+    <ClInclude Include="ObjMapGimmick.h" />
+    <ClInclude Include="ObjMapJump.h" />
+    <ClInclude Include="ObjRoutedFootPrint.h" />
+    <ClInclude Include="ObjRoutedFootPrintPoint.h" />
+    <ClInclude Include="ObjBattleChallengeReward.h" />
+    <ClInclude Include="ObjRoutedMapObj.h" />
+    <ClInclude Include="ObjFieldVolume.h" />
+    <ClInclude Include="ObjClimbing.h" />
+    <ClInclude Include="ObjFieldLock.h" />
+    <ClInclude Include="ObjSeLine.h" />
+    <ClInclude Include="ObjSeLinePoint.h" />
+    <ClInclude Include="ObjPrecious.h" />
+    <ClInclude Include="ObjRoutedEnemyPoint.h" />
+    <ClInclude Include="ObjFormNpc.h" />
+    <ClInclude Include="ObjFormNpcEvent.h" />
+    <ClInclude Include="ObjFormPc.h" />
+    <ClInclude Include="ObjFormPcEvent.h" />
+    <ClInclude Include="ObjJump.h" />
+    <ClInclude Include="ObjLandmark.h" />
+    <ClInclude Include="ObjMapObj.h" />
+    <ClInclude Include="ListMapObj.h" />
+    <ClInclude Include="ObjMob.h" />
+    <ClInclude Include="Mob.h" />
+    <ClInclude Include="ListMob.h" />
+    <ClInclude Include="ObjNpc.h" />
+    <ClInclude Include="Npc.h" />
+    <ClInclude Include="NpcGroup.h" />
+    <ClInclude Include="ListNpc.h" />
+    <ClInclude Include="NpcManager.h" />
+    <ClInclude Include="ObjRoute.h" />
+    <ClInclude Include="ObjRoutedEnemy.h" />
+    <ClInclude Include="ObjRoutedMob.h" />
+    <ClInclude Include="ListRoutedMob.h" />
+    <ClInclude Include="ObjRoutedNpc.h" />
+    <ClInclude Include="ListRoutedNpc.h" />
+    <ClInclude Include="ListRoute.h" />
+    <ClInclude Include="ObjRoutePoint.h" />
+    <ClInclude Include="ObjSalvage.h" />
+    <ClInclude Include="ObjSalvageLocator.h" />
+    <ClInclude Include="ObjSe.h" />
+    <ClInclude Include="ObjSquadLeader.h" />
+    <ClInclude Include="ObjSquadMember.h" />
+    <ClInclude Include="ObjTargetPoint.h" />
+    <ClInclude Include="ObjTreasureBox.h" />
+    <ClInclude Include="ObjTrigger.h" />
+    <ClInclude Include="ObjWarp.h" />
+    <ClInclude Include="Phantom.h" />
+    <ClInclude Include="PhantomManager.h" />
+    <ClInclude Include="RouteNavi.h" />
+    <ClInclude Include="ListRoutePoint.h" />
+    <ClInclude Include="SalvageSet.h" />
+    <ClInclude Include="Se.h" />
+    <ClInclude Include="SeManager.h" />
+    <ClInclude Include="Set.h" />
+    <ClInclude Include="PhantomSimple.h" />
+    <ClInclude Include="Collision.h" />
+    <ClInclude Include="Squad.h" />
+    <ClInclude Include="SquadManager.h" />
+    <ClInclude Include="SquadNavi.h" />
+    <ClInclude Include="Util.h" />
+    <ClInclude Include="IEnemy.h" />
+    <ClInclude Include="IObjList.h" />
+    <ClInclude Include="ObjList.h" />
+    <ClInclude Include="IMob.h" />
+    <ClInclude Include="INpc.h" />
+    <ClInclude Include="IPhantomEventListener.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="gmk.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="Acc.cpp" />
+    <ClCompile Include="AccManager.cpp" />
+    <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="DmgPhantomManager.cpp" />
+    <ClCompile Include="DoorPhantomManager.cpp" />
+    <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="LandmarkManager.cpp" />
+    <ClCompile Include="ListGrave.cpp" />
+    <ClCompile Include="ListKizunaTalk.cpp" />
+    <ClCompile Include="Form.cpp" />
+    <ClCompile Include="ListBattleChallengePortal.cpp" />
+    <ClCompile Include="ListBattleChallenge.cpp" />
+    <ClCompile Include="ListBattleLock.cpp" />
+    <ClCompile Include="ListBlade.cpp" />
+    <ClCompile Include="ListCollection.cpp" />
+    <ClCompile Include="ListDmgEffect.cpp" />
+    <ClCompile Include="ListDmgGimmick.cpp" />
+    <ClCompile Include="ListDmgPhantom.cpp" />
+    <ClCompile Include="ListDmgSe.cpp" />
+    <ClCompile Include="ListDoor.cpp" />
+    <ClCompile Include="ListEffect.cpp" />
+    <ClCompile Include="ListEffectLocator.cpp" />
+    <ClCompile Include="ListElevator.cpp" />
+    <ClCompile Include="ListElevatorLocator.cpp" />
+    <ClCompile Include="ListEnemyWave.cpp" />
+    <ClCompile Include="ListEvent.cpp" />
+    <ClCompile Include="ListJump.cpp" />
+    <ClCompile Include="ListLandmark.cpp" />
+    <ClCompile Include="ListFormNpc.cpp" />
+    <ClCompile Include="ListFormNpcEvent.cpp" />
+    <ClCompile Include="ListFormPc.cpp" />
+    <ClCompile Include="ListFormPcEvent.cpp" />
+    <ClCompile Include="ListMapGimmick.cpp" />
+    <ClCompile Include="ListMapJump.cpp" />
+    <ClCompile Include="ListRoutedFootPrint.cpp" />
+    <ClCompile Include="ListRoutedFootPrintPoint.cpp" />
+    <ClCompile Include="ListBattleChallengeReward.cpp" />
+    <ClCompile Include="ListRoutedMapObj.cpp" />
+    <ClCompile Include="ListFieldVolume.cpp" />
+    <ClCompile Include="ListClimbing.cpp" />
+    <ClCompile Include="ListFieldLock.cpp" />
+    <ClCompile Include="ListSeLine.cpp" />
+    <ClCompile Include="ListSeLinePoint.cpp" />
+    <ClCompile Include="ListPrecious.cpp" />
+    <ClCompile Include="ListRoutedEnemy.cpp" />
+    <ClCompile Include="ListRoutedEnemyPoint.cpp" />
+    <ClCompile Include="ListSalvage.cpp" />
+    <ClCompile Include="ListSalvageLocator.cpp" />
+    <ClCompile Include="ListSe.cpp" />
+    <ClCompile Include="ListSquadLeader.cpp" />
+    <ClCompile Include="ListSquadMember.cpp" />
+    <ClCompile Include="ListTargetPoint.cpp" />
+    <ClCompile Include="ListTreasureBox.cpp" />
+    <ClCompile Include="ListTrigger.cpp" />
+    <ClCompile Include="ListWarp.cpp" />
+    <ClCompile Include="ObjGrave.cpp" />
+    <ClCompile Include="ObjKizunaTalk.cpp" />
+    <ClCompile Include="ObjBattleChallenge.cpp" />
+    <ClCompile Include="ObjBattleChallengePortal.cpp" />
+    <ClCompile Include="ObjBattleLock.cpp" />
+    <ClCompile Include="ObjBlade.cpp" />
+    <ClCompile Include="ObjCollection.cpp" />
+    <ClCompile Include="ObjDmgEffect.cpp" />
+    <ClCompile Include="ObjDmgGimmick.cpp" />
+    <ClCompile Include="ObjDmgPhantom.cpp" />
+    <ClCompile Include="ObjDmgSe.cpp" />
+    <ClCompile Include="ObjDoor.cpp" />
+    <ClCompile Include="ObjEffect.cpp" />
+    <ClCompile Include="ObjEffectLocator.cpp" />
+    <ClCompile Include="ObjElevator.cpp" />
+    <ClCompile Include="ObjElevatorLocator.cpp" />
+    <ClCompile Include="ObjEnemyWave.cpp" />
+    <ClCompile Include="ObjEvent.cpp" />
+    <ClCompile Include="ObjMapGimmick.cpp" />
+    <ClCompile Include="ObjMapJump.cpp" />
+    <ClCompile Include="ObjRoutedFootPrint.cpp" />
+    <ClCompile Include="ObjRoutedFootPrintPoint.cpp" />
+    <ClCompile Include="ObjBattleChallengeReward.cpp" />
+    <ClCompile Include="ObjRoutedMapObj.cpp" />
+    <ClCompile Include="ObjFieldVolume.cpp" />
+    <ClCompile Include="ObjClimbing.cpp" />
+    <ClCompile Include="ObjFieldLock.cpp" />
+    <ClCompile Include="ObjSeLine.cpp" />
+    <ClCompile Include="ObjSeLinePoint.cpp" />
+    <ClCompile Include="ObjPrecious.cpp" />
+    <ClCompile Include="ObjRoutedEnemyPoint.cpp" />
+    <ClCompile Include="ObjFormNpc.cpp" />
+    <ClCompile Include="ObjFormNpcEvent.cpp" />
+    <ClCompile Include="ObjFormPc.cpp" />
+    <ClCompile Include="ObjFormPcEvent.cpp" />
+    <ClCompile Include="ObjJump.cpp" />
+    <ClCompile Include="ObjLandmark.cpp" />
+    <ClCompile Include="Obj.cpp" />
+    <ClCompile Include="Bdat.cpp" />
+    <ClCompile Include="ObjEnemy.cpp" />
+    <ClCompile Include="ListEnemy.cpp" />
+    <ClCompile Include="GameObjListener.cpp" />
+    <ClCompile Include="Manager.cpp" />
+    <ClCompile Include="AntiBladeAreaManager.cpp" />
+    <ClCompile Include="ObjAntiBladeArea.cpp" />
+    <ClCompile Include="ListAntiBladeArea.cpp" />
+    <ClCompile Include="ObjAreaBgm.cpp" />
+    <ClCompile Include="ObjAreaWeather.cpp" />
+    <ClCompile Include="ObjTutorial.cpp" />
+    <ClCompile Include="ListAreaBgm.cpp" />
+    <ClCompile Include="ListAreaWeather.cpp" />
+    <ClCompile Include="ListTutorial.cpp" />
+    <ClCompile Include="BgmManager.cpp" />
+    <ClCompile Include="ObjMapObj.cpp" />
+    <ClCompile Include="ListMapObj.cpp" />
+    <ClCompile Include="ObjMob.cpp" />
+    <ClCompile Include="Mob.cpp" />
+    <ClCompile Include="ListMob.cpp" />
+    <ClCompile Include="ObjNpc.cpp" />
+    <ClCompile Include="Npc.cpp" />
+    <ClCompile Include="NpcGroup.cpp" />
+    <ClCompile Include="ListNpc.cpp" />
+    <ClCompile Include="NpcManager.cpp" />
+    <ClCompile Include="ObjRoute.cpp" />
+    <ClCompile Include="ObjRoutedEnemy.cpp" />
+    <ClCompile Include="ObjRoutedMob.cpp" />
+    <ClCompile Include="ListRoutedMob.cpp" />
+    <ClCompile Include="ObjRoutedNpc.cpp" />
+    <ClCompile Include="ListRoutedNpc.cpp" />
+    <ClCompile Include="ListRoute.cpp" />
+    <ClCompile Include="ObjRoutePoint.cpp" />
+    <ClCompile Include="ObjSalvage.cpp" />
+    <ClCompile Include="ObjSalvageLocator.cpp" />
+    <ClCompile Include="ObjSe.cpp" />
+    <ClCompile Include="ObjSquadLeader.cpp" />
+    <ClCompile Include="ObjSquadMember.cpp" />
+    <ClCompile Include="ObjTargetPoint.cpp" />
+    <ClCompile Include="ObjTreasureBox.cpp" />
+    <ClCompile Include="ObjTrigger.cpp" />
+    <ClCompile Include="ObjWarp.cpp" />
+    <ClCompile Include="Phantom.cpp" />
+    <ClCompile Include="PhantomManager.cpp" />
+    <ClCompile Include="RouteNavi.cpp" />
+    <ClCompile Include="ListRoutePoint.cpp" />
+    <ClCompile Include="SalvageSet.cpp" />
+    <ClCompile Include="Se.cpp" />
+    <ClCompile Include="SeManager.cpp" />
+    <ClCompile Include="Set.cpp" />
+    <ClCompile Include="PhantomSimple.cpp" />
+    <ClCompile Include="Collision.cpp" />
+    <ClCompile Include="Squad.cpp" />
+    <ClCompile Include="SquadManager.cpp" />
+    <ClCompile Include="SquadNavi.cpp" />
+    <ClCompile Include="Util.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BuildTools\BuildTools.csproj">
+      <Project>{01839131-ba34-4898-acf8-0cc217ef3d12}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\fw\fw.vcxproj">
+      <Project>{3016f408-053f-45b2-b5ea-78de9720a194}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\mm\mm.vcxproj">
+      <Project>{e00a81f9-22f7-4996-9a38-77f93395fc04}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>gmk</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectGuid>{06287CFD-05ED-474B-89E2-829EADBA7353}</ProjectGuid>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)..\Temp\Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <PublicIncludeDirectories>
+    </PublicIncludeDirectories>
+    <AllProjectIncludesArePublic>false</AllProjectIncludesArePublic>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)..\Temp\Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <PublicIncludeDirectories>
+    </PublicIncludeDirectories>
+    <AllProjectIncludesArePublic>false</AllProjectIncludesArePublic>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>gmk.h</PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <SupportJustMyCode>false</SupportJustMyCode>
+      <AdditionalIncludeDirectories>$(SolutionDir)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <ForcedIncludeFiles>gmk.h</ForcedIncludeFiles>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <AdditionalOptions>/vmg /vmv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>$(SolutionDir)..\Temp\Build\BuildTools\bin\Release\net9.0\BuildTools.exe $(ProjectDir)</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>gmk.h</PrecompiledHeaderFile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <AdditionalIncludeDirectories>$(SolutionDir)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <ForcedIncludeFiles>gmk.h</ForcedIncludeFiles>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <AdditionalOptions>/vmg /vmv /Gw %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>
+      </SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>$(SolutionDir)..\Temp\Build\BuildTools\bin\Release\net9.0\BuildTools.exe $(ProjectDir)</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <Import Condition="Exists('$(SolutionDir)\XC2.props')" Project="$(SolutionDir)\XC2.props" />
+</Project>

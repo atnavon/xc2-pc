@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+	<Type Name="vm::Var">
+		<DisplayString Condition="Type == vm::VarType_Null">{{ Null }}</DisplayString>
+		<DisplayString Condition="Type == vm::VarType_True">{{ True }}</DisplayString>
+		<DisplayString Condition="Type == vm::VarType_False">{{ False }}</DisplayString>
+		<DisplayString Condition="Type == vm::VarType_String">{{ {String,s} }}</DisplayString>
+		<Expand>
+			<ExpandedItem Condition="Type == vm::VarType_Int">Int</ExpandedItem>
+			<ExpandedItem Condition="Type == vm::VarType_Fixed">Fixed</ExpandedItem>
+			<ExpandedItem Condition="Type == vm::VarType_String">String</ExpandedItem>
+			<ExpandedItem Condition="Type == vm::VarType_Plugin">Plugin</ExpandedItem>
+			<ExpandedItem Condition="Type == vm::VarType_Object">Object</ExpandedItem>
+			<ExpandedItem Condition="Type == vm::VarType_SysAttr">SysAttr</ExpandedItem>
+		</Expand>
+	</Type>
+</AutoVisualizer>

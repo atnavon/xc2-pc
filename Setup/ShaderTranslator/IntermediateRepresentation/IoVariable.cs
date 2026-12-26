@@ -1,0 +1,39 @@
+namespace ShaderTranslator.IntermediateRepresentation
+{
+    enum IoVariable
+    {
+        Invalid,
+
+        BaseInstance,
+        BaseVertex,
+        CtaId,
+        DrawIndex,
+        FragmentCoord,
+        FragmentOutputColor,
+        FragmentOutputDepth,
+        FrontFacing,
+        GlobalId,
+        InstanceIndex,
+        InvocationId,
+        Layer,
+        PatchVertices,
+        PointCoord,
+        Position,
+        PrimitiveId,
+        SubgroupEqMask,
+        SubgroupGeMask,
+        SubgroupGtMask,
+        SubgroupLaneId,
+        SubgroupLeMask,
+        SubgroupLtMask,
+        TessellationCoord,
+        TessellationLevelInner,
+        TessellationLevelOuter,
+        ThreadId,
+        ThreadKill,
+        UserDefined,
+        VertexIndex,
+        ViewportIndex,
+        ViewportMask,
+    }
+}

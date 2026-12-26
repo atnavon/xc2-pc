@@ -1,0 +1,9 @@
+
+#define MM_FORCEINLINE __forceinline
+#define MM_FORCEINLINE_DEBUG
+
+#define MM_NAMESPACE(x) namespace x {
+#define MM_NAMESPACE_END() }
+#define MM_ITERATOR_BOILERPLATE
+#define MM_COLLECTION_BOILERPLATE
+

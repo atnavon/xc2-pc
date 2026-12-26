@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>ui</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectGuid>{2F5DFC04-358E-478D-B9E9-92E46D58D53B}</ProjectGuid>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)..\Temp\Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <PublicIncludeDirectories>
+    </PublicIncludeDirectories>
+    <AllProjectIncludesArePublic>false</AllProjectIncludesArePublic>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)..\Temp\Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)..\Temp\Build\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <PublicIncludeDirectories>
+    </PublicIncludeDirectories>
+    <AllProjectIncludesArePublic>false</AllProjectIncludesArePublic>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <AdditionalIncludeDirectories>$(SolutionDir)</AdditionalIncludeDirectories>
+      <PrecompiledHeaderFile>ui.h</PrecompiledHeaderFile>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <SupportJustMyCode>false</SupportJustMyCode>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <ForcedIncludeFiles>ui.h</ForcedIncludeFiles>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <AdditionalOptions>/vmg /vmv %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>$(SolutionDir)..\Temp\Build\BuildTools\bin\Release\net9.0\BuildTools.exe $(ProjectDir)</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <AdditionalIncludeDirectories>$(SolutionDir)</AdditionalIncludeDirectories>
+      <PrecompiledHeaderFile>ui.h</PrecompiledHeaderFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <ExceptionHandling>false</ExceptionHandling>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <ForcedIncludeFiles>ui.h</ForcedIncludeFiles>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <AdditionalOptions>/vmg /vmv /Gw %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PreBuildEvent>
+      <Command>$(SolutionDir)..\Temp\Build\BuildTools\bin\Release\net9.0\BuildTools.exe $(ProjectDir)</Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="ControlCursorColor.h" />
+    <ClInclude Include="ControlMethodRotation.h" />
+    <ClInclude Include="ControlRevolveSelect.h" />
+    <ClInclude Include="IControlUpdater.h" />
+    <ClInclude Include="IGameEventListener.h" />
+    <ClInclude Include="IInputSelectChecker.h" />
+    <ClInclude Include="BuildInfoBdat.h" />
+    <ClInclude Include="BuildInfoUIO.h" />
+    <ClInclude Include="Control.h" />
+    <ClInclude Include="ControlCursorSelect.h" />
+    <ClInclude Include="ControlCurve.h" />
+    <ClInclude Include="ControlCurveLinear.h" />
+    <ClInclude Include="ControlCurveTriangle.h" />
+    <ClInclude Include="ControlCurveSin180.h" />
+    <ClInclude Include="ControlCurveSin180Rev.h" />
+    <ClInclude Include="ControlCurveSin90.h" />
+    <ClInclude Include="ControlCurveSin90Rev.h" />
+    <ClInclude Include="ControlFrame.h" />
+    <ClInclude Include="ControlManager.h" />
+    <ClInclude Include="ControlMethod.h" />
+    <ClInclude Include="ControlMethodAlpha.h" />
+    <ClInclude Include="ControlMethodBrightness.h" />
+    <ClInclude Include="ControlMethodColorAdd.h" />
+    <ClInclude Include="ControlMethodColorMul.h" />
+    <ClInclude Include="ControlMethodMotion.h" />
+    <ClInclude Include="ControlMethodPosition.h" />
+    <ClInclude Include="ControlMethodScale.h" />
+    <ClInclude Include="ControlObj.h" />
+    <ClInclude Include="ControlRadarGraph.h" />
+    <ClInclude Include="ControlSimple.h" />
+    <ClInclude Include="EventCondition.h" />
+    <ClInclude Include="EventConditionDisp.h" />
+    <ClInclude Include="EventConditionNumber.h" />
+    <ClInclude Include="EventConditionPosition.h" />
+    <ClInclude Include="FontManager.h" />
+    <ClInclude Include="InputLayer.h" />
+    <ClInclude Include="InputManager.h" />
+    <ClInclude Include="InputPad.h" />
+    <ClInclude Include="InputPointer.h" />
+    <ClInclude Include="InputSwitcher.h" />
+    <ClInclude Include="ListInfo.h" />
+    <ClInclude Include="ListInfoBase.h" />
+    <ClInclude Include="MotionBinary.h" />
+    <ClInclude Include="MotionData.h" />
+    <ClInclude Include="MotionLibrary.h" />
+    <ClInclude Include="ObjParamAlpha.h" />
+    <ClInclude Include="ObjPluginColor.h" />
+    <ClInclude Include="ObjPluginDock.h" />
+    <ClInclude Include="ObjEventListener.h" />
+    <ClInclude Include="IPadRead.h" />
+    <ClInclude Include="IUpdateCallback.h" />
+    <ClInclude Include="AnimationManager.h" />
+    <ClInclude Include="BuildInfo.h" />
+    <ClInclude Include="ColorLibrary.h" />
+    <ClInclude Include="DisplayInfo.h" />
+    <ClInclude Include="EventManager.h" />
+    <ClInclude Include="Group.h" />
+    <ClInclude Include="ObjImage.h" />
+    <ClInclude Include="LayoutData.h" />
+    <ClInclude Include="ObjLayout.h" />
+    <ClInclude Include="Manager.h" />
+    <ClInclude Include="ui.h" />
+    <ClInclude Include="ObjAcc.h" />
+    <ClInclude Include="ObjBinary.h" />
+    <ClInclude Include="BuildData.h" />
+    <ClInclude Include="Obj.h" />
+    <ClInclude Include="ObjPluginFit.h" />
+    <ClInclude Include="ObjList.h" />
+    <ClInclude Include="ObjFactory.h" />
+    <ClInclude Include="ObjPluginNumber.h" />
+    <ClInclude Include="ObjPluginOffset.h" />
+    <ClInclude Include="ObjParam.h" />
+    <ClInclude Include="ObjPlugin.h" />
+    <ClInclude Include="ObjPluginPattern.h" />
+    <ClInclude Include="ObjPluginPosition.h" />
+    <ClInclude Include="ObjPluginScrollbar.h" />
+    <ClInclude Include="ObjPluginSync.h" />
+    <ClInclude Include="ObjPluginText.h" />
+    <ClInclude Include="ObjPluginDisp.h" />
+    <ClInclude Include="ObjPluginTime.h" />
+    <ClInclude Include="ObjPluginWorldPosition.h" />
+    <ClInclude Include="ParticleBinary.h" />
+    <ClInclude Include="ParticleEmitter.h" />
+    <ClInclude Include="ParticleManager.h" />
+    <ClInclude Include="ObjPolygon.h" />
+    <ClInclude Include="ResourcePack.h" />
+    <ClInclude Include="ObjScreen.h" />
+    <ClInclude Include="SelectObjList.h" />
+    <ClInclude Include="Shape.h" />
+    <ClInclude Include="ShapeFace.h" />
+    <ClInclude Include="ShapeParticle.h" />
+    <ClInclude Include="ShapeRing.h" />
+    <ClInclude Include="Str.h" />
+    <ClInclude Include="StreamManager.h" />
+    <ClInclude Include="TagConverter.h" />
+    <ClInclude Include="TagParser.h" />
+    <ClInclude Include="TextFile.h" />
+    <ClInclude Include="TextManager.h" />
+    <ClInclude Include="ObjText.h" />
+    <ClInclude Include="Timer.h" />
+    <ClInclude Include="TimerManager.h" />
+    <ClInclude Include="Transform.h" />
+    <ClInclude Include="UIOLibrary.h" />
+    <ClInclude Include="Util.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="ControlCursorColor.cpp" />
+    <ClCompile Include="ControlMethodRotation.cpp" />
+    <ClCompile Include="ControlRevolveSelect.cpp" />
+    <ClCompile Include="ui.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="AnimationManager.cpp" />
+    <ClCompile Include="BuildInfo.cpp" />
+    <ClCompile Include="BuildInfoBdat.cpp" />
+    <ClCompile Include="BuildInfoUIO.cpp" />
+    <ClCompile Include="ColorLibrary.cpp" />
+    <ClCompile Include="Control.cpp" />
+    <ClCompile Include="ControlCursorSelect.cpp" />
+    <ClCompile Include="ControlCurveLinear.cpp" />
+    <ClCompile Include="ControlCurveTriangle.cpp" />
+    <ClCompile Include="ControlCurveSin180.cpp" />
+    <ClCompile Include="ControlCurveSin180Rev.cpp" />
+    <ClCompile Include="ControlCurveSin90.cpp" />
+    <ClCompile Include="ControlCurveSin90Rev.cpp" />
+    <ClCompile Include="ControlFrame.cpp" />
+    <ClCompile Include="ControlManager.cpp" />
+    <ClCompile Include="ControlMethodAlpha.cpp" />
+    <ClCompile Include="ControlMethodBrightness.cpp" />
+    <ClCompile Include="ControlMethodColorAdd.cpp" />
+    <ClCompile Include="ControlMethodColorMul.cpp" />
+    <ClCompile Include="ControlMethodMotion.cpp" />
+    <ClCompile Include="ControlMethodPosition.cpp" />
+    <ClCompile Include="ControlMethodScale.cpp" />
+    <ClCompile Include="ControlObj.cpp" />
+    <ClCompile Include="ControlRadarGraph.cpp" />
+    <ClCompile Include="DisplayInfo.cpp" />
+    <ClCompile Include="EventCondition.cpp" />
+    <ClCompile Include="EventConditionDisp.cpp" />
+    <ClCompile Include="EventConditionNumber.cpp" />
+    <ClCompile Include="EventConditionPosition.cpp" />
+    <ClCompile Include="EventManager.cpp" />
+    <ClCompile Include="FontManager.cpp" />
+    <ClCompile Include="Group.cpp" />
+    <ClCompile Include="ObjImage.cpp" />
+    <ClCompile Include="InputLayer.cpp" />
+    <ClCompile Include="InputManager.cpp" />
+    <ClCompile Include="InputPad.cpp" />
+    <ClCompile Include="InputPointer.cpp" />
+    <ClCompile Include="InputSwitcher.cpp" />
+    <ClCompile Include="LayoutData.cpp" />
+    <ClCompile Include="ObjLayout.cpp" />
+    <ClCompile Include="ListInfoBase.cpp" />
+    <ClCompile Include="Manager.cpp" />
+    <ClCompile Include="BuildData.cpp" />
+    <ClCompile Include="MotionData.cpp" />
+    <ClCompile Include="MotionLibrary.cpp" />
+    <ClCompile Include="Obj.cpp" />
+    <ClCompile Include="ObjAcc.cpp" />
+    <ClCompile Include="ObjParamAlpha.cpp" />
+    <ClCompile Include="ObjPluginColor.cpp" />
+    <ClCompile Include="ObjPluginDock.cpp" />
+    <ClCompile Include="ObjEventListener.cpp" />
+    <ClCompile Include="ObjPluginFit.cpp" />
+    <ClCompile Include="ObjList.cpp" />
+    <ClCompile Include="ObjFactory.cpp" />
+    <ClCompile Include="ObjPluginNumber.cpp" />
+    <ClCompile Include="ObjPluginOffset.cpp" />
+    <ClCompile Include="ObjParam.cpp" />
+    <ClCompile Include="ObjPlugin.cpp" />
+    <ClCompile Include="ObjPluginPattern.cpp" />
+    <ClCompile Include="ObjPluginTime.cpp" />
+    <ClCompile Include="ObjPluginPosition.cpp" />
+    <ClCompile Include="ObjPluginScrollbar.cpp" />
+    <ClCompile Include="ObjPluginSync.cpp" />
+    <ClCompile Include="ObjPluginText.cpp" />
+    <ClCompile Include="ObjPluginDisp.cpp" />
+    <ClCompile Include="ObjPluginWorldPosition.cpp" />
+    <ClCompile Include="ParticleEmitter.cpp" />
+    <ClCompile Include="ParticleManager.cpp" />
+    <ClCompile Include="ObjPolygon.cpp" />
+    <ClCompile Include="ResourcePack.cpp" />
+    <ClCompile Include="ObjScreen.cpp" />
+    <ClCompile Include="SelectObjList.cpp" />
+    <ClCompile Include="Shape.cpp" />
+    <ClCompile Include="ShapeFace.cpp" />
+    <ClCompile Include="ShapeParticle.cpp" />
+    <ClCompile Include="ShapeRing.cpp" />
+    <ClCompile Include="Str.cpp" />
+    <ClCompile Include="StreamManager.cpp" />
+    <ClCompile Include="TagConverter.cpp" />
+    <ClCompile Include="TagParser.cpp" />
+    <ClCompile Include="TextFile.cpp" />
+    <ClCompile Include="TextManager.cpp" />
+    <ClCompile Include="ObjText.cpp" />
+    <ClCompile Include="Timer.cpp" />
+    <ClCompile Include="TimerManager.cpp" />
+    <ClCompile Include="Transform.cpp" />
+    <ClCompile Include="UIOLibrary.cpp" />
+    <ClCompile Include="Util.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BuildTools\BuildTools.csproj">
+      <Project>{01839131-ba34-4898-acf8-0cc217ef3d12}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\fw\fw.vcxproj">
+      <Project>{3016f408-053f-45b2-b5ea-78de9720a194}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\layer\layer.vcxproj">
+      <Project>{6748d279-7ad5-4431-8902-e423ebf621b0}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\mm\mm.vcxproj">
+      <Project>{e00a81f9-22f7-4996-9a38-77f93395fc04}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="ui.natvis" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <Import Condition="Exists('$(SolutionDir)\XC2.props')" Project="$(SolutionDir)\XC2.props" />
+</Project>

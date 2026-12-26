@@ -1,0 +1,920 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClInclude Include="gmk.h" />
+    <ClInclude Include="Binary.h" />
+    <ClInclude Include="Manager.h" />
+    <ClInclude Include="AntiBladeAreaManager.h" />
+    <ClInclude Include="ObjAntiBladeArea.h" />
+    <ClInclude Include="ListAntiBladeArea.h" />
+    <ClInclude Include="Bdat.h" />
+    <ClInclude Include="Set.h" />
+    <ClInclude Include="ObjList.h" />
+    <ClInclude Include="Common.h" />
+    <ClInclude Include="ListEnemy.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListNpc.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="Npc.h">
+      <Filter>Npc</Filter>
+    </ClInclude>
+    <ClInclude Include="NpcManager.h">
+      <Filter>Npc</Filter>
+    </ClInclude>
+    <ClInclude Include="NpcGroup.h">
+      <Filter>Npc</Filter>
+    </ClInclude>
+    <ClInclude Include="Util.h" />
+    <ClInclude Include="GameObjListener.h" />
+    <ClInclude Include="ListMapObj.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListRoutePoint.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListRoute.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListRoutedNpc.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListMob.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListRoutedMob.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="Mob.h">
+      <Filter>Mob</Filter>
+    </ClInclude>
+    <ClInclude Include="IMob.h">
+      <Filter>Mob</Filter>
+    </ClInclude>
+    <ClInclude Include="RouteNavi.h">
+      <Filter>Navi</Filter>
+    </ClInclude>
+    <ClInclude Include="Acc.h">
+      <Filter>Acc</Filter>
+    </ClInclude>
+    <ClInclude Include="AccManager.h">
+      <Filter>Acc</Filter>
+    </ClInclude>
+    <ClInclude Include="Obj.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjEnemy.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjMapObj.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjMob.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjNpc.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjRoute.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjRoutedMob.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjRoutedNpc.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjRoutePoint.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjLandmark.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListLandmark.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjJump.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListJump.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjKizunaTalk.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListKizunaTalk.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjGrave.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListGrave.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="Form.h">
+      <Filter>Form</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjFormPc.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjFormNpc.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjFormNpcEvent.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjFormPcEvent.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListFormPc.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListFormNpc.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListFormPcEvent.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListFormNpcEvent.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListEffect.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjEffect.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjEffectLocator.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListEffectLocator.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.h">
+      <Filter>Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="IEnemy.h">
+      <Filter>Enemy</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjRoutedEnemy.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListRoutedEnemy.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListRoutedEnemyPoint.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjRoutedEnemyPoint.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="Squad.h">
+      <Filter>Squad</Filter>
+    </ClInclude>
+    <ClInclude Include="SquadManager.h">
+      <Filter>Squad</Filter>
+    </ClInclude>
+    <ClInclude Include="SquadNavi.h">
+      <Filter>Squad</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjSquadLeader.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjSquadMember.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListSquadMember.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjTargetPoint.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListTargetPoint.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListSquadLeader.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="LandmarkManager.h" />
+    <ClInclude Include="BgmManager.h" />
+    <ClInclude Include="Phantom.h">
+      <Filter>Phantom</Filter>
+    </ClInclude>
+    <ClInclude Include="IPhantomEventListener.h">
+      <Filter>Phantom</Filter>
+    </ClInclude>
+    <ClInclude Include="PhantomManager.h">
+      <Filter>Phantom</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjWarp.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListWarp.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListTrigger.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjTrigger.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjMapGimmick.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjMapJump.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjRoutedFootPrint.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjRoutedFootPrintPoint.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjBattleChallengeReward.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjRoutedMapObj.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjFieldVolume.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjAreaBgm.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjAreaWeather.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjTutorial.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListAreaBgm.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListAreaWeather.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListTutorial.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjClimbing.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjFieldLock.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjSeLine.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjSeLinePoint.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListMapGimmick.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListMapJump.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListRoutedFootPrint.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListRoutedFootPrintPoint.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListBattleChallengeReward.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListRoutedMapObj.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListFieldVolume.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListClimbing.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListFieldLock.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListSeLine.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListSeLinePoint.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjDoor.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListDoor.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="INpc.h">
+      <Filter>Npc</Filter>
+    </ClInclude>
+    <ClInclude Include="Camera.h">
+      <Filter>Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjDmgEffect.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjDmgPhantom.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjDmgSe.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjDmgGimmick.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListDmgGimmick.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListDmgSe.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListDmgEffect.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListDmgPhantom.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="Se.h">
+      <Filter>Se</Filter>
+    </ClInclude>
+    <ClInclude Include="SeManager.h">
+      <Filter>Se</Filter>
+    </ClInclude>
+    <ClInclude Include="PhantomSimple.h">
+      <Filter>Phantom</Filter>
+    </ClInclude>
+    <ClInclude Include="Collision.h">
+      <Filter>Phantom</Filter>
+    </ClInclude>
+    <ClInclude Include="DmgPhantomManager.h">
+      <Filter>Phantom</Filter>
+    </ClInclude>
+    <ClInclude Include="DoorPhantomManager.h">
+      <Filter>Phantom</Filter>
+    </ClInclude>
+    <ClInclude Include="ActiveList.h" />
+    <ClInclude Include="ObjEvent.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListEvent.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListTreasureBox.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjTreasureBox.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjSalvage.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListSalvage.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListSalvageLocator.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjSalvageLocator.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="SalvageSet.h" />
+    <ClInclude Include="ObjCollection.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListCollection.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjBlade.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListBlade.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ListElevator.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjElevator.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjElevatorLocator.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListElevatorLocator.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPrecious.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListPrecious.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjSe.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListSe.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="IObjList.h" />
+    <ClInclude Include="ListBattleChallengePortal.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjBattleChallengePortal.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListBattleChallenge.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjBattleChallengePortal.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListEnemyWave.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjBattleChallenge.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjEnemyWave.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjBattleLock.h">
+      <Filter>Obj</Filter>
+    </ClInclude>
+    <ClInclude Include="ListBattleLock.h">
+      <Filter>Lists</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Manager.cpp" />
+    <ClCompile Include="AntiBladeAreaManager.cpp" />
+    <ClCompile Include="ObjAntiBladeArea.cpp" />
+    <ClCompile Include="ListAntiBladeArea.cpp" />
+    <ClCompile Include="Bdat.cpp" />
+    <ClCompile Include="Set.cpp" />
+    <ClCompile Include="ListEnemy.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListNpc.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="Npc.cpp">
+      <Filter>Npc</Filter>
+    </ClCompile>
+    <ClCompile Include="NpcManager.cpp">
+      <Filter>Npc</Filter>
+    </ClCompile>
+    <ClCompile Include="NpcGroup.cpp">
+      <Filter>Npc</Filter>
+    </ClCompile>
+    <ClCompile Include="Util.cpp" />
+    <ClCompile Include="GameObjListener.cpp" />
+    <ClCompile Include="ListMapObj.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListRoutePoint.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListRoute.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListRoutedNpc.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListMob.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListRoutedMob.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="Mob.cpp">
+      <Filter>Mob</Filter>
+    </ClCompile>
+    <ClCompile Include="RouteNavi.cpp">
+      <Filter>Navi</Filter>
+    </ClCompile>
+    <ClCompile Include="Acc.cpp">
+      <Filter>Acc</Filter>
+    </ClCompile>
+    <ClCompile Include="AccManager.cpp">
+      <Filter>Acc</Filter>
+    </ClCompile>
+    <ClCompile Include="gmk.cpp" />
+    <ClCompile Include="ObjLandmark.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="Obj.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjEnemy.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjMapObj.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjMob.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjNpc.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjRoute.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjRoutedMob.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjRoutedNpc.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjRoutePoint.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListLandmark.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjJump.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListJump.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjKizunaTalk.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListKizunaTalk.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjGrave.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListGrave.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="Form.cpp">
+      <Filter>Form</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjFormPc.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjFormNpc.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjFormPcEvent.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjFormNpcEvent.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListFormPc.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListFormNpc.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListFormPcEvent.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListFormNpcEvent.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListEffect.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjEffect.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjEffectLocator.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListEffectLocator.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>Enemy</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjRoutedEnemy.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListRoutedEnemy.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListRoutedEnemyPoint.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjRoutedEnemyPoint.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="Squad.cpp">
+      <Filter>Squad</Filter>
+    </ClCompile>
+    <ClCompile Include="SquadManager.cpp">
+      <Filter>Squad</Filter>
+    </ClCompile>
+    <ClCompile Include="SquadNavi.cpp">
+      <Filter>Squad</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjSquadLeader.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjSquadMember.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListSquadMember.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjTargetPoint.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListTargetPoint.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListSquadLeader.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="LandmarkManager.cpp" />
+    <ClCompile Include="BgmManager.cpp" />
+    <ClCompile Include="Phantom.cpp">
+      <Filter>Phantom</Filter>
+    </ClCompile>
+    <ClCompile Include="PhantomManager.cpp">
+      <Filter>Phantom</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjWarp.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListWarp.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListTrigger.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjTrigger.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjMapGimmick.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjMapJump.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjRoutedFootPrint.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjRoutedFootPrintPoint.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjBattleChallengeReward.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjRoutedMapObj.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjFieldVolume.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjAreaBgm.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjAreaWeather.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjTutorial.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListAreaBgm.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListAreaWeather.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListTutorial.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjClimbing.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjFieldLock.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjSeLine.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjSeLinePoint.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListMapGimmick.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListMapJump.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListRoutedFootPrint.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListRoutedFootPrintPoint.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListBattleChallengeReward.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListRoutedMapObj.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListFieldVolume.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListClimbing.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListFieldLock.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListSeLine.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListSeLinePoint.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjDoor.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListDoor.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="Camera.cpp">
+      <Filter>Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjDmgEffect.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjDmgPhantom.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjDmgSe.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjDmgGimmick.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListDmgGimmick.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListDmgSe.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListDmgEffect.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListDmgPhantom.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="Se.cpp">
+      <Filter>Se</Filter>
+    </ClCompile>
+    <ClCompile Include="SeManager.cpp">
+      <Filter>Se</Filter>
+    </ClCompile>
+    <ClCompile Include="PhantomSimple.cpp">
+      <Filter>Phantom</Filter>
+    </ClCompile>
+    <ClCompile Include="Collision.cpp">
+      <Filter>Phantom</Filter>
+    </ClCompile>
+    <ClCompile Include="DmgPhantomManager.cpp">
+      <Filter>Phantom</Filter>
+    </ClCompile>
+    <ClCompile Include="DoorPhantomManager.cpp">
+      <Filter>Phantom</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjEvent.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListEvent.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListTreasureBox.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjTreasureBox.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjSalvage.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListSalvage.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListSalvageLocator.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjSalvageLocator.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="SalvageSet.cpp" />
+    <ClCompile Include="ObjCollection.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListCollection.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjBlade.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListBlade.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListElevator.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjElevator.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjElevatorLocator.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListElevatorLocator.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPrecious.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListPrecious.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjSe.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListSe.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ListBattleChallengePortal.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjBattleChallengePortal.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListBattleChallenge.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjBattleChallengePortal.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListEnemyWave.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjBattleChallenge.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjEnemyWave.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjBattleLock.cpp">
+      <Filter>Obj</Filter>
+    </ClCompile>
+    <ClCompile Include="ListBattleLock.cpp">
+      <Filter>Lists</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Lists">
+      <UniqueIdentifier>{0afd339f-3014-4ec2-8516-04344cda2ff5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Npc">
+      <UniqueIdentifier>{485ba051-bb3f-4caf-b2ac-a8446f7c7525}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Mob">
+      <UniqueIdentifier>{4d3d5ce3-0784-423d-af41-e1af654c2674}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Acc">
+      <UniqueIdentifier>{66965c29-e42a-4085-8e11-103ec1029bac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Obj">
+      <UniqueIdentifier>{30aba146-8144-41b7-a795-cf7f8d2b732b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form">
+      <UniqueIdentifier>{a1f42ac6-5dac-4811-9b75-5c2d80230b45}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Enemy">
+      <UniqueIdentifier>{4cb8b230-ccf0-4d31-aaf7-cad517756651}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Navi">
+      <UniqueIdentifier>{044242a7-8a83-4cc9-94fa-08820e38bd50}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Squad">
+      <UniqueIdentifier>{29db1461-697a-45e0-a02d-e8da393f2212}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Phantom">
+      <UniqueIdentifier>{666ccd7c-cadb-41df-8182-b509fa74dfb1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Camera">
+      <UniqueIdentifier>{f5d6e4d5-d300-4b7c-a761-eb6594f8144b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Se">
+      <UniqueIdentifier>{5d4fe95d-ccda-4090-b2da-1b1b1dfff965}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

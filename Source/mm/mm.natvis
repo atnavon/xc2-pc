@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+	<Type Name="mm::MemHandle">
+		<Intrinsic Name="IsNull" Expression="Value == 0"/>
+		<Intrinsic Name="IsAllocator" Expression="Upper != 0"/>
+		<Intrinsic Name="IsStale" Expression="Value != 0 &amp;&amp; Upper == 0 &amp;&amp; SectionCounters[Index] != Counter"/>
+		<DisplayString Condition="IsNull()">{{ Null }}</DisplayString>
+		<DisplayString Condition="IsAllocator()">{{ Allocator }}</DisplayString>
+		<DisplayString>{{ {SectionInfos[Index]->Name} }}</DisplayString>
+	</Type>
+	<Type Name="mm::BinaryArray&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<ArrayItems>
+				<Size>Size</Size>
+				<ValuePointer>Items</ValuePointer>
+			</ArrayItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::Ref&lt;*&gt;">
+		<DisplayString>{Ptr}</DisplayString>
+		<Expand>
+			<ExpandedItem>Ptr</ExpandedItem>
+		</Expand>
+	</Type>
+	<Type Name="mm::InlineArray&lt;*&gt;">
+		<DisplayString>{{ Size = {$T2} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">$T2</Item>
+			<ArrayItems>
+				<Size>$T2</Size>
+				<ValuePointer>Items</ValuePointer>
+			</ArrayItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::FixedArray&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<ArrayItems>
+				<Size>Size</Size>
+				<ValuePointer>Items</ValuePointer>
+			</ArrayItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::InlineVector&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<Item Name="[Capacity]">$T2</Item>
+			<ArrayItems>
+				<Size>Size</Size>
+				<ValuePointer>reinterpret_cast&lt;$T1*&gt;(Buffer)</ValuePointer>
+			</ArrayItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::FixedVector&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<Item Name="[Capacity]">Capacity</Item>
+			<ArrayItems>
+				<Size>Size</Size>
+				<ValuePointer>Items</ValuePointer>
+			</ArrayItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::Vector&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<Item Name="[Capacity]">Capacity</Item>
+			<ArrayItems>
+				<Size>Size</Size>
+				<ValuePointer>Items</ValuePointer>
+			</ArrayItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::FixedList&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<Item Name="[Capacity]">Capacity</Item>
+			<CustomListItems>
+				<Variable Name='_Node' InitialValue='Head.Next'/>
+				<Loop Condition='_Node != &amp;Head'>
+					<Item>*reinterpret_cast&lt;$T1*&gt;(_Node->ItemBuffer)</Item>
+					<Exec>_Node = _Node->Next</Exec>
+				</Loop>
+			</CustomListItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::InlineList&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<Item Name="[Capacity]">$T2</Item>
+			<CustomListItems>
+				<Variable Name='_Index' InitialValue='Nodes[0].NextIndex'/>
+				<Loop Condition='_Index != 0'>
+					<Item>*reinterpret_cast&lt;$T1*&gt;(Nodes[_Index].ItemBuffer)</Item>
+					<Exec>_Index = Nodes[_Index].NextIndex</Exec>
+				</Loop>
+			</CustomListItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::List&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<LinkedListItems>
+				<Size>Size</Size>
+				<HeadPointer>Head.Next</HeadPointer>
+				<NextPointer>Next</NextPointer>
+				<ValueNode>*reinterpret_cast&lt;$T1*&gt;(ItemBuffer)</ValueNode>
+			</LinkedListItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::InlineQueue&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<Item Name="[Capacity]">$T2</Item>
+			<IndexListItems>
+				<Size>Size</Size>
+				<ValueNode>reinterpret_cast&lt;$T1*&gt;(Buffer)[(Head + $i) % $T2]</ValueNode>
+			</IndexListItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::Queue&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<Item Name="[Capacity]">Capacity</Item>
+			<IndexListItems>
+				<Size>Size</Size>
+				<ValueNode>Items[(Head + $i) % Capacity]</ValueNode>
+			</IndexListItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::Pair&lt;*&gt;">
+		<DisplayString>{{ {Key}, {Value} }}</DisplayString>
+	</Type>
+	<Type Name="mm::Map&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<TreeItems>
+				<HeadPointer>Anchor.Parent</HeadPointer>
+				<LeftPointer>Left</LeftPointer>
+				<RightPointer>Right</RightPointer>
+				<ValueNode Condition="this != nullptr">Pair</ValueNode>
+			</TreeItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::HashMap&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<Item Name="[Capacity]">Capacity</Item>
+			<CustomListItems>
+				<Variable Name='_Index' InitialValue='0'/>
+				<Variable Name='_Node' InitialValue='(Node*)nullptr'/>
+				<Loop Condition='_Index &lt; Capacity'>
+					<If Condition="Buckets[_Index] != nullptr">
+						<Exec>_Node = Buckets[_Index]</Exec>
+						<Loop Condition='_Node != nullptr'>
+							<Item>_Node->Pair</Item>
+							<Exec>_Node = _Node->Next</Exec>
+						</Loop>
+					</If>
+					<Exec>++_Index</Exec>
+				</Loop>
+			</CustomListItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::IntrusiveList&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<CustomListItems>
+				<Variable Name='_Node' InitialValue='Head'/>
+				<Loop Condition='_Node'>
+					<Item>_Node</Item>
+					<Exec>_Node = ($T1*)_Node->IntrusiveListNode.Next</Exec>
+				</Loop>
+			</CustomListItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::InlineString&lt;*&gt;">
+		<DisplayString>{Text,s}</DisplayString>
+		<StringView>Text,s</StringView>
+		<Expand>
+			<Item Name="[Size]">Length</Item>
+			<Item Name="[Capacity]">$T1</Item>
+			<ArrayItems>
+				<Size>Length</Size>
+				<ValuePointer>Text</ValuePointer>
+			</ArrayItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::InlineBitmap&lt;*&gt;">
+		<Intrinsic Name="WordBitCount" Expression="sizeof(Words[0]) * 8"/>
+		<DisplayString>{{ Capacity = {$T1} }}</DisplayString>
+		<Expand>
+			<Item Name="[Capacity]">$T1</Item>
+			<CustomListItems>
+				<Variable Name='_Index' InitialValue='0'/>
+				<Loop>
+					<Item Condition='Words[_Index / WordBitCount()] &amp; (1ULL &lt;&lt; _Index % WordBitCount())'>_Index</Item>
+					<Exec>_Index++</Exec>
+					<Break Condition="_Index &gt;= $T1" />
+				</Loop>
+			</CustomListItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::EnumBitmap&lt;*&gt;">
+		<Intrinsic Name="WordBitCount" Expression="sizeof(Words[0]) * 8"/>
+		<Expand>
+			<Item Name="[Capacity]">$T2</Item>
+			<CustomListItems>
+				<Variable Name='_Index' InitialValue='0'/>
+				<Loop>
+					<Item Condition='Words[_Index / WordBitCount()] &amp; (1ULL &lt;&lt; _Index % WordBitCount())'>($T1)_Index</Item>
+					<Exec>_Index++</Exec>
+					<Break Condition="_Index &gt;= $T2" />
+				</Loop>
+			</CustomListItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::Bitmap&lt;*&gt;">
+		<Intrinsic Name="WordBitCount" Expression="sizeof($T1) * 8"/>
+		<DisplayString>{{ Capacity = {Capacity} }}</DisplayString>
+		<Expand>
+			<Item Name="[Capacity]">Capacity</Item>
+			<CustomListItems>
+				<Variable Name='_Index' InitialValue='0'/>
+				<Loop>
+					<Item Condition='Words[_Index / WordBitCount()] &amp; (1ULL &lt;&lt; _Index % WordBitCount())'>_Index</Item>
+					<Exec>_Index++</Exec>
+					<Break Condition="_Index &gt;= Capacity" />
+				</Loop>
+			</CustomListItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::InlinePool&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<CustomListItems>
+				<Variable Name='_Index' InitialValue='0'/>
+				<Loop Condition='_Index &lt; $T2'>
+					<If Condition="Bitmap[_Index / 32] &amp; (1 &lt;&lt; _Index)">
+						<Item>reinterpret_cast&lt;$T1*&gt;(Buffer) + _Index</Item>
+					</If>
+					<Exec>_Index = _Index + 1</Exec>
+				</Loop>
+			</CustomListItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::FixedPool&lt;*&gt;">
+		<DisplayString>{{ Size = {Size} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">Size</Item>
+			<CustomListItems>
+				<Variable Name='_Index' InitialValue='0'/>
+				<Loop Condition='_Index &lt; Capacity'>
+					<If Condition="Bitmap[_Index / 32] &amp; (1 &lt;&lt; _Index)">
+						<Item>reinterpret_cast&lt;$T1*&gt;(Buffer) + _Index</Item>
+					</If>
+					<Exec>_Index = _Index + 1</Exec>
+				</Loop>
+			</CustomListItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::IntrusivePool&lt;*&gt;">
+		<DisplayString>{{ Size = {UsedSize} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">UsedSize</Item>
+			<Item Name="[Free]">FreeSize</Item>
+			<Item Name="[Slack]">Slack</Item>
+			<CustomListItems>
+				<Variable Name='_Node' InitialValue='UsedHead'/>
+				<Loop Condition='_Node'>
+					<Item>_Node</Item>
+					<Exec>_Node = ($T1*)_Node->IntrusivePoolNode.Next</Exec>
+				</Loop>
+			</CustomListItems>
+		</Expand>
+	</Type>
+	<Type Name="mm::CallInfo">
+		<DisplayString>{Function,sb},{Line} at {File,sb}</DisplayString>
+	</Type>
+	<Type Name="mm::Lock">
+		<DisplayString Condition="((_RTL_CRITICAL_SECTION&amp;)CriticalSection).RecursionCount > 0">{{ Locked }}</DisplayString>
+		<DisplayString Condition="((_RTL_CRITICAL_SECTION&amp;)CriticalSection).RecursionCount == 0">{{ Unlocked }}</DisplayString>
+		<Expand>
+			<Item Name="[Owning Thread]">((_RTL_CRITICAL_SECTION&amp;)CriticalSection).OwningThread</Item>
+			<Item Name="[Recursion Count]">((_RTL_CRITICAL_SECTION&amp;)CriticalSection).RecursionCount</Item>
+		</Expand>
+	</Type>
+	<Type Name="mm::StaticFunction&lt;*&gt;">
+		<DisplayString>{{ {Function} }}</DisplayString>
+	</Type>
+	<Type Name="mm::MemberFunction&lt;*&gt;">
+		<DisplayString>{{ {Function} }}</DisplayString>
+	</Type>
+	<Type Name="mm::InlineDelegate&lt;*&gt;">
+		<Intrinsic Name="IsMember" Expression="Type == 2"/>
+		<DisplayString Condition="IsMember()">{{ {*(void**)(Storage + 8)} }}</DisplayString>
+		<DisplayString Condition="!IsMember()">{{ {*(void**)(Storage)} }}</DisplayString>
+		<Expand>
+			<Item Name="[Size]">ContextSize</Item>
+			<Item Condition="IsMember()" Name="[Object]">*(void**)(Storage)</Item>
+		</Expand>
+	</Type>
+	<Type Name="mm::Vec2">
+		<DisplayString>{{ {X,g}, {Y,g} }}</DisplayString>
+	</Type>
+	<Type Name="mm::Vec3">
+		<DisplayString>{{ {X,g}, {Y,g}, {Z,g} }}</DisplayString>
+	</Type>
+	<Type Name="mm::Vec4">
+		<DisplayString>{{ {X,g}, {Y,g}, {Z,g}, {W,g} }}</DisplayString>
+	</Type>
+	<Type Name="mm::Quat">
+		<DisplayString>{{ {X,g}, {Y,g}, {Z,g}, {W,g} }}</DisplayString>
+	</Type>
+	<Type Name="mm::Mat44">
+		<DisplayString>{{ {S}, {U}, {F}, {O} }}</DisplayString>
+	</Type>
+	<Type Name="mm::Col3">
+		<DisplayString>{{ {R,g}, {G,g}, {B,g} }}</DisplayString>
+	</Type>
+	<Type Name="mm::Col3b">
+		<DisplayString>{{ {R}, {G}, {B} }}</DisplayString>
+	</Type>
+	<Type Name="mm::Col4">
+		<DisplayString>{{ {R,g}, {G,g}, {B,g}, {A,g} }}</DisplayString>
+	</Type>
+	<Type Name="mm::Col4b">
+		<DisplayString>{{ {R}, {G}, {B}, {A} }}</DisplayString>
+	</Type>
+	<Type Name="mm::TVec2&lt;*&gt;">
+		<DisplayString>{{ {X}, {Y} }}</DisplayString>
+	</Type>
+</AutoVisualizer>

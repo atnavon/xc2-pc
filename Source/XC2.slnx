@@ -1,0 +1,48 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="ai/ai.vcxproj" Id="da1771ed-7679-47f8-9d5c-06ec9343a02e" />
+  <Project Path="anm/anm.vcxproj" Id="3857c868-9aab-4863-b613-76fb3c9a14e8" />
+  <Project Path="arc/arc.vcxproj" Id="bf036cbe-d106-421f-b11d-f9e9b24d1b32" />
+  <Project Path="bdat/bdat.vcxproj" Id="57cbe9c8-9230-4611-ab9c-6607163cff61" />
+  <Project Path="btl/btl.vcxproj" />
+  <Project Path="BuildTools/BuildTools.csproj">
+    <BuildType Project="Release" />
+  </Project>
+  <Project Path="cloud/cloud.vcxproj" Id="24edc8b4-556e-40f1-b45f-7dcc28ef3245" />
+  <Project Path="csvb/csvb.vcxproj" Id="49665d22-0981-413a-a043-b23e47a09ff2" />
+  <Project Path="event/event.vcxproj" Id="94b85a23-e11f-45d9-a36f-d58e9e547c37" />
+  <Project Path="fw/fw.vcxproj" Id="3016f408-053f-45b2-b5ea-78de9720a194">
+    <BuildDependency Project="BuildTools/BuildTools.csproj" />
+  </Project>
+  <Project Path="gf/gf.vcxproj" Id="e68c9ab2-bc4a-4476-aa71-3106fe64b5ef" />
+  <Project Path="gmk/gmk.vcxproj" Id="06287cfd-05ed-474b-89e2-829eadba7353" />
+  <Project Path="grlib/grlib.vcxproj" Id="1bee0120-f5b6-4a52-8083-a2403796c442">
+    <BuildDependency Project="BuildTools/BuildTools.csproj" />
+  </Project>
+  <Project Path="idcoli/idcoli.vcxproj" Id="5f033714-33eb-447e-86ae-58b88e2dd025" />
+  <Project Path="layer/layer.vcxproj" Id="6748d279-7ad5-4431-8902-e423ebf621b0" />
+  <Project Path="ml/ml.vcxproj" Id="b7d70288-fa07-4b81-bc8e-82f97c02c0d2">
+    <BuildDependency Project="BuildTools/BuildTools.csproj" />
+  </Project>
+  <Project Path="mm/mm.vcxproj" Id="e00a81f9-22f7-4996-9a38-77f93395fc04">
+    <BuildDependency Project="BuildTools/BuildTools.csproj" />
+  </Project>
+  <Project Path="mov/mov.vcxproj" Id="ee699de3-0420-4843-9e11-8eccce6cbd6f" />
+  <Project Path="ms/ms.vcxproj" Id="c57e25fa-5490-4c59-a6a8-739ae74db779" />
+  <Project Path="navi/navi.vcxproj" Id="0ddf1006-8c68-4dbd-8b3d-557110ca1439" />
+  <Project Path="ptlib/ptlib.vcxproj" Id="020b692c-222f-4e2d-b9e5-709d4ed25e39" />
+  <Project Path="skd/skd.vcxproj" Id="92800df7-e1d5-4c5a-8bbf-b4f75c42c933" />
+  <Project Path="ssd/ssd.vcxproj" Id="8542cb23-9a5c-492a-bd05-900788d02579" />
+  <Project Path="tl/tl.vcxproj" Id="1c6895f7-f5ae-4788-b478-b4eb01d1dcfd" />
+  <Project Path="tt/tt.vcxproj" Id="dec74898-4bd9-4a6d-8d28-fcf914b93f92" />
+  <Project Path="ui/ui.vcxproj" Id="2f5dfc04-358e-478d-b9e9-92e46d58d53b">
+    <BuildDependency Project="ms/ms.vcxproj" />
+  </Project>
+  <Project Path="vm/vm.vcxproj" Id="72f2ffb4-46a0-4272-aae1-8203c8086e27" />
+  <Project Path="wnd/wnd.vcxproj" Id="65f2db9c-4886-4813-b3bd-ebcbf2f1dbe8" />
+  <Project Path="XC2/XC2.vcxproj" Id="c13840b9-f961-45fe-9c05-7ca9c1487ea8">
+    <BuildDependency Project="BuildTools/BuildTools.csproj" />
+  </Project>
+</Solution>

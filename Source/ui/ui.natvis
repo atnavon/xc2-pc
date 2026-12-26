@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+	<Type Name="ui::Obj">
+		<DisplayString>{{ {Name} }}</DisplayString>
+	</Type>
+	<Type Name="ui::ObjHandle">
+		<Intrinsic Name="GetHandleInfo" Expression="ui::Util::ObjPointerMap.Entries.Items[(Handle &amp; ui::Util::ObjPointerMap.HandleCounter.Max) % ui::Util::ObjPointerMap.Entries.Size]"/>
+		<Intrinsic Name="GetObj" Expression="reinterpret_cast&lt;ui::Obj*&gt;(GetHandleInfo().Pointer)"/>
+		<Intrinsic Name="IsNull" Expression="Value == 0"/>
+		<Intrinsic Name="IsValid" Expression="Value != 0 &amp;&amp; GetHandleInfo().Handle == Handle"/>
+		<DisplayString Condition="IsNull()">{{ Null }}</DisplayString>
+		<DisplayString Condition="!IsValid()">{{ Stale }}</DisplayString>
+		<DisplayString>{{ [{Handle}] {GetObj()->Name} }}</DisplayString>
+		<Expand>
+			<Item Name="[Obj]" Condition="!IsNull()">GetObj()</Item>
+		</Expand>
+	</Type>
+	<Type Name="ui::Str">
+		<Intrinsic Name="GetBdatSheetName" Expression="((ui::TextFile*)(ui::TextManager::This->PointerMap.Entries[(Bdat.FileHandle &amp; ui::TextManager::This->PointerMap.HandleCounter.Max) % ui::TextManager::This->PointerMap.Entries.Size].Pointer))->SheetName"/>
+		<DisplayString Condition="Type == ui::StrType_None">{{ Null }}</DisplayString>
+		<DisplayString Condition="Type == ui::StrType_Bdat">{{ {GetBdatSheetName()},{Bdat.TextId} }}</DisplayString>
+		<DisplayString Condition="Type == ui::StrType_Reference">{{ {Reference.Str} }}</DisplayString>
+		<DisplayString Condition="Type == ui::StrType_Managed">{{ {Managed.Buffer} }}</DisplayString>
+		<DisplayString>{{ {Type} }}</DisplayString>
+	</Type>
+</AutoVisualizer>

@@ -1,0 +1,94 @@
+﻿namespace BuildSetup
+{
+	internal record MenuText(int Style, params string[] Texts)
+	{
+		public string Get(string language)
+		{
+			var index = Array.IndexOf(MenuTextList.Languages, language);
+
+			return Texts[index < Texts.Length ? Math.Max(index, 0) : 0];
+		}
+	}
+
+	internal static class MenuTextList
+	{
+		public const string SHEET_NAME = "menu_pc_ms";
+
+		public static string[] Languages { get; } = ["gb", "fr", "ge", "it", "sp", "jp", "cn", "tw"];
+
+		public static MenuText[] Texts { get; } =
+		[
+			new(25, "HDR"),
+			new(25, "Window Mode", "Mode d'affichage", "Fenstermodus", "Modalità finestra", "Modo de ventana", "ウィンドウモード", "窗口模式", "視窗模式"),
+			new(25, "Frame Rate Limit", "Limite d'images par seconde", "Bildraten-Limit", "Limite di fotogrammi", "Límite de fotogramas", "フレームレート上限", "帧率上限", "影格率上限"),
+			new(25, "Upscaling Method", "Méthode d'upscaling", "Upscaling-Methode", "Metodo di upscaling", "Método de reescalado", "アップスケール方式", "超分辨率方式", "超解析度方式"),
+			new(25, "Upscaling Quality", "Qualité de l'upscaling", "Upscaling-Qualität", "Qualità dell'upscaling", "Calidad del reescalado", "アップスケール品質", "超分辨率质量", "超解析度品質"),
+			new(25, "Frame Generation", "Génération d'images", "Bildgenerierung", "Generazione di fotogrammi", "Generación de fotogramas", "フレーム生成", "帧生成", "影格生成"),
+			new(25, "Shadow Quality", "Qualité des ombres", "Schattenqualität", "Qualità delle ombre", "Calidad de las sombras", "影の品質", "阴影质量", "陰影品質"),
+			new(25, "Reflection Quality", "Qualité des reflets", "Reflexionsqualität", "Qualità dei riflessi", "Calidad de los reflejos", "反射の品質", "反射质量", "反射品質"),
+			new(25, "Post-Processing Quality", "Qualité du post-traitement", "Nachbearbeitungsqualität", "Qualità della post-elaborazione", "Calidad del posprocesado", "ポストプロセスの品質", "后期处理质量", "後處理品質"),
+			new(25, "Environment Quality", "Qualité de l'environnement", "Umgebungsqualität", "Qualità dell'ambiente", "Calidad del entorno", "環境の品質", "环境质量", "環境品質"),
+			new(25, "Cloud Quality", "Qualité des nuages", "Wolkenqualität", "Qualità delle nuvole", "Calidad de las nubes", "雲の品質", "云层质量", "雲層品質"),
+			new(25, "Calibration", "Calibrage", "Kalibrierung", "Calibrazione", "Calibración", "キャリブレーション", "校准", "校準"),
+			new(25, "Highlight Intensity", "Intensité des hautes lumières", "Intensität der Glanzlichter", "Intensità delle alte luci", "Intensidad de las altas luces", "ハイライトの強さ", "高光强度", "亮部強度"),
+			new(25, "Paper White", "Blanc de référence", "Papierweiß", "Bianco carta", "Blanco papel", "ペーパーホワイト", "纸白亮度", "紙白亮度"),
+			new(25, "Peak Brightness", "Luminosité maximale", "Maximale Helligkeit", "Luminosità massima", "Brillo máximo", "最大輝度", "最大亮度", "最大亮度"),
+			new(37, "HDR Calibration", "Calibrage HDR", "HDR-Kalibrierung", "Calibrazione HDR", "Calibración HDR", "HDR調整", "HDR校准", "HDR校準"),
+			new(25, "Toggle high dynamic range output.", "Activez ou désactivez l'affichage\nà grande plage dynamique.", "Schalte die Ausgabe mit hohem\nDynamikumfang ein oder aus.", "Attiva o disattiva l'uscita ad alta\ngamma dinamica.", "Activa o desactiva la salida de alto\nrango dinámico.", "ハイダイナミックレンジ出力の\nON/OFFの設定が可能です", "能够设定高动态范围输出的ON/OFF", "能夠設定高動態範圍輸出的ON/OFF"),
+			new(25, "Show the game in a window,\nor borderless on the whole screen.", "Affichez le jeu dans une fenêtre\nou sans bordure sur tout l'écran.", "Zeige das Spiel in einem Fenster oder\nrandlos auf dem ganzen Bildschirm an.", "Mostra il gioco in una finestra o\nsenza bordi a schermo intero.", "Muestra el juego en una ventana o\nsin bordes en toda la pantalla.", "ゲームをウィンドウで表示するか\n枠なしで全画面に表示するか設定できます", "能够设定以窗口显示游戏\n或以无边框方式全屏显示", "能夠設定以視窗顯示遊戲\n或以無邊框方式全螢幕顯示"),
+			new(25, "Adjust the maximum frame rate.", "Ajustez le nombre maximal d'images\npar seconde.", "Bestimme die maximale Bildrate.", "Regola la frequenza massima dei\nfotogrammi.", "Ajusta la frecuencia máxima\nde fotogramas.", "フレームレートの上限を調整できます", "能够调整帧率的上限", "能夠調整影格率的上限"),
+			new(25, "Select the method used for anti-aliasing\nand upscaling.", "Choisissez la méthode d'anticrénelage\net d'upscaling.", "Wähle die Methode für Kantenglättung\nund Upscaling.", "Scegli il metodo di anti-aliasing\ne upscaling.", "Elige el método de suavizado de bordes\ny reescalado.", "アンチエイリアスとアップスケールの\n方式を設定できます", "能够设定抗锯齿和\n超分辨率的方式", "能夠設定反鋸齒和\n超解析度的方式"),
+			new(25, "Render at a lower resolution and upscale\nthe image to improve performance.", "Réduisez la résolution de rendu pour\naméliorer les performances.", "Berechne das Bild in niedrigerer Auf-\nlösung, um die Leistung zu verbessern.", "Riduci la risoluzione di rendering per\nmigliorare le prestazioni.", "Reduce la resolución de renderizado\npara mejorar el rendimiento.", "低い解像度で描画した画像を拡大して\nパフォーマンスを向上させます", "以较低的分辨率渲染并放大画面\n从而提升性能", "以較低的解析度繪製並放大畫面\n藉此提升效能"),
+			new(25, "Toggle the generation of additional\nframes for smoother motion.", "Activez ou désactivez la génération\nd'images pour plus de fluidité.", "Schalte zusätzlich generierte Bilder für\nflüssigere Bewegungen ein oder aus.", "Attiva o disattiva i fotogrammi generati\nper movimenti più fluidi.", "Activa o desactiva los fotogramas\ngenerados para mayor fluidez.", "フレームを追加で生成して\n動きを滑らかにします", "生成额外的帧\n让动作更加流畅", "產生額外的影格\n讓動作更加流暢"),
+			new(25, "Adjust the quality of shadows.", "Ajustez la qualité des ombres.", "Bestimme die Qualität der Schatten.", "Regola la qualità delle ombre.", "Ajusta la calidad de las sombras.", "影の品質を調整できます", "能够调整阴影的质量", "能夠調整陰影的品質"),
+			new(25, "Adjust the quality of reflections.", "Ajustez la qualité des reflets.", "Bestimme die Qualität der Reflexionen.", "Regola la qualità dei riflessi.", "Ajusta la calidad de los reflejos.", "反射の品質を調整できます", "能够调整反射的质量", "能夠調整反射的品質"),
+			new(25, "Adjust the quality of post-processing.", "Ajustez la qualité du post-traitement.", "Bestimme die Qualität der\nNachbearbeitung.", "Regola la qualità della\npost-elaborazione.", "Ajusta la calidad del posprocesado.", "ポストプロセスの品質を調整できます", "能够调整后期处理的质量", "能夠調整後處理的品質"),
+			new(25, "Adjust the quality of environment.", "Ajustez la qualité de l'environnement.", "Bestimme die Qualität der Umgebung.", "Regola la qualità dell'ambiente.", "Ajusta la calidad del entorno.", "環境の品質を調整できます", "能够调整环境的质量", "能夠調整環境的品質"),
+			new(25, "Adjust the quality of clouds.", "Ajustez la qualité des nuages.", "Bestimme die Qualität der Wolken.", "Regola la qualità delle nuvole.", "Ajusta la calidad de las nubes.", "雲の品質を調整できます", "能够调整云层的质量", "能夠調整雲層的品質"),
+			new(25, "Use the Windows HDR settings,\nor adjust them manually.", "Utilisez les paramètres HDR de Windows\nou ajustez-les manuellement.", "Nutze die HDR-Einstellungen von\nWindows oder passe sie manuell an.", "Usa le impostazioni HDR di Windows\no regolale manualmente.", "Usa los ajustes HDR de Windows\no cámbialos manualmente.", "WindowsのHDR設定を使用するか\n手動で調整するかを設定できます", "使用Windows的HDR设定\n或手动进行调整", "使用Windows的HDR設定\n或手動進行調整"),
+			new(25, "Adjust the intensity of highlights.", "Ajustez l'intensité des hautes lumières.", "Bestimme die Stärke der Glanzlichter.", "Regola l'intensità delle alte luci.", "Ajusta la intensidad de las altas luces.", "ハイライトの強さを調整できます", "能够调整高光的强度", "能夠調整亮部的強度"),
+			new(25, "Adjust the brightness of white surfaces.", "Ajustez l'éclat des surfaces blanches.", "Bestimme die Helligkeit weißer Flächen.", "Regola la luminosità delle aree bianche.", "Ajusta el brillo de las zonas blancas.", "白い部分の明るさを調整できます", "能够调整白色部分的亮度", "能夠調整白色部分的亮度"),
+			new(25, "Match the maximum display brightness.", "Indiquez la luminosité max. de l'écran.", "Gib die maximale Displayhelligkeit an.", "Imposta la luminosità max. dello schermo.", "Indica el brillo máximo de la pantalla.", "ディスプレイの最大輝度に合わせます", "请与显示器的最大亮度保持一致", "請與顯示器的最大亮度保持一致"),
+			new(35, "Off", "Désactivé", "Aus", "Disattiva", "No", "オフ", "关闭", "關閉"),
+			new(35, "On", "Activé", "Ein", "Attiva", "Sí", "オン", "开启", "打開"),
+			new(35, "Windowed", "Fenêtré", "Fenster", "Finestra", "Ventana", "ウィンドウ", "窗口", "視窗"),
+			new(35, "Borderless", "Sans bordure", "Randlos", "Senza bordi", "Sin bordes", "ボーダーレス", "无边框", "無邊框"),
+			new(35, "30 FPS"),
+			new(35, "60 FPS"),
+			new(35, "120 FPS"),
+			new(35, "144 FPS"),
+			new(35, "TAA"),
+			new(35, "DLSS"),
+			new(35, "FSR"),
+			new(35, "Ultra Performance", "Ultra-performances", "Ultra-Leistung", "Ultra prestazioni", "Ultrarrendimiento", "超性能優先", "超级性能", "超級效能"),
+			new(35, "Performance", "Performances", "Leistung", "Prestazioni", "Rendimiento", "性能優先", "性能", "效能"),
+			new(35, "Balanced", "Équilibré", "Ausgeglichen", "Bilanciato", "Equilibrado", "バランス", "平衡", "平衡"),
+			new(35, "Quality", "Qualité", "Qualität", "Qualità", "Calidad", "画質優先", "质量", "品質"),
+			new(35, "Native", "Natif", "Nativ", "Nativo", "Nativo", "ネイティブ", "原生", "原生"),
+			new(35, "Low", "Faible", "Niedrig", "Bassa", "Baja", "低", "低", "低"),
+			new(35, "Medium", "Moyenne", "Mittel", "Media", "Media", "中", "中", "中"),
+			new(35, "High", "Élevée", "Hoch", "Alta", "Alta", "高", "高", "高"),
+			new(35, "Ultra", "Ultra", "Ultra", "Ultra", "Ultra", "最高", "超高", "超高"),
+			new(35, "Auto", "Automatique", "Automatisch", "Automatico", "Automático", "オート", "自动", "自動"),
+			new(35, "Manual", "Manuel", "Manuell", "Manuale", "Manual", "マニュアル", "手动", "手動"),
+			new(25, "%", " %", " %", "%", " %", "%", "%", "%"),
+			new(25, " nits", " nits", " Nits", " nit", " nits", " nits", " nits", " nits"),
+			new(119, "Brightness", "Luminosité", "Helligkeit", "Luminosità", "Brillo", "明るさ", "亮度", "亮度"),
+			new(119, "Calibrate", "Calibrer", "Kalibrieren", "Calibra", "Calibrar", "調整", "校准", "校準"),
+			new(36, "Quit Game", "Quitter le jeu", "Spiel beenden", "Esci dal gioco", "Salir del juego", "Quit Game", "Quit Game", "Quit Game"),
+			new(25, "Language", "Langue", "Sprache", "Lingua", "Idioma", "言語", "语言", "語言"),
+			new(25, "Select the language of the text.\nTakes effect after restarting the game.", "Choisissez la langue des textes.\nPrend effet au redémarrage du jeu.", "Wähle die Textsprache. Die Änderung\nwird nach einem Neustart wirksam.", "Scegli la lingua dei testi. Avrà effetto\ndopo il riavvio del gioco.", "Elige el idioma de los textos. Se\naplicará al reiniciar el juego.", "テキストの言語を設定できます\nゲームを再起動すると反映されます", "能够设定文字的语言\n重新启动游戏后生效", "能夠設定文字的語言\n重新啟動遊戲後生效"),
+			new(35, "English"),
+			new(35, "Français", "Français", "Français", "Français", "Français", "Français", "法语", "法語"),
+			new(35, "Deutsch"),
+			new(35, "Italiano"),
+			new(35, "Español", "Español", "Español", "Español", "Español", "Español", "西班牙语", "西班牙語"),
+			new(35, "日本語", "日本語", "日本語", "日本語", "日本語", "日本語", "日语", "日本語"),
+			new(35, "中文 (CN)", "中文 (CN)", "中文 (CN)", "中文 (CN)", "中文 (CN)", "簡体中文", "简体中文", "簡體中文"),
+			new(35, "中文 (TW)", "中文 (TW)", "中文 (TW)", "中文 (TW)", "中文 (TW)", "繁体中文", "繁体中文", "繁體中文"),
+			new(20, "Quit Game", "Quitter le jeu", "Spiel beenden", "Esci dal gioco", "Salir del juego", "ゲームを終了", "退出游戏", "結束遊戲"),
+			new(168, "Quit the game.", "Quittez le jeu.", "Spiel beenden.", "Esci dal gioco.", "Sal del juego.", "ゲームを終了します", "退出游戏", "結束遊戲"),
+			new(64, "Quit the game?\nUnsaved progress will be lost.", "Quitter le jeu ?\nToute progression non sauvegardée\nsera perdue.", "Spiel beenden?\nNicht gespeicherter Fortschritt\ngeht verloren.", "Uscire dal gioco?\nI progressi non salvati andranno persi.", "¿Salir del juego?\nSe perderá el progreso no guardado.", "ゲームを終了しますか？\nセーブしていないデータは失われます", "要退出游戏吗？\n未保存的进度将会丢失", "要結束遊戲嗎？\n未儲存的進度將會遺失"),
+		];
+	}
+}

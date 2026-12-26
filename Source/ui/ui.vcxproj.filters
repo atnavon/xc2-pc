@@ -1,0 +1,567 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Natvis Include="ui.natvis" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="ColorLibrary.cpp" />
+    <ClCompile Include="DisplayInfo.cpp" />
+    <ClCompile Include="Group.cpp" />
+    <ClCompile Include="LayoutData.cpp" />
+    <ClCompile Include="Manager.cpp" />
+    <ClCompile Include="ObjList.cpp" />
+    <ClCompile Include="ObjFactory.cpp" />
+    <ClCompile Include="ResourcePack.cpp" />
+    <ClCompile Include="StreamManager.cpp" />
+    <ClCompile Include="Transform.cpp" />
+    <ClCompile Include="Util.cpp" />
+    <ClCompile Include="AnimationManager.cpp" />
+    <ClCompile Include="FontManager.cpp" />
+    <ClCompile Include="ObjImage.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPolygon.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjLayout.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjText.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Obj.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="BuildData.cpp">
+      <Filter>Build</Filter>
+    </ClCompile>
+    <ClCompile Include="BuildInfo.cpp">
+      <Filter>Build</Filter>
+    </ClCompile>
+    <ClCompile Include="BuildInfoBdat.cpp">
+      <Filter>Build</Filter>
+    </ClCompile>
+    <ClCompile Include="BuildInfoUIO.cpp">
+      <Filter>Build</Filter>
+    </ClCompile>
+    <ClCompile Include="Shape.cpp">
+      <Filter>Shape</Filter>
+    </ClCompile>
+    <ClCompile Include="ShapeRing.cpp">
+      <Filter>Shape</Filter>
+    </ClCompile>
+    <ClCompile Include="Str.cpp" />
+    <ClCompile Include="TextFile.cpp" />
+    <ClCompile Include="TextManager.cpp" />
+    <ClCompile Include="ShapeFace.cpp">
+      <Filter>Shape</Filter>
+    </ClCompile>
+    <ClCompile Include="ShapeParticle.cpp">
+      <Filter>Shape</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticleManager.cpp">
+      <Filter>Particle</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticleEmitter.cpp">
+      <Filter>Particle</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjScreen.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="UIOLibrary.cpp" />
+    <ClCompile Include="InputManager.cpp">
+      <Filter>Input</Filter>
+    </ClCompile>
+    <ClCompile Include="InputLayer.cpp">
+      <Filter>Input</Filter>
+    </ClCompile>
+    <ClCompile Include="InputPad.cpp">
+      <Filter>Input</Filter>
+    </ClCompile>
+    <ClCompile Include="ListInfoBase.cpp">
+      <Filter>List</Filter>
+    </ClCompile>
+    <ClCompile Include="SelectObjList.cpp">
+      <Filter>List</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlManager.cpp">
+      <Filter>Control</Filter>
+    </ClCompile>
+    <ClCompile Include="Control.cpp">
+      <Filter>Control</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPlugin.cpp">
+      <Filter>Object\Plugin</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPluginDock.cpp">
+      <Filter>Object\Plugin</Filter>
+    </ClCompile>
+    <ClCompile Include="MotionLibrary.cpp">
+      <Filter>Motion</Filter>
+    </ClCompile>
+    <ClCompile Include="MotionData.cpp">
+      <Filter>Motion</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPluginNumber.cpp">
+      <Filter>Object\Plugin</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPluginDisp.cpp">
+      <Filter>Object\Plugin</Filter>
+    </ClCompile>
+    <ClCompile Include="TagParser.cpp">
+      <Filter>Tag</Filter>
+    </ClCompile>
+    <ClCompile Include="TagConverter.cpp">
+      <Filter>Tag</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPluginFit.cpp">
+      <Filter>Object\Plugin</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPluginSync.cpp">
+      <Filter>Object\Plugin</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlCursorSelect.cpp">
+      <Filter>Control</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlObj.cpp">
+      <Filter>Control</Filter>
+    </ClCompile>
+    <ClCompile Include="InputSwitcher.cpp">
+      <Filter>Input</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPluginText.cpp">
+      <Filter>Object\Plugin</Filter>
+    </ClCompile>
+    <ClCompile Include="ui.cpp" />
+    <ClCompile Include="ObjPluginPosition.cpp">
+      <Filter>Object\Plugin</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjParam.cpp">
+      <Filter>Object\Param</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjParamAlpha.cpp">
+      <Filter>Object\Param</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlMethodAlpha.cpp">
+      <Filter>Control\Method</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlMethodMotion.cpp">
+      <Filter>Control\Method</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlMethodPosition.cpp">
+      <Filter>Control\Method</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlCurveLinear.cpp">
+      <Filter>Control\Curve</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlCurveSin90.cpp">
+      <Filter>Control\Curve</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlCurveSin180.cpp">
+      <Filter>Control\Curve</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlCurveSin180Rev.cpp">
+      <Filter>Control\Curve</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlCurveSin90Rev.cpp">
+      <Filter>Control\Curve</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPluginScrollbar.cpp">
+      <Filter>Object\Plugin</Filter>
+    </ClCompile>
+    <ClCompile Include="InputPointer.cpp">
+      <Filter>Input</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlFrame.cpp">
+      <Filter>Control</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlMethodBrightness.cpp">
+      <Filter>Control\Method</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPluginTime.cpp">
+      <Filter>Object\Plugin</Filter>
+    </ClCompile>
+    <ClCompile Include="TimerManager.cpp">
+      <Filter>Timer</Filter>
+    </ClCompile>
+    <ClCompile Include="Timer.cpp">
+      <Filter>Timer</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPluginOffset.cpp">
+      <Filter>Object\Plugin</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjAcc.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlRadarGraph.cpp">
+      <Filter>Control</Filter>
+    </ClCompile>
+    <ClCompile Include="EventManager.cpp">
+      <Filter>Event</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjEventListener.cpp">
+      <Filter>Event</Filter>
+    </ClCompile>
+    <ClCompile Include="EventCondition.cpp">
+      <Filter>Event</Filter>
+    </ClCompile>
+    <ClCompile Include="EventConditionDisp.cpp">
+      <Filter>Event</Filter>
+    </ClCompile>
+    <ClCompile Include="EventConditionPosition.cpp">
+      <Filter>Event</Filter>
+    </ClCompile>
+    <ClCompile Include="EventConditionNumber.cpp">
+      <Filter>Event</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlMethodColorAdd.cpp">
+      <Filter>Control\Method</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlMethodColorMul.cpp">
+      <Filter>Control\Method</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlMethodScale.cpp">
+      <Filter>Control\Method</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPluginColor.cpp">
+      <Filter>Object\Plugin</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPluginPattern.cpp">
+      <Filter>Object\Plugin</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjPluginWorldPosition.cpp">
+      <Filter>Object\Plugin</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlCurveTriangle.cpp">
+      <Filter>Control\Curve</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlMethodRotation.cpp">
+      <Filter>Control\Method</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlCursorColor.cpp">
+      <Filter>Control</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlRevolveSelect.cpp">
+      <Filter>Control</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="IGameEventListener.h" />
+    <ClInclude Include="IPadRead.h" />
+    <ClInclude Include="IUpdateCallback.h" />
+    <ClInclude Include="ColorLibrary.h" />
+    <ClInclude Include="DisplayInfo.h" />
+    <ClInclude Include="Group.h" />
+    <ClInclude Include="LayoutData.h" />
+    <ClInclude Include="Manager.h" />
+    <ClInclude Include="ui.h" />
+    <ClInclude Include="ObjList.h" />
+    <ClInclude Include="ObjFactory.h" />
+    <ClInclude Include="ResourcePack.h" />
+    <ClInclude Include="StreamManager.h" />
+    <ClInclude Include="Transform.h" />
+    <ClInclude Include="Util.h" />
+    <ClInclude Include="AnimationManager.h" />
+    <ClInclude Include="FontManager.h" />
+    <ClInclude Include="ObjImage.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPolygon.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjLayout.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjText.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Obj.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjBinary.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="BuildData.h">
+      <Filter>Build</Filter>
+    </ClInclude>
+    <ClInclude Include="BuildInfo.h">
+      <Filter>Build</Filter>
+    </ClInclude>
+    <ClInclude Include="BuildInfoBdat.h">
+      <Filter>Build</Filter>
+    </ClInclude>
+    <ClInclude Include="BuildInfoUIO.h">
+      <Filter>Build</Filter>
+    </ClInclude>
+    <ClInclude Include="Shape.h">
+      <Filter>Shape</Filter>
+    </ClInclude>
+    <ClInclude Include="ShapeRing.h">
+      <Filter>Shape</Filter>
+    </ClInclude>
+    <ClInclude Include="Str.h" />
+    <ClInclude Include="TextFile.h" />
+    <ClInclude Include="TextManager.h" />
+    <ClInclude Include="ShapeFace.h">
+      <Filter>Shape</Filter>
+    </ClInclude>
+    <ClInclude Include="ShapeParticle.h">
+      <Filter>Shape</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticleManager.h">
+      <Filter>Particle</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticleEmitter.h">
+      <Filter>Particle</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticleBinary.h">
+      <Filter>Particle</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjScreen.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="UIOLibrary.h" />
+    <ClInclude Include="InputManager.h">
+      <Filter>Input</Filter>
+    </ClInclude>
+    <ClInclude Include="InputLayer.h">
+      <Filter>Input</Filter>
+    </ClInclude>
+    <ClInclude Include="InputPad.h">
+      <Filter>Input</Filter>
+    </ClInclude>
+    <ClInclude Include="ListInfo.h">
+      <Filter>List</Filter>
+    </ClInclude>
+    <ClInclude Include="ListInfoBase.h">
+      <Filter>List</Filter>
+    </ClInclude>
+    <ClInclude Include="SelectObjList.h">
+      <Filter>List</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlManager.h">
+      <Filter>Control</Filter>
+    </ClInclude>
+    <ClInclude Include="Control.h">
+      <Filter>Control</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPlugin.h">
+      <Filter>Object\Plugin</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPluginDock.h">
+      <Filter>Object\Plugin</Filter>
+    </ClInclude>
+    <ClInclude Include="MotionLibrary.h">
+      <Filter>Motion</Filter>
+    </ClInclude>
+    <ClInclude Include="MotionData.h">
+      <Filter>Motion</Filter>
+    </ClInclude>
+    <ClInclude Include="MotionBinary.h">
+      <Filter>Motion</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPluginNumber.h">
+      <Filter>Object\Plugin</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPluginDisp.h">
+      <Filter>Object\Plugin</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlSimple.h">
+      <Filter>Control</Filter>
+    </ClInclude>
+    <ClInclude Include="IControlUpdater.h">
+      <Filter>Control</Filter>
+    </ClInclude>
+    <ClInclude Include="TagParser.h">
+      <Filter>Tag</Filter>
+    </ClInclude>
+    <ClInclude Include="TagConverter.h">
+      <Filter>Tag</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPluginFit.h">
+      <Filter>Object\Plugin</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPluginSync.h">
+      <Filter>Object\Plugin</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlCursorSelect.h">
+      <Filter>Control</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlObj.h">
+      <Filter>Control</Filter>
+    </ClInclude>
+    <ClInclude Include="InputSwitcher.h">
+      <Filter>Input</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPluginText.h">
+      <Filter>Object\Plugin</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPluginPosition.h">
+      <Filter>Object\Plugin</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjParam.h">
+      <Filter>Object\Param</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjParamAlpha.h">
+      <Filter>Object\Param</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlMethod.h">
+      <Filter>Control\Method</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlMethodAlpha.h">
+      <Filter>Control\Method</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlMethodMotion.h">
+      <Filter>Control\Method</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlMethodPosition.h">
+      <Filter>Control\Method</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlCurveLinear.h">
+      <Filter>Control\Curve</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlCurve.h">
+      <Filter>Control\Curve</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlCurveSin90.h">
+      <Filter>Control\Curve</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlCurveSin180.h">
+      <Filter>Control\Curve</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlCurveSin180Rev.h">
+      <Filter>Control\Curve</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlCurveSin90Rev.h">
+      <Filter>Control\Curve</Filter>
+    </ClInclude>
+    <ClInclude Include="IInputSelectChecker.h">
+      <Filter>Input</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPluginScrollbar.h">
+      <Filter>Object\Plugin</Filter>
+    </ClInclude>
+    <ClInclude Include="InputPointer.h">
+      <Filter>Input</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlFrame.h">
+      <Filter>Control</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlMethodBrightness.h">
+      <Filter>Control\Method</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPluginTime.h">
+      <Filter>Object\Plugin</Filter>
+    </ClInclude>
+    <ClInclude Include="TimerManager.h">
+      <Filter>Timer</Filter>
+    </ClInclude>
+    <ClInclude Include="Timer.h">
+      <Filter>Timer</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPluginOffset.h">
+      <Filter>Object\Plugin</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjAcc.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlRadarGraph.h">
+      <Filter>Control</Filter>
+    </ClInclude>
+    <ClInclude Include="EventManager.h">
+      <Filter>Event</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjEventListener.h">
+      <Filter>Event</Filter>
+    </ClInclude>
+    <ClInclude Include="EventCondition.h">
+      <Filter>Event</Filter>
+    </ClInclude>
+    <ClInclude Include="EventConditionDisp.h">
+      <Filter>Event</Filter>
+    </ClInclude>
+    <ClInclude Include="EventConditionPosition.h">
+      <Filter>Event</Filter>
+    </ClInclude>
+    <ClInclude Include="EventConditionNumber.h">
+      <Filter>Event</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlMethodColorAdd.h">
+      <Filter>Control\Method</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlMethodColorMul.h">
+      <Filter>Control\Method</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlMethodScale.h">
+      <Filter>Control\Method</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPluginColor.h">
+      <Filter>Object\Plugin</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPluginPattern.h">
+      <Filter>Object\Plugin</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjPluginWorldPosition.h">
+      <Filter>Object\Plugin</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlCurveTriangle.h">
+      <Filter>Control\Curve</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlMethodRotation.h">
+      <Filter>Control\Method</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlCursorColor.h">
+      <Filter>Control</Filter>
+    </ClInclude>
+    <ClInclude Include="ControlRevolveSelect.h">
+      <Filter>Control</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Object">
+      <UniqueIdentifier>{4f615799-8b05-4a02-b4c4-bc87c01feab4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Build">
+      <UniqueIdentifier>{e3d65632-a0fa-42fa-bb1a-25760f9065d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shape">
+      <UniqueIdentifier>{96dba252-7127-4ff5-9a2a-a04b54f14df9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Particle">
+      <UniqueIdentifier>{f9ea76fc-b591-4748-a578-a1cf5212cc41}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Input">
+      <UniqueIdentifier>{739ab925-d2aa-4cb6-b261-cf6107a99e65}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="List">
+      <UniqueIdentifier>{8ca22ac2-1ea7-4384-bd92-4f9477959655}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Control">
+      <UniqueIdentifier>{31e426dd-e23d-4799-bef3-b3ba4f9a6743}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Motion">
+      <UniqueIdentifier>{7584b1f5-8ccb-416c-9aeb-3e4bdb7e3c0e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Tag">
+      <UniqueIdentifier>{e92342b7-35e7-4d14-9f9a-48c387c3bf59}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Object\Param">
+      <UniqueIdentifier>{bec0714b-07f6-4649-b633-ef9f686e7989}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Control\Method">
+      <UniqueIdentifier>{aac041e9-f9d6-41cf-b804-d56636091706}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Control\Curve">
+      <UniqueIdentifier>{78008b60-3708-488a-ae1a-3b79a6745e7f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Timer">
+      <UniqueIdentifier>{d861ee51-ff5c-4687-939b-2dc8ba196ca1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Object\Plugin">
+      <UniqueIdentifier>{5a065ea9-b061-4e28-9730-9498683a521f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Event">
+      <UniqueIdentifier>{f228dae3-d226-4589-ba6a-589406763bbb}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
