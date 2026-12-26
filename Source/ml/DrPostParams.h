@@ -190,7 +190,7 @@ struct DrPostParams
 	uint32 TMAAUpscaleQuality = 5;
 	float TMAAVelocityThreshold = 100.0f;
 	float TMAACenterWeight = 0.5f;
-	float TMAASharpness = 0.5f;
+	float TMAASharpness[5] = { 0.5f, 0.5f, 0.5f, 0.5f, 0.5f };
 	float TMAAUpscaleSharpenFactor = 1.98f;
 	float TMAABloomThreshold = 4.0f;
 	bool bTSSAO = true;

@@ -1045,13 +1045,42 @@ void ml::DrIniManager::ReadIniFile()
 					}
 					case IniFileKey_tmaaSharpness:
 					{
-						DefaultPostParams.TMAASharpness = ParseFloat(Value);
+						float Sharpness = ParseFloat(Value);
+
+						for (uint32 i = 0; i < mm::CountOf(DefaultPostParams.TMAASharpness); ++i)
+						{
+							DefaultPostParams.TMAASharpness[i] = Sharpness;
+						}
 
 						break;
 					}
 					case IniFileKey_tmaaSharpness_0:
 					{
-						DefaultPostParams.TMAASharpness = ParseFloat(Value);
+						DefaultPostParams.TMAASharpness[4] = ParseFloat(Value);
+
+						break;
+					}
+					case IniFileKey_tmaaSharpness_2:
+					{
+						DefaultPostParams.TMAASharpness[3] = ParseFloat(Value);
+
+						break;
+					}
+					case IniFileKey_tmaaSharpness_3:
+					{
+						DefaultPostParams.TMAASharpness[2] = ParseFloat(Value);
+
+						break;
+					}
+					case IniFileKey_tmaaSharpness_4:
+					{
+						DefaultPostParams.TMAASharpness[1] = ParseFloat(Value);
+
+						break;
+					}
+					case IniFileKey_tmaaSharpness_5:
+					{
+						DefaultPostParams.TMAASharpness[0] = ParseFloat(Value);
 
 						break;
 					}
@@ -1242,10 +1271,6 @@ void ml::DrIniManager::ReadIniFile()
 					case IniFileKey_tmaaBlendMPF:
 					case IniFileKey_tmaaBlendToon:
 					case IniFileKey_tmaaSharpness_1:
-					case IniFileKey_tmaaSharpness_2:
-					case IniFileKey_tmaaSharpness_3:
-					case IniFileKey_tmaaSharpness_4:
-					case IniFileKey_tmaaSharpness_5:
 					case IniFileKey_tmaaSharpness_Hnd_0:
 					case IniFileKey_tmaaSharpness_Hnd_1:
 					case IniFileKey_tmaaSharpness_Hnd_2:

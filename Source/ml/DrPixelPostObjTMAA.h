@@ -26,6 +26,7 @@ public:
 	void RenderResolve();
 	void RenderUpscaleSharpen();
 	grlib::ColorTarget* GetBloomColorTarget() const;
+	float GetSharpness() const;
 
 private:
 	grlib::ColorTarget* HDRColorTarget_Dbl[2] = {};

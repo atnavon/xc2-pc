@@ -7,6 +7,7 @@
 #include "DrPixelManager.h"
 #include "DrPixelPostManager.h"
 #include "DrPixelPostObjBloom.h"
+#include "DrPixelPostObjSuperResolution.h"
 #include "DrPostParams.h"
 #include "DrShdDataManager.h"
 #include "DrShdDataShader.h"
@@ -235,7 +236,8 @@ void ml::DrPixelPostObjTMAA::RenderUpscaleSharpen()
 	PixelManager->SetOutputTarget();
 
 	grlib::Texture* ColorTexture = PixelManager->GetActiveColorBufferTarget();
-	bool bSharpen = PostParams.TMAASharpness > 0.0f;
+	float Sharpness = GetSharpness();
+	bool bSharpen = Sharpness > 0.0f;
 	bool bSampleBloom = PostParams.bTMAASampleBloom;
 
 	Shader.SetDeclarationByName("ENABLE_SHARPEN", bSharpen ? 1 : 2);
@@ -263,7 +265,7 @@ void ml::DrPixelPostObjTMAA::RenderUpscaleSharpen()
 			TargetHalfPixelHeight = 0.5f / ColorTexture->GetHeight();
 		}
 
-		UniformUtil.SetValueVec4("gParam", (PostParams.TMAASharpness * 4.0f) + 1.0f, PostParams.TMAASharpness, PixelManager->GetTonemapExposure(), PixelManager->GetTonemapExposure() * PostParams.TMAABloomThreshold);
+		UniformUtil.SetValueVec4("gParam", (Sharpness * 4.0f) + 1.0f, Sharpness, PixelManager->GetTonemapExposure(), PixelManager->GetTonemapExposure() * PostParams.TMAABloomThreshold);
 		UniformUtil.SetValueVec4("gOfs", 0.0f, 0.0f, TargetHalfPixelWidth, TargetHalfPixelHeight);
 		UniformUtil.SetValueVec4("gScal", 1.0f, 1.0f, 0.0f, 0.0f);
 		UniformUtil.SetValueVec4("gDepScal", 1.0f, 1.0f, 0.0f, 0.0f);
@@ -287,4 +289,18 @@ void ml::DrPixelPostObjTMAA::RenderUpscaleSharpen()
 grlib::ColorTarget* ml::DrPixelPostObjTMAA::GetBloomColorTarget() const
 {
 	return BloomColorTarget_Dbl[ml::DrDblNow];
+}
+
+float ml::DrPixelPostObjTMAA::GetSharpness() const
+{
+	const ml::DrPostParams& PostParams = DrawManager->GetPostParams();
+
+	if (DrawManager->IsUpscaleView(DrawManager->GetActiveViewIndex())
+		and PostParams.TMAAUpscaleQuality != 0
+		and PostManager->GetSuperResolution().GetValidUpscaleMethod(PostParams.TMAAUpscaleMethod) == ml::DrUpscaleMethod_TAA)
+	{
+		return PostParams.TMAASharpness[PostParams.TMAAUpscaleQuality - 1];
+	}
+
+	return PostParams.TMAASharpness[4];
 }
