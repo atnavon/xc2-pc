@@ -126,7 +126,7 @@
 			};
 		}
 
-		private static byte[] ReadSource(string file)
+		internal static byte[] ReadSource(string file)
 		{
 			using var stream = typeof(PostShaderPatch).Assembly.GetManifestResourceStream(file) ?? throw new FileNotFoundException($"The setup has no shader {file}");
 

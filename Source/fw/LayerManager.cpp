@@ -16,7 +16,7 @@ bool fw::LayerManager::Initialize()
 {
 	if (not Impl)
 	{
-		Impl = mm::New<layer::Manager>(MM_TAG_ALLOC(fw::Mem_System), fw::Framework::Get().GetScene(), fw::Mem_System, 0xE00000);
+		Impl = mm::New<layer::Manager>(MM_TAG_ALLOC(fw::Mem_System), fw::Framework::Get().GetScene(), fw::Mem_System, 0xE20000);
 	}
 
 	return true;

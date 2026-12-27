@@ -77,7 +77,7 @@ void layer::ObjTopTex::Render()
 	RenderManager.SetGaugeEnabled(false);
 	RenderManager.SetParamType(1);
 	RenderManager.SetSecondTexture(SecondTextureParams);
-	RenderManager.SetShaderType(layer::ShaderType_Tex);
+	RenderManager.SetShaderType(Texture->GetFormat() == grlib::Format_RGBA16F ? layer::ShaderType_TexHDR : layer::ShaderType_Tex);
 	RenderManager.BindShader(&ParamsUniformBlock);
 	RenderManager.BindVertexBuffer(layer::VertexType_Pos_Color_TexCoord);
 	RenderManager.BindTexture(0, Texture, SamplerType);

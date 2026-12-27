@@ -432,7 +432,7 @@ void ml::DrManager::BeginSetup()
 		ml::DrPostParams& PostParams = GetPostParams(i);
 		uint16 OutputWidth = View.OutputWidth;
 		uint16 OutputHeight = View.OutputHeight;
-		bool bHDR = i == 0 and grlib::Display::Get().IsHDREnable();
+		bool bHDR = grlib::Display::Get().IsHDREnable() and (IsUpscaleView(i) or View.bHDR);
 
 		if (i == 0 or IsOutputView(i))
 		{

@@ -795,6 +795,7 @@ void ml::DrPixelManager::ResizeView(ml::DrViewResizeState InState)
 {
 	uint16 OutputWidth = DrawManager->GetView().OutputWidth;
 	uint16 OutputHeight = DrawManager->GetView().OutputHeight;
+	grlib::Format OutputFormat = DrawManager->GetView().bHDR ? grlib::Format_RGBA16F : grlib::Format_RGBA8;
 
 	InitializeTargets(InState);
 
@@ -805,12 +806,12 @@ void ml::DrPixelManager::ResizeView(ml::DrViewResizeState InState)
 	{
 		if (ActiveView->OutputTarget)
 		{
-			if (ActiveView->OutputTarget->GetWidth() != OutputWidth or ActiveView->OutputTarget->GetHeight() != OutputHeight)
+			if (ActiveView->OutputTarget->GetWidth() != OutputWidth or ActiveView->OutputTarget->GetHeight() != OutputHeight or ActiveView->OutputTarget->GetFormat() != OutputFormat)
 			{
-				ActiveView->OutputTarget->InitializeColorTarget(OutputWidth, OutputHeight, grlib::Format_RGBA8, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture | grlib::TextureUsageFlag_Clear | grlib::TextureUsageFlag_Copy);
+				ActiveView->OutputTarget->InitializeColorTarget(OutputWidth, OutputHeight, OutputFormat, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture | grlib::TextureUsageFlag_Clear | grlib::TextureUsageFlag_Copy);
 				ActiveView->OutputTarget->SetDebugName("Output");
 
-				ActiveView->OutputCopyTarget->InitializeColorTarget(OutputWidth, OutputHeight, grlib::Format_RGBA8, grlib::TextureUsageFlag_Texture | grlib::TextureUsageFlag_Transfer);
+				ActiveView->OutputCopyTarget->InitializeColorTarget(OutputWidth, OutputHeight, OutputFormat, grlib::TextureUsageFlag_Texture | grlib::TextureUsageFlag_Transfer);
 				ActiveView->OutputCopyTarget->SetDebugName("Output copy");
 			}
 		}

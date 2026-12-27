@@ -30,6 +30,7 @@ enum ShaderType : uint8
 	ShaderType_Gamma,
 	ShaderType_Debug,
 	ShaderType_Test,
+	ShaderType_TexHDR,
 	ShaderType_COUNT,
 };
 

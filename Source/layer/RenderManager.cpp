@@ -109,6 +109,7 @@ static mm::MemberFunction<void (layer::RenderManager::*)(uint32)> SetupFunctionT
 	&layer::RenderManager::SetupShader_Gamma,
 	&layer::RenderManager::SetupShader_Debug,
 	&layer::RenderManager::SetupShader_Test,
+	&layer::RenderManager::SetupShader_Tex,
 };
 
 static mm::MemberFunction<void (layer::RenderManager::*)(uint32)> BindFunctionTable[] =
@@ -126,6 +127,7 @@ static mm::MemberFunction<void (layer::RenderManager::*)(uint32)> BindFunctionTa
 	&layer::RenderManager::BindShader_Gamma,
 	&layer::RenderManager::BindShader_Debug,
 	&layer::RenderManager::BindShader_Test,
+	&layer::RenderManager::BindShader_Tex,
 };
 
 layer::RenderManager::RenderManager(layer::Manager* InManager)

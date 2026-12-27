@@ -17,7 +17,7 @@ layer::Manager::Manager(ml::Scene* InScene, mm::MemHandle InMemHandle, uint32 In
 
 	BeginCallback = &layer::Manager::LoadDispatch;
 
-	uint32 DataMemSize = 0x190000;
+	uint32 DataMemSize = 0x1B0000;
 	uint32 GraphicsMemSize = mm::Math::AlignUp((InMemSize - DataMemSize) / 5, 256u);
 	uint32 WorkMemSize = (InMemSize - DataMemSize) - GraphicsMemSize;
 
