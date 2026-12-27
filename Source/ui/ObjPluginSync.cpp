@@ -34,10 +34,12 @@ void ui::ObjPluginSync::Update(ui::ObjAcc InObjAcc)
 		if (SyncFlags & ui::ObjSyncFlag_Position)
 		{
 			InObjAcc.SetPosition(TargetAcc.GetPosition());
+			InObjAcc.SetScalePivot(TargetAcc.GetScalePivot());
 		}
 		else if (SyncFlags & ui::ObjSyncFlag_PositionCenter)
 		{
 			InObjAcc.SetPositionCenter(TargetAcc.GetPositionCenter());
+			InObjAcc.SetScalePivot(TargetAcc.GetScalePivot());
 		}
 
 		if (SyncFlags & ui::ObjSyncFlag_Scale)

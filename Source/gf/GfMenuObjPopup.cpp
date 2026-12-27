@@ -247,6 +247,9 @@ void GfMenuObjPopup::Initialize()
 	DevelopLevelNumberPlugin = ui::ObjPluginNumber::Create(MainLayAcc[TXT_text$09]);
 	AchievementSkillLevelNumberPlugin = ui::ObjPluginNumber::Create(MainLayAcc[TXT_text$11]);
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_RightBottom);
+	RootAcc[LAY_gift_icon].SetScaleAnchor(ui::ObjScaleAnchor_RightBottom);
+
 	GfMenuObj::Initialize();
 
 	GfMenuManyObjects::CreateType<GfMenuManyObjectsPopupInfo>(GfMenuManyObjectsType_Popup, 64);

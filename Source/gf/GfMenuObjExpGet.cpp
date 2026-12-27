@@ -301,6 +301,8 @@ void GfMenuObjExpGet::Initialize()
 
 	PendingOpenParams.Clear();
 
+	MainLayAcc[LAY_group_root].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+
 	GfMenuObj::Initialize();
 }
 

@@ -189,6 +189,12 @@ void layer::Obj::UpdateTransform()
 		Transform.Anchor = PendingTransform_Dbl[layer::DblNow].Anchor;
 	}
 
+	if (UpdateFlags_Dbl[layer::DblNow].Test(layer::ObjUpdateFlag_ScreenScale))
+	{
+		Transform.ScreenPivot = PendingTransform_Dbl[layer::DblNow].ScreenPivot;
+		Transform.ScreenScale = PendingTransform_Dbl[layer::DblNow].ScreenScale;
+	}
+
 	if (UpdateFlags_Dbl[layer::DblNow].Test(layer::ObjUpdateFlag_UVParams))
 	{
 		UvParams = PendingUvParams_Dbl[layer::DblNow];
@@ -407,6 +413,13 @@ void layer::Obj::SetAnchor(const mm::Vec2& InAnchor)
 {
 	PendingTransform_Dbl[layer::DblNext].Anchor = InAnchor;
 	UpdateFlags_Dbl[layer::DblNext].Set(layer::ObjUpdateFlag_Anchor);
+}
+
+void layer::Obj::SetScreenScale(const mm::Vec2& InPivot, float InScale)
+{
+	PendingTransform_Dbl[layer::DblNext].ScreenPivot = InPivot;
+	PendingTransform_Dbl[layer::DblNext].ScreenScale = InScale;
+	UpdateFlags_Dbl[layer::DblNext].Set(layer::ObjUpdateFlag_ScreenScale);
 }
 
 void layer::Obj::SetWorldMatrix(const mm::Mat44& InMatrix)

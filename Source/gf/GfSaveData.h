@@ -40,7 +40,8 @@ struct GfOptionsData
 	uint8 UpscalingMethod;
 	uint8 WindowMode;
 	uint8 TextLanguageSetting;
-	MM_UNUSED_FIELDS(uint8, 48);
+	uint8 HUDScale;
+	MM_UNUSED_FIELDS(uint8, 47);
 	uint16 VolumeEventVoice;
 	uint16 VolumeEventCutscene;
 	uint16 VolumeEventBgm;

@@ -161,6 +161,7 @@ ui::ObjHandle ui::Obj::Duplicate(ui::ObjHandle InLayoutHandle)
 	DuplicateObj->DuplicateIndex = DuplicateCount;
 	DuplicateObj->Transform.Copy(Transform);
 	DuplicateObj->DisplayInfo.Copy(DisplayInfo);
+	DuplicateObj->SetScaleAnchor(ScaleAnchor);
 	DuplicateObj->SetBlendAdd(DisplayInfo.IsBlendAdd());
 	DuplicateObj->Apply();
 
@@ -198,6 +199,11 @@ void ui::Obj::ApplyTransform()
 	else
 	{
 		ObjAcc.SetRotation(Transform.GetRotation());
+	}
+
+	if (ScaleAnchor != ui::ObjScaleAnchor_None)
+	{
+		ObjAcc.SetScreenScale(GetScalePivot(), GetScreenScale());
 	}
 }
 
@@ -492,6 +498,16 @@ void ui::Obj::SetRotation(float InRotation)
 	Transform.SetRotation(InRotation);
 }
 
+void ui::Obj::SetScaleAnchor(ui::ObjScaleAnchor InAnchor)
+{
+	ScaleAnchor = InAnchor;
+}
+
+void ui::Obj::SetScalePivot(const mm::Vec2& InPivot)
+{
+	ScalePivot = InPivot;
+}
+
 void ui::Obj::SetWorldMatrix(const mm::Mat44& InMatrix)
 {
 	layer::AccObj ObjAcc(LayerObj);
@@ -699,6 +715,40 @@ mm::Vec2 ui::Obj::GetScale() const
 float ui::Obj::GetRotation() const
 {
 	return Transform.GetRotation();
+}
+
+mm::Vec2 ui::Obj::GetScalePivot() const
+{
+	mm::Vec2 ScreenSize(ui::Util::GetScreenSize());
+
+	switch (ScaleAnchor)
+	{
+		case ui::ObjScaleAnchor_Left:
+			return mm::Vec2(0.0f, ScreenSize.Y * 0.5f);
+		case ui::ObjScaleAnchor_Right:
+			return mm::Vec2(ScreenSize.X, ScreenSize.Y * 0.5f);
+		case ui::ObjScaleAnchor_Top:
+			return mm::Vec2(ScreenSize.X * 0.5f, 0.0f);
+		case ui::ObjScaleAnchor_Bottom:
+			return mm::Vec2(ScreenSize.X * 0.5f, ScreenSize.Y);
+		case ui::ObjScaleAnchor_LeftTop:
+			return mm::Vec2::Zero;
+		case ui::ObjScaleAnchor_LeftBottom:
+			return mm::Vec2(0.0f, ScreenSize.Y);
+		case ui::ObjScaleAnchor_RightTop:
+			return mm::Vec2(ScreenSize.X, 0.0f);
+		case ui::ObjScaleAnchor_RightBottom:
+			return ScreenSize;
+		case ui::ObjScaleAnchor_Center:
+			return ScreenSize * 0.5f;
+	}
+
+	return ScalePivot;
+}
+
+float ui::Obj::GetScreenScale() const
+{
+	return ScaleAnchor != ui::ObjScaleAnchor_None ? ui::Util::GetHUDScale() : 1.0f;
 }
 
 const mm::Mat44& ui::Obj::GetWorldMatrix() const

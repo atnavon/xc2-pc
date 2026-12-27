@@ -27,6 +27,7 @@ public:
 	static void CalcSpace3DDepth(float& OutViewDistance, float& OutDepth, const mm::Mat44& InWorldMatrix);
 	static void CalcScale(mm::Vec2& OutScale, const layer::Transform& InTransform, const layer::RenderParams& InRenderParams);
 	static void CalcSwfScale(mm::Vec2& OutScale, const layer::Transform& InTransform, const layer::RenderParams& InRenderParams);
+	static void ApplyScreenScale(layer::Matrix& InOutMatrix, const layer::Transform& InTransform);
 	static void CalcPos(mm::Vec2& OutPos, const layer::Transform& InTransform);
 	static void CalcPivot(mm::Vec2& InOutPos, mm::Vec2& OutPivot, const mm::Vec2& InScale, const mm::Vec2& InAnchor, const layer::RenderParams& InRenderParams);
 	static void CalcPivot_Up(mm::Vec2& InOutPos, mm::Vec2& OutPivot, const mm::Vec2& InScale, const mm::Vec2& InAnchor);

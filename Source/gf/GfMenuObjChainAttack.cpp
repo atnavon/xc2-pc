@@ -245,6 +245,13 @@ void GfMenuObjChainAttack::Initialize()
 	CreateListener<ExtendListener>(this, MainLayAcc[LAY_extend]);
 	CreateListener<OverkillListener>(this, MainLayAcc[LAY_ovk_start]);
 
+	StatusLayAcc[LAY_status_gauge].SetScaleAnchor(ui::ObjScaleAnchor_LeftTop);
+	StatusLayAcc[LAY_status_damage].SetScaleAnchor(ui::ObjScaleAnchor_Left);
+	StatusLayAcc[LAY_status_ovk].SetScaleAnchor(ui::ObjScaleAnchor_Left);
+	StatusLayAcc[LAY_status_elem].SetScaleAnchor(ui::ObjScaleAnchor_Top);
+	StatusLayAcc[IMG_status_elem_base].SetScaleAnchor(ui::ObjScaleAnchor_Top);
+	MainLayAcc[LAY_extend].SetScaleAnchor(ui::ObjScaleAnchor_Left);
+
 	GfMenuObj::Initialize();
 }
 

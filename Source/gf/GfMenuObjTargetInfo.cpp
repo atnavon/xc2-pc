@@ -353,6 +353,10 @@ void GfMenuObjTargetInfo::Initialize()
 	CreateListener<SymbolListener>(this, SymbolRootLayAcc);
 	AttachExternalCall(GfMenuCallContextType_TargetInfoSymbol, SymbolRootLayAcc);
 
+	EnemyRootLayAcc[LAY_ene].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+	OtherRootLayAcc[LAY_other_main].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+	SymbolRootLayAcc[LAY_symbol_main].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+
 	GfMenuObj::Initialize();
 }
 

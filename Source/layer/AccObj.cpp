@@ -28,6 +28,11 @@ void layer::AccObj::SetAnchor(const mm::Vec2& InAnchor)
 	Obj->SetAnchor(InAnchor);
 }
 
+void layer::AccObj::SetScreenScale(const mm::Vec2& InPivot, float InScale)
+{
+	Obj->SetScreenScale(InPivot, InScale);
+}
+
 void layer::AccObj::SetWorldMatrix(const mm::Mat44& InMatrix)
 {
 	Obj->SetWorldMatrix(InMatrix);

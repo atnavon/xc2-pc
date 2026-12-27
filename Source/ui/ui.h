@@ -56,6 +56,21 @@ enum GroupType : uint8
 	GroupType_COUNT,
 };
 
+enum ObjScaleAnchor : uint8
+{
+	ObjScaleAnchor_None,
+	ObjScaleAnchor_Position,
+	ObjScaleAnchor_Left,
+	ObjScaleAnchor_Right,
+	ObjScaleAnchor_Top,
+	ObjScaleAnchor_Bottom,
+	ObjScaleAnchor_LeftTop,
+	ObjScaleAnchor_LeftBottom,
+	ObjScaleAnchor_RightTop,
+	ObjScaleAnchor_RightBottom,
+	ObjScaleAnchor_Center,
+};
+
 struct EventBase
 {
 	int16 Type;

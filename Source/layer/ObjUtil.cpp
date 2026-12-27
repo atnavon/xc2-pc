@@ -256,6 +256,7 @@ layer::Matrix layer::ObjUtil::CombineMatrix(const layer::Matrix& InMatrix, const
 	Matrix.S.Y = (InParentMatrix.S.Y * InMatrix.S.X) + (InParentMatrix.U.Y * InMatrix.S.Y);
 	Matrix.U.X = (InParentMatrix.S.X * InMatrix.U.X) + (InParentMatrix.U.X * InMatrix.U.Y);
 	Matrix.U.Y = (InParentMatrix.S.Y * InMatrix.U.X) + (InParentMatrix.U.Y * InMatrix.U.Y);
+	Matrix.ScreenScale = InParentMatrix.ScreenScale * InMatrix.ScreenScale;
 
 	return Matrix;
 }
@@ -357,6 +358,8 @@ layer::Matrix layer::ObjUtil::CalcTransRotScaleMatrix(const layer::Transform& In
 	Matrix.U.X = Scale.Y * Sin;
 	Matrix.U.Y = Scale.Y * Cos;
 
+	ApplyScreenScale(Matrix, InTransform);
+
 	return Matrix;
 }
 
@@ -424,6 +427,8 @@ layer::Matrix layer::ObjUtil::CalcLayoutTransRotScaleMatrix(const layer::Transfo
 	Matrix.S.Y = InTransform.Scale.X * -Sin;
 	Matrix.U.X = InTransform.Scale.Y * Sin;
 	Matrix.U.Y = InTransform.Scale.Y * Cos;
+
+	ApplyScreenScale(Matrix, InTransform);
 
 	return Matrix;
 }
@@ -494,6 +499,21 @@ void layer::ObjUtil::CalcSwfScale(mm::Vec2& OutScale, const layer::Transform& In
 
 	OutScale.X = InTransform.Scale.X * Size * Manager.GetPixelSize();
 	OutScale.Y = InTransform.Scale.Y * Size * Manager.GetPixelSize();
+}
+
+void layer::ObjUtil::ApplyScreenScale(layer::Matrix& InOutMatrix, const layer::Transform& InTransform)
+{
+	if (InTransform.ScreenScale == 1.0f)
+	{
+		return;
+	}
+
+	mm::Vec2 Pivot = InTransform.ScreenPivot * layer::Manager::Get().GetPixelSize();
+
+	InOutMatrix.O = Pivot + ((InOutMatrix.O - Pivot) * InTransform.ScreenScale);
+	InOutMatrix.S = InOutMatrix.S * InTransform.ScreenScale;
+	InOutMatrix.U = InOutMatrix.U * InTransform.ScreenScale;
+	InOutMatrix.ScreenScale = InOutMatrix.ScreenScale * InTransform.ScreenScale;
 }
 
 void layer::ObjUtil::CalcPos(mm::Vec2& OutPos, const layer::Transform& InTransform)

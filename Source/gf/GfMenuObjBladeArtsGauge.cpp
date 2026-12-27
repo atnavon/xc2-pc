@@ -94,6 +94,8 @@ void GfMenuObjBladeArtsGauge::Initialize()
 
 	AddNumberEventCondition(MainLayAcc, MainLayAcc[IMG_arts_lv], COND_ID_DISP, 0, 0.0f);
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_RightBottom);
+
 	GfMenuObj::Initialize();
 }
 

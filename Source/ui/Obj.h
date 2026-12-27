@@ -98,6 +98,8 @@ public:
 	void SetPositionCenterFrac(const mm::Vec2& InPosition);
 	void SetScale(const mm::Vec2& InScale);
 	void SetRotation(float InRotation);
+	void SetScaleAnchor(ui::ObjScaleAnchor InAnchor);
+	void SetScalePivot(const mm::Vec2& InPivot);
 	void SetWorldMatrix(const mm::Mat44& InMatrix);
 	void SetRenderGroup(layer::RenderGroup InGroup);
 	void SetIgnoreSize(bool bInEnable);
@@ -125,6 +127,8 @@ public:
 	mm::Vec2i16 GetPositionCenter() const;
 	mm::Vec2 GetScale() const;
 	float GetRotation() const;
+	mm::Vec2 GetScalePivot() const;
+	float GetScreenScale() const;
 	const mm::Mat44& GetWorldMatrix() const;
 	ui::Transform& GetTransform();
 	const ui::Transform& GetTransform() const;
@@ -178,6 +182,8 @@ protected:
 	ui::DisplayInfo DisplayInfo;
 	layer::Obj* LayerObj = nullptr;
 	ui::ObjType Type = ui::ObjType_None;
+	ui::ObjScaleAnchor ScaleAnchor = ui::ObjScaleAnchor_None;
+	mm::Vec2 ScalePivot = mm::Vec2::Zero;
 	ui::ObjHandle Handle;
 	ui::ObjHandle ParentHandle;
 	uint32 NameHash = 0;

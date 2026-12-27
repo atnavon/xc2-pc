@@ -129,6 +129,8 @@ void GfMenuObjChainIcon::Initialize()
 
 	GfMenuManyObjects::CreateType(GfMenuManyObjectsType_ChainIcon, 32);
 
+	MainLayAcc[LAY_chain_icon].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+
 	GfMenuObj::Initialize();
 }
 

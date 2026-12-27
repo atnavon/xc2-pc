@@ -516,6 +516,11 @@ float ui::Util::GetRenderScale()
 	return ManagerAcc.GetRenderScale();
 }
 
+float ui::Util::GetHUDScale()
+{
+	return bHUDScaleEnable ? HUDScale : 1.0f;
+}
+
 char ui::Util::GetMoneySeparator(fw::LanguageType InLanguageType)
 {
 	switch (InLanguageType)
@@ -544,6 +549,16 @@ uint64 ui::Util::TimeToUITime(float InTimeSeconds)
 void ui::Util::SetSafeMargin(const mm::Vec2i16& InSize)
 {
 	SafeMargin = InSize;
+}
+
+void ui::Util::SetHUDScale(float InScale)
+{
+	HUDScale = InScale;
+}
+
+void ui::Util::SetHUDScaleEnable(bool bInEnable)
+{
+	bHUDScaleEnable = bInEnable;
 }
 
 bool ui::Util::AdjustScreen(mm::Recti16& InOutRect)

@@ -62,6 +62,8 @@ void GfMenuObjBladeSwitch::Initialize()
 	CreateListener<MainListener>(this, MainLayAcc);
 	AttachExternalCall(GfMenuCallContextType_BladeSwitch, MainLayAcc);
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_LeftBottom);
+
 	GfMenuObj::Initialize();
 }
 

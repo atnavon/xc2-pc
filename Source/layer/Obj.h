@@ -38,6 +38,7 @@ enum ObjUpdateFlag : uint8
 	ObjUpdateFlag_Scale,
 	ObjUpdateFlag_Rotation,
 	ObjUpdateFlag_Anchor,
+	ObjUpdateFlag_ScreenScale,
 	ObjUpdateFlag_ColorMul,
 	ObjUpdateFlag_ColorAdd,
 	ObjUpdateFlag_DispEnable,
@@ -102,6 +103,7 @@ struct Matrix
 	mm::Vec2 O;
 	mm::Vec2 S;
 	mm::Vec2 U;
+	float ScreenScale = 1.0f;
 };
 
 struct Transform
@@ -110,6 +112,8 @@ struct Transform
 	float Rotation = 0.0f;
 	mm::Vec2 Scale = mm::Vec2::One;
 	mm::Vec2 Anchor = mm::Vec2::Zero;
+	mm::Vec2 ScreenPivot = mm::Vec2::Zero;
+	float ScreenScale = 1.0f;
 };
 
 struct Color
@@ -198,6 +202,7 @@ public:
 	void SetScale(const mm::Vec2& InScale);
 	void SetRotation(float InRotation);
 	void SetAnchor(const mm::Vec2& InAnchor);
+	void SetScreenScale(const mm::Vec2& InPivot, float InScale);
 	void SetWorldMatrix(const mm::Mat44& InMatrix);
 	void SetInitialPositionScale(const mm::Vec2& InPosition, const mm::Vec2& InScale);
 	void SetColorMul(const mm::Col4& InColor);

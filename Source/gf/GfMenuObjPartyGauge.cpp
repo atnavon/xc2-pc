@@ -164,6 +164,8 @@ void GfMenuObjPartyGauge::Initialize()
 		AddNumberEventCondition(GaugeLayAcc, GaugeImgAcc, COND_ID_SEGMENT_FULL, i, 1.0f);
 	}
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_LeftTop);
+
 	GfMenuObj::Initialize();
 }
 

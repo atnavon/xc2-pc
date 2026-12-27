@@ -161,6 +161,8 @@ void GfMenuObjDropItem::Initialize()
 
 	RootAcc.SetTerm();
 
+	MainLayAcc[LAY_item].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+
 	GfMenuObj::Initialize();
 
 	GfMenuManyObjects::CreateType(GfMenuManyObjectsType_DropItem, 64);

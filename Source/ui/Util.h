@@ -84,9 +84,12 @@ public:
 	static ml::PadButtonBitmap GetButtonBitmap(ui::InputButtonType InType, bool bInLThumbMove);
 	static mm::Vec2i16 GetScreenSize();
 	static float GetRenderScale();
+	static float GetHUDScale();
 	static char GetMoneySeparator(fw::LanguageType InLanguageType);
 	static uint64 TimeToUITime(float InTimeSeconds);
 	static void SetSafeMargin(const mm::Vec2i16& InSize);
+	static void SetHUDScale(float InScale);
+	static void SetHUDScaleEnable(bool bInEnable);
 	static bool AdjustScreen(mm::Recti16& InOutRect);
 	static bool AdjustRect(mm::Recti16& InOutRect, const mm::Recti16& InClampRect);
 
@@ -94,6 +97,8 @@ private:
 	static inline const bdat::Sheet* BdatSheets[ui::BdatSheet_COUNT] = {};
 	static inline fw::PointerMap ObjPointerMap;
 	static inline mm::Vec2i16 SafeMargin = mm::Vec2i16::Zero;
+	static inline float HUDScale = 0.85f;
+	static inline bool bHUDScaleEnable = true;
 	static inline uint32 ExpansionEnableBitmap = 0x1;
 };
 

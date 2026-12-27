@@ -229,6 +229,22 @@ void ui::ObjAcc::SetRotation(float InRotation)
 	}
 }
 
+void ui::ObjAcc::SetScaleAnchor(ui::ObjScaleAnchor InAnchor)
+{
+	if (Obj)
+	{
+		Obj->SetScaleAnchor(InAnchor);
+	}
+}
+
+void ui::ObjAcc::SetScalePivot(const mm::Vec2& InPivot)
+{
+	if (Obj)
+	{
+		Obj->SetScalePivot(InPivot);
+	}
+}
+
 void ui::ObjAcc::SetWorldMatrix(const mm::Mat44& InMatrix)
 {
 	if (Obj)
@@ -768,6 +784,26 @@ float ui::ObjAcc::GetRotation() const
 	}
 
 	return 0.0f;
+}
+
+mm::Vec2 ui::ObjAcc::GetScalePivot() const
+{
+	if (Obj)
+	{
+		return Obj->GetScalePivot();
+	}
+
+	return mm::Vec2::Zero;
+}
+
+float ui::ObjAcc::GetScreenScale() const
+{
+	if (Obj)
+	{
+		return Obj->GetScreenScale();
+	}
+
+	return 1.0f;
 }
 
 const mm::Mat44& ui::ObjAcc::GetWorldMatrix() const

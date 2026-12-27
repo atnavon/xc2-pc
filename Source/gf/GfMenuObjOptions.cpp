@@ -44,6 +44,7 @@
 #include "ui/ObjAcc.h"
 #include "ui/SelectObjList.h"
 #include "ui/Str.h"
+#include "ui/Util.h"
 
 static constexpr ui::Name CategoryLayoutNames[] =
 {
@@ -70,6 +71,7 @@ enum GfMenuOptionsDisplayItem : uint8
 	GfMenuOptionsDisplayItem_PostProcessingQuality,
 	GfMenuOptionsDisplayItem_EnvironmentQuality,
 	GfMenuOptionsDisplayItem_CloudQuality,
+	GfMenuOptionsDisplayItem_HUDScale,
 };
 
 enum GfMenuOptionsHDRItem : uint8
@@ -124,6 +126,11 @@ static constexpr GfMenuOptionsListInfo HDRCalibrationInfo =
 static constexpr GfMenuOptionsListInfo LanguageInfo =
 {
 	GfMenuPcMsgId_Language, GfMenuPcMsgId_LanguageCaption, 1, 8, { GfMenuPcMsgId_LanguageEnglish, GfMenuPcMsgId_LanguageFrench, GfMenuPcMsgId_LanguageGerman, GfMenuPcMsgId_LanguageItalian, GfMenuPcMsgId_LanguageSpanish, GfMenuPcMsgId_LanguageJapanese, GfMenuPcMsgId_LanguageChineseSimplified, GfMenuPcMsgId_LanguageChineseTraditional }
+};
+
+static constexpr GfMenuOptionsSliderInfo HUDScaleInfo =
+{
+	GfMenuPcMsgId_HUDScale, GfMenuPcMsgId_HUDScaleCaption, GfMenuPcMsgId_UnitPercent, 4, 7, 70.0f, 5.0f
 };
 
 static constexpr GfMenuOptionsSliderInfo HDRSliderInfos[] =
@@ -183,7 +190,7 @@ static uint32 GetLanguageIndex(GfMenuOptionsCategory InCategory)
 
 static const GfMenuOptionsListInfo* GetListInfo(GfMenuOptionsCategory InCategory, uint32 InIndex)
 {
-	if (InCategory == GfMenuOptionsCategory_Display)
+	if (InCategory == GfMenuOptionsCategory_Display and InIndex != GfMenuOptionsDisplayItem_HUDScale)
 	{
 		return &DisplayListInfos[InIndex];
 	}
@@ -201,6 +208,21 @@ static const GfMenuOptionsListInfo* GetListInfo(GfMenuOptionsCategory InCategory
 	return nullptr;
 }
 
+static const GfMenuOptionsSliderInfo* GetSliderInfo(GfMenuOptionsCategory InCategory, uint32 InIndex)
+{
+	if (InCategory == GfMenuOptionsCategory_Display and InIndex == GfMenuOptionsDisplayItem_HUDScale)
+	{
+		return &HUDScaleInfo;
+	}
+
+	if (InCategory == GfMenuOptionsCategory_HDR and InIndex != GfMenuOptionsHDRItem_Calibration)
+	{
+		return &HDRSliderInfos[InIndex - 1];
+	}
+
+	return nullptr;
+}
+
 static void SetupListItem(ui::ObjAcc InSourceLayAcc, ui::ObjAcc InItemLayAcc, ui::ObjAcc InParamLayAcc, const GfMenuOptionsListInfo& InListInfo)
 {
 	ui::ObjAcc NameTxtAcc(InSourceLayAcc[TXT_gam_dlc_item_name$(0)].Duplicate(InItemLayAcc));
@@ -208,6 +230,23 @@ static void SetupListItem(ui::ObjAcc InSourceLayAcc, ui::ObjAcc InItemLayAcc, ui
 	NameTxtAcc.SetText(ui::Str(menu_pc_ms, InListInfo.NameId));
 
 	InSourceLayAcc[TXT_gam_dlc_item_param_list$(0)].Duplicate(InParamLayAcc);
+}
+
+static void SetupSliderItem(ui::ObjAcc InSourceLayAcc, ui::ObjAcc InItemLayAcc, const GfMenuOptionsSliderInfo& InSliderInfo)
+{
+	ui::ObjAcc NameTxtAcc(InSourceLayAcc[TXT_gam_dlc_item_name$(0)].Duplicate(InItemLayAcc));
+
+	NameTxtAcc.SetText(ui::Str(menu_pc_ms, InSliderInfo.NameId));
+}
+
+static void AddSliderSetting(mm::InlineVector<GfMenuOptionsSettingInfo, 32>& OutSettings, const GfMenuOptionsSliderInfo& InSliderInfo)
+{
+	GfMenuOptionsSettingInfo& SettingInfo = OutSettings.Add();
+
+	SettingInfo.Level = InSliderInfo.DefaultLevel;
+	SettingInfo.MinLevel = 1;
+	SettingInfo.MaxLevel = InSliderInfo.MaxLevel;
+	SettingInfo.Type = GfMenuOptionsSettingType_Slider;
 }
 
 static void AddLanguageSetting(mm::InlineVector<GfMenuOptionsSettingInfo, 32>& OutSettings)
@@ -228,11 +267,14 @@ static void AddLanguageSetting(mm::InlineVector<GfMenuOptionsSettingInfo, 32>& O
 	}
 }
 
+static float GetSliderValue(const GfMenuOptionsSliderInfo& InSliderInfo, uint8 InLevel)
+{
+	return InSliderInfo.MinValue + (InSliderInfo.LevelValue * (mm::Math::Clamp<uint8>(InLevel, 1, InSliderInfo.MaxLevel) - 1));
+}
+
 static float GetHDRSliderValue(GfMenuOptionsHDRItem InItem, uint8 InLevel)
 {
-	const GfMenuOptionsSliderInfo& SliderInfo = HDRSliderInfos[InItem - 1];
-
-	return SliderInfo.MinValue + (SliderInfo.LevelValue * (mm::Math::Clamp<uint8>(InLevel, 1, SliderInfo.MaxLevel) - 1));
+	return GetSliderValue(HDRSliderInfos[InItem - 1], InLevel);
 }
 
 static uint8 GammaValueToLevel(uint8 InValue, uint8 InMaxLevel)
@@ -377,6 +419,11 @@ void GfMenuObjOptions::ApplyDisplayOptions(const GfOptionsData& InOptionsData)
 
 	SystemAcc.SetHDRParams(HDRParams);
 
+	if (InOptionsData.HUDScale != 0)
+	{
+		ui::Util::SetHUDScale(GetSliderValue(HUDScaleInfo, InOptionsData.HUDScale) * 0.01f);
+	}
+
 	ApplyQualityOptions(InOptionsData);
 }
 
@@ -481,6 +528,8 @@ void GfMenuObjOptions::GetDefaultSettings(GfMenuOptionsCategory InCategory, mm::
 				SettingInfo.Type = GfMenuOptionsSettingType_List;
 			}
 
+			AddSliderSetting(OutSettings, HUDScaleInfo);
+
 			OutSettings[GfMenuOptionsDisplayItem_FrameGeneration].bEnable = SystemAcc.IsSupportFrameGeneration();
 
 			break;
@@ -512,12 +561,7 @@ void GfMenuObjOptions::GetDefaultSettings(GfMenuOptionsCategory InCategory, mm::
 
 			for (const GfMenuOptionsSliderInfo& SliderInfo : HDRSliderInfos)
 			{
-				GfMenuOptionsSettingInfo& SettingInfo = OutSettings.Add();
-
-				SettingInfo.Level = SliderInfo.DefaultLevel;
-				SettingInfo.MinLevel = 1;
-				SettingInfo.MaxLevel = SliderInfo.MaxLevel;
-				SettingInfo.Type = GfMenuOptionsSettingType_Slider;
+				AddSliderSetting(OutSettings, SliderInfo);
 			}
 
 			break;
@@ -666,6 +710,7 @@ void GfMenuObjOptions::ConvertSettingsToSaveData(GfMenuOptionsCategory InCategor
 			OutSaveData.PostProcessingQuality = InSettings[GfMenuOptionsDisplayItem_PostProcessingQuality].Level;
 			OutSaveData.EnvironmentQuality = InSettings[GfMenuOptionsDisplayItem_EnvironmentQuality].Level;
 			OutSaveData.CloudQuality = InSettings[GfMenuOptionsDisplayItem_CloudQuality].Level;
+			OutSaveData.HUDScale = InSettings[GfMenuOptionsDisplayItem_HUDScale].Level;
 
 			if (InSettings[GfMenuOptionsDisplayItem_FrameGeneration].bEnable)
 			{
@@ -805,6 +850,7 @@ void GfMenuObjOptions::ConvertSaveDataToSettings(GfMenuOptionsCategory InCategor
 			SetValidLevel(OutSettings[GfMenuOptionsDisplayItem_PostProcessingQuality], InSaveData.PostProcessingQuality);
 			SetValidLevel(OutSettings[GfMenuOptionsDisplayItem_EnvironmentQuality], InSaveData.EnvironmentQuality);
 			SetValidLevel(OutSettings[GfMenuOptionsDisplayItem_CloudQuality], InSaveData.CloudQuality);
+			SetValidLevel(OutSettings[GfMenuOptionsDisplayItem_HUDScale], InSaveData.HUDScale);
 
 			break;
 		}
@@ -1008,7 +1054,14 @@ void GfMenuObjOptions::Initialize()
 
 	for (uint32 i = 0; i < DisplayItemCount; ++i)
 	{
-		SetupListItem(GameDLCLayAcc, DisplayLayAcc[LAY_dis_item$(i)], DisplayLayAcc[LAY_dis_item_param$(i)], DisplayListInfos[i]);
+		if (i == GfMenuOptionsDisplayItem_HUDScale)
+		{
+			SetupSliderItem(GameDLCLayAcc, DisplayLayAcc[LAY_dis_item$(i)], HUDScaleInfo);
+		}
+		else
+		{
+			SetupListItem(GameDLCLayAcc, DisplayLayAcc[LAY_dis_item$(i)], DisplayLayAcc[LAY_dis_item_param$(i)], DisplayListInfos[i]);
+		}
 	}
 
 	GameDLCLayAcc[TXT_gam_dlc_to_detail].Duplicate(DisplayLayAcc[LAY_dis_to_detail]);
@@ -1036,9 +1089,7 @@ void GfMenuObjOptions::Initialize()
 		}
 		else
 		{
-			ui::ObjAcc NameTxtAcc(GameDLCLayAcc[TXT_gam_dlc_item_name$(0)].Duplicate(HDRLayAcc[LAY_hdr_item$(i)]));
-
-			NameTxtAcc.SetText(ui::Str(menu_pc_ms, HDRSliderInfos[i - 1].NameId));
+			SetupSliderItem(GameDLCLayAcc, HDRLayAcc[LAY_hdr_item$(i)], HDRSliderInfos[i - 1]);
 		}
 	}
 
@@ -1147,10 +1198,9 @@ void GfMenuObjOptions::UpdateInfo(GfMenuOptionsCategory InCategory, uint32 InInd
 	{
 		InfoTxtAcc.SetText(ui::Str(menu_pc_ms, ListInfo->CaptionId));
 	}
-	else if (InCategory == GfMenuOptionsCategory_HDR)
+	else if (const GfMenuOptionsSliderInfo* SliderInfo = GetSliderInfo(InCategory, InIndex))
 	{
-		const GfMenuOptionsSliderInfo& SliderInfo = HDRSliderInfos[InIndex - 1];
-		mm::Str128 InfoText = mm::Str128::Format("%s\n%.0f%s", menu_pc_ms_name(SliderInfo.CaptionId), GetHDRSliderValue((GfMenuOptionsHDRItem)InIndex, Settings[InIndex].Level), menu_pc_ms_name(SliderInfo.UnitId));
+		mm::Str128 InfoText = mm::Str128::Format("%s\n%.0f%s", menu_pc_ms_name(SliderInfo->CaptionId), GetSliderValue(*SliderInfo, Settings[InIndex].Level), menu_pc_ms_name(SliderInfo->UnitId));
 
 		InfoTxtAcc.SetText(ui::Str(InfoText, true));
 	}
@@ -1186,7 +1236,7 @@ void GfMenuObjOptions::UpdateSettings(GfMenuOptionsCategory InCategory)
 		{
 			{ IMG_cam_item_param_base$, IMG_cam_item_param_point$, TXT_cam_item_param_on$,     TXT_cam_item_param_off$,     nullptr },
 			{ IMG_snd_item_param_base$, IMG_snd_item_param_point$, TXT_snd_item_param_on$,     TXT_snd_item_param_off$,     nullptr },
-			{ nullptr,                  nullptr,                   nullptr,                    nullptr,                     nullptr },
+			{ IMG_dis_item_param_base$, IMG_dis_item_param_point$, nullptr,                    nullptr,                     nullptr },
 			{ nullptr,                  nullptr,                   TXT_gam_item_param_on$,     TXT_gam_item_param_off$,     TXT_gam_item_param_list$ },
 			{ nullptr,                  nullptr,                   TXT_gam_dlc_item_param_on$, TXT_gam_dlc_item_param_off$, TXT_gam_dlc_item_param_list$ },
 			{ IMG_dif_item_param_base$, IMG_dif_item_param_point$, nullptr,                    nullptr,                     nullptr },

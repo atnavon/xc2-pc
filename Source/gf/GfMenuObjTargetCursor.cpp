@@ -62,6 +62,8 @@ void GfMenuObjTargetCursor::Initialize()
 	GfMenuObjUtil::CreateSyncPlugin(MainLayAcc[IMG_en_cursor_arrow], MainLayAcc[IMG_en_cursor], ui::ObjSyncFlag_Disp);
 	GfMenuObjUtil::CreateSyncPlugin(MainLayAcc[IMG_en_cursor_btl_arrow], MainLayAcc[IMG_en_cursor_btl], ui::ObjSyncFlag_Disp);
 
+	MainLayAcc[LAY_en_cursor].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+
 	GfMenuObj::Initialize();
 }
 

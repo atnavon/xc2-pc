@@ -556,6 +556,14 @@ void GfMenuObjBalloon::Initialize()
 
 	RootAcc.SetTerm();
 
+	RootAcc[LAY_ev_talk_main].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+	RootAcc[LAY_ev_talk_arrow].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+	RootAcc[LAY_ev_talk_arrow_sh].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+	RootAcc[LAY_auto_talk_main].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+	RootAcc[LAY_ev_select_main].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+	RootAcc[LAY_ev_select_arrow].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+	RootAcc[LAY_ev_select_arrow_sh].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+
 	GfMenuObj::Initialize();
 }
 

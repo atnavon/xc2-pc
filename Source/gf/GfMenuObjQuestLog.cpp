@@ -204,6 +204,8 @@ void GfMenuObjQuestLog::Initialize()
 
 	CreateListener<CompleteListener>(this, CompleteLayAcc);
 
+	LogLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_RightBottom);
+
 	GfMenuObj::Initialize();
 }
 

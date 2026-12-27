@@ -158,6 +158,10 @@ void GfMenuObjPartyStatus::Initialize()
 		AddNumberEventCondition(MainLayAcc, HpGaugeImgAcc, 0x1002, i, 0.0f);
 	}
 
+	ComboRequestLayAcc[LAY_combo_req2$01].SetScaleAnchor(ui::ObjScaleAnchor_Bottom);
+	ComboRequestLayAcc[LAY_combo_req2$02].SetScaleAnchor(ui::ObjScaleAnchor_Left);
+	ComboRequestLayAcc[LAY_combo_req2$03].SetScaleAnchor(ui::ObjScaleAnchor_Right);
+
 	GfMenuObj::Initialize();
 }
 

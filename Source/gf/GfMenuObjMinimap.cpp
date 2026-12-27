@@ -100,6 +100,8 @@ void GfMenuObjMinimap::Initialize()
 	GfMenuObjUtil::CreateDockPlugin(MainLayAcc[IMG_map_camera], CenterImgAcc, ui::ObjDockMode_Center);
 	GfMenuObjUtil::DockPos(CenterImgAcc, MainLayAcc[IMG_map_frame], ui::DockMode_Center, true);
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_RightTop);
+
 	GfMenuObj::Initialize();
 }
 
@@ -461,10 +463,12 @@ void GfMenuObjMinimap::MainListener::ReceiveEvent(const ui::ObjEvent& InEvent, u
 				if (mm::OneOf(This->Mode, GfMenuMinimapMode_Center, GfMenuMinimapMode_CenterScaled))
 				{
 					MainLayAcc[LAY_map_image].SetScale(mm::Vec2(This->Scale));
+					MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_Center);
 				}
 				else
 				{
 					MainLayAcc[LAY_map_image].SetScale(mm::Vec2::One);
+					MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_RightTop);
 				}
 
 				This->RefreshMapPosition();

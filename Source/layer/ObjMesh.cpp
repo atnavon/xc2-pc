@@ -28,9 +28,9 @@ void layer::ObjMesh::UpdateUniformWin(grlib::BufferWriter& InWriter, const layer
 
 	const layer::bin::DefWindowPart* BinWindowParts = mm::Mem::Offset<layer::bin::DefWindowPart>(DefWork->BinDrawData, InUpdateParams.BinMesh->WindowPartsOffset);
 
-	float WidthScale = (1.0f / mm::Vec2::Length(MeshMatrix.S)) * RenderManager.GetPixelSize();
-	float HeightScale = (1.0f / mm::Vec2::Length(MeshMatrix.U)) * RenderManager.GetPixelSize();
-	float ScreenScale = 1.0f / (RenderManager.GetScreenSpaceScale().X * 0.5f);
+	float WidthScale = (MeshMatrix.ScreenScale / mm::Vec2::Length(MeshMatrix.S)) * RenderManager.GetPixelSize();
+	float HeightScale = (MeshMatrix.ScreenScale / mm::Vec2::Length(MeshMatrix.U)) * RenderManager.GetPixelSize();
+	float ScreenScale = 1.0f / (RenderManager.GetScreenSpaceScale().X * 0.5f * MeshMatrix.ScreenScale);
 	float WindowWidth = (ClipRect.Right - ClipRect.Left) * RenderManager.GetRenderScreenSize().X * ScreenScale;
 	float WindowHeight = (ClipRect.Top - ClipRect.Bottom) * RenderManager.GetRenderScreenSize().Y * ScreenScale;
 	float FramePartWidth = BinWindowParts[0].Width;
@@ -77,9 +77,9 @@ void layer::ObjMesh::UpdateUniformWinHor(grlib::BufferWriter& InWriter, const la
 
 	const layer::bin::DefWindowPart* BinWindowParts = mm::Mem::Offset<layer::bin::DefWindowPart>(DefWork->BinDrawData, InUpdateParams.BinMesh->WindowPartsOffset);
 
-	float WidthScale = (1.0f / mm::Vec2::Length(MeshMatrix.S)) * RenderManager.GetPixelSize();
-	float HeightScale = (1.0f / mm::Vec2::Length(MeshMatrix.U)) * RenderManager.GetPixelSize();
-	float ScreenScale = 1.0f / (RenderManager.GetScreenSpaceScale().X * 0.5f);
+	float WidthScale = (MeshMatrix.ScreenScale / mm::Vec2::Length(MeshMatrix.S)) * RenderManager.GetPixelSize();
+	float HeightScale = (MeshMatrix.ScreenScale / mm::Vec2::Length(MeshMatrix.U)) * RenderManager.GetPixelSize();
+	float ScreenScale = 1.0f / (RenderManager.GetScreenSpaceScale().X * 0.5f * MeshMatrix.ScreenScale);
 	float WindowWidth = (ClipRect.Right - ClipRect.Left) * RenderManager.GetRenderScreenSize().X * ScreenScale;
 	float WindowHeight = (ClipRect.Top - ClipRect.Bottom) * RenderManager.GetRenderScreenSize().Y * ScreenScale;
 	float PartScale = WindowHeight / BinWindowParts[0].Height;
@@ -130,9 +130,9 @@ void layer::ObjMesh::UpdateUniformWinVert(grlib::BufferWriter& InWriter, const l
 
 	const layer::bin::DefWindowPart* BinWindowParts = mm::Mem::Offset<layer::bin::DefWindowPart>(DefWork->BinDrawData, InUpdateParams.BinMesh->WindowPartsOffset);
 
-	float WidthScale = (1.0f / mm::Vec2::Length(MeshMatrix.S)) * RenderManager.GetPixelSize();
-	float HeightScale = (1.0f / mm::Vec2::Length(MeshMatrix.U)) * RenderManager.GetPixelSize();
-	float ScreenScale = 1.0f / (RenderManager.GetScreenSpaceScale().X * 0.5f);
+	float WidthScale = (MeshMatrix.ScreenScale / mm::Vec2::Length(MeshMatrix.S)) * RenderManager.GetPixelSize();
+	float HeightScale = (MeshMatrix.ScreenScale / mm::Vec2::Length(MeshMatrix.U)) * RenderManager.GetPixelSize();
+	float ScreenScale = 1.0f / (RenderManager.GetScreenSpaceScale().X * 0.5f * MeshMatrix.ScreenScale);
 	float WindowWidth = (ClipRect.Right - ClipRect.Left) * RenderManager.GetRenderScreenSize().X * ScreenScale;
 	float WindowHeight = (ClipRect.Top - ClipRect.Bottom) * RenderManager.GetRenderScreenSize().Y * ScreenScale;
 	float PartScale = WindowWidth / BinWindowParts[0].Width;
@@ -183,9 +183,9 @@ void layer::ObjMesh::UpdateUniformWinFrame(grlib::BufferWriter& InWriter, const 
 
 	const layer::bin::DefWindowPart* BinWindowParts = mm::Mem::Offset<layer::bin::DefWindowPart>(DefWork->BinDrawData, InUpdateParams.BinMesh->WindowPartsOffset);
 
-	float WidthScale = (1.0f / mm::Vec2::Length(MeshMatrix.S)) * RenderManager.GetPixelSize();
-	float HeightScale = (1.0f / mm::Vec2::Length(MeshMatrix.U)) * RenderManager.GetPixelSize();
-	float ScreenScale = 1.0f / (RenderManager.GetScreenSpaceScale().X * 0.5f);
+	float WidthScale = (MeshMatrix.ScreenScale / mm::Vec2::Length(MeshMatrix.S)) * RenderManager.GetPixelSize();
+	float HeightScale = (MeshMatrix.ScreenScale / mm::Vec2::Length(MeshMatrix.U)) * RenderManager.GetPixelSize();
+	float ScreenScale = 1.0f / (RenderManager.GetScreenSpaceScale().X * 0.5f * MeshMatrix.ScreenScale);
 	float WindowWidth = (ClipRect.Right - ClipRect.Left) * RenderManager.GetRenderScreenSize().X * ScreenScale;
 	float WindowHeight = (ClipRect.Top - ClipRect.Bottom) * RenderManager.GetRenderScreenSize().Y * ScreenScale;
 	float Width = RenderParams.PixelSize.X;

@@ -84,6 +84,8 @@ void GfMenuObjCompass::Initialize()
 	AttachExternalCall(GfMenuCallContextType_Compass, MainLayAcc);
 	CreateListener<MainListener>(this, MainLayAcc);
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_Top);
+
 	GfMenuObj::Initialize();
 }
 

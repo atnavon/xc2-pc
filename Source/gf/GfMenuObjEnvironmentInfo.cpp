@@ -94,6 +94,8 @@ void GfMenuObjEnvironmentInfo::Initialize()
 	AttachExternalCall(GfMenuCallContextType_EnvironmentInfo, MainLayAcc);
 	SetupAdapters(MainLayAcc);
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_RightTop);
+
 	GfMenuObj::Initialize();
 }
 

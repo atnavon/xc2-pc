@@ -11,10 +11,11 @@
 		private const string BRIGHTNESS_PAGE = "bri";
 		private const string HDR_PAGE = "hdr";
 
-		private const int DISPLAY_ITEM_COUNT = 11;
+		private const int DISPLAY_ITEM_COUNT = 12;
+		private const int DISPLAY_SLIDER_ITEM = 12;
 		private const int DIFFICULTY_ITEM_COUNT = 10;
 		private const int DIFFICULTY_ITEM_DISTANCE = 42;
-		private const int DISPLAY_ITEM_DISTANCE = 38;
+		private const int DISPLAY_ITEM_DISTANCE = 35;
 		private const int HDR_ITEM_COUNT = 4;
 		private const float HDR_WINDOW_SCALE = 107.0f / 121.0f;
 		private const int HDR_OFFSET = 21;
@@ -64,7 +65,7 @@
 			for (int i = 1; i <= DISPLAY_ITEM_COUNT; ++i)
 			{
 				var sourceIndex = Math.Min(i, DIFFICULTY_ITEM_COUNT);
-				var item = CopyTree(file, $"LAY_dif_item@{sourceIndex:D2}", DIFFICULTY_PAGE, DISPLAY_PAGE).Where(obj => obj.Parent != $"LAY_dis_item_param@{sourceIndex:D2}").ToList();
+				var item = CopyTree(file, $"LAY_dif_item@{sourceIndex:D2}", DIFFICULTY_PAGE, DISPLAY_PAGE).Where(obj => i == DISPLAY_SLIDER_ITEM || obj.Parent != $"LAY_dis_item_param@{sourceIndex:D2}").ToList();
 
 				foreach (var obj in item)
 				{

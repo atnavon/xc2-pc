@@ -72,6 +72,8 @@ void GfMenuObjVision::Initialize()
 
 	TimeGaugeAcc.StartAnimation("gauge", true);
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_Top);
+
 	GfMenuObj::Initialize();
 }
 

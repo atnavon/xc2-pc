@@ -49,6 +49,8 @@ void GfMenuObjOtherCursor::Initialize()
 	PositionAdapter->SetFractional(true);
 	PositionAdapter->SetPositionOffsetMode(ui::ObjPositionOffsetMode_Bottom);
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_Position);
+
 	GfMenuObj::Initialize();
 }
 

@@ -266,6 +266,8 @@ void GfMenuObjEnemyStatus::Initialize()
 
 	AddNumberEventCondition(MainLayAcc, ComboDebuffLayAcc, COND_ID_COMBO_DEBUFF, 0);
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_Top);
+
 	GfMenuObj::Initialize();
 }
 

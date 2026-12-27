@@ -12,6 +12,7 @@ public:
 	void SetScale(const mm::Vec2& InScale);
 	void SetRotation(float InRotation);
 	void SetAnchor(const mm::Vec2& InAnchor);
+	void SetScreenScale(const mm::Vec2& InPivot, float InScale);
 	void SetWorldMatrix(const mm::Mat44& InMatrix);
 	void SetColorMul(const mm::Col4& InColor);
 	void SetColorAdd(const mm::Col3& InColor);

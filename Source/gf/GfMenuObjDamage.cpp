@@ -145,6 +145,8 @@ void GfMenuObjDamage::Initialize()
 
 	PendingOpenParams.Clear();
 
+	MainLayAcc[LAY_damage].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+
 	GfMenuObj::Initialize();
 }
 

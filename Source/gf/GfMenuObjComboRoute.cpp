@@ -71,6 +71,8 @@ void GfMenuObjComboRoute::Initialize()
 	CreateListener<MainListener>(this, MainLayAcc);
 	AttachExternalCall(GfMenuCallContextType_ComboRoute, MainLayAcc);
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_RightTop);
+
 	GfMenuObj::Initialize();
 }
 

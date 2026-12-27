@@ -110,6 +110,7 @@ void ui::ObjPluginDock::Update(ui::ObjAcc InObjAcc)
 	}
 
 	InObjAcc.SetPositionCenter(PosCenter);
+	InObjAcc.SetScalePivot(TargetObjAcc.GetScalePivot());
 	InObjAcc.SetWorldMatrix(TargetObjAcc.GetWorldMatrix());
 
 	ui::ObjPlugin::Update(InObjAcc);

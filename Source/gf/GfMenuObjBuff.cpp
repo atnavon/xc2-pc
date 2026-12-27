@@ -225,6 +225,9 @@ void GfMenuObjBuff::Initialize()
 
 	PendingOpenParams.Clear();
 
+	MainLayAcc[LAY_buff].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+	MainLayAcc[LAY_unite_combo].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+
 	GfMenuObj::Initialize();
 }
 

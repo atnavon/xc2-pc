@@ -522,6 +522,8 @@ enum GfMenuPcMsgId : uint16
 	GfMenuPcMsgId_MainMenuQuitGame = 69,
 	GfMenuPcMsgId_MainMenuQuitGameGuide = 70,
 	GfMenuPcMsgId_MainMenuQuitGameConfirm = 71,
+	GfMenuPcMsgId_HUDScale = 72,
+	GfMenuPcMsgId_HUDScaleCaption = 73,
 };
 
 MM_NAMESPACE_END()

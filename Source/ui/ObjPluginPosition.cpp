@@ -39,6 +39,7 @@ void ui::ObjPluginPosition::Update(ui::ObjAcc InObjAcc)
 	}
 
 	mm::Vec2i16 Center = Position;
+	mm::Vec2i16 Pivot = Position;
 	mm::Vec2i16 Size = InObjAcc.GetSize(true);
 
 	switch (OffsetMode)
@@ -70,11 +71,18 @@ void ui::ObjPluginPosition::Update(ui::ObjAcc InObjAcc)
 			AdjustRect.Size = Size + ScreedAdjustSizeOffset;
 		}
 
-		AdjustRect.Pos = Center - (AdjustRect.Size / 2);
+		float ScreenScale = InObjAcc.GetScreenScale();
+		mm::Vec2i16 AdjustCenter = Position + mm::Vec2i16(mm::Vec2(Center - Position) * ScreenScale);
+
+		AdjustRect.Size = mm::Vec2i16(mm::Vec2(AdjustRect.Size) * ScreenScale);
+		AdjustRect.Pos = AdjustCenter - (AdjustRect.Size / 2);
 
 		bScreenAdjusting = ui::Util::AdjustScreen(AdjustRect);
 
-		Center = mm::Recti16::GetCenter(AdjustRect);
+		mm::Vec2i16 AdjustOffset = mm::Recti16::GetCenter(AdjustRect) - AdjustCenter;
+
+		Center += AdjustOffset;
+		Pivot += AdjustOffset;
 
 		InObjAcc.SetScreenAdjusting(bScreenAdjusting);
 	}
@@ -84,10 +92,12 @@ void ui::ObjPluginPosition::Update(ui::ObjAcc InObjAcc)
 	if (bFractional)
 	{
 		InObjAcc.SetPositionCenterFrac(mm::Vec2(Center) + PositionFrac);
+		InObjAcc.SetScalePivot(mm::Vec2(Pivot) + PositionFrac);
 	}
 	else
 	{
 		InObjAcc.SetPositionCenter(mm::Vec2i16(Center));
+		InObjAcc.SetScalePivot(mm::Vec2(Pivot));
 	}
 }
 

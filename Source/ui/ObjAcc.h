@@ -22,6 +22,8 @@ public:
 	void SetPositionY(int16 InY);
 	void SetScale(const mm::Vec2& InScale);
 	void SetRotation(float InRotation);
+	void SetScaleAnchor(ui::ObjScaleAnchor InAnchor);
+	void SetScalePivot(const mm::Vec2& InPivot);
 	void SetWorldMatrix(const mm::Mat44& InMatrix);
 	void SetRenderGroup(layer::RenderGroup InGroup);
 	void SetColorMul(const mm::Col3& InColor);
@@ -80,6 +82,8 @@ public:
 	mm::Vec2i16 GetDisplayOffset() const;
 	mm::Vec2i16 GetDisplayOffsetCenter() const;
 	float GetRotation() const;
+	mm::Vec2 GetScalePivot() const;
+	float GetScreenScale() const;
 	const mm::Mat44& GetWorldMatrix() const;
 	mm::Recti16 GetRect(bool bInAbsolute, bool bInScale) const;
 	mm::Recti16 GetLayoutRect(const char* InSlotName) const;

@@ -85,6 +85,8 @@ void GfMenuObjActionWindow::Initialize()
 
 	GfMenuGameAdapter::Create(RootAcc[LAY_contents], GfMenuGameAdapterMode_Disp_Access, true);
 
+	RootAcc[LAY_main].SetScaleAnchor(ui::ObjScaleAnchor_Bottom);
+
 	GfMenuObj::Initialize();
 }
 

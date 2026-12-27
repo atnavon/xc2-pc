@@ -79,5 +79,7 @@ void GfMenuObjFieldIcon::Initialize()
 
 	AttachExternalCall(GfMenuCallContextType_FieldIcon, MainLayAcc);
 
+	MainLayAcc[LAY_icon].SetScaleAnchor(ui::ObjScaleAnchor_Position);
+
 	GfMenuObj::Initialize();
 }

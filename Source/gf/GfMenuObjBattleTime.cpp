@@ -223,6 +223,10 @@ void GfMenuObjBattleTime::Initialize()
 		GfMenuAdapterManager::EndCategory();
 	}
 
+	MainLayAcc[LAY_time].SetScaleAnchor(ui::ObjScaleAnchor_LeftTop);
+	MainLayAcc[LAY_ether].SetScaleAnchor(ui::ObjScaleAnchor_LeftTop);
+	MainLayAcc[LAY_score].SetScaleAnchor(ui::ObjScaleAnchor_RightTop);
+
 	GfMenuObj::Initialize();
 
 	Reset();

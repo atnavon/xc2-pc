@@ -103,6 +103,8 @@ void GfMenuObjPartyStatusEx::Initialize()
 
 	BuffGaugeImgAcc.SetGaugeMode(ui::ImageGaugeMode_Up);
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_LeftTop);
+
 	GfMenuObj::Initialize();
 }
 

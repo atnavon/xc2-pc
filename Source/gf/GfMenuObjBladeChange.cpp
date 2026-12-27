@@ -229,6 +229,9 @@ void GfMenuObjBladeChange::Initialize()
 
 	CreateListener<DriverSoloListener>(this, RootAcc[LAY_dr_solo]);
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_LeftBottom);
+	RootAcc[LAY_dr_solo].SetScaleAnchor(ui::ObjScaleAnchor_LeftBottom);
+
 	GfMenuObj::Initialize();
 }
 
@@ -447,6 +450,8 @@ void GfMenuObjBladeChange::BladeListener::ReceiveEvent(const ui::ObjEvent& InEve
 		{
 			const GfMenuObjEvent_BladeChangeSetChainAttack& Event = InEvent.As<GfMenuObjEvent_BladeChangeSetChainAttack>();
 			float Duration = GfMenuObjUtil::GetMenuParams()->ChainAttackStartTime;
+
+			MainLayAcc.SetScaleAnchor(Event.bEnable ? ui::ObjScaleAnchor_RightBottom : ui::ObjScaleAnchor_LeftBottom);
 
 			if (Event.bEnable)
 			{

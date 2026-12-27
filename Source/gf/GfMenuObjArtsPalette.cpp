@@ -231,6 +231,8 @@ void GfMenuObjArtsPalette::Initialize()
 
 	CreateListener<ReverseListener>(this, MainLayAcc[LAY_reverse]);
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_RightBottom);
+
 	GfMenuObj::Initialize();
 }
 

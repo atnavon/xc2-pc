@@ -6,6 +6,7 @@
 
 #include "ui/ObjAcc.h"
 #include "ui/Str.h"
+#include "ui/Util.h"
 
 void GfMenuObjTutorial::Start()
 {
@@ -141,6 +142,18 @@ void GfMenuObjTutorial::Initialize()
 void GfMenuObjTutorial::Update()
 {
 	Sequence.Update();
+
+	bool bPointer = false;
+
+	for (uint32 i = 0; i < 4; ++i)
+	{
+		if (RootAcc[LAY_focus$(i)].IsDisp() or RootAcc[LAY_icon$(i)].IsDisp())
+		{
+			bPointer = true;
+		}
+	}
+
+	ui::Util::SetHUDScaleEnable(not bPointer);
 }
 
 bool GfMenuObjTutorial::SeqTelopStart(uint32& InOutState)

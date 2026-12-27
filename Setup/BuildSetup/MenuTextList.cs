@@ -89,6 +89,8 @@
 			new(20, "Quit Game", "Quitter le jeu", "Spiel beenden", "Esci dal gioco", "Salir del juego", "ゲームを終了", "退出游戏", "結束遊戲"),
 			new(168, "Quit the game.", "Quittez le jeu.", "Spiel beenden.", "Esci dal gioco.", "Sal del juego.", "ゲームを終了します", "退出游戏", "結束遊戲"),
 			new(64, "Quit the game?\nUnsaved progress will be lost.", "Quitter le jeu ?\nToute progression non sauvegardée\nsera perdue.", "Spiel beenden?\nNicht gespeicherter Fortschritt\ngeht verloren.", "Uscire dal gioco?\nI progressi non salvati andranno persi.", "¿Salir del juego?\nSe perderá el progreso no guardado.", "ゲームを終了しますか？\nセーブしていないデータは失われます", "要退出游戏吗？\n未保存的进度将会丢失", "要結束遊戲嗎？\n未儲存的進度將會遺失"),
+			new(25, "HUD Scale", "Taille de l'interface", "HUD-Größe", "Dimensione interfaccia", "Tamaño de la interfaz", "HUDの大きさ", "HUD大小", "HUD大小"),
+			new(25, "Adjust the size of the HUD.", "Ajustez la taille de l'interface.", "Bestimme die Größe des HUDs.", "Regola la dimensione dell'interfaccia.", "Ajusta el tamaño de la interfaz.", "HUDの大きさを調整できます", "能够调整HUD的大小", "能夠調整HUD的大小"),
 		];
 	}
 }

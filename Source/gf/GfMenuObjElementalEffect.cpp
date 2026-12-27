@@ -54,6 +54,9 @@ void GfMenuObjElementalEffect::Initialize()
 	AttachExternalCall(GfMenuCallContextType_ElementalEffect, MainLayAcc);
 	CreateListener<MainListener>(this, MainLayAcc);
 
+	MainLayAcc[LAY_combo_name].SetScaleAnchor(ui::ObjScaleAnchor_LeftTop);
+	MainLayAcc[LAY_combo_name_eff].SetScaleAnchor(ui::ObjScaleAnchor_LeftTop);
+
 	GfMenuObj::Initialize();
 }
 

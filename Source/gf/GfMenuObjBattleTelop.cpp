@@ -80,6 +80,8 @@ void GfMenuObjBattleTelop::Initialize()
 	CreateListener<MainListener>(this, MainLayAcc[LAY_telop]);
 	CreateListener<UniteComboListener>(this, MainLayAcc[LAY_fusion_combo]);
 
+	MainLayAcc[LAY_telop].SetScaleAnchor(ui::ObjScaleAnchor_LeftTop);
+
 	GfMenuObj::Initialize();
 }
 
