@@ -51,6 +51,7 @@
 #include "DrStreamingList.h"
 #include "DrStreamingManager.h"
 #include "DrTextureBinary.h"
+#include "WorkCpu.h"
 
 #include "grlib/Buffer3.h"
 #include "grlib/BufferArray.h"
@@ -405,21 +406,21 @@ void ml::DrMdoCtlNom::Update()
 		}
 	}
 
-	const ml::DrRenderView& View = DrawManager->GetView();
+	float SampleCountScale = mm::Math::Sqr(DrawManager->GetView().RenderHeight / 720.0f);
 
-	if (OcclusionQuerySamplesPassed >= (uint32)mm::Math::Max(mm::Math::Trunc(DrawManager->GetPostParams().GPURenderSampleCount * View.RenderScale.X * View.RenderScale.Y), 1))
+	if (OcclusionQuerySamplesPassed >= (uint32)mm::Math::Max(mm::Math::Trunc(DrawManager->GetPostParams().GPURenderSampleCount * SampleCountScale), 1))
 	{
 		bGpuRender = true;
-		GpuRenderPersistFrameCounter = 10;
+		GpuRenderRemaining = 10.0f;
 	}
 	else
 	{
-		--GpuRenderPersistFrameCounter;
+		GpuRenderRemaining -= mm::Math::Min(ml::TimeToFrame(ml::WorkCpu::GetFrameElapsedTime()), 1.0f);
 
-		if (GpuRenderPersistFrameCounter < 0)
+		if (GpuRenderRemaining < 0.0f)
 		{
 			bGpuRender = false;
-			GpuRenderPersistFrameCounter = 0;
+			GpuRenderRemaining = 0.0f;
 		}
 	}
 
@@ -459,7 +460,7 @@ void ml::DrMdoCtlNom::UpdateDispOff()
 	UpdateFlags.Clear();
 	OcclusionQuerySamplesPassed = 0;
 	bGpuRender = false;
-	GpuRenderPersistFrameCounter = 0;
+	GpuRenderRemaining = 0.0f;
 	ScreenShare = 0.0f;
 
 	UpdateStreaming();
@@ -1765,7 +1766,7 @@ bool ml::DrMdoCtlNom::UpdateRenderList()
 				if (ClipData->IsFrustumClip())
 				{
 					bGpuRender = false;
-					GpuRenderPersistFrameCounter = 0;
+					GpuRenderRemaining = 0.0f;
 
 					bClipped = true;
 				}
@@ -1779,7 +1780,7 @@ bool ml::DrMdoCtlNom::UpdateRenderList()
 					if (not MatFlags.Test(ml::DrMdoCtlMatFlag_NoGpuClip))
 					{
 						bGpuRender = false;
-						GpuRenderPersistFrameCounter = 0;
+						GpuRenderRemaining = 0.0f;
 
 						bClipped = true;
 					}

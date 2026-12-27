@@ -163,7 +163,7 @@ protected:
 	float ModelScale = 1.0f;
 	uint32 OcclusionQuerySamplesPassed = 0;
 	bool bGpuRender = false;
-	int8 GpuRenderPersistFrameCounter = 0;
+	float GpuRenderRemaining = 0.0f;
 	ml::DrMdoCtlMatUpdateFlags UpdateFlags;
 	void* MatWorkBuffer = nullptr;
 	void* ShaderWorkBuffer = nullptr;

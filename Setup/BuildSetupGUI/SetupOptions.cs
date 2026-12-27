@@ -34,6 +34,7 @@ namespace BuildSetupGUI
 			new("BuildGame", "Build game", context => new GameBuild(context)),
 			new("PatchAnimations", "Patch animations", context => new AnimBake(context)),
 			new("PatchShaders", "Patch shaders", context => new PostShaderPatch(context)),
+			new("PatchIni", "Patch settings", context => new IniPatch(context)),
 			new("PatchMenus", "Patch menus", context => new MenuPatch(context)),
 			new("PatchMenuTexts", "Patch texts", context => new MenuTextPatch(context)),
 			new("ShaderCache", "Translate shaders", context => new ShaderCache(context)),

@@ -32,7 +32,7 @@ public:
 private:
 	ml::DrMdoClipDataFlags Flags;
 	uint32 QuerySamplesPassed = 0;
-	uint8 ForcePassCounter = 0;
+	float ForcePassRemaining = 0.0f;
 	uint8 InitialPassCounter = 0;
 	uint8 PersistCounter = 0;
 	ml::DrOccQueryObjGroup QueryGroup;

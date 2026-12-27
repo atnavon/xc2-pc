@@ -1960,8 +1960,8 @@ void ptlib::RenderManager::UpdateParticleDataStrip(void* InBufferPtr, ptlib::Par
 	Writer.Float(InTrailIndex * InPropertyParticle->Params.BaseSize);
 	Writer.UInt32(InParticle->Ext->Color1RGBA);
 	Writer.UInt32(InParticle->Ext->Color2RGBA);
-	Writer.Float(InParticle->Ext->Texture3.UserParams.X / DrawWorkInfo->OutputWidth);
-	Writer.Float(-InParticle->Ext->Texture3.UserParams.X / DrawWorkInfo->OutputHeight);
+	Writer.Float(InParticle->Ext->Texture3.UserParams.X / ptlib::SCREEN_WIDTH);
+	Writer.Float(-InParticle->Ext->Texture3.UserParams.X / ptlib::SCREEN_HEIGHT);
 }
 
 void ptlib::RenderManager::UpdateParticleDataString(void* InBufferPtr, ptlib::Particle* InParticle, ptlib::Particle* InPropertyParticle, uint8 InVariationMode, uint8 InAxis, uint32 InTrailIndex)
@@ -1988,8 +1988,8 @@ void ptlib::RenderManager::UpdateParticleDataString(void* InBufferPtr, ptlib::Pa
 	Writer.Float(InTrailIndex * InPropertyParticle->Params.BaseSize);
 	Writer.UInt32(InParticle->Ext->Color1RGBA);
 	Writer.UInt32(InParticle->Ext->Color2RGBA);
-	Writer.Float(InParticle->Ext->Texture3.UserParams.X / DrawWorkInfo->OutputWidth);
-	Writer.Float(-InParticle->Ext->Texture3.UserParams.X / DrawWorkInfo->OutputHeight);
+	Writer.Float(InParticle->Ext->Texture3.UserParams.X / ptlib::SCREEN_WIDTH);
+	Writer.Float(-InParticle->Ext->Texture3.UserParams.X / ptlib::SCREEN_HEIGHT);
 }
 
 void ptlib::RenderManager::UpdateParticleDataWeaponTrail(void* InBufferPtr, ptlib::Particle* InParticle, ptlib::Particle* InPropertyParticle, uint8 InVariationMode, uint8 InAxis, const mm::Vec3& InPos)
@@ -2023,8 +2023,8 @@ void ptlib::RenderManager::UpdateParticleDataWeaponTrail(void* InBufferPtr, ptli
 		case 3:
 		case 4:
 		case 6:
-			Writer.Float(InParticle->Ext->Texture3.UserParams.X / DrawWorkInfo->OutputWidth);
-			Writer.Float(-InParticle->Ext->Texture3.UserParams.X / DrawWorkInfo->OutputHeight);
+			Writer.Float(InParticle->Ext->Texture3.UserParams.X / ptlib::SCREEN_WIDTH);
+			Writer.Float(-InParticle->Ext->Texture3.UserParams.X / ptlib::SCREEN_HEIGHT);
 			break;
 		case 2:
 		case 5:

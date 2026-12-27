@@ -167,7 +167,7 @@ void ml::DrPixelPostObjTMAA::RenderResolve()
 		float Params[8];
 
 		Params[0] = 0.0f;
-		Params[1] = mm::Math::Sqr(PostParams.TMAAVelocityThreshold);
+		Params[1] = mm::Math::Sqr(PostParams.TMAAVelocityThreshold * (DrawManager->GetView().RenderHeight / 720.0f));
 		Params[2] = PostParams.bTonemap ? PixelManager->GetTonemapExposure() : 1.0f;
 		Params[3] = 0.0f;
 		Params[4] = (1.0f - CenterWeight) * 0.25f;

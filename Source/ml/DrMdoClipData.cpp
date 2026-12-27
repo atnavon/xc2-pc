@@ -1,6 +1,7 @@
 #include "DrMdoClipData.h"
 
 #include "DrCalcViewManager.h"
+#include "WorkCpu.h"
 
 ml::DrMdoClipData::DrMdoClipData()
 {
@@ -15,7 +16,7 @@ void ml::DrMdoClipData::SkipFrame()
 {
 	InitialPassCounter = 0;
 	PersistCounter = 3;
-	ForcePassCounter = 0;
+	ForcePassRemaining = 0.0f;
 }
 
 bool ml::DrMdoClipData::IsClip(const ml::DrCalcViewManager& InViewManager, const mm::Vec3& InBoundsCenter, const mm::Vec3& InBoundsSize, float InBoundsRadius, bool bInReset)
@@ -30,7 +31,7 @@ bool ml::DrMdoClipData::IsClip(const ml::DrCalcViewManager& InViewManager, const
 
 		InitialPassCounter = 0;
 		PersistCounter = 3;
-		ForcePassCounter = 4;
+		ForcePassRemaining = 4.0f;
 
 		return false;
 	}
@@ -43,7 +44,7 @@ bool ml::DrMdoClipData::IsClip(const ml::DrCalcViewManager& InViewManager, const
 
 		InitialPassCounter = 0;
 		PersistCounter = 3;
-		ForcePassCounter = 0;
+		ForcePassRemaining = 0.0f;
 
 		return true;
 	}
@@ -59,7 +60,7 @@ bool ml::DrMdoClipData::IsClip(const ml::DrCalcViewManager& InViewManager, const
 
 		InitialPassCounter = 0;
 		PersistCounter = 3;
-		ForcePassCounter = 3;
+		ForcePassRemaining = 3.0f;
 
 		return false;
 	}
@@ -87,7 +88,7 @@ bool ml::DrMdoClipData::IsClip(const ml::DrCalcViewManager& InViewManager, const
 		Flags.Clear(ml::DrMdoClipDataFlag_InsideBounds);
 
 		InitialPassCounter--;
-		ForcePassCounter = 0;
+		ForcePassRemaining = 0.0f;
 
 		return false;
 	}
@@ -96,14 +97,14 @@ bool ml::DrMdoClipData::IsClip(const ml::DrCalcViewManager& InViewManager, const
 
 	if (QuerySamplesPassed)
 	{
-		ForcePassCounter = 5;
+		ForcePassRemaining = 5.0f;
 
 		return false;
 	}
 
-	if (ForcePassCounter > 0)
+	if (ForcePassRemaining > 0.0f)
 	{
-		ForcePassCounter--;
+		ForcePassRemaining -= mm::Math::Min(ml::TimeToFrame(ml::WorkCpu::GetFrameElapsedTime()), 1.0f);
 
 		return false;
 	}
@@ -120,7 +121,7 @@ bool ml::DrMdoClipData::IsClipNoOcclusionQuery(const ml::DrCalcViewManager& InVi
 
 	if (mm::Vec3::DistanceSqr(InViewManager.GetCameraPos(), InBoundsCenter) <= mm::Math::Sqr(InBoundsRadius))
 	{
-		ForcePassCounter = 0;
+		ForcePassRemaining = 0.0f;
 		PersistCounter = 3;
 
 		return false;
