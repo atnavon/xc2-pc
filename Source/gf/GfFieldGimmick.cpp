@@ -313,8 +313,8 @@ void GfFieldGimmick::IGfEvent_PlayEvent(GfEventType InType, uint32 InEventId)
 {
 	if (mm::OneOf(InType, GfEventType_EventStartFrame, GfEventType_EventPlayStart))
 	{
-		bDispNpc = GfDataEvent::GetEventType(InEventId) == GfDataEventType_Talk;
-		bDispBattleChallengeReward = GfDataEvent::GetEventType(InEventId) == GfDataEventType_Talk;
+		bDispNpc = mm::OneOf(GfDataEvent::GetEventType(InEventId), GfDataEventType_None, GfDataEventType_Talk);
+		bDispBattleChallengeReward = mm::OneOf(GfDataEvent::GetEventType(InEventId), GfDataEventType_None, GfDataEventType_Talk);
 	}
 	else if (InType == GfEventType_EventPlayEnd)
 	{
