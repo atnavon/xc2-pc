@@ -4,7 +4,9 @@
 
 #include "bdat/Sheet.h"
 
+#include "gf/GfBdat_FLD_NpcPop.h"
 #include "gf/GfComBehaviorNpc.h"
+#include "gf/GfCommon.h"
 #include "gf/GfObj.h"
 #include "gf/GfObjAcc.h"
 #include "gf/GfObjUtil.h"
@@ -132,7 +134,31 @@ void gmk::ObjNpc::INpc_OnDepopGameObj(GfObjHandle InGameObjHandle)
 
 void gmk::ObjNpc::SetDispOverride(bool bInDisp)
 {
-	bDispOverride = bInDisp;
+	bDispOverride = true;
+
+	if (not bInDisp)
+	{
+		uint32 NpcId = FLD_NpcPop_NpcID(GetId(), GetSheet());
+
+		if (mm::OneOf(NpcId,
+			GfNpcId_Minstrel1,
+			GfNpcId_Minstrel2,
+			GfNpcId_Minstrel3,
+			GfNpcId_Minstrel4,
+			GfNpcId_Minstrel5,
+			GfNpcId_Minstrel6,
+			GfNpcId_Minstrel7,
+			GfNpcId_Minstrel8,
+			GfNpcId_Minstrel9,
+			GfNpcId_Minstrel10,
+			GfNpcId_Minstrel11,
+			GfNpcId_Minstrel12))
+		{
+			bDispOverride = false;
+		}
+	}
+
+	ApplyDisp();
 }
 
 bool gmk::ObjNpc::IsPopCondMatchedExceptDist() const
