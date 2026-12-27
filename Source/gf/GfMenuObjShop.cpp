@@ -656,9 +656,9 @@ void GfMenuObjShop::RefreshItemList()
 	{
 		uint32 SelectTaskIndex = ExchangeTaskIdList->GetIndex(true);
 
-		for (uint32 i = 0; i < ExchangeTaskIdList->GetSize(); ++i)
+		for (uint32 i = 0; i < ItemObjList->GetSize(); ++i)
 		{
-			if (ui::ObjAcc ItemLayAcc = ui::ObjAcc(ItemObjList->GetContents(i)))
+			if (ui::ObjAcc ItemLayAcc = ui::ObjAcc(ItemObjList->GetObj(i)))
 			{
 				ui::ObjAcc TaskNameTxtAcc = RootAcc[TXT_exc_task_name$(i)];
 				uint32 TaskId = ExchangeTaskIdList->GetId(i, true);
@@ -1694,6 +1694,8 @@ void GfMenuObjShop::SubListener::ReceiveEvent(const ui::ObjEvent& InEvent, ui::O
 					SubLayAcc[TXT_store_action_buy].LoadDefaultColor();
 					SubLayAcc[TXT_store_action_sell].LoadDefaultColor();
 
+					This->ItemObjList->Clear();
+
 					This->SellFilterIndex = 0;
 					This->SetGuideText(GfMenuOperationGuideId_BuySell);
 
@@ -1701,9 +1703,10 @@ void GfMenuObjShop::SubListener::ReceiveEvent(const ui::ObjEvent& InEvent, ui::O
 				}
 				case GfShopType_Exchange:
 				{
-					uint32 TaskItemCount = SubLayAcc.CountChildren(LAY_exc_task$);
+					This->ItemObjList->Clear();
+					This->ItemObjList->PickupObj(SubLayAcc, LAY_exc_task$);
 
-					for (uint32 i = 0; i < TaskItemCount; ++i)
+					for (uint32 i = 0; i < This->ItemObjList->GetSize(); ++i)
 					{
 						SubLayAcc[IMG_exc_task_select$(i)].SetDisp(false);
 					}
