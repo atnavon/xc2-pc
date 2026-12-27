@@ -15,6 +15,7 @@
 
 #include "gf/GfAssetMultiBind.h"
 #include "gf/GfBdat_FLD_NpcMobMotionId.h"
+#include "gf/GfBdat_FLD_TboxPop.h"
 #include "gf/GfBdat_MSG_fld_helpms.h"
 #include "gf/GfComBehaviorEnemy.h"
 #include "gf/GfComBehaviorNpc.h"
@@ -359,11 +360,11 @@ uint32 gmk::Util::GetFieldSkillSettingId(gmk::Obj* InObj)
 
 			if (TreasureBoxObj->IsNeedDig())
 			{
-				return Sheet->GetUInt16Check("FSID2", BdatId);
+				return FLD_TboxPop_FSID2(BdatId, Sheet);
 			}
 			else
 			{
-				return Sheet->GetUInt16Check("FSID", BdatId);
+				return FLD_TboxPop_FSID(BdatId, Sheet);
 			}
 		}
 	}

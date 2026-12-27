@@ -1,9 +1,8 @@
 #include "GfGmkLocator.h"
 
+#include "GfBdat_FLD_NpcPop.h"
 #include "GfDataShop.h"
 #include "GfObjAcc.h"
-
-#include "bdat/Sheet.h"
 
 #include "fw/Transform.h"
 
@@ -27,7 +26,7 @@ bool GfGmkLocator::IsShop(gmk::Obj* InGmkObj)
 {
 	if (mm::OneOf(InGmkObj->GetType(), gmk::Type_Npc, gmk::Type_RoutedNpc))
 	{
-		if (uint32 ShopId = InGmkObj->GetSheet()->GetUInt16Check("ShopID", InGmkObj->GetId()))
+		if (uint32 ShopId = FLD_NpcPop_ShopID(InGmkObj->GetId(), InGmkObj->GetSheet()))
 		{
 			uint32 ShopIconId = GfDataShop::GetIcon(ShopId);
 
@@ -42,7 +41,7 @@ bool GfGmkLocator::IsShopMinstrel(gmk::Obj* InGmkObj)
 {
 	if (mm::OneOf(InGmkObj->GetType(), gmk::Type_Npc, gmk::Type_RoutedNpc))
 	{
-		uint32 ShopId = InGmkObj->GetSheet()->GetUInt16Check("ShopID", InGmkObj->GetId());
+		uint32 ShopId = FLD_NpcPop_ShopID(InGmkObj->GetId(), InGmkObj->GetSheet());
 
 		return ShopId == GfShopId_Minstrel;
 	}

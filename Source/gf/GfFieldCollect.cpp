@@ -1,5 +1,6 @@
 #include "GfFieldCollect.h"
 
+#include "GfBdat_FLD_CollectionPopList.h"
 #include "GfBdat_FLD_FieldSkillList.h"
 #include "GfBdat_FLD_FieldSkillRandom.h"
 #include "GfBdat_FLD_wildcardData.h"
@@ -15,8 +16,6 @@
 #include "GfSmallComAchievement.h"
 #include "GfSmallComQuestGimmick.h"
 #include "IGfEvent.h"
-
-#include "bdat/Sheet.h"
 
 #include "fw/ReferenceFrame.h"
 
@@ -89,7 +88,7 @@ void GfFieldCollect::SeqWaitDo(float InDeltaTime)
 
 	if (gmk::Obj* GmkObj = gmk::Util::GetBoundGameObj(ObjHandle))
 	{
-		FieldSkillId = GmkObj->GetSheet()->GetUInt16Check("FSID", GmkObj->GetId());
+		FieldSkillId = FLD_CollectionPopList_FSID(GmkObj->GetId(), GmkObj->GetSheet());
 
 		uint16 RandomId = FLD_FieldSkillList_RandomID(FieldSkillId);
 		uint8 LevelChances[FLD_FieldSkillRandom_LevelChance_COUNT];
@@ -205,8 +204,8 @@ void GfFieldCollect::SeqDo(float InDeltaTime)
 
 		EmitterParams.ItemSetSheet = GmkCollectionObj->GetSheet();
 		EmitterParams.ItemSetId = GmkCollectionObj->GetId();
-		EmitterParams.InitWaitTime = GmkCollectionObj->GetSheet()->GetFloatCheck("initWaitTime", GmkCollectionObj->GetId());
-		EmitterParams.InitWaitTimeRand = GmkCollectionObj->GetSheet()->GetFloatCheck("initWaitTimeRand", GmkCollectionObj->GetId());
+		EmitterParams.InitWaitTime = FLD_CollectionPopList_initWaitTime(GmkCollectionObj->GetId(), GmkCollectionObj->GetSheet());
+		EmitterParams.InitWaitTimeRand = FLD_CollectionPopList_initWaitTimeRand(GmkCollectionObj->GetId(), GmkCollectionObj->GetSheet());
 	}
 
 	DropItemEmitters.Add().Create(EmitterParams);

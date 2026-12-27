@@ -7,8 +7,7 @@
 #include "Set.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_EnemyWave.h"
 #include "gf/GfBdat_FLD_wildcardData.h"
 #include "gf/GfGameManager.h"
 #include "gf/GfObjFactory.h"
@@ -34,19 +33,17 @@ void gmk::ObjEnemyWave::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
+	InstanceMax = FLD_EnemyWave_instanceMax(InParams.Id);
+	WaitTime = FLD_EnemyWave_waitTime(InParams.Id);
 
-	InstanceMax = Sheet->GetUInt8Check("instanceMax", InParams.Id);
-	WaitTime = Sheet->GetUInt32Check("waitTime", InParams.Id);
-
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint16 PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", InParams.Id);
-	uint16 PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", InParams.Id);
-	uint16 PopQuestId = Sheet->GetUInt16Check("QuestFlag", InParams.Id);
-	uint8 PopQuestMin = Sheet->GetUInt8Check("QuestFlagMin", InParams.Id);
-	uint8 PopQuestMax = Sheet->GetUInt8Check("QuestFlagMax", InParams.Id);
-	uint32 PopTimeMask = Sheet->GetUInt32Check("POP_TIME", InParams.Id);
-	uint8 PopWeatherMask = Sheet->GetUInt8Check("popWeather", InParams.Id);
+	uint16 PopConditionId = FLD_EnemyWave_Condition(InParams.Id);
+	uint16 PopScenarioMin = FLD_EnemyWave_ScenarioFlagMin(InParams.Id);
+	uint16 PopScenarioMax = FLD_EnemyWave_ScenarioFlagMax(InParams.Id);
+	uint16 PopQuestId = FLD_EnemyWave_QuestFlag(InParams.Id);
+	uint8 PopQuestMin = FLD_EnemyWave_QuestFlagMin(InParams.Id);
+	uint8 PopQuestMax = FLD_EnemyWave_QuestFlagMax(InParams.Id);
+	uint32 PopTimeMask = FLD_EnemyWave_POP_TIME(InParams.Id);
+	uint8 PopWeatherMask = FLD_EnemyWave_popWeather(InParams.Id);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitScenarioCond(PopScenario, PopScenarioMin, PopScenarioMax);

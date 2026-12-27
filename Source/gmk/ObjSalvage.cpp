@@ -9,6 +9,7 @@
 
 #include "gf/GfBdat_FLD_SalvageConfig.h"
 #include "gf/GfBdat_FLD_SalvageEnemySet.h"
+#include "gf/GfBdat_FLD_SalvagePointList.h"
 #include "gf/GfBdat_FLD_SalvageTable.h"
 #include "gf/GfBdat_FLD_wildcardData.h"
 #include "gf/GfDataFlags.h"
@@ -38,9 +39,7 @@ void gmk::ObjSalvage::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
-
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
+	uint16 PopConditionId = FLD_SalvagePointList_Condition(InParams.Id);
 	float PopRadius = FLD_wildcardData_valueF4(GfFieldWildcardId_ActionDistance);
 	float EnemyPopRadius = FLD_wildcardData_valueF4(GfFieldWildcardId_SalvageEnemyDistance);
 

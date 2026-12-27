@@ -3,13 +3,12 @@
 #include "Manager.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
 #include "fw/EffectManager.h"
 #include "fw/EffectPack.h"
 #include "fw/SoundCommon.h"
 #include "fw/SoundManager.h"
 
+#include "gf/GfBdat_FLD_NpcPop.h"
 #include "gf/GfBdat_FLD_wildcardData.h"
 #include "gf/GfFieldManager.h"
 #include "gf/GfFieldSound.h"
@@ -64,17 +63,17 @@ void gmk::ObjBattleChallengePortal::Create(const gmk::ObjParams& InParams)
 
 	const bdat::Sheet* Sheet = GetSheet();
 
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint16 PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", InParams.Id);
-	uint16 PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", InParams.Id);
-	uint16 PopQuestId = Sheet->GetUInt16Check("QuestFlag", InParams.Id);
-	uint8 PopQuestMin = Sheet->GetUInt8Check("QuestFlagMin", InParams.Id);
-	uint8 PopQuestMax = Sheet->GetUInt8Check("QuestFlagMax", InParams.Id);
-	uint32 PopTimeMask = Sheet->GetUInt16Check("TimeRange", InParams.Id);
-	float PopRadius = Sheet->GetUInt16Check("Visible_XZ", InParams.Id);
-	float PopHeight = Sheet->GetUInt16Check("Visible_Y", InParams.Id);
-	float DepopRadius = mm::Math::Max(Sheet->GetUInt16Check("Invisible_XZ", InParams.Id), PopRadius + 1.0f);
-	float DepopHeight = mm::Math::Max(Sheet->GetUInt16Check("Invisible_Y", InParams.Id), PopHeight + 1.0f);
+	uint16 PopConditionId = FLD_NpcPop_Condition(InParams.Id, Sheet);
+	uint16 PopScenarioMin = FLD_NpcPop_ScenarioFlagMin(InParams.Id, Sheet);
+	uint16 PopScenarioMax = FLD_NpcPop_ScenarioFlagMax(InParams.Id, Sheet);
+	uint16 PopQuestId = FLD_NpcPop_QuestFlag(InParams.Id, Sheet);
+	uint8 PopQuestMin = FLD_NpcPop_QuestFlagMin(InParams.Id, Sheet);
+	uint8 PopQuestMax = FLD_NpcPop_QuestFlagMax(InParams.Id, Sheet);
+	uint32 PopTimeMask = FLD_NpcPop_TimeRange(InParams.Id, Sheet);
+	float PopRadius = FLD_NpcPop_Visible_XZ(InParams.Id, Sheet);
+	float PopHeight = FLD_NpcPop_Visible_Y(InParams.Id, Sheet);
+	float DepopRadius = mm::Math::Max(FLD_NpcPop_Invisible_XZ(InParams.Id, Sheet), PopRadius + 1.0f);
+	float DepopHeight = mm::Math::Max(FLD_NpcPop_Invisible_Y(InParams.Id, Sheet), PopHeight + 1.0f);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitScenarioCond(PopScenario, PopScenarioMin, PopScenarioMax);

@@ -2,10 +2,9 @@
 
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
 #include "fw/SoundManager.h"
 
+#include "gf/GfBdat_FLD_DoorGimmick.h"
 #include "gf/GfDataFlags.h"
 #include "gf/GfFieldGimmick.h"
 #include "gf/GfFieldParts.h"
@@ -37,37 +36,35 @@ void gmk::ObjDoor::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
+	Response = (gmk::DoorResponse)FLD_DoorGimmick_response_type(InParams.Id);
+	ResponseCharaFlags = (gmk::DoorResponseCharaFlags)FLD_DoorGimmick_response_CHR(InParams.Id);
+	NameRadius = FLD_DoorGimmick_nameRadius(InParams.Id);
+	MapPartId = FLD_DoorGimmick_LODmodel(InParams.Id);
+	LockTextId = FLD_DoorGimmick_missMSG_ID(InParams.Id);
+	bOpenAnimation = FLD_DoorGimmick_open_LODanime(InParams.Id) != 0;
+	bOpenSoundMapPack = FLD_DoorGimmick_open_SE_type(InParams.Id) != 0;
+	OpenSoundId = FLD_DoorGimmick_open_SE(InParams.Id);
+	OpenSoundDistance = FLD_DoorGimmick_open_SE_size(InParams.Id);
+	OpenCameraName = FLD_DoorGimmick_open_camGim_ID(InParams.Id);
+	OpenCameraPartyDisp = (gmk::CameraPartyDisp)FLD_DoorGimmick_open_camGim_ATR(InParams.Id);
+	bCloseAnimation = FLD_DoorGimmick_close_LODanime(InParams.Id) != 0;
+	bCloseSoundMapPack = FLD_DoorGimmick_close_SE_type(InParams.Id) != 0;
+	CloseSoundId = FLD_DoorGimmick_close_SE(InParams.Id);
+	CloseSoundDistance = FLD_DoorGimmick_close_SE_size(InParams.Id);
+	CloseCameraName = FLD_DoorGimmick_close_camGim_ID(InParams.Id);
+	CloseCameraPartyDisp = (gmk::CameraPartyDisp)FLD_DoorGimmick_close_camGim_ATR(InParams.Id);
+	SpCloseCameraName = FLD_DoorGimmick_sp_close_camGim_ID(InParams.Id);
+	SpCloseCameraPartyDisp = (gmk::CameraPartyDisp)FLD_DoorGimmick_sp_close_camGim_ATR(InParams.Id);
+	WaitDuration = FLD_DoorGimmick_door_nextwait(InParams.Id);
+	bCameraLocal = FLD_DoorGimmick_gmkCamPos(InParams.Id);
 
-	Response = (gmk::DoorResponse)Sheet->GetUInt8Check("response_type", InParams.Id);
-	ResponseCharaFlags = (gmk::DoorResponseCharaFlags)Sheet->GetUInt8Check("response_CHR", InParams.Id);
-	NameRadius = Sheet->GetUInt16Check("nameRadius", InParams.Id);
-	MapPartId = Sheet->GetUInt16Check("LODmodel", InParams.Id);
-	LockTextId = Sheet->GetUInt16Check("missMSG_ID", InParams.Id);
-	bOpenAnimation = Sheet->GetFlagValue("flag", InParams.Id, "open_LODanime") != 0;
-	bOpenSoundMapPack = Sheet->GetFlagValue("flag", InParams.Id, "open_SE_type") != 0;
-	OpenSoundId = Sheet->GetUInt16Check("open_SE", InParams.Id);
-	OpenSoundDistance = Sheet->GetUInt8Check("open_SE_size", InParams.Id);
-	OpenCameraName = Sheet->GetStringCheck("open_camGim_ID", InParams.Id);
-	OpenCameraPartyDisp = (gmk::CameraPartyDisp)Sheet->GetUInt8Check("open_camGim_ATR", InParams.Id);
-	bCloseAnimation = Sheet->GetFlagValue("flag", InParams.Id, "close_LODanime") != 0;
-	bCloseSoundMapPack = Sheet->GetFlagValue("flag", InParams.Id, "close_SE_type") != 0;
-	CloseSoundId = Sheet->GetUInt16Check("close_SE", InParams.Id);
-	CloseSoundDistance = Sheet->GetUInt8Check("close_SE_size", InParams.Id);
-	CloseCameraName = Sheet->GetStringCheck("close_camGim_ID", InParams.Id);
-	CloseCameraPartyDisp = (gmk::CameraPartyDisp)Sheet->GetUInt8Check("close_camGim_ATR", InParams.Id);
-	SpCloseCameraName = Sheet->GetStringCheck("sp_close_camGim_ID", InParams.Id);
-	SpCloseCameraPartyDisp = (gmk::CameraPartyDisp)Sheet->GetUInt8Check("sp_close_camGim_ATR", InParams.Id);
-	WaitDuration = Sheet->GetFloatCheck("door_nextwait", InParams.Id);
-	bCameraLocal = Sheet->GetFlagValue("flag", InParams.Id, "gmkCamPos");
-
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint8 PopGimmickType = Sheet->GetUInt8Check("gimmickType", InParams.Id);
-	uint16 PopGimmickId = Sheet->GetUInt16Check("gimmickID", InParams.Id);
-	uint8 OpenGimmickType = Sheet->GetUInt8Check("OP_gimmickType", InParams.Id);
-	uint16 OpenGimmickId = Sheet->GetUInt16Check("OP_gimmickID", InParams.Id);
-	uint8 SpOpenGimmickType = Sheet->GetUInt8Check("SPOP_gimmickType", InParams.Id);
-	uint16 SpOpenGimmickId = Sheet->GetUInt16Check("SPOP_gimmickID", InParams.Id);
+	uint16 PopConditionId = FLD_DoorGimmick_Condition(InParams.Id);
+	uint8 PopGimmickType = FLD_DoorGimmick_gimmickType(InParams.Id);
+	uint16 PopGimmickId = FLD_DoorGimmick_gimmickID(InParams.Id);
+	uint8 OpenGimmickType = FLD_DoorGimmick_OP_gimmickType(InParams.Id);
+	uint16 OpenGimmickId = FLD_DoorGimmick_OP_gimmickID(InParams.Id);
+	uint8 SpOpenGimmickType = FLD_DoorGimmick_SPOP_gimmickType(InParams.Id);
+	uint16 SpOpenGimmickId = FLD_DoorGimmick_SPOP_gimmickID(InParams.Id);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitGimmickCond(PopGimmick, PopGimmickType, PopGimmickId);

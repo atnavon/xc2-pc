@@ -6,9 +6,8 @@
 #include "Set.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
 #include "gf/GfBdat_FLD_NpcGroupId.h"
+#include "gf/GfBdat_FLD_NpcPop.h"
 
 gmk::Npc::Npc()
 {
@@ -27,8 +26,8 @@ void gmk::Npc::Create(const gmk::NpcParams& InParams)
 
 	Params = InParams;
 
-	GroupId = Sheet->GetUInt16Check("Group", BdatId);
-	BattleReaction = (GfBattleReaction)Sheet->GetUInt16Check("BattleReaction", BdatId);
+	GroupId = FLD_NpcPop_Group(BdatId, Sheet);
+	BattleReaction = (GfBattleReaction)FLD_NpcPop_BattleReaction(BdatId, Sheet);
 
 	uint16 PopScenarioMin;
 	uint16 PopScenarioMax;
@@ -50,13 +49,13 @@ void gmk::Npc::Create(const gmk::NpcParams& InParams)
 	}
 	else
 	{
-		PopConditionId = Sheet->GetUInt16Check("Condition", BdatId);
-		PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", BdatId);
-		PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", BdatId);
-		PopQuestId = Sheet->GetUInt16Check("QuestFlag", BdatId);
-		PopQuestMin = Sheet->GetUInt8Check("QuestFlagMin", BdatId);
-		PopQuestMax = Sheet->GetUInt8Check("QuestFlagMax", BdatId);
-		PopTimeMask = Sheet->GetUInt16Check("TimeRange", BdatId);
+		PopConditionId = FLD_NpcPop_Condition(BdatId, Sheet);
+		PopScenarioMin = FLD_NpcPop_ScenarioFlagMin(BdatId, Sheet);
+		PopScenarioMax = FLD_NpcPop_ScenarioFlagMax(BdatId, Sheet);
+		PopQuestId = FLD_NpcPop_QuestFlag(BdatId, Sheet);
+		PopQuestMin = FLD_NpcPop_QuestFlagMin(BdatId, Sheet);
+		PopQuestMax = FLD_NpcPop_QuestFlagMax(BdatId, Sheet);
+		PopTimeMask = FLD_NpcPop_TimeRange(BdatId, Sheet);
 	}
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
@@ -64,10 +63,10 @@ void gmk::Npc::Create(const gmk::NpcParams& InParams)
 	gmk::Util::InitQuestCond(PopQuest, PopQuestId, PopQuestMin, PopQuestMax);
 	gmk::Util::InitTimeCond(PopTime, PopTimeMask);
 
-	float PopRadius = Sheet->GetUInt16Check("Visible_XZ", BdatId);
-	float PopHeight = Sheet->GetUInt16Check("Visible_Y", BdatId);
-	float DepopRadius = mm::Math::Max(Sheet->GetUInt16Check("Invisible_XZ", BdatId), PopRadius + 1.0f);
-	float DepopHeight = mm::Math::Max(Sheet->GetUInt16Check("Invisible_Y", BdatId), PopHeight + 1.0f);
+	float PopRadius = FLD_NpcPop_Visible_XZ(BdatId, Sheet);
+	float PopHeight = FLD_NpcPop_Visible_Y(BdatId, Sheet);
+	float DepopRadius = mm::Math::Max(FLD_NpcPop_Invisible_XZ(BdatId, Sheet), PopRadius + 1.0f);
+	float DepopHeight = mm::Math::Max(FLD_NpcPop_Invisible_Y(BdatId, Sheet), PopHeight + 1.0f);
 
 	gmk::Util::InitDistCond(PopDistance, PopRadius, PopHeight);
 	gmk::Util::InitDistCond(DepopDistance, DepopRadius, DepopHeight);

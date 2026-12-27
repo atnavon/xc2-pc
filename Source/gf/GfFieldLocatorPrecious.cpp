@@ -1,5 +1,6 @@
 #include "GfFieldLocatorPrecious.h"
 
+#include "GfBdat_FLD_PreciousPopList.h"
 #include "GfBdat_RSC_GmkSetList.h"
 #include "GfGameUtil.h"
 #include "GfQuestTarget.h"
@@ -110,7 +111,7 @@ void GfFieldLocatorPrecious::Setup()
 				{
 					for (uint32 IterPreciousId : Sheet)
 					{
-						if (ItemId == Sheet->GetUInt16Check("itmID", IterPreciousId))
+						if (ItemId == FLD_PreciousPopList_itmID(IterPreciousId, Sheet))
 						{
 							GmkSetId = IterGmkSetId;
 

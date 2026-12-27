@@ -5,8 +5,7 @@
 #include "ListTutorial.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_Tutorial.h"
 #include "gf/GfDataFlags.h"
 #include "gf/GfFieldGimmickTutorial.h"
 #include "gf/GfFlags.h"
@@ -33,12 +32,10 @@ void gmk::ObjTutorial::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
-
-	uint16 ScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", InParams.Id);
-	uint16 QuestId = Sheet->GetUInt16Check("QuestFlag", InParams.Id);
-	uint8 QuestMin = Sheet->GetUInt8Check("QuestFlagMin", InParams.Id);
-	uint8 QuestMax = Sheet->GetUInt8Check("QuestFlagMax", InParams.Id);
+	uint16 ScenarioMin = FLD_Tutorial_ScenarioFlagMin(InParams.Id);
+	uint16 QuestId = FLD_Tutorial_QuestFlag(InParams.Id);
+	uint8 QuestMin = FLD_Tutorial_QuestFlagMin(InParams.Id);
+	uint8 QuestMax = FLD_Tutorial_QuestFlagMax(InParams.Id);
 
 	if (ScenarioMin != 0)
 	{
@@ -47,7 +44,7 @@ void gmk::ObjTutorial::Create(const gmk::ObjParams& InParams)
 
 	gmk::Util::InitQuestCond(Quest, QuestId, QuestMin, QuestMax);
 
-	SystemFlagIndex = Sheet->GetUInt8Check("SysMultiFlag", InParams.Id);
+	SystemFlagIndex = FLD_Tutorial_SysMultiFlag(InParams.Id);
 }
 
 void gmk::ObjTutorial::Dispose()

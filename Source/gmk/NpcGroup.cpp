@@ -3,9 +3,8 @@
 #include "Npc.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
 #include "gf/GfBdat_FLD_NpcMobMotionId.h"
+#include "gf/GfBdat_FLD_NpcPop.h"
 #include "gf/GfObjFactory.h"
 #include "gf/GfObjSetupNpc.h"
 #include "gf/GfObjUtil.h"
@@ -127,12 +126,12 @@ void gmk::NpcGroup::SetActiveNpc(gmk::Npc* InNpc)
 		const bdat::Sheet* Sheet = InNpc->GetSheet();
 		const uint32 BdatId = InNpc->GetId();
 
-		NewQuestHandle = GfQuestUtil::MakeHandle(Sheet->GetUInt16Check("QuestID", BdatId));
-		NewShopId = Sheet->GetUInt16Check("ShopID", BdatId);
-		NewMountPoint = Sheet->GetUInt16Check("MountPoint", BdatId);
-		NewMountObject = Sheet->GetUInt16Check("MountObject", BdatId);
-		NewMountPoint2 = Sheet->GetUInt16Check("MountPoint2", BdatId);
-		NewMountObject2 = Sheet->GetUInt16Check("MountObject2", BdatId);
+		NewQuestHandle = GfQuestUtil::MakeHandle(FLD_NpcPop_QuestID(BdatId, Sheet));
+		NewShopId = FLD_NpcPop_ShopID(BdatId, Sheet);
+		NewMountPoint = FLD_NpcPop_MountPoint(BdatId, Sheet);
+		NewMountObject = FLD_NpcPop_MountObject(BdatId, Sheet);
+		NewMountPoint2 = FLD_NpcPop_MountPoint2(BdatId, Sheet);
+		NewMountObject2 = FLD_NpcPop_MountObject2(BdatId, Sheet);
 
 		if (MountPoint != NewMountPoint or MountObject != NewMountObject or MountPoint2 != NewMountPoint2 or MountObject2 != NewMountObject2)
 		{
@@ -185,7 +184,7 @@ void gmk::NpcGroup::SetActiveNpc(gmk::Npc* InNpc)
 			const bdat::Sheet* Sheet = InNpc->GetSheet();
 			const uint32 BdatId = InNpc->GetId();
 
-			if (uint32 MotionId = Sheet->GetUInt16Check("Mot", BdatId))
+			if (uint32 MotionId = FLD_NpcPop_Mot(BdatId, Sheet))
 			{
 				GfObjSetupNpc* GameObjSetup = GfObjUtil::GetSetupNpc(GameObjHandle);
 

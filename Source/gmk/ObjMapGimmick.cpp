@@ -5,8 +5,7 @@
 #include "ObjRoutedMapObj.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_MapGimmick.h"
 #include "gf/GfDataFlags.h"
 #include "gf/GfFieldParts.h"
 #include "gf/GfObjFactory.h"
@@ -37,18 +36,16 @@ void gmk::ObjMapGimmick::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
+	NameRadius = FLD_MapGimmick_nameRadius(InParams.Id);
+	MapObjId = FLD_MapGimmick_mapobjID(InParams.Id);
+	bNameRaycast = FLD_MapGimmick_MSG_ray(InParams.Id) != 0;
 
-	NameRadius = Sheet->GetUInt16Check("nameRadius", InParams.Id);
-	MapObjId = Sheet->GetUInt16Check("mapobjID", InParams.Id);
-	bNameRaycast = Sheet->GetFlagValue("flag", InParams.Id, "MSG_ray") != 0;
-
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint8 PopGimmickType = Sheet->GetUInt8Check("gimmickType", InParams.Id);
-	uint16 PopGimmickId = Sheet->GetUInt16Check("gimmickID", InParams.Id);
-	uint32 PopTimeMask = Sheet->GetUInt32Check("popTime", InParams.Id);
-	uint8 PopWeatherMask = Sheet->GetUInt8Check("popWeather", InParams.Id);
-	uint16 PopRadius = Sheet->GetUInt16Check("nameRadius", InParams.Id);
+	uint16 PopConditionId = FLD_MapGimmick_Condition(InParams.Id);
+	uint8 PopGimmickType = FLD_MapGimmick_gimmickType(InParams.Id);
+	uint16 PopGimmickId = FLD_MapGimmick_gimmickID(InParams.Id);
+	uint32 PopTimeMask = FLD_MapGimmick_popTime(InParams.Id);
+	uint8 PopWeatherMask = FLD_MapGimmick_popWeather(InParams.Id);
+	uint16 PopRadius = FLD_MapGimmick_nameRadius(InParams.Id);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitGimmickCond(PopGimmick, PopGimmickType, PopGimmickId);
@@ -226,13 +223,11 @@ void gmk::ObjMapGimmick::SetTriggerPopCondMatched(bool bInMatched)
 
 void gmk::ObjMapGimmick::ApplyFieldPartState()
 {
-	const bdat::Sheet* Sheet = GetSheet();
-
-	for (uint32 i = 0; i < 5; ++i)
+	for (uint32 i = 0; i < FLD_MapGimmick_G_LODmodel_COUNT; ++i)
 	{
-		if (uint16 MapPartId = Sheet->GetUInt16Check(mm::Str32::Format("G%d_LODmodel", i + 1), Params.Id))
+		if (uint16 MapPartId = FLD_MapGimmick_G_LODmodel(Params.Id, i))
 		{
-			uint32 AnimType = Sheet->GetUInt8Check(mm::Str32::Format("G%d_LODanime_play", i + 1), Params.Id);
+			uint32 AnimType = FLD_MapGimmick_G_LODanime_play(Params.Id, i);
 
 			switch (AnimType)
 			{
@@ -282,7 +277,7 @@ void gmk::ObjMapGimmick::ApplyFieldPartState()
 					}
 					else
 					{
-						SwitchId = Sheet->GetUInt8Check(mm::Str32::Format("G%d_LOD_switchtype", i + 1), Params.Id);
+						SwitchId = FLD_MapGimmick_G_LOD_switchtype(Params.Id, i);
 					}
 
 					GfFieldParts::SetSwitch(MapPartId, mm::Math::Clamp(SwitchId, 1, 3));

@@ -4,8 +4,7 @@
 #include "Set.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_MapObjPop.h"
 #include "gf/GfObjFactory.h"
 #include "gf/GfObjSetupGimmick.h"
 #include "gf/GfObjUtil.h"
@@ -33,11 +32,11 @@ void gmk::ObjRoutedMapObj::Create(const gmk::ObjParams& InParams)
 
 	const bdat::Sheet* Sheet = GetSheet();
 
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	float PopRadius = Sheet->GetUInt16Check("Visible_XZ", InParams.Id);
-	float PopHeight = Sheet->GetUInt16Check("Visible_Y", InParams.Id);
-	float DepopRadius = mm::Math::Max(Sheet->GetUInt16Check("Invisible_XZ", InParams.Id), PopRadius + 1.0f);
-	float DepopHeight = mm::Math::Max(Sheet->GetUInt16Check("Invisible_Y", InParams.Id), PopHeight + 1.0f);
+	uint16 PopConditionId = FLD_MapObjPop_Condition(InParams.Id, Sheet);
+	float PopRadius = FLD_MapObjPop_Visible_XZ(InParams.Id, Sheet);
+	float PopHeight = FLD_MapObjPop_Visible_Y(InParams.Id, Sheet);
+	float DepopRadius = mm::Math::Max(FLD_MapObjPop_Invisible_XZ(InParams.Id, Sheet), PopRadius + 1.0f);
+	float DepopHeight = mm::Math::Max(FLD_MapObjPop_Invisible_Y(InParams.Id, Sheet), PopHeight + 1.0f);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitDistCond(PopDistance, PopRadius, PopHeight);

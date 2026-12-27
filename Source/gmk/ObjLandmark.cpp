@@ -3,8 +3,7 @@
 #include "LandmarkManager.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_LandmarkPop.h"
 #include "gf/GfBdat_MSG_fld_landmark.h"
 #include "gf/GfDataFlags.h"
 #include "gf/GfFieldManager.h"
@@ -39,16 +38,16 @@ void gmk::ObjLandmark::Create(const gmk::ObjParams& InParams)
 
 	const bdat::Sheet* Sheet = GetSheet();
 
-	NameTextId = Sheet->GetUInt16Check("MSGID", InParams.Id);
-	Category = (gmk::LandmarkCategory)Sheet->GetUInt8Check("category", InParams.Id);
-	bNoTelop = Sheet->GetFlagValue("flag", InParams.Id, "noTelop") != 0;
+	NameTextId = FLD_LandmarkPop_MSGID(InParams.Id, Sheet);
+	Category = (gmk::LandmarkCategory)FLD_LandmarkPop_category(InParams.Id, Sheet);
+	bNoTelop = FLD_LandmarkPop_noTelop(InParams.Id, Sheet) != 0;
 
 	if (NameTextId)
 	{
 		Name = fld_landmark_name(NameTextId);
 	}
 
-	uint16 PopConditionId = Sheet->GetUInt16Check("cndID", InParams.Id);
+	uint16 PopConditionId = FLD_LandmarkPop_cndID(InParams.Id, Sheet);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 }
@@ -132,12 +131,12 @@ void gmk::ObjLandmark::BeginEvent()
 	}
 	else
 	{
-		GfSmallComAddExp::CreateInnExp(Sheet->GetUInt16Check("getEXP", Params.Id));
-		GfSmallComAddSp::Create(Sheet->GetUInt16Check("getSP", Params.Id));
+		GfSmallComAddExp::CreateInnExp(FLD_LandmarkPop_getEXP(Params.Id, Sheet));
+		GfSmallComAddSp::Create(FLD_LandmarkPop_getSP(Params.Id, Sheet));
 
 		uint32 ZoneId = 0;
 
-		switch (Sheet->GetUInt8Check("developZone", Params.Id))
+		switch (FLD_LandmarkPop_developZone(Params.Id, Sheet))
 		{
 			case 0:
 				ZoneId = GfZoneId_Avaritia;
@@ -162,7 +161,7 @@ void gmk::ObjLandmark::BeginEvent()
 				break;
 		}
 
-		GfSmallComAddDevelop::Create(ZoneId, Sheet->GetUInt16Check("get_DPT", Params.Id));
+		GfSmallComAddDevelop::Create(ZoneId, FLD_LandmarkPop_get_DPT(Params.Id, Sheet));
 		GfSmallComQuestReach::CreateDiscoverLandmark(Params.Id);
 	}
 
@@ -208,7 +207,7 @@ void gmk::ObjLandmark::BeginEvent()
 
 	if (mm::OneOf(Category, gmk::LandmarkCategory_Landmark, gmk::LandmarkCategory_Secret))
 	{
-		if (uint32 MapJumpId = Sheet->GetUInt16Check("MAPJUMPID", Params.Id))
+		if (uint32 MapJumpId = FLD_LandmarkPop_MAPJUMPID(Params.Id, Sheet))
 		{
 			mm::Mat44 Matrix = GetMatrix(true);
 

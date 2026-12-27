@@ -19,6 +19,7 @@ struct Variable;
 struct VariableArray;
 struct VariableFlag;
 struct VariableScalar;
+class BaseSheetGroup;
 class IListener;
 class Manager;
 class SheetIterator;

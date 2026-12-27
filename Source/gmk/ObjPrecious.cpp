@@ -3,11 +3,10 @@
 #include "ActiveList.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
 #include "fw/EffectManager.h"
 #include "fw/ParamList.h"
 
+#include "gf/GfBdat_FLD_PreciousPopList.h"
 #include "gf/GfBdat_FLD_wildcardData.h"
 #include "gf/GfComTransform.h"
 #include "gf/GfDataFlags.h"
@@ -49,18 +48,18 @@ void gmk::ObjPrecious::Create(const gmk::ObjParams& InParams)
 
 	const bdat::Sheet* Sheet = GetSheet();
 
-	ItemId = Sheet->GetUInt16Check("itmID", InParams.Id);
+	ItemId = FLD_PreciousPopList_itmID(InParams.Id, Sheet);
 
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint16 PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", InParams.Id);
-	uint16 PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", InParams.Id);
-	uint16 PopQuestId = Sheet->GetUInt16Check("QuestFlag", InParams.Id);
-	uint8 PopQuestMin = Sheet->GetUInt8Check("QuestFlagMin", InParams.Id);
-	uint8 PopQuestMax = Sheet->GetUInt8Check("QuestFlagMax", InParams.Id);
-	uint32 PopTimeMask = Sheet->GetUInt32Check("POP_TIME", InParams.Id);
-	uint8 PopWeatherMask = Sheet->GetUInt8Check("popWeather", InParams.Id);
+	uint16 PopConditionId = FLD_PreciousPopList_Condition(InParams.Id, Sheet);
+	uint16 PopScenarioMin = FLD_PreciousPopList_ScenarioFlagMin(InParams.Id, Sheet);
+	uint16 PopScenarioMax = FLD_PreciousPopList_ScenarioFlagMax(InParams.Id, Sheet);
+	uint16 PopQuestId = FLD_PreciousPopList_QuestFlag(InParams.Id, Sheet);
+	uint8 PopQuestMin = FLD_PreciousPopList_QuestFlagMin(InParams.Id, Sheet);
+	uint8 PopQuestMax = FLD_PreciousPopList_QuestFlagMax(InParams.Id, Sheet);
+	uint32 PopTimeMask = FLD_PreciousPopList_POP_TIME(InParams.Id, Sheet);
+	uint8 PopWeatherMask = FLD_PreciousPopList_popWeather(InParams.Id, Sheet);
 	float PopRadius = FLD_wildcardData_valueF4(GfFieldWildcardId_PreciousEffectDistance);
-	uint16 QuestId = Sheet->GetUInt16Check("QuestID", InParams.Id);
+	uint16 QuestId = FLD_PreciousPopList_QuestID(InParams.Id, Sheet);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitScenarioCond(PopScenario, PopScenarioMin, PopScenarioMax);

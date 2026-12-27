@@ -1,5 +1,6 @@
 #include "GfFieldMapGimmick.h"
 
+#include "GfBdat_FLD_MapGimmick.h"
 #include "GfComCollider.h"
 #include "GfFieldManager.h"
 #include "GfFieldParts.h"
@@ -8,8 +9,6 @@
 #include "GfObjAcc.h"
 #include "GfObjUtil.h"
 #include "GfSmallComQuestGimmick.h"
-
-#include "bdat/Sheet.h"
 
 #include "fw/EffectManager.h"
 #include "fw/EffectPack.h"
@@ -46,23 +45,22 @@ void GfFieldMapGimmick::Start(GfObjHandle InObjHandle)
 		return;
 	}
 
-	const bdat::Sheet* GmkSheet = GmkObj->GetSheet();
 	uint32 GmkId = GmkObj->GetId();
 
-	bCameraLocal = GmkSheet->GetFlagValue("flag", GmkId, "gmkCamPos");
-	bCameraNoWait = GmkSheet->GetFlagValue("flag", GmkId, "nowaitGmkCam");
-	CameraPartyDisp = GmkSheet->GetUInt8Check("camGim_ATR", GmkId);
+	bCameraLocal = FLD_MapGimmick_gmkCamPos(GmkId);
+	bCameraNoWait = FLD_MapGimmick_nowaitGmkCam(GmkId);
+	CameraPartyDisp = FLD_MapGimmick_camGim_ATR(GmkId);
 
-	uint16 ConditionId = GmkSheet->GetUInt16Check("OP_Condition", GmkId);
-	uint8 GimmickType = GmkSheet->GetUInt8Check("OP_gimmickType", GmkId);
-	uint16 GimmickId = GmkSheet->GetUInt16Check("OP_gimmickID", GmkId);
-	uint16 ScenarioMin = GmkSheet->GetUInt16Check("OP_ScenarioFlagMin", GmkId);
-	uint16 ScenarioMax = GmkSheet->GetUInt16Check("OP_ScenarioFlagMax", GmkId);
-	uint16 QuestId = GmkSheet->GetUInt16Check("OP_QuestFlag", GmkId);
-	uint8 QuestMin = GmkSheet->GetUInt8Check("OP_QuestFlagMin", GmkId);
-	uint8 QuestMax = GmkSheet->GetUInt8Check("OP_QuestFlagMax", GmkId);
-	uint32 TimeMask = GmkSheet->GetUInt16Check("OP_Time", GmkId);
-	uint8 WeatherMask = GmkSheet->GetUInt8Check("OP_Weather", GmkId);
+	uint16 ConditionId = FLD_MapGimmick_OP_Condition(GmkId);
+	uint8 GimmickType = FLD_MapGimmick_OP_gimmickType(GmkId);
+	uint16 GimmickId = FLD_MapGimmick_OP_gimmickID(GmkId);
+	uint16 ScenarioMin = FLD_MapGimmick_OP_ScenarioFlagMin(GmkId);
+	uint16 ScenarioMax = FLD_MapGimmick_OP_ScenarioFlagMax(GmkId);
+	uint16 QuestId = FLD_MapGimmick_OP_QuestFlag(GmkId);
+	uint8 QuestMin = FLD_MapGimmick_OP_QuestFlagMin(GmkId);
+	uint8 QuestMax = FLD_MapGimmick_OP_QuestFlagMax(GmkId);
+	uint32 TimeMask = FLD_MapGimmick_OP_Time(GmkId);
+	uint8 WeatherMask = FLD_MapGimmick_OP_Weather(GmkId);
 
 	gmk::Util::InitGameCond(UseCondition, ConditionId);
 	gmk::Util::InitGimmickCond(UseGimmick, GimmickType, GimmickId);
@@ -75,7 +73,7 @@ void GfFieldMapGimmick::Start(GfObjHandle InObjHandle)
 	{
 		if (Obj->TestAttributeFlag(GfObjAttributeFlag_Target) and not IsUseCondMatched())
 		{
-			gmk::Util::ReqDrawHelpMessage(GmkSheet->GetUInt16Check("missMSG_ID", GmkId));
+			gmk::Util::ReqDrawHelpMessage(FLD_MapGimmick_missMSG_ID(GmkId));
 
 			End();
 
@@ -87,7 +85,7 @@ void GfFieldMapGimmick::Start(GfObjHandle InObjHandle)
 
 	GmkAcc.Create(GmkObj);
 
-	if (const char* CameraName = mm::String::NullIfEmpty(GmkSheet->GetStringCheck("gmkCamName", GmkId)))
+	if (const char* CameraName = mm::String::NullIfEmpty(FLD_MapGimmick_gmkCamName(GmkId)))
 	{
 		gmk::CameraParams CameraParams;
 
@@ -244,14 +242,13 @@ void GfFieldMapGimmick::SeqCameraWaitEnd(float InDeltaTime)
 void GfFieldMapGimmick::SeqMapPartInit(float InDeltaTime)
 {
 	gmk::ObjMapGimmick* MapGimmickObj = GmkAcc.GetObj<gmk::ObjMapGimmick>();
-	const bdat::Sheet* GmkSheet = MapGimmickObj->GetSheet();
 	uint32 GmkId = MapGimmickObj->GetId();
 
-	MapPartId = GmkSheet->GetUInt16Check(mm::Str32::Format("G%d_LODmodel", MapGimmickPartIndex), GmkId);
+	MapPartId = FLD_MapGimmick_G_LODmodel(GmkId, MapGimmickPartIndex - 1);
 
 	if (MapPartId)
 	{
-		uint32 AnimType = GmkSheet->GetUInt8Check(mm::Str32::Format("G%d_LODanime_play", MapGimmickPartIndex), GmkId);
+		uint32 AnimType = FLD_MapGimmick_G_LODanime_play(GmkId, MapGimmickPartIndex - 1);
 
 		switch (AnimType)
 		{
@@ -298,13 +295,13 @@ void GfFieldMapGimmick::SeqMapPartInit(float InDeltaTime)
 		}
 
 		DelayElapsed = 0.0f;
-		DelayDuration = GmkSheet->GetInt16Check(mm::Str32::Format("nextwait%d", MapGimmickPartIndex), GmkId);
+		DelayDuration = FLD_MapGimmick_nextwait(GmkId, MapGimmickPartIndex - 1);
 
-		if (uint16 SoundId = GmkSheet->GetUInt16Check(mm::Str32::Format("G%d_LOD_SE", MapGimmickPartIndex), GmkId))
+		if (uint16 SoundId = FLD_MapGimmick_G_LOD_SE(GmkId, MapGimmickPartIndex - 1))
 		{
 			gmk::SeParams SeParams;
 
-			if (GmkSheet->GetFlagValue("flag", GmkId, mm::Str32::Format("G%d_LOD_SE_type", MapGimmickPartIndex)))
+			if (FLD_MapGimmick_G_LOD_SE_type(GmkId, MapGimmickPartIndex - 1))
 			{
 				SeParams.SoundPack = GfFieldSound::GetMapPack();
 			}
@@ -314,7 +311,7 @@ void GfFieldMapGimmick::SeqMapPartInit(float InDeltaTime)
 			}
 
 			SeParams.SoundId = SoundId;
-			SeParams.DistanceFar = GmkSheet->GetUInt8Check(mm::Str32::Format("G%d_LOD_size", MapGimmickPartIndex), GmkId);
+			SeParams.DistanceFar = FLD_MapGimmick_G_LOD_size(GmkId, MapGimmickPartIndex - 1);
 			SeParams.DistanceNear = SeParams.DistanceFar;
 			SeParams.Position = MapGimmickObj->GetPosition();
 
@@ -367,9 +364,8 @@ void GfFieldMapGimmick::SeqMapPartWaitDelay(float InDeltaTime)
 
 void GfFieldMapGimmick::SeqMapObjInit(float InDeltaTime)
 {
-	const bdat::Sheet* GmkSheet = GmkAcc.GetObj()->GetSheet();
 	uint32 GmkId = GmkAcc.GetObj()->GetId();
-	uint32 MapObjId = GmkSheet->GetUInt16Check("mapobjID", GmkId);
+	uint32 MapObjId = FLD_MapGimmick_mapobjID(GmkId);
 
 	if (not MapObjId)
 	{
@@ -396,7 +392,7 @@ void GfFieldMapGimmick::SeqMapObjInit(float InDeltaTime)
 
 	MapObj->SetGimmickPopControl(false);
 
-	if (not GmkSheet->GetFlagValue("flag", GmkId, "mapobj_fadeOUT_collision"))
+	if (not FLD_MapGimmick_mapobj_fadeOUT_collision(GmkId))
 	{
 		if (GfComCollider* ColliderComponent = ObjAcc.GetObj()->GetColliderComponent())
 		{
@@ -412,11 +408,11 @@ void GfFieldMapGimmick::SeqMapObjInit(float InDeltaTime)
 		}
 	}
 
-	MapObj->SetFadeOutEffect(GmkSheet->GetFloatCheck("mapobj_fadeOUT_TIME", GmkId), GfAttribute_Fire);
+	MapObj->SetFadeOutEffect(FLD_MapGimmick_mapobj_fadeOUT_TIME(GmkId), GfAttribute_Fire);
 
 	if (fw::EffectPack* EffectPack = GfFieldManager::GetEffectPack())
 	{
-		if (const char* EffectName = mm::String::NullIfEmpty(GmkSheet->GetStringCheck("mapobjeffect", GmkId)))
+		if (const char* EffectName = mm::String::NullIfEmpty(FLD_MapGimmick_mapobjeffect(GmkId)))
 		{
 			fw::EffectManager& EffectManager = fw::EffectManager::Get();
 
@@ -436,7 +432,7 @@ void GfFieldMapGimmick::SeqMapObjInit(float InDeltaTime)
 		}
 	}
 
-	if (uint32 SoundId = GmkSheet->GetUInt16Check("mapobjSE", GmkId))
+	if (uint32 SoundId = FLD_MapGimmick_mapobjSE(GmkId))
 	{
 		fw::SoundManager& SoundManager = fw::SoundManager::Get();
 
@@ -455,7 +451,7 @@ void GfFieldMapGimmick::SeqMapObjInit(float InDeltaTime)
 		SoundManager.SetPosition(MapObjSoundHandle, MapObj->GetPosition());
 	}
 
-	DelayDuration = GmkSheet->GetUInt16Check("mapobj_nextwait", GmkId);
+	DelayDuration = FLD_MapGimmick_mapobj_nextwait(GmkId);
 	DelayElapsed = 0.0f;
 	MapObjUpdateFunc = &GfFieldMapGimmick::SeqMapObjWaitDelay;
 }

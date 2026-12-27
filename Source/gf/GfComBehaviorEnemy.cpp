@@ -3,6 +3,7 @@
 #include "GfAppendHandles.h"
 #include "GfBdat_CHR_EnArrange.h"
 #include "GfBdat_FLD_ENActMove.h"
+#include "GfBdat_FLD_EnemyPop.h"
 #include "GfBdat_FLD_wildcardData.h"
 #include "GfBdat_RSC_En.h"
 #include "GfComAsm.h"
@@ -428,11 +429,11 @@ void GfComBehaviorEnemy::CreateField()
 
 		if (const bdat::Sheet* GmkSheet = GmkObj->GetSheet())
 		{
-			PartyType = GmkSheet->GetUInt8("party_flag", GmkId);
+			PartyType = FLD_EnemyPop_party_flag(GmkId, GmkSheet);
 
 			if (GmkSheet->GetProperty("noNaviMesh"))
 			{
-				bNoNaviMesh = GmkSheet->GetFlagValue("flag", GmkId, "noNaviMesh");
+				bNoNaviMesh = FLD_EnemyPop_noNaviMesh(GmkId, GmkSheet);
 			}
 		}
 	}
@@ -712,7 +713,7 @@ void GfComBehaviorEnemy::CreateSensor()
 		if (GmkObj->GetSheet())
 		{
 			Params.BattleLockSetId = GmkObj->GetSet()->GetId();
-			Params.BattleLockObjIndex = GmkObj->GetSheet()->GetUInt16Check("battlelockname", GmkObj->GetId()) - 1;
+			Params.BattleLockObjIndex = FLD_EnemyPop_battlelockname(GmkObj->GetId(), GmkObj->GetSheet()) - 1;
 		}
 	}
 
@@ -1013,7 +1014,7 @@ void GfComBehaviorEnemy::OnPopped()
 
 		if (const bdat::Sheet* Sheet = GmkObj->GetSheet())
 		{
-			PopAction = (GfEnemyPopAction)Sheet->GetUInt8Check("pop_act_type", GmkObj->GetId());
+			PopAction = (GfEnemyPopAction)FLD_EnemyPop_pop_act_type(GmkObj->GetId(), Sheet);
 		}
 
 		switch (PopAction)

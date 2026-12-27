@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.IO.Enumeration;
+using System.Text;
 
 namespace BuildSetup
 {
@@ -26,12 +27,12 @@ namespace BuildSetup
 				foreach (var groupInfo in fileInfo.Groups)
 				{
 					var fileName = $"{FILE_PREFIX}{fileInfo.ClassPrefix}{groupInfo.Name}";
-					var groupSheets = groupInfo.Sheets.Select(name => sheets[name]).ToArray();
+					var groupSheets = FindSheets(sheets, groupInfo);
 					var group = new BdatSheet(groupInfo.Name, MergeMembers(groupSheets));
 					var arrays = GetArrays(fileInfo, group);
 
 					AddFile($"{fileName}.h", CreateHeader(group, arrays, true));
-					AddFile($"{fileName}.cpp", CreateGroupSource(fileName, fileInfo.ClassPrefix, group, groupSheets, arrays));
+					AddFile($"{fileName}.cpp", CreateGroupSource(fileName, fileInfo.Layer, group, groupSheets, arrays));
 				}
 			}
 		}
@@ -294,40 +295,76 @@ namespace BuildSetup
 			}
 		}
 
-		private static string CreateGroupSource(string fileName, string classPrefix, BdatSheet group, BdatSheet[] sheets, BdatArray[] arrays)
+		private static BdatSheet[] FindSheets(Dictionary<string, BdatSheet> sheets, BdatGroupInfo groupInfo)
+		{
+			var groupSheets = new List<BdatSheet>();
+
+			foreach (var name in groupInfo.Sheets)
+			{
+				var foundSheets = sheets.Values.Where(sheet => FileSystemName.MatchesSimpleExpression(name, sheet.Name, false)).OrderBy(sheet => sheet.Name, StringComparer.Ordinal).ToArray();
+
+				if (foundSheets.Length == 0)
+				{
+					throw new InvalidDataException($"There is no sheet {name}");
+				}
+
+				groupSheets.AddRange(foundSheets);
+			}
+
+			return [.. groupSheets];
+		}
+
+		private static void AppendNames(StringBuilder text, string name, IEnumerable<string> values)
+		{
+			text.AppendLine($"static constexpr const char* {name}[] =");
+			text.AppendLine("{");
+
+			foreach (var value in values)
+			{
+				text.AppendLine($"\t\"{value}\",");
+			}
+
+			text.AppendLine("};");
+			text.AppendLine();
+		}
+
+		private static string CreateGroupSource(string fileName, int layer, BdatSheet group, BdatSheet[] sheets, BdatArray[] arrays)
 		{
 			var text = new StringBuilder();
 
 			text.AppendLine($"#include \"{fileName}.h\"");
 			text.AppendLine();
-
-			foreach (var name in sheets.Select(sheet => sheet.Name).Order(StringComparer.InvariantCulture))
-			{
-				text.AppendLine($"#include \"{FILE_PREFIX}{classPrefix}{name}.h\"");
-			}
-
-			text.AppendLine();
-			text.AppendLine("#include \"bdat/Manager.h\"");
-			text.AppendLine("#include \"bdat/Sheet.h\"");
+			text.AppendLine("#include \"bdat/SheetGroup.h\"");
 			text.AppendLine();
 			text.AppendLine("MM_NAMESPACE(gf)");
+			text.AppendLine();
+			text.AppendLine("enum");
+			text.AppendLine("{");
+
+			foreach (var member in group.Members)
+			{
+				text.AppendLine($"\tProperty_{member.Name},");
+			}
+
+			text.AppendLine("};");
+			text.AppendLine();
+
+			AppendNames(text, "SheetNames", sheets.Select(sheet => sheet.Name));
+			AppendNames(text, "PropertyNames", group.Members.Select(member => member.Name));
+
+			text.AppendLine($"static bdat::SheetGroup SheetGroup({layer}, SheetNames, PropertyNames);");
 			text.AppendLine();
 
 			foreach (var member in group.Members)
 			{
 				text.AppendLine(GetDeclaration(group, member, true));
 				text.AppendLine("{");
-
-				foreach (var sheet in sheets.Where(sheet => sheet.Members.Any(other => other.Name == member.Name)))
+				text.AppendLine(member.Type switch
 				{
-					text.AppendLine($"\tif (InSheet == {sheet.Name})");
-					text.AppendLine("\t{");
-					text.AppendLine($"\t\treturn {sheet.Name}_{member.Name}(InRowId{(member.Type == BdatMemberType.Array ? ", InIndex" : "")});");
-					text.AppendLine("\t}");
-					text.AppendLine();
-				}
-
-				text.AppendLine($"\treturn {GetDefaultValue(member.ValueType)};");
+					BdatMemberType.Flag => $"\treturn SheetGroup.GetFlagValue(InSheet, Property_{member.FlagMember}, InRowId, Property_{member.Name});",
+					BdatMemberType.Array => $"\treturn SheetGroup.GetArrayValue(InSheet, Property_{member.Name}, InRowId, InIndex, bdat::ValueType_{member.ValueType}).{member.ValueType};",
+					_ => $"\treturn SheetGroup.GetValue(InSheet, Property_{member.Name}, InRowId, bdat::ValueType_{member.ValueType}).{member.ValueType};",
+				});
 				text.AppendLine("}");
 				text.AppendLine();
 			}

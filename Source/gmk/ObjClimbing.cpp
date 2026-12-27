@@ -2,8 +2,7 @@
 
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_ClimbingPOP.h"
 #include "gf/GfBdat_FLD_wildcardData.h"
 #include "gf/GfMenuObjFieldIcon.h"
 
@@ -27,20 +26,18 @@ void gmk::ObjClimbing::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
-
 	IconPos = GetPosition();
 	IconPos.Y += FLD_wildcardData_valueF4(GfFieldWildcardId_JumpWallOffsetId);
 
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint16 PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", InParams.Id);
-	uint16 PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", InParams.Id);
-	uint16 PopQuestId = Sheet->GetUInt16Check("QuestFlag", InParams.Id);
-	uint8 PopQuestMin = Sheet->GetUInt8Check("QuestFlagMin", InParams.Id);
-	uint8 PopQuestMax = Sheet->GetUInt8Check("QuestFlagMax", InParams.Id);
-	uint8 PopGimmickType = Sheet->GetUInt8Check("OP_gimmickType", InParams.Id);
-	uint16 PopGimmickId = Sheet->GetUInt16Check("OP_gimmickID", InParams.Id);
-	float PopRadius = Sheet->GetUInt16Check("climiconRadius", InParams.Id);
+	uint16 PopConditionId = FLD_ClimbingPOP_Condition(InParams.Id);
+	uint16 PopScenarioMin = FLD_ClimbingPOP_ScenarioFlagMin(InParams.Id);
+	uint16 PopScenarioMax = FLD_ClimbingPOP_ScenarioFlagMax(InParams.Id);
+	uint16 PopQuestId = FLD_ClimbingPOP_QuestFlag(InParams.Id);
+	uint8 PopQuestMin = FLD_ClimbingPOP_QuestFlagMin(InParams.Id);
+	uint8 PopQuestMax = FLD_ClimbingPOP_QuestFlagMax(InParams.Id);
+	uint8 PopGimmickType = FLD_ClimbingPOP_OP_gimmickType(InParams.Id);
+	uint16 PopGimmickId = FLD_ClimbingPOP_OP_gimmickID(InParams.Id);
+	float PopRadius = FLD_ClimbingPOP_climiconRadius(InParams.Id);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitScenarioCond(PopScenario, PopScenarioMin, PopScenarioMax);

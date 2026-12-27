@@ -1,5 +1,6 @@
 #include "GfComBehaviorMob.h"
 
+#include "GfBdat_FLD_MobPop.h"
 #include "GfBdat_FLD_NpcMobMotionId.h"
 #include "GfComAsm.h"
 #include "GfComCollider.h"
@@ -155,10 +156,10 @@ void GfComBehaviorMob::Setup()
 		const bdat::Sheet* GmkSheet = GmkObj->GetSheet();
 		uint32 GmkId = GmkObj->GetId();
 
-		ReactionRangeSqr = mm::Math::Sqr(GmkSheet->GetUInt16Check("ReactionRange", GmkId));
-		ReactionPercent = GmkSheet->GetUInt16Check("ReactionPercent", GmkId);
-		ReactionMotionId = GmkSheet->GetUInt16Check("ReactionMot", GmkId);
-		BattleReaction = (GfBattleReaction)GmkSheet->GetUInt16Check("BattleReaction", GmkId);
+		ReactionRangeSqr = mm::Math::Sqr(FLD_MobPop_ReactionRange(GmkId, GmkSheet));
+		ReactionPercent = FLD_MobPop_ReactionPercent(GmkId, GmkSheet);
+		ReactionMotionId = FLD_MobPop_ReactionMot(GmkId, GmkSheet);
+		BattleReaction = (GfBattleReaction)FLD_MobPop_BattleReaction(GmkId, GmkSheet);
 
 		if (GmkSheet->GetProperty("BattleMot"))
 		{

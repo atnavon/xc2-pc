@@ -2,10 +2,9 @@
 
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
 #include "fw/EffectManager.h"
 
+#include "gf/GfBdat_FLD_CollectionPopList.h"
 #include "gf/GfBdat_FLD_maplist.h"
 #include "gf/GfBdat_FLD_wildcardData.h"
 #include "gf/GfComBehaviorGmk.h"
@@ -40,11 +39,11 @@ void gmk::ObjCollection::Create(const gmk::ObjParams& InParams)
 	uint32 MapId = GfGameManager::GetMapId();
 
 	RepopTime = FLD_maplist_m_repoptime(MapId) * 60.0f;
-	NameRadius = Sheet->GetUInt16Check("nameRadius", InParams.Id);
+	NameRadius = FLD_CollectionPopList_nameRadius(InParams.Id, Sheet);
 
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint32 PopTimeMask = Sheet->GetUInt32Check("POP_TIME", InParams.Id);
-	uint8 PopWeatherMask = Sheet->GetUInt8Check("popWeather", InParams.Id);
+	uint16 PopConditionId = FLD_CollectionPopList_Condition(InParams.Id, Sheet);
+	uint32 PopTimeMask = FLD_CollectionPopList_POP_TIME(InParams.Id, Sheet);
+	uint8 PopWeatherMask = FLD_CollectionPopList_popWeather(InParams.Id, Sheet);
 	float PopRadius = FLD_wildcardData_valueF4(GfFieldWildcardId_EffectDistance);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);

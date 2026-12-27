@@ -8,8 +8,8 @@
 #include "Set.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_EnemyPop.h"
+#include "gf/GfBdat_FLD_GravePopList.h"
 #include "gf/GfBdat_FLD_maplist.h"
 #include "gf/GfDataEnemy.h"
 #include "gf/GfGameManager.h"
@@ -38,10 +38,9 @@ void gmk::ObjGrave::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
 	uint32 MapId = GfGameManager::GetMapId();
 
-	PopId = Sheet->GetUInt16Check("en_popID", InParams.Id);
+	PopId = FLD_GravePopList_en_popID(InParams.Id);
 
 	float PopRadius = FLD_maplist_ene_disp_r(MapId);
 	float PopHeight = FLD_maplist_ene_disp_h(MapId);
@@ -58,11 +57,11 @@ void gmk::ObjGrave::Create(const gmk::ObjParams& InParams)
 
 		if (const bdat::Sheet* EnemySheet = EnemyList->GetSheet())
 		{
-			EnemyId = EnemySheet->GetUInt16Check("ene1ID", PopId);
+			EnemyId = FLD_EnemyPop_ene1ID(PopId, EnemySheet);
 		}
 		else if (const bdat::Sheet* RoutedEnemySheet = RoutedEnemyList->GetSheet())
 		{
-			EnemyId = RoutedEnemySheet->GetUInt16Check("ene1ID", PopId);
+			EnemyId = FLD_EnemyPop_ene1ID(PopId, RoutedEnemySheet);
 		}
 	}
 }

@@ -210,6 +210,8 @@ public:
 		Objs.Initialize(fw::Mem_Proc);
 		Objs.Resize(BinObjsHeader->Count);
 
+		const bdat::Property* NameProperty = Sheet ? Sheet->GetProperty("name") : nullptr;
+
 		for (uint32 i = 0; i < BinObjsHeader->Count; ++i)
 		{
 			TObjType& Obj = Objs[i];
@@ -240,7 +242,7 @@ public:
 					{
 						for (uint32 IterBdatId : Sheet)
 						{
-							if (const char* Name = Sheet->GetStringCheck("name", IterBdatId))
+							if (const char* Name = Sheet->GetStringCheck(NameProperty, IterBdatId))
 							{
 								if (mm::String::Equals(Name, ObjName))
 								{

@@ -4,10 +4,9 @@
 #include "Set.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
 #include "fw/EffectManager.h"
 
+#include "gf/GfBdat_FLD_JumpGimmick.h"
 #include "gf/GfBdat_FLD_maplist.h"
 #include "gf/GfBdat_FLD_wildcardData.h"
 #include "gf/GfGameManager.h"
@@ -36,13 +35,12 @@ void gmk::ObjJump::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
 	uint32 MapId = GfGameManager::GetMapId();
 
-	JumpType = (gmk::JumpType)Sheet->GetUInt8Check("jumpType", InParams.Id);
-	NameRadius = Sheet->GetUInt16Check("nameRadius", InParams.Id);
+	JumpType = (gmk::JumpType)FLD_JumpGimmick_jumpType(InParams.Id);
+	NameRadius = FLD_JumpGimmick_nameRadius(InParams.Id);
 
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
+	uint16 PopConditionId = FLD_JumpGimmick_Condition(InParams.Id);
 	float PopRadius = FLD_maplist_ene_disp_r(MapId);
 	float PopHeight = FLD_maplist_ene_disp_h(MapId);
 	float DepopRadius = FLD_maplist_ene_release_r(MapId);

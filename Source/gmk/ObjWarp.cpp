@@ -4,12 +4,11 @@
 #include "Set.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
 #include "fw/ColiQuery.h"
 #include "fw/EffectManager.h"
 
 #include "gf/GfBdat_FLD_maplist.h"
+#include "gf/GfBdat_FLD_WarpGimmick.h"
 #include "gf/GfBdat_FLD_wildcardData.h"
 #include "gf/GfGameManager.h"
 #include "gf/GfObjFactory.h"
@@ -37,14 +36,13 @@ void gmk::ObjWarp::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
 	uint32 MapId = GfGameManager::GetMapId();
 
-	NameRadius = Sheet->GetUInt16Check("nameRadius", InParams.Id);
+	NameRadius = FLD_WarpGimmick_nameRadius(InParams.Id);
 
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint8 PopGimmickType = Sheet->GetUInt8Check("gimmickType", InParams.Id);
-	uint16 PopGimmickId = Sheet->GetUInt16Check("gimmickID", InParams.Id);
+	uint16 PopConditionId = FLD_WarpGimmick_Condition(InParams.Id);
+	uint8 PopGimmickType = FLD_WarpGimmick_gimmickType(InParams.Id);
+	uint16 PopGimmickId = FLD_WarpGimmick_gimmickID(InParams.Id);
 	float PopRadius = FLD_maplist_ene_disp_r(MapId);
 	float PopHeight = FLD_maplist_ene_disp_h(MapId);
 	float DepopRadius = FLD_maplist_ene_release_r(MapId);

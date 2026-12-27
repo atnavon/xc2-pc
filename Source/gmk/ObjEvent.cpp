@@ -3,8 +3,7 @@
 #include "ActiveList.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_EventPop.h"
 #include "gf/GfGameManager.h"
 #include "gf/GfManager.h"
 #include "gf/GfPlayFactory.h"
@@ -32,15 +31,15 @@ void gmk::ObjEvent::Create(const gmk::ObjParams& InParams)
 
 	const bdat::Sheet* Sheet = GetSheet();
 
-	EventId = Sheet->GetUInt16Check("EventID", InParams.Id);
-	IconId = Sheet->GetUInt16Check("Icon", InParams.Id);
+	EventId = FLD_EventPop_EventID(InParams.Id, Sheet);
+	IconId = FLD_EventPop_Icon(InParams.Id, Sheet);
 
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint16 PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", InParams.Id);
-	uint16 PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", InParams.Id);
-	uint16 PopQuestId = Sheet->GetUInt16Check("QuestFlag", InParams.Id);
-	uint8 PopQuestMin = Sheet->GetUInt8Check("QuestFlagMin", InParams.Id);
-	uint8 PopQuestMax = Sheet->GetUInt8Check("QuestFlagMax", InParams.Id);
+	uint16 PopConditionId = FLD_EventPop_Condition(InParams.Id, Sheet);
+	uint16 PopScenarioMin = FLD_EventPop_ScenarioFlagMin(InParams.Id, Sheet);
+	uint16 PopScenarioMax = FLD_EventPop_ScenarioFlagMax(InParams.Id, Sheet);
+	uint16 PopQuestId = FLD_EventPop_QuestFlag(InParams.Id, Sheet);
+	uint8 PopQuestMin = FLD_EventPop_QuestFlagMin(InParams.Id, Sheet);
+	uint8 PopQuestMax = FLD_EventPop_QuestFlagMax(InParams.Id, Sheet);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitScenarioCond(PopScenario, PopScenarioMin, PopScenarioMax);

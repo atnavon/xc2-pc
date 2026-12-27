@@ -1,6 +1,7 @@
 #include "GfAutoTalk.h"
 
 #include "GfAutoTalkManager.h"
+#include "GfBdat_FLD_AutoTalk.h"
 #include "GfDataMenu.h"
 #include "GfDataMob.h"
 #include "GfGameManager.h"
@@ -8,8 +9,6 @@
 #include "GfObjAcc.h"
 #include "GfObjSetupMob.h"
 #include "GfObjUtil.h"
-
-#include "bdat/Sheet.h"
 
 #include "gmk/Obj.h"
 #include "gmk/Util.h"
@@ -29,7 +28,7 @@ void GfAutoTalk::Create(const GfAutoTalkParams& InParams)
 
 	Params = InParams;
 
-	MobId = Params.Sheet->GetUInt16Check("MOBID", Params.Id);
+	MobId = FLD_AutoTalk_MOBID(Params.Id, Params.Sheet);
 
 	if (not MobId)
 	{
@@ -38,12 +37,12 @@ void GfAutoTalk::Create(const GfAutoTalkParams& InParams)
 		return;
 	}
 
-	TextId = Params.Sheet->GetUInt16Check("Text", Params.Id);
-	OnTime = Params.Sheet->GetUInt16Check("Ontime", Params.Id);
-	BeforeId = Params.Sheet->GetUInt16Check("BeforeID", Params.Id);
+	TextId = FLD_AutoTalk_Text(Params.Id, Params.Sheet);
+	OnTime = FLD_AutoTalk_Ontime(Params.Id, Params.Sheet);
+	BeforeId = FLD_AutoTalk_BeforeID(Params.Id, Params.Sheet);
 
-	uint16 Range = Params.Sheet->GetUInt16Check("Range", Params.Id);
-	uint16 ConditionId = Params.Sheet->GetUInt16Check("Condition", Params.Id);
+	uint16 Range = FLD_AutoTalk_Range(Params.Id, Params.Sheet);
+	uint16 ConditionId = FLD_AutoTalk_Condition(Params.Id, Params.Sheet);
 
 	if (BeforeId)
 	{
@@ -51,7 +50,7 @@ void GfAutoTalk::Create(const GfAutoTalkParams& InParams)
 
 		while (true)
 		{
-			uint32 IterBeforeId = Params.Sheet->GetUInt16Check("BeforeID", RootId);
+			uint32 IterBeforeId = FLD_AutoTalk_BeforeID(RootId, Params.Sheet);
 
 			if (not IterBeforeId)
 			{
@@ -61,8 +60,8 @@ void GfAutoTalk::Create(const GfAutoTalkParams& InParams)
 			RootId = IterBeforeId;
 		}
 
-		Range = Params.Sheet->GetUInt16Check("Range", RootId);
-		ConditionId = Params.Sheet->GetUInt16Check("Condition", RootId);
+		Range = FLD_AutoTalk_Range(RootId, Params.Sheet);
+		ConditionId = FLD_AutoTalk_Condition(RootId, Params.Sheet);
 	}
 
 	gmk::Util::InitDistCond(DistCond, Range, Range);

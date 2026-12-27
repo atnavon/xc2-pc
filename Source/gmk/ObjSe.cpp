@@ -4,11 +4,10 @@
 #include "Binary.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
 #include "fw/SoundCommon.h"
 #include "fw/SoundManager.h"
 
+#include "gf/GfBdat_FLD_SePop.h"
 #include "gf/GfFieldSound.h"
 #include "gf/GfGameManager.h"
 
@@ -32,27 +31,25 @@ void gmk::ObjSe::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
+	SoundId = FLD_SePop_seName(InParams.Id);
+	bMapSe = FLD_SePop_se_type(InParams.Id) != 0;
+	bPlayOnce = FLD_SePop_play_once(InParams.Id) != 0;
+	VolumeNear = FLD_SePop_volumeMAX(InParams.Id) / 100.0f;
+	VolumeFar = FLD_SePop_volumeMIN(InParams.Id) / 100.0f;
+	VolumeRoom = FLD_SePop_InRoom_volume(InParams.Id) / 100.0f;
 
-	SoundId = Sheet->GetUInt16Check("seName", InParams.Id);
-	bMapSe = Sheet->GetFlagValue("flag", InParams.Id, "se_type") != 0;
-	bPlayOnce = Sheet->GetFlagValue("flag", InParams.Id, "play_once") != 0;
-	VolumeNear = Sheet->GetUInt8Check("volumeMAX", InParams.Id) / 100.0f;
-	VolumeFar = Sheet->GetUInt8Check("volumeMIN", InParams.Id) / 100.0f;
-	VolumeRoom = Sheet->GetUInt8Check("InRoom_volume", InParams.Id) / 100.0f;
-
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint16 PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", InParams.Id);
-	uint16 PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", InParams.Id);
-	uint16 PopQuestId = Sheet->GetUInt16Check("QuestFlag", InParams.Id);
-	uint8 PopQuestMin = Sheet->GetUInt8Check("QuestFlagMin", InParams.Id);
-	uint8 PopQuestMax = Sheet->GetUInt8Check("QuestFlagMax", InParams.Id);
-	uint32 PopTimeMask = Sheet->GetUInt16Check("SEpopTime", InParams.Id);
-	uint8 PopWeatherMask = Sheet->GetUInt8Check("wtrSEType", InParams.Id);
-	uint8 PopGimmickType = Sheet->GetUInt8Check("gimmickType", InParams.Id);
-	uint16 PopGimmickId = Sheet->GetUInt16Check("gimmickID", InParams.Id);
-	uint8 DepopGimmickType = Sheet->GetUInt8Check("OP_gimmickType", InParams.Id);
-	uint16 DepopGimmickId = Sheet->GetUInt16Check("OP_gimmickID", InParams.Id);
+	uint16 PopConditionId = FLD_SePop_Condition(InParams.Id);
+	uint16 PopScenarioMin = FLD_SePop_ScenarioFlagMin(InParams.Id);
+	uint16 PopScenarioMax = FLD_SePop_ScenarioFlagMax(InParams.Id);
+	uint16 PopQuestId = FLD_SePop_QuestFlag(InParams.Id);
+	uint8 PopQuestMin = FLD_SePop_QuestFlagMin(InParams.Id);
+	uint8 PopQuestMax = FLD_SePop_QuestFlagMax(InParams.Id);
+	uint32 PopTimeMask = FLD_SePop_SEpopTime(InParams.Id);
+	uint8 PopWeatherMask = FLD_SePop_wtrSEType(InParams.Id);
+	uint8 PopGimmickType = FLD_SePop_gimmickType(InParams.Id);
+	uint16 PopGimmickId = FLD_SePop_gimmickID(InParams.Id);
+	uint8 DepopGimmickType = FLD_SePop_OP_gimmickType(InParams.Id);
+	uint16 DepopGimmickId = FLD_SePop_OP_gimmickID(InParams.Id);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitScenarioCond(PopScenario, PopScenarioMin, PopScenarioMax);

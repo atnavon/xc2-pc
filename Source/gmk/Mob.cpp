@@ -6,9 +6,8 @@
 #include "Squad.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
 #include "gf/GfBdat_FLD_MobGroupList.h"
+#include "gf/GfBdat_FLD_MobPop.h"
 #include "gf/GfBdat_FLD_NpcGroupId.h"
 #include "gf/GfBdat_FLD_NpcMobMotionId.h"
 #include "gf/GfObjAcc.h"
@@ -37,9 +36,9 @@ void gmk::Mob::Create(const gmk::MobParams& InParams)
 	const uint32 BdatId = InParams.Id;
 
 	Params = InParams;
-	GroupId = Sheet->GetUInt16Check("Group", BdatId);
-	SquadId = Sheet->GetUInt16Check("squadId", BdatId);
-	MotionId = Sheet->GetUInt16Check("Mot", BdatId);
+	GroupId = FLD_MobPop_Group(BdatId, Sheet);
+	SquadId = FLD_MobPop_squadId(BdatId, Sheet);
+	MotionId = FLD_MobPop_Mot(BdatId, Sheet);
 
 	uint16 PopScenarioMin;
 	uint16 PopScenarioMax;
@@ -61,13 +60,13 @@ void gmk::Mob::Create(const gmk::MobParams& InParams)
 	}
 	else
 	{
-		PopConditionId = Sheet->GetUInt16Check("Condition", BdatId);
-		PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", BdatId);
-		PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", BdatId);
-		PopQuestId = Sheet->GetUInt16Check("QuestFlag", BdatId);
-		PopQuestMin = Sheet->GetUInt8Check("QuestFlagMin", BdatId);
-		PopQuestMax = Sheet->GetUInt8Check("QuestFlagMax", BdatId);
-		PopTimeMask = Sheet->GetUInt16Check("TimeRange", BdatId);
+		PopConditionId = FLD_MobPop_Condition(BdatId, Sheet);
+		PopScenarioMin = FLD_MobPop_ScenarioFlagMin(BdatId, Sheet);
+		PopScenarioMax = FLD_MobPop_ScenarioFlagMax(BdatId, Sheet);
+		PopQuestId = FLD_MobPop_QuestFlag(BdatId, Sheet);
+		PopQuestMin = FLD_MobPop_QuestFlagMin(BdatId, Sheet);
+		PopQuestMax = FLD_MobPop_QuestFlagMax(BdatId, Sheet);
+		PopTimeMask = FLD_MobPop_TimeRange(BdatId, Sheet);
 	}
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
@@ -75,12 +74,12 @@ void gmk::Mob::Create(const gmk::MobParams& InParams)
 	gmk::Util::InitQuestCond(PopQuest, PopQuestId, PopQuestMin, PopQuestMax);
 	gmk::Util::InitTimeCond(PopTime, PopTimeMask);
 
-	BattleReaction = (GfBattleReaction)Sheet->GetUInt16Check("BattleReaction", BdatId);
+	BattleReaction = (GfBattleReaction)FLD_MobPop_BattleReaction(BdatId, Sheet);
 
-	float PopRadius = Sheet->GetUInt16Check("Visible_XZ", BdatId);
-	float PopHeight = Sheet->GetUInt16Check("Visible_Y", BdatId);
-	float DepopRadius = mm::Math::Max(Sheet->GetUInt16Check("Invisible_XZ", BdatId), PopRadius + 1.0f);
-	float DepopHeight = mm::Math::Max(Sheet->GetUInt16Check("Invisible_Y", BdatId), PopHeight + 1.0f);
+	float PopRadius = FLD_MobPop_Visible_XZ(BdatId, Sheet);
+	float PopHeight = FLD_MobPop_Visible_Y(BdatId, Sheet);
+	float DepopRadius = mm::Math::Max(FLD_MobPop_Invisible_XZ(BdatId, Sheet), PopRadius + 1.0f);
+	float DepopHeight = mm::Math::Max(FLD_MobPop_Invisible_Y(BdatId, Sheet), PopHeight + 1.0f);
 
 	gmk::Util::InitDistCond(PopDistance, PopRadius, PopHeight);
 	gmk::Util::InitDistCond(DepopDistance, DepopRadius, DepopHeight);
@@ -234,25 +233,25 @@ void gmk::Mob::CreatePopInfo(const bdat::Sheet* InSheet, uint32 InBdatId)
 {
 	DisposePopInfo();
 
-	PopInfo.ScaleMin = InSheet->GetUInt8Check("ScaleMin", InBdatId);
-	PopInfo.ScaleMax = InSheet->GetUInt8Check("ScaleMax", InBdatId);
-	PopInfo.MotionSpeedMin = InSheet->GetUInt8Check("MotSpeedMin", InBdatId);
-	PopInfo.MotionSpeedMax = InSheet->GetUInt8Check("MotSpeedMax", InBdatId);
-	PopInfo.GroupId = InSheet->GetUInt16Check("Group", InBdatId);
-	PopInfo.MotionId = InSheet->GetUInt16Check("Mot", InBdatId);
-	PopInfo.MountPoint = InSheet->GetUInt16Check("MountPoint", InBdatId);
-	PopInfo.MountResourceId = InSheet->GetUInt16Check("MountObject", InBdatId);
-	PopInfo.MountPoint2 = InSheet->GetUInt16Check("MountPoint2", InBdatId);
-	PopInfo.MountResourceId2 = InSheet->GetUInt16Check("MountObject2", InBdatId);
-	PopInfo.SquadId = InSheet->GetUInt16Check("squadId", InBdatId);
+	PopInfo.ScaleMin = FLD_MobPop_ScaleMin(InBdatId, InSheet);
+	PopInfo.ScaleMax = FLD_MobPop_ScaleMax(InBdatId, InSheet);
+	PopInfo.MotionSpeedMin = FLD_MobPop_MotSpeedMin(InBdatId, InSheet);
+	PopInfo.MotionSpeedMax = FLD_MobPop_MotSpeedMax(InBdatId, InSheet);
+	PopInfo.GroupId = FLD_MobPop_Group(InBdatId, InSheet);
+	PopInfo.MotionId = FLD_MobPop_Mot(InBdatId, InSheet);
+	PopInfo.MountPoint = FLD_MobPop_MountPoint(InBdatId, InSheet);
+	PopInfo.MountResourceId = FLD_MobPop_MountObject(InBdatId, InSheet);
+	PopInfo.MountPoint2 = FLD_MobPop_MountPoint2(InBdatId, InSheet);
+	PopInfo.MountResourceId2 = FLD_MobPop_MountObject2(InBdatId, InSheet);
+	PopInfo.SquadId = FLD_MobPop_squadId(InBdatId, InSheet);
 
 	if (PopInfo.GroupId)
 	{
-		PopInfo.GroupMemberCount = InSheet->GetUInt8Check("memberNum", InBdatId);
+		PopInfo.GroupMemberCount = FLD_NpcGroupId_memberNum(PopInfo.GroupId);
 	}
 
-	uint16 MobId = InSheet->GetUInt16Check("MobID", InBdatId);
-	uint16 MobGroupId = InSheet->GetUInt16Check("MOBGroupID", InBdatId);
+	uint16 MobId = FLD_MobPop_MobID(InBdatId, InSheet);
+	uint16 MobGroupId = FLD_MobPop_MOBGroupID(InBdatId, InSheet);
 
 	if (MobId)
 	{
@@ -273,8 +272,8 @@ void gmk::Mob::CreatePopInfo(const bdat::Sheet* InSheet, uint32 InBdatId)
 		PopInfo.MobIds.Add(0);
 	}
 
-	uint8 PopMin = InSheet->GetUInt8Check("PopMin", InBdatId);
-	uint8 PopMax = InSheet->GetUInt8Check("PopMax", InBdatId);
+	uint8 PopMin = FLD_MobPop_PopMin(InBdatId, InSheet);
+	uint8 PopMax = FLD_MobPop_PopMax(InBdatId, InSheet);
 
 	PopInfo.Count = mm::ThreadRand::Int(PopMin, PopMax);
 }

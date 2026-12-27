@@ -2,8 +2,7 @@
 
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_FieldLockGimmick.h"
 #include "gf/GfGameManager.h"
 
 gmk::ObjFieldLock::ObjFieldLock()
@@ -26,17 +25,15 @@ void gmk::ObjFieldLock::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
+	LockType = FLD_FieldLockGimmick_rockTYPE(InParams.Id);
+	TextId = FLD_FieldLockGimmick_txtID(InParams.Id);
 
-	LockType = Sheet->GetUInt8Check("rockTYPE", InParams.Id);
-	TextId = Sheet->GetUInt16Check("txtID", InParams.Id);
-
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint16 PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", InParams.Id);
-	uint16 PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", InParams.Id);
-	uint16 PopQuestId = Sheet->GetUInt16Check("QuestFlag", InParams.Id);
-	uint8 PopQuestMin = Sheet->GetUInt8Check("QuestFlagMin", InParams.Id);
-	uint8 PopQuestMax = Sheet->GetUInt8Check("QuestFlagMax", InParams.Id);
+	uint16 PopConditionId = FLD_FieldLockGimmick_Condition(InParams.Id);
+	uint16 PopScenarioMin = FLD_FieldLockGimmick_ScenarioFlagMin(InParams.Id);
+	uint16 PopScenarioMax = FLD_FieldLockGimmick_ScenarioFlagMax(InParams.Id);
+	uint16 PopQuestId = FLD_FieldLockGimmick_QuestFlag(InParams.Id);
+	uint8 PopQuestMin = FLD_FieldLockGimmick_QuestFlagMin(InParams.Id);
+	uint8 PopQuestMax = FLD_FieldLockGimmick_QuestFlagMax(InParams.Id);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitScenarioCond(PopScenario, PopScenarioMin, PopScenarioMax);

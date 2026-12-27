@@ -1,6 +1,7 @@
 #include "GfMenuObjWorldMap.h"
 
 #include "GfBdat_FLD_FieldSkillSetting.h"
+#include "GfBdat_FLD_LandmarkPop.h"
 #include "GfBdat_FLD_maplist.h"
 #include "GfBdat_MNU_MapGroup.h"
 #include "GfBdat_MNU_MapInfo.h"
@@ -436,10 +437,10 @@ void GfMenuObjWorldMap::Initialize()
 
 							for (uint32 IterLandmarkId : LandmarkGmkSheet)
 							{
-								uint32 LandmarkPriority = LandmarkGmkSheet->GetUInt16("menuPriority", IterLandmarkId);
-								uint32 LandmarkGroupId = LandmarkGmkSheet->GetUInt16("menuGroup", IterLandmarkId);
-								uint32 LandmarkMapJumpId = LandmarkGmkSheet->GetUInt16("MAPJUMPID", IterLandmarkId);
-								uint32 LandmarkMapAreaId = LandmarkGmkSheet->GetUInt16("menuMapImage", IterLandmarkId);
+								uint32 LandmarkPriority = FLD_LandmarkPop_menuPriority(IterLandmarkId, LandmarkGmkSheet);
+								uint32 LandmarkGroupId = FLD_LandmarkPop_menuGroup(IterLandmarkId, LandmarkGmkSheet);
+								uint32 LandmarkMapJumpId = FLD_LandmarkPop_MAPJUMPID(IterLandmarkId, LandmarkGmkSheet);
+								uint32 LandmarkMapAreaId = FLD_LandmarkPop_menuMapImage(IterLandmarkId, LandmarkGmkSheet);
 
 								if (LandmarkMapJumpId and LandmarkMapAreaId == MapAreaId)
 								{
@@ -485,9 +486,9 @@ void GfMenuObjWorldMap::Initialize()
 
 								for (uint32 IterLandmarkId : LandmarkGmkSheet)
 								{
-									uint32 LandmarkGroupId = LandmarkGmkSheet->GetUInt16("menuGroup", IterLandmarkId);
-									uint32 LandmarkMapJumpId = LandmarkGmkSheet->GetUInt16("MAPJUMPID", IterLandmarkId);
-									uint32 LandmarkMapAreaId = LandmarkGmkSheet->GetUInt16("menuMapImage", IterLandmarkId);
+									uint32 LandmarkGroupId = FLD_LandmarkPop_menuGroup(IterLandmarkId, LandmarkGmkSheet);
+									uint32 LandmarkMapJumpId = FLD_LandmarkPop_MAPJUMPID(IterLandmarkId, LandmarkGmkSheet);
+									uint32 LandmarkMapAreaId = FLD_LandmarkPop_menuMapImage(IterLandmarkId, LandmarkGmkSheet);
 
 									if (LandmarkMapJumpId and LandmarkGroupId == ZoneList->GetSelectId())
 									{
@@ -496,9 +497,9 @@ void GfMenuObjWorldMap::Initialize()
 											GfMenuZoneMapInfo PointInfo;
 
 											PointInfo.Id = IterLandmarkId;
-											PointInfo.TextId = LandmarkGmkSheet->GetUInt16("MSGID", IterLandmarkId);
-											PointInfo.OffConditionId = LandmarkGmkSheet->GetUInt16("stoff_cndID", IterLandmarkId);
-											PointInfo.Priority = LandmarkGmkSheet->GetUInt16("menuPriority", IterLandmarkId);
+											PointInfo.TextId = FLD_LandmarkPop_MSGID(IterLandmarkId, LandmarkGmkSheet);
+											PointInfo.OffConditionId = FLD_LandmarkPop_stoff_cndID(IterLandmarkId, LandmarkGmkSheet);
+											PointInfo.Priority = FLD_LandmarkPop_menuPriority(IterLandmarkId, LandmarkGmkSheet);
 
 											PointList->AddContents(PointInfo);
 										}
@@ -669,9 +670,9 @@ void GfMenuObjWorldMap::SetupZoneList()
 			{
 				for (uint32 IterLandmarkId : LandmarkGmkSheet)
 				{
-					uint32 LandmarkGroupId = LandmarkGmkSheet->GetUInt16("menuGroup", IterLandmarkId);
-					uint32 LandmarkMapJumpId = LandmarkGmkSheet->GetUInt16("MAPJUMPID", IterLandmarkId);
-					uint32 LandmarkMapAreaId = LandmarkGmkSheet->GetUInt16("menuMapImage", IterLandmarkId);
+					uint32 LandmarkGroupId = FLD_LandmarkPop_menuGroup(IterLandmarkId, LandmarkGmkSheet);
+					uint32 LandmarkMapJumpId = FLD_LandmarkPop_MAPJUMPID(IterLandmarkId, LandmarkGmkSheet);
+					uint32 LandmarkMapAreaId = FLD_LandmarkPop_menuMapImage(IterLandmarkId, LandmarkGmkSheet);
 
 					if (LandmarkMapJumpId and LandmarkGroupId == IterGroupId)
 					{
@@ -1597,7 +1598,7 @@ uint32 GfMenuObjWorldMap::GetMapAreaId()
 {
 	if (ZoneList->IsGroupMode())
 	{
-		return LandmarkGmkSheet->GetUInt16("menuMapImage", PointList->GetSelectId());
+		return FLD_LandmarkPop_menuMapImage(PointList->GetSelectId(), LandmarkGmkSheet);
 	}
 	else
 	{
@@ -2167,9 +2168,9 @@ void GfMenuObjWorldMap::ZoneSelectListener::ReceiveEvent(const ui::ObjEvent& InE
 
 						for (uint32 IterLandmarkId : This->LandmarkGmkSheet)
 						{
-							if (This->LandmarkGmkSheet->GetUInt16("MAPJUMPID", IterLandmarkId) and This->LandmarkGmkSheet->GetUInt16("menuGroup", IterLandmarkId) == GroupId)
+							if (FLD_LandmarkPop_MAPJUMPID(IterLandmarkId, This->LandmarkGmkSheet) and FLD_LandmarkPop_menuGroup(IterLandmarkId, This->LandmarkGmkSheet) == GroupId)
 							{
-								uint32 LandmarkMapAreaId = This->LandmarkGmkSheet->GetUInt16("menuMapImage", IterLandmarkId);
+								uint32 LandmarkMapAreaId = FLD_LandmarkPop_menuMapImage(IterLandmarkId, This->LandmarkGmkSheet);
 								bool bAddPoint = false;
 
 								if (GfGameUtil::IsLandmarkFound(IterLandmarkId))
@@ -2188,9 +2189,9 @@ void GfMenuObjWorldMap::ZoneSelectListener::ReceiveEvent(const ui::ObjEvent& InE
 									GfMenuZoneMapInfo PointInfo;
 
 									PointInfo.Id = IterLandmarkId;
-									PointInfo.TextId = This->LandmarkGmkSheet->GetUInt16("MSGID", IterLandmarkId);
-									PointInfo.OffConditionId = This->LandmarkGmkSheet->GetUInt16("stoff_cndID", IterLandmarkId);
-									PointInfo.Priority = This->LandmarkGmkSheet->GetUInt16("menuPriority", IterLandmarkId);
+									PointInfo.TextId = FLD_LandmarkPop_MSGID(IterLandmarkId, This->LandmarkGmkSheet);
+									PointInfo.OffConditionId = FLD_LandmarkPop_stoff_cndID(IterLandmarkId, This->LandmarkGmkSheet);
+									PointInfo.Priority = FLD_LandmarkPop_menuPriority(IterLandmarkId, This->LandmarkGmkSheet);
 
 									This->PointList->AddContents(PointInfo);
 								}
@@ -2439,7 +2440,7 @@ void GfMenuObjWorldMap::PointSelectListener::ReceiveEvent(const ui::ObjEvent& In
 
 				if (This->PointList->IsGroupMode())
 				{
-					SelectId = This->LandmarkGmkSheet->GetUInt16("MAPJUMPID", SelectId);
+					SelectId = FLD_LandmarkPop_MAPJUMPID(SelectId, This->LandmarkGmkSheet);
 				}
 
 				GfPlayFactory::CreateSkipTravel(SelectId);

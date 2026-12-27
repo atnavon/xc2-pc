@@ -3,8 +3,7 @@
 #include "Binary.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_ElevatorGimmick.h"
 #include "gf/GfDataUtil.h"
 #include "gf/GfFieldGimmick.h"
 #include "gf/GfFieldParts.h"
@@ -37,29 +36,27 @@ void gmk::ObjElevator::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
+	CallNameRadius = FLD_ElevatorGimmick_callnameRadius(InParams.Id);
+	LiftNameRadius = FLD_ElevatorGimmick_liftnameRadius(InParams.Id);
+	LiftPartId = FLD_ElevatorGimmick_LIFTLOD(InParams.Id);
+	ShutterDownPartId = FLD_ElevatorGimmick_shtALOD(InParams.Id);
+	ShutterUpPartId = FLD_ElevatorGimmick_shtBLOD(InParams.Id);
+	SwitchDownPartId = FLD_ElevatorGimmick_switchALOD(InParams.Id);
+	SwitchUpPartId = FLD_ElevatorGimmick_switchBLOD(InParams.Id);
+	SwitchSoundId = FLD_ElevatorGimmick_switchSE(InParams.Id);
+	ShutterSoundId = FLD_ElevatorGimmick_shutterSE(InParams.Id);
+	LifStartSoundId = FLD_ElevatorGimmick_LiftStartSE(InParams.Id);
+	LifStopSoundId = FLD_ElevatorGimmick_LiftStopSE(InParams.Id);
+	LiftLoopSoundId = FLD_ElevatorGimmick_LiftLoopSE(InParams.Id);
+	LiftLoopSoundDistanceNear = FLD_ElevatorGimmick_LiftMinVolDist(InParams.Id);
+	LiftLoopSoundDistanceFar = FLD_ElevatorGimmick_LiftMaxVolDist(InParams.Id);
+	bReverse = FLD_ElevatorGimmick_lift_reverse(InParams.Id) != 0;
+	LiftCallSpeed = FLD_ElevatorGimmick_call_liftspeed(InParams.Id);
+	LockTextId = FLD_ElevatorGimmick_missMSG_ID(InParams.Id);
+	LiftDownMapJumpId = FLD_ElevatorGimmick_liftAMapJumpId(InParams.Id);
+	LiftUpMapJumpId = FLD_ElevatorGimmick_liftBMapJumpId(InParams.Id);
 
-	CallNameRadius = Sheet->GetUInt16Check("callnameRadius", InParams.Id);
-	LiftNameRadius = Sheet->GetUInt16Check("liftnameRadius", InParams.Id);
-	LiftPartId = Sheet->GetUInt16Check("LIFTLOD", InParams.Id);
-	ShutterDownPartId = Sheet->GetUInt16Check("shtALOD", InParams.Id);
-	ShutterUpPartId = Sheet->GetUInt16Check("shtBLOD", InParams.Id);
-	SwitchDownPartId = Sheet->GetUInt16Check("switchALOD", InParams.Id);
-	SwitchUpPartId = Sheet->GetUInt16Check("switchBLOD", InParams.Id);
-	SwitchSoundId = Sheet->GetUInt16Check("switchSE", InParams.Id);
-	ShutterSoundId = Sheet->GetUInt16Check("shutterSE", InParams.Id);
-	LifStartSoundId = Sheet->GetUInt16Check("LiftStartSE", InParams.Id);
-	LifStopSoundId = Sheet->GetUInt16Check("LiftStopSE", InParams.Id);
-	LiftLoopSoundId = Sheet->GetUInt16Check("LiftLoopSE", InParams.Id);
-	LiftLoopSoundDistanceNear = Sheet->GetUInt8Check("LiftMinVolDist", InParams.Id);
-	LiftLoopSoundDistanceFar = Sheet->GetUInt8Check("LiftMaxVolDist", InParams.Id);
-	bReverse = Sheet->GetFlagValue("flag", InParams.Id, "lift_reverse") != 0;
-	LiftCallSpeed = Sheet->GetFloatCheck("call_liftspeed", InParams.Id);
-	LockTextId = Sheet->GetUInt16Check("missMSG_ID", InParams.Id);
-	LiftDownMapJumpId = Sheet->GetUInt16Check("liftAMapJumpId", InParams.Id);
-	LiftUpMapJumpId = Sheet->GetUInt16Check("liftBMapJumpId", InParams.Id);
-
-	uint16 LockConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
+	uint16 LockConditionId = FLD_ElevatorGimmick_OP_Condition(InParams.Id);
 
 	gmk::Util::InitGameCond(LockCondition, LockConditionId);
 

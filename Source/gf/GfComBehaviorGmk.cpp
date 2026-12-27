@@ -1,5 +1,6 @@
 #include "GfComBehaviorGmk.h"
 
+#include "GfBdat_FLD_SalvagePointList.h"
 #include "GfBdat_MSG_fld_salvagepoint.h"
 #include "GfComAsm.h"
 #include "GfComCollider.h"
@@ -17,8 +18,6 @@
 #include "GfObjUtil.h"
 #include "GfPcCommon.h"
 #include "GfPlayFactory.h"
-
-#include "bdat/Sheet.h"
 
 #include "fw/ColiMoveObj.h"
 #include "fw/ColiObj.h"
@@ -212,7 +211,7 @@ void GfComBehaviorGmk::CreateMenuObj()
 					case gmk::Type_Salvage:
 					{
 						OpenParams.bSymbol = true;
-						OpenParams.PointName = ui::Str(fld_salvagepoint, GmkObj->GetSheet()->GetUInt16Check("SalvagePointName", GmkObj->GetId()));
+						OpenParams.PointName = ui::Str(fld_salvagepoint, FLD_SalvagePointList_SalvagePointName(GmkObj->GetId()));
 
 						break;
 					}

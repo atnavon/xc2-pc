@@ -7,8 +7,7 @@
 #include "Set.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_BattleChallange.h"
 #include "gf/GfBdat_FLD_wildcardData.h"
 
 const gmk::BattleChallengeStatus& gmk::ObjBattleChallenge::GetStatus()
@@ -49,14 +48,12 @@ void gmk::ObjBattleChallenge::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
-
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint16 PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", InParams.Id);
-	uint16 PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", InParams.Id);
-	uint16 PopQuestId = Sheet->GetUInt16Check("QuestFlag", InParams.Id);
-	uint8 PopQuestMin = Sheet->GetUInt8Check("QuestFlagMin", InParams.Id);
-	uint8 PopQuestMax = Sheet->GetUInt8Check("QuestFlagMax", InParams.Id);
+	uint16 PopConditionId = FLD_BattleChallange_Condition(InParams.Id);
+	uint16 PopScenarioMin = FLD_BattleChallange_ScenarioFlagMin(InParams.Id);
+	uint16 PopScenarioMax = FLD_BattleChallange_ScenarioFlagMax(InParams.Id);
+	uint16 PopQuestId = FLD_BattleChallange_QuestFlag(InParams.Id);
+	uint8 PopQuestMin = FLD_BattleChallange_QuestFlagMin(InParams.Id);
+	uint8 PopQuestMax = FLD_BattleChallange_QuestFlagMax(InParams.Id);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitScenarioCond(PopScenario, PopScenarioMin, PopScenarioMax);

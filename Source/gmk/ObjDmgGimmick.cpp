@@ -8,11 +8,10 @@
 #include "Set.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
 #include "fw/EffectManager.h"
 #include "fw/EffectPack.h"
 
+#include "gf/GfBdat_FLD_DMGGimmick.h"
 #include "gf/GfFieldManager.h"
 #include "gf/GfFieldSound.h"
 
@@ -36,21 +35,19 @@ void gmk::ObjDmgGimmick::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
+	SoundId = FLD_DMGGimmick_SE_name(InParams.Id);
 
-	SoundId = Sheet->GetUInt8Check("SE_name", InParams.Id);
+	DamageInterval = FLD_DMGGimmick_DMG_interval(InParams.Id);
+	PlayerDamageRate = FLD_DMGGimmick_Pc_dmg(InParams.Id);
+	EnemyDamageRate = FLD_DMGGimmick_EN_dmg(InParams.Id);
 
-	DamageInterval = Sheet->GetFloatCheck("DMG_interval", InParams.Id);
-	PlayerDamageRate = Sheet->GetUInt8Check("Pc_dmg", InParams.Id);
-	EnemyDamageRate = Sheet->GetUInt8Check("EN_dmg", InParams.Id);
-
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint16 DepopConditionId = Sheet->GetUInt16Check("DEPOP_Condition", InParams.Id);
-	uint8 DepopGimmickType = Sheet->GetUInt8Check("DEPOP_gimmickType", InParams.Id);
-	uint16 DepopGimmickId = Sheet->GetUInt16Check("DEPOP_gimmickID", InParams.Id);
-	const char* EffectName = Sheet->GetStringCheck("effect_name", InParams.Id);
-	float EffectPopRadius = Sheet->GetUInt16Check("effect_disp_r", InParams.Id);
-	float EffectDepopRadius = Sheet->GetUInt8Check("effect_release_r", InParams.Id);
+	uint16 PopConditionId = FLD_DMGGimmick_Condition(InParams.Id);
+	uint16 DepopConditionId = FLD_DMGGimmick_DEPOP_Condition(InParams.Id);
+	uint8 DepopGimmickType = FLD_DMGGimmick_DEPOP_gimmickType(InParams.Id);
+	uint16 DepopGimmickId = FLD_DMGGimmick_DEPOP_gimmickID(InParams.Id);
+	const char* EffectName = FLD_DMGGimmick_effect_name(InParams.Id);
+	float EffectPopRadius = FLD_DMGGimmick_effect_disp_r(InParams.Id);
+	float EffectDepopRadius = FLD_DMGGimmick_effect_release_r(InParams.Id);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitGameCond(DepopCondition, DepopConditionId);

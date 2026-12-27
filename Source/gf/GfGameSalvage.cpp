@@ -4,6 +4,7 @@
 #include "GfBdat_FLD_FieldSkillRandom.h"
 #include "GfBdat_FLD_SalvageConfig.h"
 #include "GfBdat_FLD_SalvageItemSet.h"
+#include "GfBdat_FLD_SalvagePointList.h"
 #include "GfComAsm.h"
 #include "GfComBehaviorSalvage.h"
 #include "GfComModel.h"
@@ -42,8 +43,6 @@
 #include "GfSmallComFade.h"
 #include "GfSmallComQuestGimmick.h"
 #include "GfVoiceUtil.h"
-
-#include "bdat/Sheet.h"
 
 #include "fw/ModelObj.h"
 #include "fw/PadManager.h"
@@ -609,14 +608,7 @@ bool GfGameSalvage::GetEventTreasureBoxPosRot(mm::Vec3& OutPos, float& OutRot) c
 
 uint32 GfGameSalvage::GetButtonChallengeId(uint32 InIndex) const
 {
-	static constexpr const char* PropertyNames[] =
-	{
-		"BtnChallenge0",
-		"BtnChallenge1",
-		"BtnChallenge2",
-	};
-
-	return gmk::Util::GetBoundGameObj(SalvageObjHandle)->GetSheet()->GetUInt16Check(PropertyNames[InIndex], gmk::Util::GetBoundGameObj(SalvageObjHandle)->GetId());
+	return FLD_SalvagePointList_BtnChallenge(gmk::Util::GetBoundGameObj(SalvageObjHandle)->GetId(), InIndex);
 }
 
 uint32 GfGameSalvage::GetResultTreasureBoxCount() const
@@ -834,7 +826,7 @@ void GfGameSalvage::StateItemSelect::OnEnter(GfGameSalvage* InContext, GfSalvage
 {
 	CallContext = GfMenuCallContext::Create(MM_TAG_CALL());
 
-	GfMenuObjCylinderSelect::Open(CallContext, InContext->GetGmkObj()->GetSheet()->GetUInt16Check("SpecialItem", InContext->GetGmkObj()->GetId()));
+	GfMenuObjCylinderSelect::Open(CallContext, FLD_SalvagePointList_SpecialItem(InContext->GetGmkObj()->GetId()));
 
 	gmk::Util::SetDisp(gmk::Type_Salvage, false);
 	GfEventManager::CallSalvageStateChange(GfSalvageStateType_ItemSelect);
@@ -1294,15 +1286,14 @@ void GfGameSalvage::StateDiveFadeWait::OnEnter(GfGameSalvage* InContext, GfSalva
 		GfFieldTime::SetMinute(NewTime % 60);
 	}
 
-	const bdat::Sheet* GmkSheet = InContext->GetGmkObj()->GetSheet();
 	uint32 GmkId = InContext->GetGmkObj()->GetId();
-	uint32 SpecialEventId = GmkSheet->GetUInt16Check("SpecialEventID", GmkId);
-	uint32 SpecialItemId = GmkSheet->GetUInt16Check("SpecialItem", GmkId);
+	uint32 SpecialEventId = FLD_SalvagePointList_SpecialEventID(GmkId);
+	uint32 SpecialItemId = FLD_SalvagePointList_SpecialItem(GmkId);
 
 	if (not SpecialEventId or SpecialItemId != InContext->SalvageItemId)
 	{
 		uint32 SalvageItemIndex = InContext->SalvageItemId - GfSalvageItemId_START;
-		uint32 SalvageTableId = GmkSheet->GetUInt16Check(mm::Str16::Format("SalvageTable%d", mm::Math::Min(SalvageItemIndex + 1, 5)), GmkId);
+		uint32 SalvageTableId = FLD_SalvagePointList_SalvageTable(GmkId, mm::Math::Min(SalvageItemIndex + 1, FLD_SalvagePointList_SalvageTable_COUNT) - 1);
 
 		if (not SalvageTableId)
 		{

@@ -2660,6 +2660,96 @@
     <ClCompile Include="GfBdat_BTL_Arts.cpp">
       <Filter>Data\Bdat</Filter>
     </ClCompile>
+    <ClCompile Include="GfBdat_FLD_EnemyPop.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_NpcPop.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_MobPop.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_TboxPop.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_CollectionPopList.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_LandmarkPop.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_EventPop.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_MapObjPop.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_PreciousPopList.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_AutoTalk.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_AntiBladeArea.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_BattleChallange.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_BladePop.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_ClimbingPOP.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_DMGGimmick.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_DoorGimmick.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_EffectPop.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_ElevatorGimmick.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_EnemyWave.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_FieldLockGimmick.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_FootPrintsRoutes.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_GravePopList.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_JumpGimmick.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_KizunaTalk.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_MapJump.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_SalvagePointList.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_SePop.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_Tutorial.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_WarpGimmick.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_RSC_AreaBgmList.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
     <ClCompile Include="GfBdat_FLD_QuestList_All.cpp">
       <Filter>Data\Bdat</Filter>
     </ClCompile>
@@ -6429,6 +6519,96 @@
       <Filter>Data\Bdat</Filter>
     </ClInclude>
     <ClInclude Include="GfBdat_BTL_Arts.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_EnemyPop.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_NpcPop.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_MobPop.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_TboxPop.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_CollectionPopList.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_LandmarkPop.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_EventPop.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_MapObjPop.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_PreciousPopList.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_AutoTalk.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_AntiBladeArea.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_BattleChallange.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_BladePop.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_ClimbingPOP.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_DMGGimmick.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_DoorGimmick.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_EffectPop.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_ElevatorGimmick.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_EnemyWave.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_FieldLockGimmick.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_FootPrintsRoutes.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_GravePopList.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_JumpGimmick.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_KizunaTalk.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_MapJump.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_SalvagePointList.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_SePop.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_Tutorial.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_WarpGimmick.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_RSC_AreaBgmList.h">
       <Filter>Data\Bdat</Filter>
     </ClInclude>
     <ClInclude Include="GfBdat_FLD_QuestList_All.h">

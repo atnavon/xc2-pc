@@ -2,7 +2,7 @@
 
 #include "AntiBladeAreaManager.h"
 
-#include "bdat/Sheet.h"
+#include "gf/GfBdat_FLD_AntiBladeArea.h"
 
 gmk::ObjAntiBladeArea::ObjAntiBladeArea()
 {
@@ -24,9 +24,7 @@ void gmk::ObjAntiBladeArea::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
-
-	MapRevId = Sheet->GetUInt16Check("BTL_MapRevId", InParams.Id);
+	MapRevId = FLD_AntiBladeArea_BTL_MapRevId(InParams.Id);
 
 	CreatePhantom();
 }

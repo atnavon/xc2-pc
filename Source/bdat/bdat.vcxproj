@@ -122,12 +122,14 @@
   <ItemGroup>
     <ClInclude Include="Archive.h" />
     <ClInclude Include="Sheet.h" />
+    <ClInclude Include="SheetGroup.h" />
     <ClInclude Include="Manager.h" />
     <ClInclude Include="bdat.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Manager.cpp" />
     <ClCompile Include="Sheet.cpp" />
+    <ClCompile Include="SheetGroup.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BuildTools\BuildTools.csproj">

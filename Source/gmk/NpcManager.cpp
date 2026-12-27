@@ -6,6 +6,7 @@
 
 #include "gf/GfBdat_CHR_Bl.h"
 #include "gf/GfBdat_CHR_Dr.h"
+#include "gf/GfBdat_FLD_NpcPop.h"
 #include "gf/GfBdat_RSC_NpcList.h"
 #include "gf/GfGameManager.h"
 
@@ -107,7 +108,7 @@ void gmk::NpcManager::AddNpc(gmk::Npc* InNpc)
 		return;
 	}
 
-	uint32 NpcId = Sheet->GetUInt16Check("NpcID", Id);
+	uint32 NpcId = FLD_NpcPop_NpcID(Id, Sheet);
 	gmk::NpcGroup& Group = GetGroupById(NpcId);
 
 	if (not Group.IsValid())
@@ -133,7 +134,7 @@ void gmk::NpcManager::RemoveNpc(gmk::Npc* InNpc)
 		return;
 	}
 
-	uint32 NpcId = Sheet->GetUInt16Check("NpcID", Id);
+	uint32 NpcId = FLD_NpcPop_NpcID(Id, Sheet);
 	gmk::NpcGroup& Group = GetGroupById(NpcId);
 
 	Group.RemoveNpc(InNpc);

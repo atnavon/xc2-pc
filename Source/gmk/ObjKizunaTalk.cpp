@@ -3,8 +3,7 @@
 #include "Set.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_KizunaTalk.h"
 #include "gf/GfBdat_FLD_wildcardData.h"
 #include "gf/GfBdat_MSG_fld_kizunatalktitle.h"
 #include "gf/GfDataFlags.h"
@@ -34,13 +33,11 @@ void gmk::ObjKizunaTalk::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
+	TitleTextId = FLD_KizunaTalk_Title(InParams.Id);
+	EventId = FLD_KizunaTalk_EventID(InParams.Id);
 
-	TitleTextId = Sheet->GetUInt16Check("Title", InParams.Id);
-	EventId = Sheet->GetUInt16Check("EventID", InParams.Id);
-
-	uint16 PopConditionId = Sheet->GetUInt16Check("ConditionID", InParams.Id);
-	uint16 EventConditionId = Sheet->GetUInt16Check("EVCondition", InParams.Id);
+	uint16 PopConditionId = FLD_KizunaTalk_ConditionID(InParams.Id);
+	uint16 EventConditionId = FLD_KizunaTalk_EVCondition(InParams.Id);
 	float PopRadius = FLD_wildcardData_valueF4(GfFieldWildcardId_ActionDistance);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);

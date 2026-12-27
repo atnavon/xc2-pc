@@ -2,8 +2,7 @@
 
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_BladePop.h"
 #include "gf/GfComBehaviorNpc.h"
 #include "gf/GfObj.h"
 #include "gf/GfObjAcc.h"
@@ -32,19 +31,17 @@ void gmk::ObjBlade::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
+	BladeSize = FLD_BladePop_BladeSizeCheck(InParams.Id);
+	BattleReaction = (GfBattleReaction)FLD_BladePop_BattleReaction(InParams.Id);
 
-	BladeSize = Sheet->GetUInt8Check("BladeSizeCheck", InParams.Id);
-	BattleReaction = (GfBattleReaction)Sheet->GetUInt16Check("BattleReaction", InParams.Id);
-
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint16 PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", InParams.Id);
-	uint16 PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", InParams.Id);
-	uint32 PopTimeMask = Sheet->GetUInt16Check("TimeRange", InParams.Id);
-	float PopRadius = Sheet->GetUInt16Check("Visible_XZ", InParams.Id);
-	float PopHeight = Sheet->GetUInt16Check("Visible_Y", InParams.Id);
-	float DepopRadius = mm::Math::Max(Sheet->GetUInt16Check("Invisible_XZ", InParams.Id), PopRadius + 1.0f);
-	float DepopHeight = mm::Math::Max(Sheet->GetUInt16Check("Invisible_Y", InParams.Id), PopHeight + 1.0f);
+	uint16 PopConditionId = FLD_BladePop_Condition(InParams.Id);
+	uint16 PopScenarioMin = FLD_BladePop_ScenarioFlagMin(InParams.Id);
+	uint16 PopScenarioMax = FLD_BladePop_ScenarioFlagMax(InParams.Id);
+	uint32 PopTimeMask = FLD_BladePop_TimeRange(InParams.Id);
+	float PopRadius = FLD_BladePop_Visible_XZ(InParams.Id);
+	float PopHeight = FLD_BladePop_Visible_Y(InParams.Id);
+	float DepopRadius = mm::Math::Max(FLD_BladePop_Invisible_XZ(InParams.Id), PopRadius + 1.0f);
+	float DepopHeight = mm::Math::Max(FLD_BladePop_Invisible_Y(InParams.Id), PopHeight + 1.0f);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitScenarioCond(PopScenario, PopScenarioMin, PopScenarioMax);

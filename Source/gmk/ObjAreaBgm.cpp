@@ -2,7 +2,7 @@
 
 #include "Util.h"
 
-#include "bdat/Sheet.h"
+#include "gf/GfBdat_RSC_AreaBgmList.h"
 
 gmk::ObjAreaBgm::ObjAreaBgm()
 {
@@ -24,9 +24,7 @@ void gmk::ObjAreaBgm::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
-
-	BgmConditionId = Sheet->GetUInt16Check("bgmCondition", Params.Id);
+	BgmConditionId = RSC_AreaBgmList_bgmCondition(Params.Id);
 
 	CreateBgmInfos();
 }

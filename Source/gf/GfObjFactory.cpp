@@ -14,6 +14,7 @@
 #include "GfBdat_COL_CharList.h"
 #include "GfBdat_FLD_NpcGroupId.h"
 #include "GfBdat_FLD_NpcMobMotionId.h"
+#include "GfBdat_FLD_NpcPop.h"
 #include "GfBdat_ITM_PcWpn.h"
 #include "GfBdat_RSC_En.h"
 #include "GfBdat_RSC_MapObjList.h"
@@ -2273,12 +2274,12 @@ GfObjHandle GfObjFactory::CreateGmkNpc(const bdat::Sheet* InSheet, uint32 InId)
 {
 	GfObjParamsNpc Params;
 
-	Params.Id = InSheet->GetUInt16Check("NpcID", InId);
-	Params.MountPoint = InSheet->GetUInt16Check("MountPoint", InId);
-	Params.MountResourceId = InSheet->GetUInt16Check("MountObject", InId);
-	Params.MountPoint2 = InSheet->GetUInt16Check("MountPoint2", InId);
-	Params.MountResourceId2 = InSheet->GetUInt16Check("MountObject2", InId);
-	Params.Name = InSheet->GetStringCheck("name", InId);
+	Params.Id = FLD_NpcPop_NpcID(InId, InSheet);
+	Params.MountPoint = FLD_NpcPop_MountPoint(InId, InSheet);
+	Params.MountResourceId = FLD_NpcPop_MountObject(InId, InSheet);
+	Params.MountPoint2 = FLD_NpcPop_MountPoint2(InId, InSheet);
+	Params.MountResourceId2 = FLD_NpcPop_MountObject2(InId, InSheet);
+	Params.Name = FLD_NpcPop_name(InId, InSheet);
 
 	GfObjHandle ObjHandle = CreateNpc(Params);
 
@@ -2286,7 +2287,7 @@ GfObjHandle GfObjFactory::CreateGmkNpc(const bdat::Sheet* InSheet, uint32 InId)
 	{
 		GfObjSetupNpc* ObjSetup = GfObjUtil::GetSetupNpc(ObjHandle);
 
-		if (uint32 MotionId = InSheet->GetUInt16Check("Mot", InId))
+		if (uint32 MotionId = FLD_NpcPop_Mot(InId, InSheet))
 		{
 			const char* Command = FLD_NpcMobMotionId_cmdName(MotionId);
 
@@ -2298,7 +2299,7 @@ GfObjHandle GfObjFactory::CreateGmkNpc(const bdat::Sheet* InSheet, uint32 InId)
 			}
 		}
 
-		if (uint32 GroupId = InSheet->GetUInt16Check("Group", InId))
+		if (uint32 GroupId = FLD_NpcPop_Group(InId, InSheet))
 		{
 			if (uint32 MemberCount = FLD_NpcGroupId_memberNum(GroupId))
 			{

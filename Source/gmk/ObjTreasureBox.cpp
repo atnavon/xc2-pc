@@ -3,8 +3,7 @@
 #include "Binary.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_TboxPop.h"
 #include "gf/GfBdat_RSC_TboxList.h"
 #include "gf/GfDataFlags.h"
 #include "gf/GfObjFactory.h"
@@ -34,14 +33,14 @@ void gmk::ObjTreasureBox::Create(const gmk::ObjParams& InParams)
 
 	const bdat::Sheet* Sheet = GetSheet();
 
-	uint32 ResourceId = Sheet->GetUInt16Check("RSC_ID", InParams.Id);
+	uint32 ResourceId = FLD_TboxPop_RSC_ID(InParams.Id, Sheet);
 
 	bRemoveAfterOpen = RSC_TboxList_TBOX_category(ResourceId);
-	bDig = Sheet->GetFlagValue("flag", InParams.Id, "Digflg");
-	NameRadius = Sheet->GetUInt8Check("msgVisible", InParams.Id);
-	DigNameRadius = Sheet->GetUInt8Check("msgdigVisible", InParams.Id);
+	bDig = FLD_TboxPop_Digflg(InParams.Id, Sheet);
+	NameRadius = FLD_TboxPop_msgVisible(InParams.Id, Sheet);
+	DigNameRadius = FLD_TboxPop_msgdigVisible(InParams.Id, Sheet);
 
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
+	uint16 PopConditionId = FLD_TboxPop_Condition(InParams.Id, Sheet);
 	float PopRadius = RSC_TboxList_visible_Radius(ResourceId);
 	float DepopRadius = RSC_TboxList_invisible_Radius(ResourceId);
 

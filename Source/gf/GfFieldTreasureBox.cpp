@@ -2,6 +2,7 @@
 
 #include "GfBdat_BTL_ChBtlRewardSet.h"
 #include "GfBdat_FLD_SalvageItemSet.h"
+#include "GfBdat_FLD_TboxPop.h"
 #include "GfBdat_RSC_TboxList.h"
 #include "GfComAsm.h"
 #include "GfComBehaviorGmk.h"
@@ -49,7 +50,7 @@ void GfFieldTreasureBox::Start(GfObjHandle InObjHandle)
 		{
 			case gmk::Type_TreasureBox:
 			{
-				ResourceId = GmkObj->GetSheet()->GetUInt16Check("RSC_ID", GmkObj->GetId());
+				ResourceId = FLD_TboxPop_RSC_ID(GmkObj->GetId(), GmkObj->GetSheet());
 				bDig = GmkObj->As<gmk::ObjTreasureBox>()->IsNeedDig();
 
 				break;
@@ -120,7 +121,7 @@ void GfFieldTreasureBox::SeqCheckFieldSkill(float InDeltaTime)
 
 	if (GmkObj->GetType() == gmk::Type_TreasureBox)
 	{
-		if (uint32 FieldSkillSettingId = GmkObj->GetSheet()->GetUInt16Check(bDig ? "FSID2" : "FSID", GmkObj->GetId()))
+		if (uint32 FieldSkillSettingId = bDig ? FLD_TboxPop_FSID2(GmkObj->GetId(), GmkObj->GetSheet()) : FLD_TboxPop_FSID(GmkObj->GetId(), GmkObj->GetSheet()))
 		{
 			bFieldSkillPass = GfGameUtil::EvalFieldSkillSum(FieldSkillSettingId);
 		}

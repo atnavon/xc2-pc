@@ -5,11 +5,10 @@
 #include "Set.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
 #include "fw/EffectManager.h"
 #include "fw/EffectPack.h"
 
+#include "gf/GfBdat_FLD_EffectPop.h"
 #include "gf/GfFieldManager.h"
 
 gmk::ObjEffect::ObjEffect()
@@ -31,8 +30,6 @@ void gmk::ObjEffect::Create(const gmk::ObjParams& InParams)
 
 		return;
 	}
-
-	const bdat::Sheet* Sheet = GetSheet();
 
 	const gmk::bin::ObjEffect& BinEffect = GetBinData();
 
@@ -95,12 +92,12 @@ void gmk::ObjEffect::Create(const gmk::ObjParams& InParams)
 		PopWeatherMask |= GfWeatherPresetFlag_D;
 	}
 
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint16 PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", InParams.Id);
-	uint16 PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", InParams.Id);
-	uint16 PopQuestId = Sheet->GetUInt16Check("QuestFlag", InParams.Id);
-	uint8 PopQuestMin = Sheet->GetUInt8Check("QuestFlagMin", InParams.Id);
-	uint8 PopQuestMax = Sheet->GetUInt8Check("QuestFlagMax", InParams.Id);
+	uint16 PopConditionId = FLD_EffectPop_Condition(InParams.Id);
+	uint16 PopScenarioMin = FLD_EffectPop_ScenarioFlagMin(InParams.Id);
+	uint16 PopScenarioMax = FLD_EffectPop_ScenarioFlagMax(InParams.Id);
+	uint16 PopQuestId = FLD_EffectPop_QuestFlag(InParams.Id);
+	uint8 PopQuestMin = FLD_EffectPop_QuestFlagMin(InParams.Id);
+	uint8 PopQuestMax = FLD_EffectPop_QuestFlagMax(InParams.Id);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitScenarioCond(PopScenario, PopScenarioMin, PopScenarioMax);

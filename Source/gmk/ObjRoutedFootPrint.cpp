@@ -6,11 +6,10 @@
 #include "Set.h"
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
 #include "fw/EffectManager.h"
 #include "fw/EffectPack.h"
 
+#include "gf/GfBdat_FLD_FootPrintsRoutes.h"
 #include "gf/GfFieldManager.h"
 
 #include "mm/InlineString.h"
@@ -35,20 +34,18 @@ void gmk::ObjRoutedFootPrint::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
-
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint16 PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", InParams.Id);
-	uint16 PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", InParams.Id);
-	uint16 PopQuestId = Sheet->GetUInt16Check("QuestFlag", InParams.Id);
-	uint8 PopQuestMin = Sheet->GetUInt8Check("QuestFlagMin", InParams.Id);
-	uint8 PopQuestMax = Sheet->GetUInt8Check("QuestFlagMax", InParams.Id);
+	uint16 PopConditionId = FLD_FootPrintsRoutes_Condition(InParams.Id);
+	uint16 PopScenarioMin = FLD_FootPrintsRoutes_ScenarioFlagMin(InParams.Id);
+	uint16 PopScenarioMax = FLD_FootPrintsRoutes_ScenarioFlagMax(InParams.Id);
+	uint16 PopQuestId = FLD_FootPrintsRoutes_QuestFlag(InParams.Id);
+	uint8 PopQuestMin = FLD_FootPrintsRoutes_QuestFlagMin(InParams.Id);
+	uint8 PopQuestMax = FLD_FootPrintsRoutes_QuestFlagMax(InParams.Id);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitScenarioCond(PopScenario, PopScenarioMin, PopScenarioMax);
 	gmk::Util::InitQuestCond(PopQuest, PopQuestId, PopQuestMin, PopQuestMax);
 
-	const char* EffectName = Sheet->GetStringCheck("FootEffect", InParams.Id);
+	const char* EffectName = FLD_FootPrintsRoutes_FootEffect(InParams.Id);
 
 	if (not mm::String::IsEmpty(EffectName))
 	{

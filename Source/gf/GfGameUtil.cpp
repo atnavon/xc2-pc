@@ -12,10 +12,15 @@
 #include "GfBdat_CHR_EnParamTable.h"
 #include "GfBdat_FLD_AchievementList.h"
 #include "GfBdat_FLD_DevelopmentLevel.h"
+#include "GfBdat_FLD_ElevatorGimmick.h"
+#include "GfBdat_FLD_EnemyPop.h"
+#include "GfBdat_FLD_EventPop.h"
 #include "GfBdat_FLD_FieldSkillSetting.h"
 #include "GfBdat_FLD_IdeaTable.h"
+#include "GfBdat_FLD_LandmarkPop.h"
 #include "GfBdat_FLD_MapGimmick.h"
 #include "GfBdat_FLD_maplist.h"
+#include "GfBdat_FLD_NpcPop.h"
 #include "GfBdat_FLD_OwnerBonus.h"
 #include "GfBdat_FLD_OwnerBonusParam.h"
 #include "GfBdat_FLD_wildcardData.h"
@@ -26,7 +31,6 @@
 #include "GfBdat_MNU_Tutorial.h"
 #include "GfBdat_MSG_fld_actionwindow.h"
 #include "GfBdat_MSG_fld_gmkname.h"
-#include "GfBdat_MSG_fld_wavename.h"
 #include "GfBdat_RSC_BgmCondition.h"
 #include "GfBdat_RSC_BgmList.h"
 #include "GfBdat_RSC_En.h"
@@ -1952,7 +1956,7 @@ bool GfGameUtil::IsEnableSkipTravel(uint32 InMapJumpId)
 		{
 			if (Sheet->GetUInt16Check(MapJumpIdProperty, IterLandmarkId) == InMapJumpId)
 			{
-				uint32 ConditionId = Sheet->GetUInt16Check("stoff_cndID", IterLandmarkId);
+				uint32 ConditionId = FLD_LandmarkPop_stoff_cndID(IterLandmarkId, Sheet);
 
 				return not ConditionId or not GfGameCondition::IsCondition(ConditionId);
 			}
@@ -1992,10 +1996,9 @@ ui::Str GfGameUtil::GetActionWindowText(GfObjHandle InObjHandle)
 				{
 					switch (GmkObj->GetType())
 					{
-						case gmk::Type_EnemyWave:
 						case gmk::Type_MapGimmick:
 						{
-							TextId = GmkObj->GetSheet()->GetUInt16Check("actionwindowID", GmkObj->GetId());
+							TextId = FLD_MapGimmick_actionwindowID(GmkObj->GetId());
 
 							break;
 						}
@@ -2102,7 +2105,7 @@ ui::Str GfGameUtil::GetGmkName(GfObjHandle InObjHandle)
 			}
 			case gmk::Type_Event:
 			{
-				return ui::Str(fld_gmkname, GmkObj->GetSheet()->GetUInt16Check("Name", GmkObj->GetId()));
+				return ui::Str(fld_gmkname, FLD_EventPop_Name(GmkObj->GetId(), GmkObj->GetSheet()));
 			}
 			case gmk::Type_Collection:
 			{
@@ -2128,10 +2131,6 @@ ui::Str GfGameUtil::GetGmkName(GfObjHandle InObjHandle)
 			{
 				return ui::Str(fld_gmkname, GmkObj->GetSheet()->GetUInt16Check("tgtMSG_ID", GmkObj->GetId()));
 			}
-			case gmk::Type_EnemyWave:
-			{
-				return ui::Str(fld_wavename, GmkObj->GetSheet()->GetUInt16Check("tgtMSG_ID", GmkObj->GetId()));
-			}
 			case gmk::Type_Grave:
 			{
 				return ui::Str(fld_gmkname, FLD_wildcardData_valueU2(GfFieldWildcardId_GraveNameTextId));
@@ -2144,11 +2143,11 @@ ui::Str GfGameUtil::GetGmkName(GfObjHandle InObjHandle)
 			{
 				if (GmkObj->As<gmk::ObjElevator>()->IsCallSwitch(InObjHandle))
 				{
-					return ui::Str(fld_gmkname, GmkObj->GetSheet()->GetUInt16Check("tgt_callswitchMSG_ID", GmkObj->GetId()));
+					return ui::Str(fld_gmkname, FLD_ElevatorGimmick_tgt_callswitchMSG_ID(GmkObj->GetId()));
 				}
 				else
 				{
-					return ui::Str(fld_gmkname, GmkObj->GetSheet()->GetUInt16Check("tgt_liftswitchMSG_ID", GmkObj->GetId()));
+					return ui::Str(fld_gmkname, FLD_ElevatorGimmick_tgt_liftswitchMSG_ID(GmkObj->GetId()));
 				}
 			}
 			case gmk::Type_BattleChallengeReward:
@@ -2192,7 +2191,7 @@ bool GfGameUtil::GetGmkTargetPointPos(mm::Vec3& OutPosition, GfObjHandle InObjHa
 		return false;
 	}
 
-	return GetGmkTargetPointPos(OutPosition, GmkObj->GetSheet()->GetUInt16Check("tagetpoint_name", GmkObj->GetId()));
+	return GetGmkTargetPointPos(OutPosition, FLD_EnemyPop_tagetpoint_name(GmkObj->GetId(), GmkObj->GetSheet()));
 }
 
 bool GfGameUtil::IsUIGameObjHandleValid(GfObjHandle InObjHandle)
@@ -2429,7 +2428,7 @@ uint32 GfGameUtil::GetUIIconId(GfObjHandle InObjHandle)
 							const bdat::Sheet* GmkSheet = GmkObj->GetSheet();
 							uint32 GmkId = GmkObj->GetId();
 
-							if (GfQuestHandle QuestHandle = GfQuestUtil::MakeHandle(GmkSheet->GetUInt16Check("QuestID", GmkId)))
+							if (GfQuestHandle QuestHandle = GfQuestUtil::MakeHandle(FLD_NpcPop_QuestID(GmkId, GmkSheet)))
 							{
 								if (GfQuestIconType QuestIconType = GfQuestTarget::GetIconType(InObjHandle, QuestHandle))
 								{
@@ -2442,7 +2441,7 @@ uint32 GfGameUtil::GetUIIconId(GfObjHandle InObjHandle)
 								}
 							}
 
-							if (uint32 ShopId = GmkSheet->GetUInt16Check("ShopID", GmkId))
+							if (uint32 ShopId = FLD_NpcPop_ShopID(GmkId, GmkSheet))
 							{
 								return GfDataShop::GetIcon(ShopId);
 							}
@@ -2580,7 +2579,7 @@ uint32 GfGameUtil::GetUIOffsetId(GfObjHandle InObjHandle)
 						}
 						case gmk::Type_Event:
 						{
-							return GmkObj->GetSheet()->GetUInt16Check("UIOffset", GmkObj->GetId());
+							return FLD_EventPop_UIOffset(GmkObj->GetId(), GmkObj->GetSheet());
 						}
 						case gmk::Type_Collection:
 						{
@@ -2603,7 +2602,6 @@ uint32 GfGameUtil::GetUIOffsetId(GfObjHandle InObjHandle)
 						case gmk::Type_Jump:
 						case gmk::Type_Warp:
 						case gmk::Type_Door:
-						case gmk::Type_EnemyWave:
 						{
 							return GmkObj->GetSheet()->GetUInt16Check("offsetID", GmkObj->GetId());
 						}
@@ -2619,11 +2617,11 @@ uint32 GfGameUtil::GetUIOffsetId(GfObjHandle InObjHandle)
 						{
 							if (GmkObj->As<gmk::ObjElevator>()->IsCallSwitch(InObjHandle))
 							{
-								return GmkObj->GetSheet()->GetUInt16Check("call_offsetID", GmkObj->GetId());
+								return FLD_ElevatorGimmick_call_offsetID(GmkObj->GetId());
 							}
 							else
 							{
-								return GmkObj->GetSheet()->GetUInt16Check("lift_offsetID", GmkObj->GetId());
+								return FLD_ElevatorGimmick_lift_offsetID(GmkObj->GetId());
 							}
 						}
 						case gmk::Type_BattleChallengeReward:
@@ -2748,10 +2746,6 @@ float GfGameUtil::GetUINameDistance(GfObjHandle InObjHandle)
 						}
 
 						break;
-					}
-					case gmk::Type_EnemyWave:
-					{
-						return GmkObj->GetSheet()->GetUInt16Check("nameRadius", GmkObj->GetId());
 					}
 				}
 			}

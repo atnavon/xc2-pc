@@ -13,6 +13,7 @@
 #include "gf/GfBdat_CHR_EnArrange.h"
 #include "gf/GfBdat_CHR_EnParam.h"
 #include "gf/GfBdat_FLD_ENActMove.h"
+#include "gf/GfBdat_FLD_EnemyPop.h"
 #include "gf/GfBdat_FLD_maplist.h"
 #include "gf/GfBdat_RSC_En.h"
 #include "gf/GfComBehaviorEnemy.h"
@@ -56,7 +57,7 @@ void gmk::Enemy::Create(const gmk::EnemyParams& InParams)
 	float PopRadius;
 	float DepopRadius;
 
-	if (uint16 DispHeight = Sheet->GetUInt16Check("ene_disp_h", BdatId))
+	if (uint16 DispHeight = FLD_EnemyPop_ene_disp_h(BdatId, Sheet))
 	{
 		PopHeight = DispHeight;
 	}
@@ -67,7 +68,7 @@ void gmk::Enemy::Create(const gmk::EnemyParams& InParams)
 
 	DepopHeight = PopHeight + FLD_maplist_ene_release_h(MapId);
 
-	if (uint16 DispRadius = Sheet->GetUInt16Check("ene_disp_r", BdatId))
+	if (uint16 DispRadius = FLD_EnemyPop_ene_disp_r(BdatId, Sheet))
 	{
 		PopRadius = DispRadius;
 	}
@@ -79,40 +80,32 @@ void gmk::Enemy::Create(const gmk::EnemyParams& InParams)
 	DepopRadius = PopRadius + FLD_maplist_ene_release_r(MapId);
 
 	RepopTime = FLD_maplist_e_repoptime(MapId) * 60.0f;
-	bPriority = Sheet->GetFlagValue("flag", BdatId, "ene_priority") != 0;
+	bPriority = FLD_EnemyPop_ene_priority(BdatId, Sheet) != 0;
 	SummonBitmap = 0;
 
-	static constexpr const char* SummonFlagNames[] =
+	for (uint32 i = 0; i < FLD_EnemyPop_pop_smn_COUNT; ++i)
 	{
-		"pop_smn",
-		"pop_smn2",
-		"pop_smn3",
-		"pop_smn4",
-	};
-
-	for (uint32 i = 0; i < mm::CountOf(SummonFlagNames); ++i)
-	{
-		if (Sheet->GetFlagValue("flag", BdatId, SummonFlagNames[i]))
+		if (FLD_EnemyPop_pop_smn(BdatId, i, Sheet))
 		{
 			mm::Bit::Set(SummonBitmap, i);
 		}
 	}
 
-	SquadId = Sheet->GetUInt16Check("squadId", BdatId);
-	SquadScale = Sheet->GetUInt16Check("squadScale", BdatId);
+	SquadId = FLD_EnemyPop_squadId(BdatId, Sheet);
+	SquadScale = FLD_EnemyPop_squadScale(BdatId, Sheet);
 
 	if (not SquadScale)
 	{
 		SquadScale = 100;
 	}
 
-	WavePopInfo.bParty = Sheet->GetUInt8Check("party_flag", BdatId) != 0;
-	WavePopInfo.Priority = Sheet->GetUInt8Check("Wpop_Priority", BdatId);
-	WavePopInfo.TimerCond = Sheet->GetUInt16Check("Wpop_TimerCond", BdatId);
-	WavePopInfo.PopCountCond = Sheet->GetUInt8Check("Wpop_PopNumCond", BdatId);
-	WavePopInfo.BattleLockIndex = Sheet->GetUInt16Check("battlelockname", BdatId) - 1;
+	WavePopInfo.bParty = FLD_EnemyPop_party_flag(BdatId, Sheet) != 0;
+	WavePopInfo.Priority = FLD_EnemyPop_Wpop_Priority(BdatId, Sheet);
+	WavePopInfo.TimerCond = FLD_EnemyPop_Wpop_TimerCond(BdatId, Sheet);
+	WavePopInfo.PopCountCond = FLD_EnemyPop_Wpop_PopNumCond(BdatId, Sheet);
+	WavePopInfo.BattleLockIndex = FLD_EnemyPop_battlelockname(BdatId, Sheet) - 1;
 
-	if (const char* Name = Sheet->GetStringCheck("name", BdatId))
+	if (const char* Name = FLD_EnemyPop_name(BdatId, Sheet))
 	{
 		if (mm::String::Equals(Name, "ma20a_b05_23") or mm::String::Equals(Name, "ma20a_b05_24"))
 		{
@@ -120,19 +113,19 @@ void gmk::Enemy::Create(const gmk::EnemyParams& InParams)
 		}
 	}
 
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", BdatId);
-	uint16 PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", BdatId);
-	uint16 PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", BdatId);
-	uint16 PopQuestId = Sheet->GetUInt16Check("QuestFlag", BdatId);
-	uint8 PopQuestMin = Sheet->GetUInt8Check("QuestFlagMin", BdatId);
-	uint8 PopQuestMax = Sheet->GetUInt8Check("QuestFlagMax", BdatId);
-	uint32 PopTimeMask = Sheet->GetUInt32Check("POP_TIME", BdatId);
-	uint8 PopWeatherMask = Sheet->GetUInt8Check("popWeather", BdatId);
-	bool bPopCloud = Sheet->GetFlagValue("flag", BdatId, "popCloud");
-	uint16 InvincibleQuestId = Sheet->GetUInt16Check("muteki_QuestFlag", BdatId);
-	uint8 InvincibleQuestMin = Sheet->GetUInt8Check("muteki_QuestFlagMin", BdatId);
-	uint8 InvincibleQuestMax = Sheet->GetUInt8Check("muteki_QuestFlagMax", BdatId);
-	uint16 InvincibleConditionId = Sheet->GetUInt16Check("muteki_Condition", BdatId);
+	uint16 PopConditionId = FLD_EnemyPop_Condition(BdatId, Sheet);
+	uint16 PopScenarioMin = FLD_EnemyPop_ScenarioFlagMin(BdatId, Sheet);
+	uint16 PopScenarioMax = FLD_EnemyPop_ScenarioFlagMax(BdatId, Sheet);
+	uint16 PopQuestId = FLD_EnemyPop_QuestFlag(BdatId, Sheet);
+	uint8 PopQuestMin = FLD_EnemyPop_QuestFlagMin(BdatId, Sheet);
+	uint8 PopQuestMax = FLD_EnemyPop_QuestFlagMax(BdatId, Sheet);
+	uint32 PopTimeMask = FLD_EnemyPop_POP_TIME(BdatId, Sheet);
+	uint8 PopWeatherMask = FLD_EnemyPop_popWeather(BdatId, Sheet);
+	bool bPopCloud = FLD_EnemyPop_popCloud(BdatId, Sheet);
+	uint16 InvincibleQuestId = FLD_EnemyPop_muteki_QuestFlag(BdatId, Sheet);
+	uint8 InvincibleQuestMin = FLD_EnemyPop_muteki_QuestFlagMin(BdatId, Sheet);
+	uint8 InvincibleQuestMax = FLD_EnemyPop_muteki_QuestFlagMax(BdatId, Sheet);
+	uint16 InvincibleConditionId = FLD_EnemyPop_muteki_Condition(BdatId, Sheet);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitScenarioCond(PopScenario, PopScenarioMin, PopScenarioMax);
@@ -152,14 +145,9 @@ void gmk::Enemy::Create(const gmk::EnemyParams& InParams)
 
 	uint32 SquadMemberCount = 0;
 
-	const char* BdatValueNames[gmk::ENEMY_TYPE_MAX] =
-	{
-		"ene1num", "ene2num", "ene3num", "ene4num",
-	};
-
 	for (uint32 i = 0; i < gmk::ENEMY_TYPE_MAX; ++i)
 	{
-		SquadMemberCount += Sheet->GetUInt8(BdatValueNames[i], BdatId);
+		SquadMemberCount += FLD_EnemyPop_enenum(BdatId, i, Sheet);
 	}
 
 	CreateSquad(SquadId, SquadMemberCount, SquadScale / 100.0f);
@@ -594,24 +582,15 @@ void gmk::Enemy::CreatePopInfo(const bdat::Sheet* InSheet, uint32 InBdatId, uint
 {
 	DisposePopInfo();
 
-	PopInfo.bPriority = InSheet->GetFlagValue("flag", InBdatId, "ene_priority") != 0;
-	PopInfo.PopAction = (GfEnemyPopAction)InSheet->GetUInt8Check("pop_act_type", InBdatId);
-
-	const char* BdatValueNames[][gmk::ENEMY_TYPE_MAX] =
-	{
-		{ "ene1ID", "ene2ID", "ene3ID", "ene4ID" },
-		{ "ene1Lv", "ene2Lv", "ene3Lv", "ene4Lv" },
-		{ "ene1Per", "ene2Per", "ene3Per", "ene4Per" },
-		{ "ene1num", "ene2num", "ene3num", "ene4num" },
-		{ "ene1move", "ene2move", "ene3move", "ene4move" },
-	};
+	PopInfo.bPriority = FLD_EnemyPop_ene_priority(InBdatId, InSheet) != 0;
+	PopInfo.PopAction = (GfEnemyPopAction)FLD_EnemyPop_pop_act_type(InBdatId, InSheet);
 
 	for (uint32 i = 0; i < gmk::ENEMY_TYPE_MAX; ++i)
 	{
 		gmk::EnemyPopTypeInfo& TypeInfo = PopInfo.Types[i];
 
 		TypeInfo = gmk::EnemyPopTypeInfo();
-		TypeInfo.ArrangeId = InSheet->GetUInt16Check(BdatValueNames[0][i], InBdatId);
+		TypeInfo.ArrangeId = FLD_EnemyPop_eneID(InBdatId, i, InSheet);
 
 		if (TypeInfo.ArrangeId)
 		{
@@ -622,11 +601,11 @@ void gmk::Enemy::CreatePopInfo(const bdat::Sheet* InSheet, uint32 InBdatId, uint
 			if (not InGenusId or InGenusId == GenusId)
 			{
 				TypeInfo.GenusId = GenusId;
-				TypeInfo.LevelRev = InSheet->GetInt8Check(BdatValueNames[1][i], InBdatId);
-				TypeInfo.Chance = InSheet->GetUInt8Check(BdatValueNames[2][i], InBdatId);
+				TypeInfo.LevelRev = FLD_EnemyPop_eneLv(InBdatId, i, InSheet);
+				TypeInfo.Chance = FLD_EnemyPop_enePer(InBdatId, i, InSheet);
 				TypeInfo.PopCountMax = 0;
 
-				uint32 Count = InSheet->GetUInt8Check(BdatValueNames[3][i], InBdatId);
+				uint32 Count = FLD_EnemyPop_enenum(InBdatId, i, InSheet);
 
 				for (uint32 j = 0; j < Count; ++j)
 				{
@@ -642,7 +621,7 @@ void gmk::Enemy::CreatePopInfo(const bdat::Sheet* InSheet, uint32 InBdatId, uint
 					TypeInfo.WaitingGameObjHandles->Initialize(GfMem_Program, TypeInfo.PopCountMax);
 					TypeInfo.GameObjHandles = mm::New<mm::Vector<GfObjHandle>>(MM_TAG_ALLOC(GfMem_Program));
 					TypeInfo.GameObjHandles->Initialize(GfMem_Program, TypeInfo.PopCountMax);
-					TypeInfo.ActMoveId = InSheet->GetUInt8Check(BdatValueNames[4][i], InBdatId);
+					TypeInfo.ActMoveId = FLD_EnemyPop_enemove(InBdatId, i, InSheet);
 
 					if (not TypeInfo.ActMoveId)
 					{

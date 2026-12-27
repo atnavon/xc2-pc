@@ -2,8 +2,7 @@
 
 #include "Util.h"
 
-#include "bdat/Sheet.h"
-
+#include "gf/GfBdat_FLD_MapJump.h"
 #include "gf/GfGameManager.h"
 #include "gf/GfPlayFactory.h"
 
@@ -27,16 +26,14 @@ void gmk::ObjMapJump::Create(const gmk::ObjParams& InParams)
 		return;
 	}
 
-	const bdat::Sheet* Sheet = GetSheet();
+	MapJumpId = FLD_MapJump_MapJumpId(InParams.Id);
 
-	MapJumpId = Sheet->GetUInt16Check("MapJumpId", InParams.Id);
-
-	uint16 PopConditionId = Sheet->GetUInt16Check("Condition", InParams.Id);
-	uint16 PopScenarioMin = Sheet->GetUInt16Check("ScenarioFlagMin", InParams.Id);
-	uint16 PopScenarioMax = Sheet->GetUInt16Check("ScenarioFlagMax", InParams.Id);
-	uint16 PopQuestId = Sheet->GetUInt16Check("QuestFlag", InParams.Id);
-	uint8 PopQuestMin = Sheet->GetUInt8Check("QuestFlagMin", InParams.Id);
-	uint8 PopQuestMax = Sheet->GetUInt8Check("QuestFlagMax", InParams.Id);
+	uint16 PopConditionId = FLD_MapJump_Condition(InParams.Id);
+	uint16 PopScenarioMin = FLD_MapJump_ScenarioFlagMin(InParams.Id);
+	uint16 PopScenarioMax = FLD_MapJump_ScenarioFlagMax(InParams.Id);
+	uint16 PopQuestId = FLD_MapJump_QuestFlag(InParams.Id);
+	uint8 PopQuestMin = FLD_MapJump_QuestFlagMin(InParams.Id);
+	uint8 PopQuestMax = FLD_MapJump_QuestFlagMax(InParams.Id);
 
 	gmk::Util::InitGameCond(PopCondition, PopConditionId);
 	gmk::Util::InitScenarioCond(PopScenario, PopScenarioMin, PopScenarioMax);
