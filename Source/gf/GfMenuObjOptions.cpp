@@ -111,7 +111,7 @@ static constexpr GfMenuOptionsListInfo DisplayListInfos[] =
 	{ GfMenuPcMsgId_FrameGeneration, GfMenuPcMsgId_FrameGenerationCaption, 1, 2, { GfMenuPcMsgId_Off, GfMenuPcMsgId_On } },
 	{ GfMenuPcMsgId_ShadowQuality, GfMenuPcMsgId_ShadowQualityCaption, 2, 4, { GfMenuPcMsgId_Low, GfMenuPcMsgId_Medium, GfMenuPcMsgId_High, GfMenuPcMsgId_Ultra } },
 	{ GfMenuPcMsgId_ReflectionQuality, GfMenuPcMsgId_ReflectionQualityCaption, 2, 4, { GfMenuPcMsgId_Low, GfMenuPcMsgId_Medium, GfMenuPcMsgId_High, GfMenuPcMsgId_Ultra } },
-	{ GfMenuPcMsgId_PostProcessingQuality, GfMenuPcMsgId_PostProcessingQualityCaption, 2, 3, { GfMenuPcMsgId_Low, GfMenuPcMsgId_Medium, GfMenuPcMsgId_High } },
+	{ GfMenuPcMsgId_PostProcessingQuality, GfMenuPcMsgId_PostProcessingQualityCaption, 3, 4, { GfMenuPcMsgId_Low, GfMenuPcMsgId_Medium, GfMenuPcMsgId_High, GfMenuPcMsgId_Ultra } },
 	{ GfMenuPcMsgId_EnvironmentQuality, GfMenuPcMsgId_EnvironmentQualityCaption, 1, 4, { GfMenuPcMsgId_Low, GfMenuPcMsgId_Medium, GfMenuPcMsgId_High, GfMenuPcMsgId_Ultra } },
 	{ GfMenuPcMsgId_CloudQuality, GfMenuPcMsgId_CloudQualityCaption, 2, 4, { GfMenuPcMsgId_Low, GfMenuPcMsgId_Medium, GfMenuPcMsgId_High, GfMenuPcMsgId_Ultra } },
 };

@@ -165,6 +165,7 @@ enum DrShdDataPostType : uint32
 	DrShdDataPostType_HdrResolve,
 	DrShdDataPostType_superResMvec,
 	DrShdDataPostType_superResMvecCloud,
+	DrShdDataPostType_blmBlurWide,
 	DrShdDataPostType_COUNT,
 };
 

@@ -112,19 +112,6 @@ void ml::DrPixelPostObjDepthOfField::Update()
 
 	if (PostParams.DepthOfFieldScaleLevel != ScaleLevel)
 	{
-		switch (PostParams.DepthOfFieldScaleLevel)
-		{
-			case 0:
-				PixelScale = 1.0f;
-				break;
-			case 1:
-				PixelScale = 2.0f;
-				break;
-			default:
-				PixelScale = 4.0f;
-				break;
-		}
-
 		ScaleLevel = PostParams.DepthOfFieldScaleLevel;
 
 		InitializeTargets(ml::DrViewResizeState_Both);
@@ -440,13 +427,12 @@ void ml::DrPixelPostObjDepthOfField::RenderPass1()
 
 	if (UniformUtil.BeginUniformBlock())
 	{
-		float InputWidth = DownTarget->GetWidth();
-		float InputHeight = DownTarget->GetHeight();
 		float Offsets[48];
 		uint32 KernelRadius = PostParams.bDepthOfFieldHighQuality ? 12 : 6;
-		float SampleWidth = InputWidth / DrawManager->GetView().RenderScale.X;
-		float SampleHeight = InputHeight / DrawManager->GetView().RenderScale.Y;
-		float KernelScale = PixelScale;
+		mm::Vec2ui16 ReferenceSize = GetReferenceSize();
+		float SampleWidth = ReferenceSize.X / 4.0f;
+		float SampleHeight = ReferenceSize.Y / 4.0f;
+		float KernelScale = 1.0f;
 
 		if (PostParams.bDepthOfFieldHighQuality)
 		{
@@ -510,13 +496,12 @@ void ml::DrPixelPostObjDepthOfField::RenderPass2()
 
 	if (UniformUtil.BeginUniformBlock())
 	{
-		float InputWidth = DownTarget->GetWidth();
-		float InputHeight = DownTarget->GetHeight();
 		float Offsets[48];
 		uint32 KernelRadius = PostParams.bDepthOfFieldHighQuality ? 12 : 6;
-		float SampleWidth = InputWidth / DrawManager->GetView().RenderScale.X;
-		float SampleHeight = InputHeight / DrawManager->GetView().RenderScale.Y;
-		float KernelScale = PixelScale;
+		mm::Vec2ui16 ReferenceSize = GetReferenceSize();
+		float SampleWidth = ReferenceSize.X / 4.0f;
+		float SampleHeight = ReferenceSize.Y / 4.0f;
+		float KernelScale = 1.0f;
 
 		if (PostParams.bDepthOfFieldHighQuality)
 		{

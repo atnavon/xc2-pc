@@ -137,7 +137,6 @@ struct DrPostParams
 	float TonemapHistogramLow = 0.75f;
 	float TonemapHistogramHigh = 0.85f;
 	bool bBloom = true;
-	bool bBloom2PassExtract = true;
 	bool bBloomBlurCollect = true;
 	bool bBloomNormalizeWeights = false;
 	float BloomEmissiveStrength = 0.0f;

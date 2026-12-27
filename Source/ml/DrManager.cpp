@@ -1364,13 +1364,21 @@ void ml::DrManager::ApplyQualityParams(ml::DrPostParams& OutPostParams, const ml
 			break;
 		case ml::DrQualityLevel_Medium:
 			OutPostParams.BloomScaleLevel = 2;
+			OutPostParams.bMotionBlurHighQuality = false;
+			OutPostParams.bMotionBlurGaussianBlur = false;
+			OutPostParams.bTSSAO = true;
+			OutPostParams.bTSSAONormalsQuarter = true;
+			OutPostParams.bTSSAOSelectiveFiltering = false;
+			break;
+		case ml::DrQualityLevel_High:
+			OutPostParams.BloomScaleLevel = 1;
 			OutPostParams.bMotionBlurHighQuality = true;
 			OutPostParams.bMotionBlurGaussianBlur = true;
 			OutPostParams.bTSSAO = true;
 			OutPostParams.bTSSAONormalsQuarter = true;
 			OutPostParams.bTSSAOSelectiveFiltering = false;
 			break;
-		case ml::DrQualityLevel_High:
+		case ml::DrQualityLevel_Ultra:
 			OutPostParams.BloomScaleLevel = 0;
 			OutPostParams.bMotionBlurHighQuality = true;
 			OutPostParams.bMotionBlurGaussianBlur = true;

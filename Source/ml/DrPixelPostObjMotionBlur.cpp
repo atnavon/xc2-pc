@@ -48,10 +48,11 @@ void ml::DrPixelPostObjMotionBlur::InitializeTargets(ml::DrViewResizeState InSta
 	{
 		uint16 RenderWidth = DrawManager->GetView().RenderWidth;
 		uint16 RenderHeight = DrawManager->GetView().RenderHeight;
-		uint16 VelocityWidth = mm::Math::AlignUp<uint16>(RenderWidth / 4, 2);
-		uint16 VelocityHeight = mm::Math::AlignUp<uint16>(RenderHeight / 4, 2);
-		uint16 MaxVelocityWidth = mm::Math::AlignUp<uint16>(RenderWidth / 20, 2);
-		uint16 MaxVelocityHeight = mm::Math::AlignUp<uint16>(RenderHeight / 20, 2);
+		mm::Vec2ui16 ReferenceSize = GetReferenceSize();
+		uint16 VelocityWidth = mm::Math::AlignUp<uint16>(ReferenceSize.X / 4, 2);
+		uint16 VelocityHeight = mm::Math::AlignUp<uint16>(ReferenceSize.Y / 4, 2);
+		uint16 MaxVelocityWidth = mm::Math::AlignUp<uint16>(ReferenceSize.X / 20, 2);
+		uint16 MaxVelocityHeight = mm::Math::AlignUp<uint16>(ReferenceSize.Y / 20, 2);
 		uint16 CalcBlurWidth = mm::Math::AlignUp<uint16>(RenderWidth / 2.5f, 2);
 		uint16 CalcBlurHeight = mm::Math::AlignUp<uint16>(RenderHeight / 2.5f, 2);
 
@@ -152,6 +153,7 @@ void ml::DrPixelPostObjMotionBlur::RenderVelocity()
 
 	if (UniformUtil.BeginUniformBlock())
 	{
+		mm::Vec2ui16 ReferenceSize = GetReferenceSize();
 		uint16 TargetWidth = VelocityTarget->GetWidth();
 		uint16 TargetHeight = VelocityTarget->GetHeight();
 		float TargetHalfPixelWidth = 0.5f / TargetWidth;
@@ -177,7 +179,7 @@ void ml::DrPixelPostObjMotionBlur::RenderVelocity()
 		UniformUtil.SetValueMat44("gProjInv", ViewManager.GetInvProjMatrix(true));
 		UniformUtil.SetValueMat44("gToPrevScreen", ViewManager.GetViewToPrevProjMatrix(true));
 		UniformUtil.SetValueFloatArray("gSampleOffset[0]", SampleOffsets);
-		UniformUtil.SetValueVec4("gSizeOfColor", DrawManager->GetView().RenderWidth, DrawManager->GetView().RenderHeight, 0.0f, 0.0f);
+		UniformUtil.SetValueVec4("gSizeOfColor", ReferenceSize.X, ReferenceSize.Y, 0.0f, 0.0f);
 		UniformUtil.SetValueVec4("gTargetVelocity", PixelVelocity.X - PrevPixelVelocity.X, -PixelVelocity.Y + PrevPixelVelocity.Y, 0.0f, 0.0f);
 
 		UniformUtil.EndUniformBlock();
@@ -398,7 +400,7 @@ void ml::DrPixelPostObjMotionBlur::RenderBlur()
 			mm::Vec4(1.0f - (1.0f / ReferenceWidth), 1.0f - (1.0f / ReferenceHeight), 0.5f / ReferenceWidth, 0.5f / ReferenceHeight),
 			mm::Vec4(1.0f - (1.0f / MaxVelocityWidth), 1.0f - (1.0f / MaxVelocityHeight), 0.5f / MaxVelocityWidth, 0.5f / MaxVelocityHeight),
 		};
-		float PixelRangeScale = mm::Math::Pow(mm::Vec2::LengthSqr(DrawManager->GetView().RenderScale), 0.7f);
+		float PixelRangeScale = mm::Math::Pow(mm::Vec2::LengthSqr(mm::Vec2::One), 0.7f) * mm::Math::FDiv(ColorHeight, GetReferenceSize().Y);
 
 		UniformUtil.SetValueVec4Array("ofs[0]", Offsets);
 		UniformUtil.SetValueVec4("gSizeOfS0", ColorWidth, ColorHeight, 1.0f / ColorWidth, 1.0f / ColorHeight);

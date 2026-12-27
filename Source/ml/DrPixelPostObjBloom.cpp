@@ -24,6 +24,16 @@ ml::DrPixelPostObjBloom::DrPixelPostObjBloom(ml::DrManager* InDrawManager, ml::D
 	DownTarget = mm::New<grlib::ColorTarget>(MM_TAG_ALLOC(InDrawManager->GetSysMem()));
 	DownIntermediateTarget = mm::New<grlib::ColorTarget>(MM_TAG_ALLOC(InDrawManager->GetSysMem()));
 
+	for (uint32 i = 0; i < EXTRACT_PASS_COUNT; ++i)
+	{
+		ExtractTargets[i] = mm::New<grlib::ColorTarget>(MM_TAG_ALLOC(InDrawManager->GetSysMem()));
+	}
+
+	for (uint32 i = 0; i < DOWN_SOURCE_MAX; ++i)
+	{
+		DownSourceTargets[i] = mm::New<grlib::ColorTarget>(MM_TAG_ALLOC(InDrawManager->GetSysMem()));
+	}
+
 	for (uint32 i = 0; i < BLUR_PASS_COUNT; ++i)
 	{
 		BlurTargets[i][0] = mm::New<grlib::ColorTarget>(MM_TAG_ALLOC(InDrawManager->GetSysMem()));
@@ -36,6 +46,16 @@ ml::DrPixelPostObjBloom::~DrPixelPostObjBloom()
 	mm::Delete(DrawManager->GetSysMem(), DownTarget);
 	mm::Delete(DrawManager->GetSysMem(), DownIntermediateTarget);
 
+	for (uint32 i = 0; i < EXTRACT_PASS_COUNT; ++i)
+	{
+		mm::Delete(DrawManager->GetSysMem(), ExtractTargets[i]);
+	}
+
+	for (uint32 i = 0; i < DOWN_SOURCE_MAX; ++i)
+	{
+		mm::Delete(DrawManager->GetSysMem(), DownSourceTargets[i]);
+	}
+
 	for (uint32 i = 0; i < BLUR_PASS_COUNT; ++i)
 	{
 		mm::Delete(DrawManager->GetSysMem(), BlurTargets[i][0]);
@@ -45,43 +65,56 @@ ml::DrPixelPostObjBloom::~DrPixelPostObjBloom()
 
 void ml::DrPixelPostObjBloom::InitializeTargets(ml::DrViewResizeState InState)
 {
-	const ml::DrPostParams& PostParams = DrawManager->GetPostParams();
-	uint16 RenderWidth = DrawManager->GetView().RenderWidth;
-	uint16 RenderHeight = DrawManager->GetView().RenderHeight;
-	uint16 Width = RenderWidth;
-	uint16 Height = RenderHeight;
+	const ml::DrRenderView& View = DrawManager->GetView();
+	mm::Vec2ui16 ReferenceSize = GetReferenceSize();
 
-	switch (PostParams.BloomScaleLevel)
-	{
-		case 1:
-			Width /= 2;
-			Height /= 2;
-			break;
-		case 2:
-			Width /= 4;
-			Height /= 4;
-			break;
-	}
+	SizeScale = 1 << (2 - DrawManager->GetPostParams().BloomScaleLevel);
 
-	uint16 HalfWidth = mm::Math::AlignUp<uint16>(Width / 2, 2);
-	uint16 HalfHeight = mm::Math::AlignUp<uint16>(Height / 2, 2);
+	uint16 BaseWidth = mm::Math::AlignUp<uint16>(ReferenceSize.X / 4, 2);
+	uint16 BaseHeight = mm::Math::AlignUp<uint16>(ReferenceSize.Y / 4, 2);
+	uint32 ExtractScale = SizeScale > 1 ? 4 : 2;
+	uint16 ExtractWidth = BaseWidth * ExtractScale;
+	uint16 ExtractHeight = BaseHeight * ExtractScale;
+	uint32 IntermediateScale = mm::Math::Min(SizeScale * 2, 4);
 
 	if (InState != ml::DrViewResizeState_Odd)
 	{
-		DownTarget->InitializeColorTarget(HalfWidth, HalfHeight, grlib::Format_R11G11B10F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture);
+		DownTarget->InitializeColorTarget(BaseWidth * SizeScale, BaseHeight * SizeScale, grlib::Format_R11G11B10F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture);
 		DownTarget->SetDebugName("Bloom down");
 
-		DownIntermediateTarget->InitializeColorTarget(Width, Height, grlib::Format_R11G11B10F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture);
+		DownIntermediateTarget->InitializeColorTarget(BaseWidth * IntermediateScale, BaseHeight * IntermediateScale, grlib::Format_R11G11B10F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture);
 		DownIntermediateTarget->SetDebugName("Bloom down intermediate");
 
-		uint16 BlurPassWidth = HalfWidth;
-		uint16 BlurPassHeight = HalfHeight;
+		uint16 SourceWidth = View.RenderWidth;
+		uint16 SourceHeight = View.RenderHeight;
+		uint16 SourceMaxHeight = ExtractHeight * (SizeScale > 2 ? 3 : 2);
+
+		DownSourceCount = 0;
+
+		while (SourceHeight >= SourceMaxHeight and DownSourceCount < DOWN_SOURCE_MAX)
+		{
+			SourceWidth = (SourceWidth + 1) / 2;
+			SourceHeight = (SourceHeight + 1) / 2;
+
+			DownSourceTargets[DownSourceCount]->InitializeColorTarget(SourceWidth, SourceHeight, grlib::Format_R11G11B10F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture);
+			DownSourceTargets[DownSourceCount]->SetDebugName(mm::Str32::Format("Bloom down source %d", DownSourceCount));
+
+			DownSourceCount++;
+		}
+
+		ExtractTargets[0]->InitializeColorTarget(ExtractWidth, SourceHeight, grlib::Format_R11G11B10F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture);
+		ExtractTargets[0]->SetDebugName("Bloom extract hor");
+		ExtractTargets[1]->InitializeColorTarget(ExtractWidth, ExtractHeight, grlib::Format_R11G11B10F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture);
+		ExtractTargets[1]->SetDebugName("Bloom extract vert");
+
+		uint16 BlurPassWidth = BaseWidth;
+		uint16 BlurPassHeight = BaseHeight;
 
 		for (uint32 i = 0; i < BLUR_PASS_COUNT; ++i)
 		{
-			BlurTargets[i][0]->InitializeColorTarget(BlurPassWidth, BlurPassHeight, grlib::Format_R11G11B10F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture);
+			BlurTargets[i][0]->InitializeColorTarget(BlurPassWidth * SizeScale, BlurPassHeight * SizeScale, grlib::Format_R11G11B10F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture);
 			BlurTargets[i][0]->SetDebugName(mm::Str32::Format("Bloom gauss hor %d", i));
-			BlurTargets[i][1]->InitializeColorTarget(BlurPassWidth, BlurPassHeight, grlib::Format_R11G11B10F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture);
+			BlurTargets[i][1]->InitializeColorTarget(BlurPassWidth * SizeScale, BlurPassHeight * SizeScale, grlib::Format_R11G11B10F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture);
 			BlurTargets[i][1]->SetDebugName(mm::Str32::Format("Bloom gauss vert %d", i));
 
 			BlurPassWidth = mm::Math::AlignUp<uint16>(BlurPassWidth / 2, 2);
@@ -110,14 +143,15 @@ void ml::DrPixelPostObjBloom::RenderExtract()
 
 	const ml::DrPostParams& PostParams = DrawManager->GetPostParams();
 
-	if (PostParams.bTMAA and PostParams.bBloom2PassExtract)
+	if (PostParams.bTMAA)
 	{
-		RenderDownscale(1);
-		RenderDownscale(2);
+		RenderDownscaleSource();
+		RenderDownscaleBlur();
+		RenderDownscale(true);
 	}
 	else
 	{
-		RenderDownscale(0);
+		RenderDownscale(false);
 	}
 
 	RenderGaussianBlur();
@@ -172,8 +206,8 @@ void ml::DrPixelPostObjBloom::RenderCollect()
 			{
 				Ratios[i * 4 + 0] = PostParams.BloomWeight[i];
 				Ratios[i * 4 + 1] = PostParams.BloomSaturation[i];
-				Ratios[i * 4 + 2] = 0.25f / BlurTargets[i][1]->GetWidth();
-				Ratios[i * 4 + 3] = 0.25f / BlurTargets[i][1]->GetHeight();
+				Ratios[i * 4 + 2] = 0.25f * SizeScale / BlurTargets[i][1]->GetWidth();
+				Ratios[i * 4 + 3] = 0.25f * SizeScale / BlurTargets[i][1]->GetHeight();
 			}
 		}
 		else
@@ -182,8 +216,8 @@ void ml::DrPixelPostObjBloom::RenderCollect()
 			{
 				Ratios[i * 4 + 0] = PostParams.BloomWeight[i] / TotalWeight;
 				Ratios[i * 4 + 1] = PostParams.BloomSaturation[i];
-				Ratios[i * 4 + 2] = 0.25f / BlurTargets[i][1]->GetWidth();
-				Ratios[i * 4 + 3] = 0.25f / BlurTargets[i][1]->GetHeight();
+				Ratios[i * 4 + 2] = 0.25f * SizeScale / BlurTargets[i][1]->GetWidth();
+				Ratios[i * 4 + 3] = 0.25f * SizeScale / BlurTargets[i][1]->GetHeight();
 			}
 		}
 
@@ -251,7 +285,7 @@ void ml::DrPixelPostObjBloom::RenderCollectBlur()
 		Scale[3] = 0.5f / TargetHeight;
 
 		UniformUtil.SetValueFloatArray("gScal", Scale);
-		UniformUtil.SetValueVec4("gParm", 0.0f, 0.0f, 1.0f / TargetWidth, 1.0f / TargetHeight);
+		UniformUtil.SetValueVec4("gParm", 0.0f, 0.0f, 0.5f * SizeScale / DownTarget->GetWidth(), 0.5f * SizeScale / DownTarget->GetHeight());
 
 		UniformUtil.EndUniformBlock();
 	}
@@ -325,54 +359,73 @@ void ml::DrPixelPostObjBloom::RenderBloom()
 	ShaderDataManager.DrawScreenQuad();
 }
 
-void ml::DrPixelPostObjBloom::RenderDownscale(uint32 InPass)
+void ml::DrPixelPostObjBloom::RenderDownscaleSource()
 {
-	GRL_DRAW_SCOPE_V("Downscale pass %d", InPass);
+	GRL_DRAW_SCOPE("Downscale source");
+
+	ml::DrAPCache& APCache = DrawManager->GetAPCache();
+	ml::DrShdDataManager& ShaderDataManager = DrawManager->GetShaderManager().GetDataManager();
+	ml::DrShdDataShader& Shader = ShaderDataManager.GetPostShader(ml::DrShdDataPostType_blmDown2Pass);
+	grlib::ColorTarget* InputTarget = PostManager->GetTMAA().GetBloomColorTarget();
+
+	for (uint32 i = 0; i < DownSourceCount; ++i)
+	{
+		grlib::State::BarrierColorRead(InputTarget);
+		grlib::State::SetColorTargetOnly(DownSourceTargets[i], true);
+
+		Shader.SetDeclarationByName("DECL_PASS", 1);
+		Shader.BindShader(0);
+
+		grlib::ShaderProgram* Program = Shader.GetActiveProgram();
+		grlib::UniformUtility UniformUtil(Program, "U_POST");
+
+		if (UniformUtil.BeginUniformBlock())
+		{
+			float Params[8] = { 0.0f, 0.0f, 0.25f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+
+			UniformUtil.SetValueVec4("gScal", 1.0f, 1.0f, 0.0f, 0.0f);
+			UniformUtil.SetValueFloatArray("ratio[0]", Params);
+
+			UniformUtil.EndUniformBlock();
+		}
+
+		APCache.BeginTextureSampling(ml::DrAPTextureAddress_Clamp, ml::DrAPTextureFilter_Linear);
+		APCache.SetTexture(InputTarget, Program->GetTextureLocation("s0"));
+
+		ShaderDataManager.BindScreenQuadTex();
+		ShaderDataManager.DrawScreenQuad();
+
+		InputTarget = DownSourceTargets[i];
+	}
+}
+
+void ml::DrPixelPostObjBloom::RenderDownscale(bool bInExtract)
+{
+	GRL_DRAW_SCOPE("Downscale");
 
 	const ml::DrPostParams& PostParams = DrawManager->GetPostParams();
 
-	grlib::ColorTarget* OutputTarget = nullptr;
 	grlib::ColorTarget* InputTarget = nullptr;
 	grlib::Texture* ColorTexture = PixelManager->GetActiveColorBufferTarget();
 
-	if (InPass == 2)
+	if (bInExtract)
 	{
-		InputTarget = DownIntermediateTarget;
+		InputTarget = ExtractTargets[1];
 	}
 	else
 	{
-		if (PostParams.bTMAA)
-		{
-			InputTarget = PostManager->GetTMAA().GetBloomColorTarget();
-		}
-		else
-		{
-			InputTarget = PixelManager->GetColorTarget(ml::DrPixelColorTargetType_Bloom);
-		}
-	}
-
-	if (InPass == 1)
-	{
-		OutputTarget = DownIntermediateTarget;
-	}
-	else
-	{
-		OutputTarget = DownTarget;
+		InputTarget = PixelManager->GetColorTarget(ml::DrPixelColorTargetType_Bloom);
 	}
 
 	grlib::State::BarrierColorRead(InputTarget);
 	grlib::State::BarrierColorRead(PixelManager->GetActiveColorBufferTarget());
-	grlib::State::SetColorTargetOnly(OutputTarget, true);
+	grlib::State::SetColorTargetOnly(DownTarget, true);
 
 	ml::DrAPCache& APCache = DrawManager->GetAPCache();
 	ml::DrShdDataManager& ShaderDataManager = DrawManager->GetShaderManager().GetDataManager();
-	ml::DrShdDataShader& Shader = ShaderDataManager.GetPostShader(InPass == 0 ? ml::DrShdDataPostType_toneBlm : ml::DrShdDataPostType_blmDown2Pass);
+	ml::DrShdDataShader& Shader = ShaderDataManager.GetPostShader(bInExtract ? ml::DrShdDataPostType_blmDown2Pass : ml::DrShdDataPostType_toneBlm);
 
-	if (InPass == 1)
-	{
-		Shader.SetDeclarationByName("DECL_PASS", 1);
-	}
-	else if (InPass == 2)
+	if (bInExtract)
 	{
 		Shader.SetDeclarationByName("DECL_PASS", 2);
 	}
@@ -386,10 +439,10 @@ void ml::DrPixelPostObjBloom::RenderDownscale(uint32 InPass)
 	{
 		float Scale[4];
 
-		if (mm::OneOf(InPass, 0, 1))
+		if (not bInExtract)
 		{
-			float TargetWidth = OutputTarget->GetWidth();
-			float TargetHeight = OutputTarget->GetHeight();
+			float TargetWidth = DownTarget->GetWidth();
+			float TargetHeight = DownTarget->GetHeight();
 
 			Scale[0] = (2.0f / TargetWidth) + 1.0f;
 			Scale[1] = (2.0f / TargetHeight) + 1.0f;
@@ -415,14 +468,14 @@ void ml::DrPixelPostObjBloom::RenderDownscale(uint32 InPass)
 		Params[6] = PixelManager->GetTonemapBloomStrength();
 		Params[7] = 1.0f / PixelManager->GetTonemapExposure();
 
-		float Offsets[8];
+		UniformUtil.SetValueFloatArray("gScal", Scale);
+		UniformUtil.SetValueFloatArray("ratio[0]", Params);
 
-		if (mm::OneOf(InPass, 0, 1))
+		if (not bInExtract)
 		{
-			float ColorTextureWidth = ColorTexture->GetWidth();
-			float ColorTextureHeight = ColorTexture->GetHeight();
-			float WidthOffset = 1.0f / ColorTextureWidth;
-			float HeightOffset = 1.0f / ColorTextureHeight;
+			float WidthOffset = 1.0f / ColorTexture->GetWidth();
+			float HeightOffset = 1.0f / ColorTexture->GetHeight();
+			float Offsets[8];
 
 			Offsets[0] = -WidthOffset;
 			Offsets[1] = -HeightOffset;
@@ -432,27 +485,9 @@ void ml::DrPixelPostObjBloom::RenderDownscale(uint32 InPass)
 			Offsets[5] = -HeightOffset;
 			Offsets[6] = WidthOffset;
 			Offsets[7] = HeightOffset;
-		}
-		else
-		{
-			float TargetWidth = OutputTarget->GetWidth();
-			float TargetHeight = OutputTarget->GetHeight();
-			float WidthOffset = (1.0f / TargetWidth) / TargetWidth;
-			float HeightOffset = (1.0f / TargetHeight) / TargetHeight;
 
-			Offsets[0] = WidthOffset;
-			Offsets[1] = HeightOffset;
-			Offsets[2] = WidthOffset * 3.0f;
-			Offsets[3] = HeightOffset;
-			Offsets[4] = WidthOffset * 3.0f;
-			Offsets[5] = HeightOffset * 3.0f;
-			Offsets[6] = WidthOffset;
-			Offsets[7] = HeightOffset * 3.0f;
+			UniformUtil.SetValueFloatArray("ofs[0]", Offsets);
 		}
-
-		UniformUtil.SetValueFloatArray("gScal", Scale);
-		UniformUtil.SetValueFloatArray("ratio[0]", Params);
-		UniformUtil.SetValueFloatArray("ofs[0]", Offsets);
 
 		UniformUtil.EndUniformBlock();
 	}
@@ -467,82 +502,92 @@ void ml::DrPixelPostObjBloom::RenderDownscale(uint32 InPass)
 	ShaderDataManager.BindScreenQuadTex();
 	ShaderDataManager.DrawScreenQuad();
 
-	grlib::State::BarrierColorRead(OutputTarget);
+	grlib::State::BarrierColorRead(DownTarget);
+}
+
+void ml::DrPixelPostObjBloom::RenderDownscaleBlur()
+{
+	GRL_DRAW_SCOPE("Downscale blur");
+
+	const ml::DrPostParams& PostParams = DrawManager->GetPostParams();
+	grlib::ColorTarget* InputTarget = DownSourceCount > 0 ? DownSourceTargets[DownSourceCount - 1] : PostManager->GetTMAA().GetBloomColorTarget();
+
+	grlib::State::BarrierColorRead(InputTarget);
+
+	DrawManager->GetAPCache().BeginTextureSampling(ml::DrAPTextureAddress_Clamp, ml::DrAPTextureFilter_Linear);
+
+	float PassWidth = mm::Math::FDiv(DownTarget->GetWidth() * 2, SizeScale);
+	float PassHeight = mm::Math::FDiv(DownTarget->GetHeight() * 2, SizeScale);
+	mm::Vec4 Offsets[5];
+
+	MakeGaussKernelHor(Offsets, 2, PassWidth, 1.0f, 1.0f);
+	RenderBlur(InputTarget, ExtractTargets[0], Offsets, true, mm::Vec4(mm::Math::Max(InputTarget->GetWidth(), ExtractTargets[0]->GetWidth()), 1.0f, 1.0f / DownTarget->GetWidth(), 0.0f));
+
+	MakeGaussKernelVert(Offsets, 2, PassHeight, PostParams.BloomEmissiveStrength, 1.0f);
+	RenderBlur(ExtractTargets[0], ExtractTargets[1], Offsets, true, mm::Vec4(1.0f, mm::Math::Max(ExtractTargets[0]->GetHeight(), ExtractTargets[1]->GetHeight()), 0.0f, 1.0f / DownTarget->GetHeight()));
 }
 
 void ml::DrPixelPostObjBloom::RenderGaussianBlur()
 {
 	GRL_DRAW_SCOPE("Gaussian blur");
 
-	ml::DrAPCache& APCache = DrawManager->GetAPCache();
 	const ml::DrPostParams& PostParams = DrawManager->GetPostParams();
-	ml::DrShdDataManager& ShaderDataManager = DrawManager->GetShaderManager().GetDataManager();
-	ml::DrShdDataShader& Shader = ShaderDataManager.GetPostShader(ml::DrShdDataPostType_blmBlur);
 
-	Shader.BindShader(0);
+	DrawManager->GetAPCache().BeginTextureSamplingBorderBlack();
 
-	grlib::ShaderProgram* Program = Shader.GetActiveProgram();
-	grlib::UniformUtility UniformUtility(Program, "U_POST");
-
-	uint32 InputTexLocation = Program->GetTextureLocation("s0");
-
-	APCache.BeginTextureSamplingBorderBlack();
-
-	ShaderDataManager.BindScreenQuadTex();
-
-	float PassWidth = DownTarget->GetWidth() / DrawManager->GetView().RenderScale.X;
-	float PassHeight = DownTarget->GetHeight() / DrawManager->GetView().RenderScale.Y;
+	float PassWidth = mm::Math::FDiv(DownTarget->GetWidth(), SizeScale);
+	float PassHeight = mm::Math::FDiv(DownTarget->GetHeight(), SizeScale);
 	int32 KernelSide = PostParams.BloomBlurKernelSize / 2;
 
 	for (uint32 i = 0; i < BLUR_PASS_COUNT; ++i)
 	{
 		mm::Vec4 Offsets[5];
 
-		grlib::State::SetColorTargetOnly(BlurTargets[i][0], true);
-
-		if (i == 0)
-		{
-			APCache.SetTexture(DownTarget, InputTexLocation);
-		}
-		else
-		{
-			APCache.SetTexture(BlurTargets[i - 1][1], InputTexLocation);
-		}
-
 		MakeGaussKernelHor(Offsets, KernelSide, PassWidth * PostParams.BloomBlurOffset[i], PostParams.BloomBlurStrength[i], PostParams.BloomBlurDeviation[i]);
-
-		if (UniformUtility.BeginUniformBlock())
-		{
-			UniformUtility.SetValueVec4("gScal", 1.0f, 1.0f, 0.0f, 0.0f);
-			UniformUtility.SetValueVec4Array("ofs[0]", Offsets);
-
-			UniformUtility.EndUniformBlock();
-		}
-
-		ShaderDataManager.DrawScreenQuad();
-
-		grlib::State::BarrierColorRead(BlurTargets[i][0]);
-		grlib::State::SetColorTargetOnly(BlurTargets[i][1], true);
-
-		APCache.SetTexture(BlurTargets[i][0], InputTexLocation);
+		RenderBlur(i == 0 ? DownTarget : BlurTargets[i - 1][1], BlurTargets[i][0], Offsets, SizeScale > 1, mm::Vec4(BlurTargets[i][0]->GetWidth(), 1.0f, 0.0f, 0.0f));
 
 		MakeGaussKernelVert(Offsets, KernelSide, PassHeight * PostParams.BloomBlurOffset[i], PostParams.BloomBlurStrength[i], PostParams.BloomBlurDeviation[i]);
-
-		if (UniformUtility.BeginUniformBlock())
-		{
-			UniformUtility.SetValueVec4("gScal", 1.0f, 1.0f, 0.0f, 0.0f);
-			UniformUtility.SetValueVec4Array("ofs[0]", Offsets);
-
-			UniformUtility.EndUniformBlock();
-		}
-
-		ShaderDataManager.DrawScreenQuad();
-
-		grlib::State::BarrierColorRead(BlurTargets[i][1]);
+		RenderBlur(BlurTargets[i][0], BlurTargets[i][1], Offsets, SizeScale > 1, mm::Vec4(1.0f, BlurTargets[i][1]->GetHeight(), 0.0f, 0.0f));
 
 		PassWidth *= 0.5f;
 		PassHeight *= 0.5f;
 	}
+}
+
+void ml::DrPixelPostObjBloom::RenderBlur(grlib::ColorTarget* InInputTarget, grlib::ColorTarget* InOutputTarget, mm::Vec4(&InOffsets)[5], bool bInWide, const mm::Vec4& InSize)
+{
+	ml::DrShdDataManager& ShaderDataManager = DrawManager->GetShaderManager().GetDataManager();
+	ml::DrShdDataShader& Shader = ShaderDataManager.GetPostShader(bInWide ? ml::DrShdDataPostType_blmBlurWide : ml::DrShdDataPostType_blmBlur);
+
+	grlib::State::SetColorTargetOnly(InOutputTarget, true);
+
+	Shader.BindShader(0);
+
+	grlib::ShaderProgram* Program = Shader.GetActiveProgram();
+	grlib::UniformUtility UniformUtil(Program, "U_POST");
+
+	if (UniformUtil.BeginUniformBlock())
+	{
+		if (bInWide)
+		{
+			UniformUtil.SetValueVec4("gSize", InSize);
+		}
+		else
+		{
+			UniformUtil.SetValueVec4("gScal", 1.0f, 1.0f, 0.0f, 0.0f);
+		}
+
+		UniformUtil.SetValueVec4Array("ofs[0]", InOffsets);
+
+		UniformUtil.EndUniformBlock();
+	}
+
+	DrawManager->GetAPCache().SetTexture(InInputTarget, Program->GetTextureLocation("s0"));
+
+	ShaderDataManager.BindScreenQuadTex();
+	ShaderDataManager.DrawScreenQuad();
+
+	grlib::State::BarrierColorRead(InOutputTarget);
 }
 
 void ml::DrPixelPostObjBloom::RenderDebug()

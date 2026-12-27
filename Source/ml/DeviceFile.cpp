@@ -1004,7 +1004,7 @@ bool ml::DeviceFile::ReadImpl(ml::DeviceFileHandle& InFileHandle, const ml::Devi
 		}
 		else
 		{
-			uint32 TempBufferSize = mm::Math::Min<uint32>(BinCompressedBlock.CompressedSize, ZLIB_READ_BUFFER_SIZE);
+			uint32 TempBufferSize = mm::Math::Min(BinCompressedBlock.CompressedSize, ZLIB_READ_BUFFER_SIZE);
 
 			SyncBuffer = mm::AutoFreePtr(ml::Mem_System, mm::Malloc(MM_TAG_ALLOC(ml::Mem_System), ZLIB_ARENA_BUFFER_SIZE + TempBufferSize));
 			ArenaBuffer = SyncBuffer;
@@ -1035,7 +1035,7 @@ bool ml::DeviceFile::ReadImpl(ml::DeviceFileHandle& InFileHandle, const ml::Devi
 
 		do
 		{
-			uint32 BlockSize = mm::Math::Min<uint32>(BinCompressedBlock.CompressedSize - (uint32)ZlibStream.total_in, ZLIB_READ_BUFFER_SIZE);
+			uint32 BlockSize = mm::Math::Min(BinCompressedBlock.CompressedSize - (uint32)ZlibStream.total_in, ZLIB_READ_BUFFER_SIZE);
 
 			if (not PlatformReadImpl(InFileHandle, ReadOffset + sizeof(ml::bin::CompressedBlock) + ZlibStream.total_in, BlockSize, TempBuffer, bInAsync))
 			{

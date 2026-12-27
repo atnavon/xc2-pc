@@ -59,3 +59,16 @@ ml::DrPixelPostObj::DrPixelPostObj(ml::DrManager* InDrawManager, ml::DrPixelMana
 	PostManager = InPixelPostManager;
 	ViewIndex = InDrawManager->GetActiveViewIndex();
 }
+
+mm::Vec2ui16 ml::DrPixelPostObj::GetReferenceSize() const
+{
+	const ml::DrRenderView& View = DrawManager->GetView();
+	uint16 Height = 720;
+
+	if (not DrawManager->IsUpscaleView(View.ViewIndex))
+	{
+		Height = mm::Math::Min(Height, View.OutputHeight);
+	}
+
+	return mm::Vec2ui16(Height * View.OutputWidth / View.OutputHeight, Height);
+}

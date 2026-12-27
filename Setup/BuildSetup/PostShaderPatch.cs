@@ -34,6 +34,7 @@
 				CloneShader(resolveShader, "HdrResolve"),
 				CreateShader("superResMvec", [], 0),
 				CreateShader("superResMvecCloud", [new("gFragToUV", 0), new("gProjInv", 16), new("gProj", 80), new("gToPrevScreen", 144)], 208),
+				CreateShader("blmBlurWide", [new("gSize", 0), new("ofs[0]", 16)], 96),
 			];
 
 			_totalCount = newShaders.Sum(shader => shader.Permutations.Length) + raytraceShader.Permutations.Length;

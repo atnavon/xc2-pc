@@ -31,7 +31,6 @@ private:
 	grlib::ColorTarget* Pass1Targets = nullptr;
 	grlib::ColorTarget* Pass2Target = nullptr;
 	uint32 ScaleLevel = 0;
-	float PixelScale = 1.0f;
 	bool bAutoFocusReset = true;
 };
 
