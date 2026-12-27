@@ -388,6 +388,10 @@ void event::Chara::InitModel()
 		{
 			if (Model->IsBusy())
 			{
+				GfObjAcc GameObjAcc(Model->GetGameObjHandle());
+
+				GameObjAcc.SetAlphaEvent(0.0f);
+
 				return;
 			}
 
@@ -453,6 +457,10 @@ void event::Chara::InitModel()
 		{
 			if (Model->IsBusy())
 			{
+				GfObjAcc GameObjAcc(Model->GetGameObjHandle());
+
+				GameObjAcc.SetAlphaEvent(0.0f);
+
 				return;
 			}
 
