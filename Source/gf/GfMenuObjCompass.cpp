@@ -113,6 +113,8 @@ void GfMenuObjCompass::Update()
 
 		if (GfMenuLocation::GetLocationData(LocationData, IconInfo.LocatorParams.Type, IconInfo.LocatorParams.Index, false))
 		{
+			bool bDisp = false;
+
 			IconInfo.TimeoutFrameCounter = 2;
 
 			if (LocationData.MapId == GfGameManager::GetMapId())
@@ -130,7 +132,7 @@ void GfMenuObjCompass::Update()
 				{
 					if (IconInfo.LocatorParams.Range == 0 or LocationData.Distance <= IconInfo.LocatorParams.Range)
 					{
-						IconLayAcc.SetDisp(true);
+						bDisp = true;
 
 						uint32 PosImageIndex;
 
@@ -190,6 +192,8 @@ void GfMenuObjCompass::Update()
 
 				bOutside = true;
 			}
+
+			IconLayAcc.SetDisp(bDisp);
 		}
 		else
 		{

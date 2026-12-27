@@ -95,7 +95,7 @@ void GfMenuLocation::UpdateGroups()
 			GfMenuObjCompass::AddLocator(CompassParams);
 		}
 
-		Group.CompassPointCount = NewCompassPointCount;
+		Group.CompassPointCount = mm::Math::Max(Group.CompassPointCount, NewCompassPointCount);
 	}
 }
 
