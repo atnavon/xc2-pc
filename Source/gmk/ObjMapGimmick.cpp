@@ -104,7 +104,7 @@ void gmk::ObjMapGimmick::CreateGameObj()
 
 	DisposeGameObj();
 
-	GameObjHandle = GfObjFactory::CreateGmkMapGimmick(GetSheet(), Params.Id);
+	GameObjHandle = GfObjFactory::CreateGmkMapGimmick(Params.Id);
 
 	GfObjSetupGimmick* GameObjSetup = GfObjUtil::GetSetupGimmick(GameObjHandle);
 

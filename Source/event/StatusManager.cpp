@@ -17,6 +17,7 @@
 
 #include "fw/BdatManager.h"
 
+#include "gf/GfBdat_EVT_chg.h"
 #include "gf/GfBdat_EVT_listList.h"
 #include "gf/GfDataFlags.h"
 #include "gf/GfDataMercenaries.h"
@@ -89,15 +90,15 @@ bool event::StatusManager::Change(uint32 InChangeId)
 					{
 						event::StatusChangeInfo& ChangeInfo = PendingChanges.Add();
 
-						ChangeInfo.Type = (event::StatusChangeType)Sheet->GetInt8("chgType", InChangeId);
-						ChangeInfo.Id = Sheet->GetUInt32("id", InChangeId);
-						ChangeInfo.Value0 = Sheet->GetUInt32("value0", InChangeId);
-						ChangeInfo.Value1 = Sheet->GetUInt32("value1", InChangeId);
-						ChangeInfo.String0 = Sheet->GetString("string0", InChangeId);
+						ChangeInfo.Type = (event::StatusChangeType)EVT_chg_chgType(InChangeId, Sheet);
+						ChangeInfo.Id = EVT_chg_id(InChangeId, Sheet);
+						ChangeInfo.Value0 = EVT_chg_value0(InChangeId, Sheet);
+						ChangeInfo.Value1 = EVT_chg_value1(InChangeId, Sheet);
+						ChangeInfo.String0 = EVT_chg_string0(InChangeId, Sheet);
 
 						InChangeId++;
 					}
-					while (Sheet->IsValidRowId(InChangeId) and mm::String::IsEmpty(Sheet->GetString("chgName", InChangeId)));
+					while (Sheet->IsValidRowId(InChangeId) and mm::String::IsEmpty(EVT_chg_chgName(InChangeId, Sheet)));
 
 					break;
 				}

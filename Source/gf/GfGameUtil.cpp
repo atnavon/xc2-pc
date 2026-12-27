@@ -12,17 +12,20 @@
 #include "GfBdat_CHR_EnParamTable.h"
 #include "GfBdat_FLD_AchievementList.h"
 #include "GfBdat_FLD_DevelopmentLevel.h"
+#include "GfBdat_FLD_DoorGimmick.h"
 #include "GfBdat_FLD_ElevatorGimmick.h"
 #include "GfBdat_FLD_EnemyPop.h"
 #include "GfBdat_FLD_EventPop.h"
 #include "GfBdat_FLD_FieldSkillSetting.h"
 #include "GfBdat_FLD_IdeaTable.h"
+#include "GfBdat_FLD_JumpGimmick.h"
 #include "GfBdat_FLD_LandmarkPop.h"
 #include "GfBdat_FLD_MapGimmick.h"
 #include "GfBdat_FLD_maplist.h"
 #include "GfBdat_FLD_NpcPop.h"
 #include "GfBdat_FLD_OwnerBonus.h"
 #include "GfBdat_FLD_OwnerBonusParam.h"
+#include "GfBdat_FLD_WarpGimmick.h"
 #include "GfBdat_FLD_wildcardData.h"
 #include "GfBdat_ITM_BoosterList.h"
 #include "GfBdat_ITM_HanaAssist.h"
@@ -1950,11 +1953,9 @@ bool GfGameUtil::IsEnableSkipTravel(uint32 InMapJumpId)
 
 	if (const bdat::Sheet* Sheet = fw::BdatManager::GetSheet(SheetName))
 	{
-		const bdat::Property* MapJumpIdProperty = Sheet->GetProperty("MAPJUMPID");
-
 		for (uint32 IterLandmarkId : Sheet)
 		{
-			if (Sheet->GetUInt16Check(MapJumpIdProperty, IterLandmarkId) == InMapJumpId)
+			if (FLD_LandmarkPop_MAPJUMPID(IterLandmarkId, Sheet) == InMapJumpId)
 			{
 				uint32 ConditionId = FLD_LandmarkPop_stoff_cndID(IterLandmarkId, Sheet);
 
@@ -2125,11 +2126,20 @@ ui::Str GfGameUtil::GetGmkName(GfObjHandle InObjHandle)
 				break;
 			}
 			case gmk::Type_MapGimmick:
+			{
+				return ui::Str(fld_gmkname, FLD_MapGimmick_tgtMSG_ID(GmkObj->GetId()));
+			}
 			case gmk::Type_Jump:
+			{
+				return ui::Str(fld_gmkname, FLD_JumpGimmick_tgtMSG_ID(GmkObj->GetId()));
+			}
 			case gmk::Type_Warp:
+			{
+				return ui::Str(fld_gmkname, FLD_WarpGimmick_tgtMSG_ID(GmkObj->GetId()));
+			}
 			case gmk::Type_Door:
 			{
-				return ui::Str(fld_gmkname, GmkObj->GetSheet()->GetUInt16Check("tgtMSG_ID", GmkObj->GetId()));
+				return ui::Str(fld_gmkname, FLD_DoorGimmick_tgtMSG_ID(GmkObj->GetId()));
 			}
 			case gmk::Type_Grave:
 			{
@@ -2599,11 +2609,20 @@ uint32 GfGameUtil::GetUIOffsetId(GfObjHandle InObjHandle)
 							break;
 						}
 						case gmk::Type_MapGimmick:
+						{
+							return FLD_MapGimmick_offsetID(GmkObj->GetId());
+						}
 						case gmk::Type_Jump:
+						{
+							return FLD_JumpGimmick_offsetID(GmkObj->GetId());
+						}
 						case gmk::Type_Warp:
+						{
+							return FLD_WarpGimmick_offsetID(GmkObj->GetId());
+						}
 						case gmk::Type_Door:
 						{
-							return GmkObj->GetSheet()->GetUInt16Check("offsetID", GmkObj->GetId());
+							return FLD_DoorGimmick_offsetID(GmkObj->GetId());
 						}
 						case gmk::Type_Grave:
 						{

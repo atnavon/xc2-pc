@@ -5,11 +5,10 @@
 #include "LipsyncManager.h"
 #include "SkipManager.h"
 
-#include "bdat/Sheet.h"
-
 #include "fw/BdatManager.h"
 
 #include "gf/GfAnimCommon.h"
+#include "gf/GfBdat_EVT_facial.h"
 #include "gf/GfObj.h"
 #include "gf/GfObjUtil.h"
 
@@ -173,29 +172,29 @@ void event::CharaCmdPlayTalk::Play(bool bInManual, float InDuration, event::Char
 
 		if (InLipWeight < 0.0f)
 		{
-			InLipWeight = Sheet->GetFloatCheck("talk_lip_weight", InFacialType);
+			InLipWeight = EVT_facial_talk_lip_weight(InFacialType, Sheet);
 		}
 		else if (bInLipWeightCombine)
 		{
-			InLipWeight *= Sheet->GetFloatCheck("talk_lip_weight", InFacialType);
+			InLipWeight *= EVT_facial_talk_lip_weight(InFacialType, Sheet);
 		}
 
 		if (InLipSpeed < 0.0f)
 		{
-			InLipSpeed = Sheet->GetFloatCheck("talk_lip_speed", InFacialType);
+			InLipSpeed = EVT_facial_talk_lip_speed(InFacialType, Sheet);
 		}
 
 		if (InHeadWeight < 0.0f)
 		{
-			InHeadWeight = Sheet->GetFloatCheck("talk_head_weight", InFacialType);
+			InHeadWeight = EVT_facial_talk_head_weight(InFacialType, Sheet);
 		}
 
 		if (InHeadSpeed < 0.0f)
 		{
-			InHeadSpeed = Sheet->GetFloatCheck("talk_head_speed", InFacialType);
+			InHeadSpeed = EVT_facial_talk_head_speed(InFacialType, Sheet);
 		}
 
-		float BlendDuration = Sheet->GetInt16Check("talk_blend", InFacialType);
+		float BlendDuration = EVT_facial_talk_blend(InFacialType, Sheet);
 
 		BlendInDuration = BlendDuration;
 		BlendOutDuration = BlendDuration;

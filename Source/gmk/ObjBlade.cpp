@@ -138,7 +138,7 @@ void gmk::ObjBlade::CreateGameObj()
 
 	DisposeGameObj(false);
 
-	GameObjHandle = GfObjFactory::CreateGmkBlade(GetSheet(), Params.Id, BladeId);
+	GameObjHandle = GfObjFactory::CreateGmkBlade(Params.Id, BladeId);
 
 	gmk::Util::BindGameObj(GameObjHandle, this);
 

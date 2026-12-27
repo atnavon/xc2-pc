@@ -37,8 +37,6 @@
 
 #include "anm/Transform.h"
 
-#include "bdat/Sheet.h"
-
 #include "btl/BalanceAccess.h"
 #include "btl/BattleChallengeManager.h"
 #include "btl/BattleGlobal.h"
@@ -431,10 +429,7 @@ void GfComBehaviorEnemy::CreateField()
 		{
 			PartyType = FLD_EnemyPop_party_flag(GmkId, GmkSheet);
 
-			if (GmkSheet->GetProperty("noNaviMesh"))
-			{
-				bNoNaviMesh = FLD_EnemyPop_noNaviMesh(GmkId, GmkSheet);
-			}
+			bNoNaviMesh = FLD_EnemyPop_noNaviMesh(GmkId, GmkSheet);
 		}
 	}
 

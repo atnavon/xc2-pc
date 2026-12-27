@@ -1,7 +1,9 @@
 #include "GfComBehaviorNpc.h"
 
 #include "GfBdat_EVT_listTlk01.h"
+#include "GfBdat_FLD_BladePop.h"
 #include "GfBdat_FLD_NpcMobMotionId.h"
+#include "GfBdat_FLD_NpcPop.h"
 #include "GfBdat_FLD_wildcardData.h"
 #include "GfComAsm.h"
 #include "GfComCollider.h"
@@ -483,27 +485,35 @@ void GfComBehaviorNpc::UpdateBoundGmk(bool bInResetState)
 	const bdat::Sheet* GmkSheet = GmkObj->GetSheet();
 	uint32 GmkId = GmkObj->GetId();
 
-	ShopId = GmkSheet->GetUInt16Check("ShopID", GmkId);
-	CloseRangeSqr = mm::Math::Sqr(GmkSheet->GetUInt16Check("CloseRange", GmkId));
-	Speed = GmkSheet->GetUInt16Check("MoveSpeed", GmkId);
-	ReactionRangeSqr = mm::Math::Sqr(GmkSheet->GetUInt16Check("ReactionRange", GmkId));
-	ReactionPercent = GmkSheet->GetUInt16Check("ReactionPercent", GmkId);
-	ReactionMotionId = GmkSheet->GetUInt16Check("ReactionMot", GmkId);
-	BattleReaction = (GfBattleReaction)GmkSheet->GetUInt16Check("BattleReaction", GmkId);
-	BattleMotionId = GmkSheet->GetUInt16Check("BattleMot", GmkId);
-
 	switch (GmkObj->GetType())
 	{
 		case gmk::Type_Npc:
 		case gmk::Type_RoutedNpc:
 		case gmk::Type_BattleChallengePortal:
 		{
-			EventId = GmkSheet->GetUInt16Check("EventID", GmkId);
+			ShopId = FLD_NpcPop_ShopID(GmkId, GmkSheet);
+			CloseRangeSqr = mm::Math::Sqr(FLD_NpcPop_CloseRange(GmkId, GmkSheet));
+			Speed = FLD_NpcPop_MoveSpeed(GmkId, GmkSheet);
+			ReactionRangeSqr = mm::Math::Sqr(FLD_NpcPop_ReactionRange(GmkId, GmkSheet));
+			ReactionPercent = FLD_NpcPop_ReactionPercent(GmkId, GmkSheet);
+			ReactionMotionId = FLD_NpcPop_ReactionMot(GmkId, GmkSheet);
+			BattleReaction = (GfBattleReaction)FLD_NpcPop_BattleReaction(GmkId, GmkSheet);
+			BattleMotionId = FLD_NpcPop_BattleMot(GmkId, GmkSheet);
+			EventId = FLD_NpcPop_EventID(GmkId, GmkSheet);
 
 			break;
 		}
 		case gmk::Type_Blade:
 		{
+			ShopId = 0;
+			CloseRangeSqr = 0.0f;
+			Speed = 0.0f;
+			ReactionRangeSqr = 0.0f;
+			ReactionPercent = 0;
+			ReactionMotionId = 0;
+			BattleReaction = (GfBattleReaction)FLD_BladePop_BattleReaction(GmkId);
+			BattleMotionId = FLD_BladePop_BattleMot(GmkId);
+
 			if (uint32 BladeId = GmkObj->As<gmk::ObjBlade>()->GetBladeId())
 			{
 				EventId = GfDataBlade::GetTalkEventId(BladeId);
@@ -556,12 +566,12 @@ void GfComBehaviorNpc::UpdateBoundGmk(bool bInResetState)
 
 	SetState(State, bInResetState);
 
-	bool bTarget = (GmkObj->GetType() == gmk::Type_Blade or GmkSheet->GetFlagValue("flag", GmkId, "Talkable")) and EventId;
+	bool bTarget = (GmkObj->GetType() == gmk::Type_Blade or FLD_NpcPop_Talkable(GmkId, GmkSheet)) and EventId;
 
 	GetObj()->SetAttributeFlag(GfObjAttributeFlag_Access, bTarget);
 	GetObj()->SetAttributeFlag(GfObjAttributeFlag_Target, bTarget);
 
-	if (bTarget or GmkSheet->GetUInt16Check("QuestID", GmkId))
+	if (bTarget or (GmkObj->GetType() != gmk::Type_Blade and FLD_NpcPop_QuestID(GmkId, GmkSheet)))
 	{
 		CreateMenuObj();
 
@@ -1094,7 +1104,9 @@ bool GfComBehaviorNpc::StateIdle::IsExecEndSchedule(GfComBehaviorNpc* InBehavior
 	{
 		if (gmk::Obj* GmkObj = InBehaviorComponent->GetGmkObj())
 		{
-			if (GmkObj->GetSheet()->GetUInt8Check("NpcTurn", GmkObj->GetId()) == 3)
+			uint8 TurnType = GmkObj->GetType() == gmk::Type_Blade ? FLD_BladePop_NpcTurn(GmkObj->GetId()) : FLD_NpcPop_NpcTurn(GmkObj->GetId(), GmkObj->GetSheet());
+
+			if (TurnType == 3)
 			{
 				return false;
 			}
@@ -1769,7 +1781,7 @@ void GfComBehaviorNpc::StateTalk::OnEnter(GfComBehaviorNpc* InBehaviorComponent,
 
 		TalkParams.EventId = InBehaviorComponent->EventId;
 		TalkParams.NpcObjHandle = InBehaviorComponent->GetObjHandle();
-		TalkParams.NpcTurnType = GmkObj->GetSheet()->GetUInt8Check("NpcTurn", GmkObj->GetId());
+		TalkParams.NpcTurnType = GmkObj->GetType() == gmk::Type_Blade ? FLD_BladePop_NpcTurn(GmkObj->GetId()) : FLD_NpcPop_NpcTurn(GmkObj->GetId(), GmkObj->GetSheet());
 
 		if (not TalkParams.NpcTurnType)
 		{

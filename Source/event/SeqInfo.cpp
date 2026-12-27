@@ -4,6 +4,7 @@
 
 #include "fw/BdatManager.h"
 
+#include "gf/GfBdat_EVT_list.h"
 #include "gf/GfBdat_EVT_listList.h"
 #include "gf/GfManager.h"
 
@@ -34,7 +35,7 @@ void event::SeqInfo::Setup(uint32 InEventId)
 
 		if (EventSheet->IsValidRowId(InEventId))
 		{
-			Setup(EventSheet, EventSheet->GetString("evtName", InEventId), InEventId);
+			Setup(EventSheet, EVT_list_evtName(InEventId, EventSheet), InEventId);
 
 			return;
 		}
@@ -51,7 +52,7 @@ void event::SeqInfo::Setup(const char* InEventName)
 
 		for (uint32 IterEventId : EventSheet)
 		{
-			if (mm::String::Equals(EventSheet->GetString("evtName", IterEventId), InEventName))
+			if (mm::String::Equals(EVT_list_evtName(IterEventId, EventSheet), InEventName))
 			{
 				Setup(EventSheet, InEventName, IterEventId);
 
@@ -68,32 +69,32 @@ void event::SeqInfo::Setup(const bdat::Sheet* InSheet, const char* InEventName, 
 	bValid = true;
 	EventName = InEventName;
 	EventId = InEventId;
-
-	StartChangeId = InSheet->GetUInt16("chgStID", InEventId);
-	EndChangeId = InSheet->GetUInt16("chgEdID", InEventId);
-	Category = event::SeqCategory(InSheet->GetUInt8("category", InEventId));
-	MstxtName = InSheet->GetString("mstxt", InEventId);
-	bText = InSheet->GetUInt8("text", InEventId) != 0;
-	Weather = InSheet->GetUInt8("weather", InEventId);
-	Clock = InSheet->GetString("clock", InEventId);
-	bClockStop = InSheet->GetUInt8("clockStop", InEventId);
-	CloudSea = InSheet->GetUInt8("cloud", InEventId);
-	bStartFadeOut = InSheet->GetUInt8("opFadeOutEnable", InEventId) != 0;
-	StartFadeOutDuration = InSheet->GetUInt16("opFadeOut", InEventId);
-	StartFadeDelay = InSheet->GetUInt16("opFadeWait", InEventId);
-	bStartFadeIn = InSheet->GetUInt8("opFadeInEnable", InEventId) != 0;
-	StartFadeInDuration = InSheet->GetUInt16("opFadeIn", InEventId);
-	StartFadeColorR = InSheet->GetUInt8("opFadeColR", InEventId);
-	StartFadeColorG = InSheet->GetUInt8("opFadeColG", InEventId);
-	StartFadeColorB = InSheet->GetUInt8("opFadeColB", InEventId);
-	bEndFadeOut = InSheet->GetUInt8("edFadeOutEnable", InEventId) != 0;
-	EndFadeOutDuration = InSheet->GetUInt16("edFadeOut", InEventId);
-	EndFadeDelay = InSheet->GetUInt16("edFadeWait", InEventId);
-	bEndFadeIn = InSheet->GetUInt8("edFadeInEnable", InEventId) != 0;
-	EndFadeInDuration = InSheet->GetUInt16("edFadeIn", InEventId);
-	EndFadeColorR = InSheet->GetUInt8("edFadeColR", InEventId);
-	EndFadeColorG = InSheet->GetUInt8("edFadeColG", InEventId);
-	EndFadeColorB = InSheet->GetUInt8("edFadeColB", InEventId);
+	
+	StartChangeId = EVT_list_chgStID(InEventId, InSheet);
+	EndChangeId = EVT_list_chgEdID(InEventId, InSheet);
+	Category = event::SeqCategory(EVT_list_category(InEventId, InSheet));
+	MstxtName = EVT_list_mstxt(InEventId, InSheet);
+	bText = EVT_list_text(InEventId, InSheet) != 0;
+	Weather = EVT_list_weather(InEventId, InSheet);
+	Clock = EVT_list_clock(InEventId, InSheet);
+	bClockStop = EVT_list_clockStop(InEventId, InSheet);
+	CloudSea = EVT_list_cloud(InEventId, InSheet);
+	bStartFadeOut = EVT_list_opFadeOutEnable(InEventId, InSheet) != 0;
+	StartFadeOutDuration = EVT_list_opFadeOut(InEventId, InSheet);
+	StartFadeDelay = EVT_list_opFadeWait(InEventId, InSheet);
+	bStartFadeIn = EVT_list_opFadeInEnable(InEventId, InSheet) != 0;
+	StartFadeInDuration = EVT_list_opFadeIn(InEventId, InSheet);
+	StartFadeColorR = EVT_list_opFadeColR(InEventId, InSheet);
+	StartFadeColorG = EVT_list_opFadeColG(InEventId, InSheet);
+	StartFadeColorB = EVT_list_opFadeColB(InEventId, InSheet);
+	bEndFadeOut = EVT_list_edFadeOutEnable(InEventId, InSheet) != 0;
+	EndFadeOutDuration = EVT_list_edFadeOut(InEventId, InSheet);
+	EndFadeDelay = EVT_list_edFadeWait(InEventId, InSheet);
+	bEndFadeIn = EVT_list_edFadeInEnable(InEventId, InSheet) != 0;
+	EndFadeInDuration = EVT_list_edFadeIn(InEventId, InSheet);
+	EndFadeColorR = EVT_list_edFadeColR(InEventId, InSheet);
+	EndFadeColorG = EVT_list_edFadeColG(InEventId, InSheet);
+	EndFadeColorB = EVT_list_edFadeColB(InEventId, InSheet);
 
 	if (GfManager::IsExecModeTheater() and not bEndFadeOut)
 	{
@@ -105,138 +106,40 @@ void event::SeqInfo::Setup(const bdat::Sheet* InSheet, const char* InEventName, 
 		EndFadeColorB = 0;
 	}
 
-	StartMapJumpId = InSheet->GetUInt16("stFormID", InEventId);
-	EndMapJumpId = InSheet->GetUInt16("edFormID", InEventId);
-	bStartBgm = InSheet->GetUInt8("opBgm", InEventId) != 0;
-	bEndBgm = InSheet->GetUInt8("edBgm", InEventId) != 0;
-	bHideNpc = InSheet->GetUInt8("hideNpc", InEventId) != 0;
-	bHideEnemy = InSheet->GetUInt8("hideEne", InEventId) != 0;
-	bHideMob = InSheet->GetUInt8("hideMob", InEventId) != 0;
-	bHideMap = InSheet->GetUInt8("hideMap", InEventId) != 0;
-	OutsiderTarget = InSheet->GetUInt16("outsiderOpt", InEventId);
-	bOutsiderEnable = InSheet->GetUInt8("outsiderEnable", InEventId) != 0;
-	OutsiderType = InSheet->GetUInt8("outsiderType", InEventId);
-	OutsiderPosX = InSheet->GetFloat("outsiderX", InEventId);
-	OutsiderPosY = InSheet->GetFloat("outsiderY", InEventId);
-	OutsiderPosZ = InSheet->GetFloat("outsiderZ", InEventId);
-	OutsiderRadius = InSheet->GetFloat("outsiderR", InEventId);
-	NextEventId = InSheet->GetUInt16("nextID", InEventId);
-	LinkEventId = InSheet->GetUInt16("linkID", InEventId);
-
-	if (InSheet->GetProperty("nextIDtheater"))
-	{
-		NextEventIdTheater = InSheet->GetUInt16("nextIDtheater", InEventId);
-	}
-	else
-	{
-		NextEventIdTheater = false;
-	}
-
-	bDispJiji = InSheet->GetUInt8("jijiDisp", InEventId) != 0;
-	bHideWeapon = InSheet->GetUInt16("wpnDisp", InEventId) != 0;
-	ColorFilterNearId = InSheet->GetUInt16("colFilterNear", InEventId);
-	ColorFilterFarId = InSheet->GetUInt16("colFilterFar", InEventId);
-
-	if (const bdat::Property* Property = InSheet->GetProperty("envSeam"))
-	{
-		EnvSeamEventId = InSheet->GetUInt16(Property, InEventId);
-	}
-	else
-	{
-		EnvSeamEventId = 0;
-	}
-
-	if (const bdat::Property* Property = InSheet->GetProperty("evtLight"))
-	{
-		LightName = InSheet->GetString(Property, InEventId);
-	}
-	else
-	{
-		LightName = "";
-	}
-
-	if (const bdat::Property* Property = InSheet->GetProperty("hood"))
-	{
-		bUseHood = InSheet->GetUInt8(Property, InEventId) != 0;
-	}
-	else
-	{
-		bUseHood = true;
-	}
-
-	bVoice = InSheet->GetUInt8("voice", InEventId) != 0;
-
-	if (const bdat::Property* Property = InSheet->GetProperty("cssnd"))
-	{
-		bCutsceneSound = InSheet->GetUInt8(Property, InEventId) != 0;
-	}
-	else
-	{
-		bCutsceneSound = false;
-	}
-
-	if (const bdat::Property* Property = InSheet->GetProperty("centerForm"))
-	{
-		CenterFormationId = InSheet->GetUInt16(Property, InEventId);
-	}
-	else
-	{
-		CenterFormationId = 0;
-	}
-
-	if (const bdat::Property* Property = InSheet->GetProperty("centerID"))
-	{
-		CenterNpcId = InSheet->GetUInt16(Property, InEventId);
-	}
-	else
-	{
-		CenterNpcId = 0;
-	}
-
-	if (const bdat::Property* Property = InSheet->GetProperty("centerX"))
-	{
-		CenterX = InSheet->GetFloat(Property, InEventId);
-	}
-	else
-	{
-		CenterX = 0.0f;
-	}
-
-	if (const bdat::Property* Property = InSheet->GetProperty("centerY"))
-	{
-		CenterY = InSheet->GetFloat(Property, InEventId);
-	}
-	else
-	{
-		CenterY = 0.0f;
-	}
-
-	if (const bdat::Property* Property = InSheet->GetProperty("centerZ"))
-	{
-		CenterZ = InSheet->GetFloat(Property, InEventId);
-	}
-	else
-	{
-		CenterZ = 0.0f;
-	}
-
-	if (const bdat::Property* Property = InSheet->GetProperty("centerR"))
-	{
-		CenterRot = mm::Math::DegToRad(InSheet->GetFloat(Property, InEventId));
-	}
-	else
-	{
-		CenterRot = 0.0f;
-	}
-
-	if (const bdat::Property* Property = InSheet->GetProperty("toneMap"))
-	{
-		TonemapStrength = InSheet->GetFloat(Property, InEventId);
-	}
-	else
-	{
-		TonemapStrength = 0.0f;
-	}
+	StartMapJumpId = EVT_list_stFormID(InEventId, InSheet);
+	EndMapJumpId = EVT_list_edFormID(InEventId, InSheet);
+	bStartBgm = EVT_list_opBgm(InEventId, InSheet) != 0;
+	bEndBgm = EVT_list_edBgm(InEventId, InSheet) != 0;
+	bHideNpc = EVT_list_hideNpc(InEventId, InSheet) != 0;
+	bHideEnemy = EVT_list_hideEne(InEventId, InSheet) != 0;
+	bHideMob = EVT_list_hideMob(InEventId, InSheet) != 0;
+	bHideMap = EVT_list_hideMap(InEventId, InSheet) != 0;
+	OutsiderTarget = EVT_list_outsiderOpt(InEventId, InSheet);
+	bOutsiderEnable = EVT_list_outsiderEnable(InEventId, InSheet) != 0;
+	OutsiderType = EVT_list_outsiderType(InEventId, InSheet);
+	OutsiderPosX = EVT_list_outsiderX(InEventId, InSheet);
+	OutsiderPosY = EVT_list_outsiderY(InEventId, InSheet);
+	OutsiderPosZ = EVT_list_outsiderZ(InEventId, InSheet);
+	OutsiderRadius = EVT_list_outsiderR(InEventId, InSheet);
+	NextEventId = EVT_list_nextID(InEventId, InSheet);
+	LinkEventId = EVT_list_linkID(InEventId, InSheet);
+	NextEventIdTheater = EVT_list_nextIDtheater(InEventId, InSheet);
+	bDispJiji = EVT_list_jijiDisp(InEventId, InSheet) != 0;
+	bHideWeapon = EVT_list_wpnDisp(InEventId, InSheet) != 0;
+	ColorFilterNearId = EVT_list_colFilterNear(InEventId, InSheet);
+	ColorFilterFarId = EVT_list_colFilterFar(InEventId, InSheet);
+	EnvSeamEventId = EVT_list_envSeam(InEventId, InSheet);
+	LightName = EVT_list_evtLight(InEventId, InSheet);
+	bUseHood = EVT_list_hood(InEventId, InSheet) != 0;
+	bVoice = EVT_list_voice(InEventId, InSheet) != 0;
+	bCutsceneSound = EVT_list_cssnd(InEventId, InSheet) != 0;
+	CenterFormationId = EVT_list_centerForm(InEventId, InSheet);
+	CenterNpcId = EVT_list_centerID(InEventId, InSheet);
+	CenterX = EVT_list_centerX(InEventId, InSheet);
+	CenterY = EVT_list_centerY(InEventId, InSheet);
+	CenterZ = EVT_list_centerZ(InEventId, InSheet);
+	CenterRot = mm::Math::DegToRad(EVT_list_centerR(InEventId, InSheet));
+	TonemapStrength = EVT_list_toneMap(InEventId, InSheet);
 }
 
 void event::SeqInfo::Clear()

@@ -2,6 +2,11 @@
 
 #include "GfBdat_FLD_FieldSkillList.h"
 #include "GfBdat_FLD_FieldSkillSetting.h"
+#include "GfBdat_FLD_JumpGimmick.h"
+#include "GfBdat_FLD_MapGimmick.h"
+#include "GfBdat_FLD_NpcPop.h"
+#include "GfBdat_FLD_TboxPop.h"
+#include "GfBdat_FLD_WarpGimmick.h"
 #include "GfBdat_MSG_fld_fieldskilltxt.h"
 #include "GfDataFlags.h"
 
@@ -33,36 +38,42 @@ uint32 GfDataFieldSkill::GetGmkFieldSkillSetting(gmk::Obj* InGmkObj)
 		case gmk::Type_Npc:
 		case gmk::Type_RoutedNpc:
 		{
-			for (uint32 i = 0; i < 5; ++i)
+			for (uint32 i = 0; i < FLD_NpcPop_FSID_COUNT; ++i)
 			{
-				if (const bdat::Property* Property = Sheet->GetProperty(mm::Str32::Format("FSID%d", i + 1)))
+				if (uint32 SettingId = FLD_NpcPop_FSID(Id, i, Sheet))
 				{
-					if (uint32 SettingId = Sheet->GetUInt16Check(Property, Id))
+					if (IsSettingAccessed(SettingId) and not IsSettingComplete(SettingId))
 					{
-						if (IsSettingAccessed(SettingId) and not IsSettingComplete(SettingId))
-						{
-							return SettingId;
-						}
+						return SettingId;
 					}
 				}
 			}
 
 			break;
 		}
-		default:
+		case gmk::Type_TreasureBox:
 		{
-			uint32 SettingId = Sheet->GetUInt16Check("FSID2", Id);
+			uint32 SettingId = FLD_TboxPop_FSID2(Id, Sheet);
 
-			if (const bdat::Property* Property = Sheet->GetProperty("FSID"))
+			if (not SettingId or IsSettingComplete(SettingId))
 			{
-				if (not SettingId or IsSettingComplete(SettingId))
-				{
-					SettingId = Sheet->GetUInt16Check(Property, Id);
-				}
+				SettingId = FLD_TboxPop_FSID(Id, Sheet);
 			}
 
 			return SettingId;
-		};
+		}
+		case gmk::Type_MapGimmick:
+		{
+			return FLD_MapGimmick_FSID(Id);
+		}
+		case gmk::Type_Jump:
+		{
+			return FLD_JumpGimmick_FSID(Id);
+		}
+		case gmk::Type_Warp:
+		{
+			return FLD_WarpGimmick_FSID(Id);
+		}
 	}
 
 	return 0;

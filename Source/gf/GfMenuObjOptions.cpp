@@ -4,6 +4,7 @@
 #include "GfBdat_CAM_MaxLevel.h"
 #include "GfBdat_MNU_Msg_MenuDescription.h"
 #include "GfBdat_MNU_Msg_OptList.h"
+#include "GfBdat_MNU_Option_All.h"
 #include "GfBdat_MNU_OptionCamera.h"
 #include "GfBdat_MNU_OptionDisp.h"
 #include "GfBdat_MNU_OptionGame.h"
@@ -1206,7 +1207,7 @@ void GfMenuObjOptions::UpdateInfo(GfMenuOptionsCategory InCategory, uint32 InInd
 	}
 	else
 	{
-		InfoTxtAcc.SetText(ui::Str(menu_option_cap_ms, InfoSheet->GetUInt16("cap_id", InIndex + 1)));
+		InfoTxtAcc.SetText(ui::Str(menu_option_cap_ms, MNU_Option_All_cap_id(InIndex + 1, InfoSheet)));
 	}
 }
 

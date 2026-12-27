@@ -12,6 +12,8 @@
 #include "GfBdat_CHR_EnArrange.h"
 #include "GfBdat_CHR_EnParam.h"
 #include "GfBdat_COL_CharList.h"
+#include "GfBdat_FLD_BladePop.h"
+#include "GfBdat_FLD_MapGimmick.h"
 #include "GfBdat_FLD_NpcGroupId.h"
 #include "GfBdat_FLD_NpcMobMotionId.h"
 #include "GfBdat_FLD_NpcPop.h"
@@ -2437,7 +2439,7 @@ GfObjHandle GfObjFactory::CreateGmkMob(uint32 InId, uint16 InMountPoint, uint16 
 	return CreateMob(Params);
 }
 
-GfObjHandle GfObjFactory::CreateGmkBlade(const bdat::Sheet* InSheet, uint32 InId, uint32 InBladeId)
+GfObjHandle GfObjFactory::CreateGmkBlade(uint32 InId, uint32 InBladeId)
 {
 	if (GfDataBlade::IsCommonBlade(InBladeId))
 	{
@@ -2452,7 +2454,7 @@ GfObjHandle GfObjFactory::CreateGmkBlade(const bdat::Sheet* InSheet, uint32 InId
 		GfObjParamsNpc Params;
 
 		Params.Id = InBladeId;
-		Params.Name = InSheet->GetStringCheck("name", InId);
+		Params.Name = FLD_BladePop_name(InId);
 
 		GfObjHandle ObjHandle = CreateNpc(Params);
 
@@ -2460,7 +2462,7 @@ GfObjHandle GfObjFactory::CreateGmkBlade(const bdat::Sheet* InSheet, uint32 InId
 		{
 			GfObjSetupNpc* ObjSetup = GfObjUtil::GetSetupNpc(ObjHandle);
 
-			if (uint32 MotionId = InSheet->GetUInt16Check("Mot", InId))
+			if (uint32 MotionId = FLD_BladePop_Mot(InId))
 			{
 				const char* Command = FLD_NpcMobMotionId_cmdName(MotionId);
 
@@ -2530,13 +2532,13 @@ GfObjHandle GfObjFactory::CreateGmkMapObj(const bdat::Sheet* InSheet, uint32 InI
 	return ObjHandle;
 }
 
-GfObjHandle GfObjFactory::CreateGmkMapGimmick(const bdat::Sheet* InSheet, uint32 InId)
+GfObjHandle GfObjFactory::CreateGmkMapGimmick(uint32 InId)
 {
 	GfObjParamsGimmick Params;
 
 	Params.Layer = GfObjLayer_Field;
 	Params.Id = InId;
-	Params.Name = InSheet->GetStringCheck("name", InId);
+	Params.Name = FLD_MapGimmick_name(InId);
 
 	GfObjHandle ObjHandle = GfObjManager::CreateObj(GfObjType_Gimmick, Params);
 

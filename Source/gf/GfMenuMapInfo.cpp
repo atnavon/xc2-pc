@@ -1,5 +1,6 @@
 #include "GfMenuMapInfo.h"
 
+#include "GfBdat_FLD_LandmarkPop.h"
 #include "GfBdat_MNU_MapInfo.h"
 #include "GfBdat_MNU_MapInfoFile.h"
 #include "GfBdat_SYS_MapJumpList.h"
@@ -240,22 +241,22 @@ void GfMenuMapInfo::PostUpdate(const fw::UpdateInfo& InUpdateInfo)
 						{
 							if (IconType == GfMenuMapIconType_Location)
 							{
-								Offset.X = GmkSheet->GetUInt16("menu_transX", GmkId);
-								Offset.Y = GmkSheet->GetUInt16("menu_transY", GmkId);
+								Offset.X = FLD_LandmarkPop_menu_transX(GmkId, GmkSheet);
+								Offset.Y = FLD_LandmarkPop_menu_transY(GmkId, GmkSheet);
 							}
 							else if (IconType == GfMenuMapIconType_SkipTravel)
 							{
-								if ((GmkObj->GetType() == gmk::Type_Landmark and GmkObj->As<gmk::ObjLandmark>()->IsFound()) or GmkObj->GetType() == gmk::Type_MapJump)
+								if (GmkObj->GetType() == gmk::Type_Landmark and GmkObj->As<gmk::ObjLandmark>()->IsFound())
 								{
-									uint32 MapJumpId = GmkSheet->GetUInt16("MAPJUMPID", GmkId);
+									uint32 MapJumpId = FLD_LandmarkPop_MAPJUMPID(GmkId, GmkSheet);
 
 									if (not MapJumpId)
 									{
 										continue;
 									}
 
-									Offset.X = GmkSheet->GetUInt16("menu_transX", GmkId);
-									Offset.Y = GmkSheet->GetUInt16("menu_transY", GmkId);
+									Offset.X = FLD_LandmarkPop_menu_transX(GmkId, GmkSheet);
+									Offset.Y = FLD_LandmarkPop_menu_transY(GmkId, GmkSheet);
 
 									gmk::Form GmkForm;
 									gmk::FormParams GmkFormParams;

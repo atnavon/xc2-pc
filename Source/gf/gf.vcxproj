@@ -167,6 +167,12 @@
     <ClInclude Include="GfBdat_FLD_MapObjPop.h" />
     <ClInclude Include="GfBdat_FLD_PreciousPopList.h" />
     <ClInclude Include="GfBdat_FLD_AutoTalk.h" />
+    <ClInclude Include="GfBdat_EVT_chg.h" />
+    <ClInclude Include="GfBdat_EVT_facial.h" />
+    <ClInclude Include="GfBdat_FLD_LookSet.h" />
+    <ClInclude Include="GfBdat_FLD_LookType.h" />
+    <ClInclude Include="GfBdat_MNU_Option_All.h" />
+    <ClInclude Include="GfBdat_RSC_GmkObjList_All.h" />
     <ClInclude Include="GfBdat_FLD_AntiBladeArea.h" />
     <ClInclude Include="GfBdat_FLD_BattleChallange.h" />
     <ClInclude Include="GfBdat_FLD_BladePop.h" />
@@ -1466,6 +1472,12 @@
     <ClCompile Include="GfBdat_FLD_MapObjPop.cpp" />
     <ClCompile Include="GfBdat_FLD_PreciousPopList.cpp" />
     <ClCompile Include="GfBdat_FLD_AutoTalk.cpp" />
+    <ClCompile Include="GfBdat_EVT_chg.cpp" />
+    <ClCompile Include="GfBdat_EVT_facial.cpp" />
+    <ClCompile Include="GfBdat_FLD_LookSet.cpp" />
+    <ClCompile Include="GfBdat_FLD_LookType.cpp" />
+    <ClCompile Include="GfBdat_MNU_Option_All.cpp" />
+    <ClCompile Include="GfBdat_RSC_GmkObjList_All.cpp" />
     <ClCompile Include="GfBdat_FLD_AntiBladeArea.cpp" />
     <ClCompile Include="GfBdat_FLD_BattleChallange.cpp" />
     <ClCompile Include="GfBdat_FLD_BladePop.cpp" />

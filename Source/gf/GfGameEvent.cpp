@@ -1,5 +1,6 @@
 #include "GfGameEvent.h"
 
+#include "GfBdat_EVT_list.h"
 #include "GfBdat_EVT_listList.h"
 #include "GfComModel.h"
 #include "GfDataBlade.h"
@@ -169,11 +170,11 @@ void GfGameEvent::Play(uint32 InEventId, uint32 InOffscreenViewIndex, uint32 InB
 
 		if (EventSheet->IsValidRowId(InEventId))
 		{
-			mm::Str64 EventName = EventSheet->GetString("evtName", InEventId);
+			mm::Str64 EventName = EVT_list_evtName(InEventId, EventSheet);
 
 			if (not EventName.IsEmpty())
 			{
-				if (EventSheet->GetUInt16("linkID", InEventId))
+				if (EVT_list_linkID(InEventId, EventSheet))
 				{
 					EventName.Append("_link");
 				}

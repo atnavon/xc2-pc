@@ -313,8 +313,6 @@ void GfFieldObjEmitter::CreateItemInfosBattleChallenge(GfDropItemEmitParams& InO
 		ItemInfo.PopCount = GoldPopCount;
 		ItemInfo.Gold = Gold;
 	}
-
-	InOutEmitParams.ParamIndex = BTL_ChBtlRewardSet->GetUInt8Check("rsc_paramID", RewardSetId);
 }
 
 bool GfFieldObjEmitter::IsValid() const

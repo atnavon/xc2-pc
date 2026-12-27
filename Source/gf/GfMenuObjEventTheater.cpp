@@ -939,7 +939,7 @@ void GfMenuObjEventTheater::RefreshSubList()
 			ui::ObjAcc Name1LayAcc = SubExLayAcc[LAY_sub_ex_name$01];
 			ui::ObjAcc Name2LayAcc = SubExLayAcc[LAY_sub_ex_name$02];
 
-			uint32 Name1Id = ListSheet->GetUInt16("Name1", ListSheet->GetFirstRowId() + SelectIndex);
+			uint32 Name1Id = MNU_MsgEvthEx_Name1(ListSheet->GetFirstRowId() + SelectIndex);
 
 			Name1LayAcc.SetDisp(Name1Id != 0);
 
@@ -950,7 +950,7 @@ void GfMenuObjEventTheater::RefreshSubList()
 				bSubExDisp = true;
 			}
 
-			uint32 Name2Id = ListSheet->GetUInt16("Name2", ListSheet->GetFirstRowId() + SelectIndex);
+			uint32 Name2Id = MNU_MsgEvthEx_Name2(ListSheet->GetFirstRowId() + SelectIndex);
 
 			Name2LayAcc.SetDisp(Name2Id != 0);
 
@@ -2143,7 +2143,7 @@ void GfMenuObjEventTheater::PreviewListener::ReceiveEvent(const ui::ObjEvent& In
 		{
 			const GfMenuObjEvent_EventTheaterPreviewOpen& Event = InEvent.As<GfMenuObjEvent_EventTheaterPreviewOpen>();
 
-			uint32 ImageId = This->SubItemList->GetListSheet()->GetUInt16("image_id", Event.SubId);
+			uint32 ImageId = MNU_MsgEvthEx_image_id(Event.SubId);
 
 			PreviewLayAcc[IMG_preview].SetImageIndex(ImageId);
 

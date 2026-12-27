@@ -1,5 +1,6 @@
 #include "GfGameTalk.h"
 
+#include "GfBdat_EVT_list.h"
 #include "GfBdat_EVT_listList.h"
 
 #include "bdat/Sheet.h"
@@ -16,11 +17,11 @@ void GfGameTalk::Play(const GfTalkParams& InParams)
 
 		if (EventSheet->IsValidRowId(InParams.EventId))
 		{
-			mm::Str64 EventName = EventSheet->GetString("evtName", InParams.EventId);
+			mm::Str64 EventName = EVT_list_evtName(InParams.EventId, EventSheet);
 
 			if (not EventName.IsEmpty())
 			{
-				if (EventSheet->GetUInt16("linkID", InParams.EventId))
+				if (EVT_list_linkID(InParams.EventId, EventSheet))
 				{
 					EventName.Append("_link");
 				}

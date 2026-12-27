@@ -17,8 +17,6 @@
 #include "GfSmallComDestroyGameObj.h"
 #include "GfUtil.h"
 
-#include "bdat/Sheet.h"
-
 #include "fw/ColiMoveObj.h"
 #include "fw/NaviManager.h"
 #include "fw/NaviUtil.h"
@@ -160,11 +158,6 @@ void GfComBehaviorMob::Setup()
 		ReactionPercent = FLD_MobPop_ReactionPercent(GmkId, GmkSheet);
 		ReactionMotionId = FLD_MobPop_ReactionMot(GmkId, GmkSheet);
 		BattleReaction = (GfBattleReaction)FLD_MobPop_BattleReaction(GmkId, GmkSheet);
-
-		if (GmkSheet->GetProperty("BattleMot"))
-		{
-			BattleMotionId = GmkSheet->GetUInt16Check("BattleMot", GmkId);
-		}
 	}
 
 	CreateNaviMeshObj();
@@ -558,7 +551,7 @@ bool GfComBehaviorMob::IsStateCondMatch(GfMobState InState)
 		{
 			if (GfGameManager::IsBattle() and gmk::Util::IsPlayerExist())
 			{
-				if (BattleReaction != GfBattleReaction_Flee and not BattleMotionId)
+				if (BattleReaction != GfBattleReaction_Flee)
 				{
 					return false;
 				}
@@ -1192,15 +1185,7 @@ void GfComBehaviorMob::StateBattle::OnEnter(GfComBehaviorMob* InBehaviorComponen
 {
 	InBehaviorComponent->SetMovable(true);
 
-	if (InBehaviorComponent->BattleMotionId)
-	{
-		UpdateFunc = &StateBattle::SeqApplyBattleMot;
-	}
-	else
-	{
-		UpdateFunc = &StateBattle::SeqTurnPc;
-	}
-
+	UpdateFunc = &StateBattle::SeqTurnPc;
 	MoveElapsed = 0.0f;
 }
 
@@ -1223,28 +1208,6 @@ bool GfComBehaviorMob::StateBattle::FindGoalPos(mm::Vec3& OutPosition, GfComBeha
 	OutPosition = Position + mm::Vec3::Normalize(Position - gmk::Util::GetPlayerPos()) * 100.0f;
 
 	return true;
-}
-
-void GfComBehaviorMob::StateBattle::SeqApplyBattleMot(GfComBehaviorMob* InBehaviorComponent, const fw::UpdateInfo& InUpdateInfo)
-{
-	GfFieldExecCmdParams ExecCmdParams;
-
-	ExecCmdParams.ObjHandle = InBehaviorComponent->GetObjHandle();
-	ExecCmdParams.Command = FLD_NpcMobMotionId_cmdName(InBehaviorComponent->BattleMotionId);
-
-	ExecCmd.Setup(ExecCmdParams);
-
-	UpdateFunc = &StateBattle::SeqUpdateBattleMot;
-}
-
-void GfComBehaviorMob::StateBattle::SeqUpdateBattleMot(GfComBehaviorMob* InBehaviorComponent, const fw::UpdateInfo& InUpdateInfo)
-{
-	if (GfGameManager::IsBattle())
-	{
-		return;
-	}
-
-	SwitchState(GfMobState_Idle);
 }
 
 void GfComBehaviorMob::StateBattle::SeqTurnPc(GfComBehaviorMob* InBehaviorComponent, const fw::UpdateInfo& InUpdateInfo)

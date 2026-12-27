@@ -87,7 +87,6 @@ private:
 	uint16 ReactionPercent = 0;
 	uint16 ReactionMotionId = 0;
 	GfBattleReaction BattleReaction = GfBattleReaction_Flee;
-	uint16 BattleMotionId = 0;
 	gmk::SquadNavi SquadNavi;
 	GfFieldStuckMeter StuckMeter;
 	GfFieldDepopMeter DepopMeter;
@@ -166,8 +165,6 @@ private:
 		virtual void OnEnter(GfComBehaviorMob* InBehaviorComponent, GfMobStateBase* InPrevState) override;
 		virtual void OnUpdate(GfComBehaviorMob* InBehaviorComponent, const fw::UpdateInfo& InUpdateInfo) override;
 		bool FindGoalPos(mm::Vec3& OutPosition, GfComBehaviorMob* InBehaviorComponent);
-		void SeqApplyBattleMot(GfComBehaviorMob* InBehaviorComponent, const fw::UpdateInfo& InUpdateInfo);
-		void SeqUpdateBattleMot(GfComBehaviorMob* InBehaviorComponent, const fw::UpdateInfo& InUpdateInfo);
 		void SeqTurnPc(GfComBehaviorMob* InBehaviorComponent, const fw::UpdateInfo& InUpdateInfo);
 		void SeqWaitTurnEnd(GfComBehaviorMob* InBehaviorComponent, const fw::UpdateInfo& InUpdateInfo);
 		void SeqUpdateMove(GfComBehaviorMob* InBehaviorComponent, const fw::UpdateInfo& InUpdateInfo);

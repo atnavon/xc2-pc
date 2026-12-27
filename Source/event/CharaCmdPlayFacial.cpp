@@ -4,11 +4,10 @@
 #include "CharaFacialUtil.h"
 #include "SkipManager.h"
 
-#include "bdat/Sheet.h"
-
 #include "fw/BdatManager.h"
 
 #include "gf/GfAnimCommon.h"
+#include "gf/GfBdat_EVT_facial.h"
 #include "gf/GfObj.h"
 #include "gf/GfObjUtil.h"
 
@@ -86,37 +85,37 @@ void event::CharaCmdPlayFacial::Play(event::CharaFacialType InType, float InDura
 
 			if (InBrowId < 0)
 			{
-				InBrowId = Sheet->GetInt16Check("brow_type", InType);
+				InBrowId = EVT_facial_brow_type(InType, Sheet);
 			}
 
 			if (InBrowWeight < 0.0f)
 			{
-				InBrowWeight = Sheet->GetFloatCheck("brow_weight", InType);
+				InBrowWeight = EVT_facial_brow_weight(InType, Sheet);
 			}
 
 			if (InEyeId < 0)
 			{
-				InEyeId = Sheet->GetInt16Check("eye_type", InType);
+				InEyeId = EVT_facial_eye_type(InType, Sheet);
 			}
 
 			if (InEyeWeight < 0.0f)
 			{
-				InEyeWeight = Sheet->GetFloatCheck("eye_weight", InType);
+				InEyeWeight = EVT_facial_eye_weight(InType, Sheet);
 			}
 
 			if (InLipId < 0)
 			{
-				InLipId = Sheet->GetInt16Check("lip_type", InType);
+				InLipId = EVT_facial_lip_type(InType, Sheet);
 			}
 
 			if (InLipWeight < 0.0f)
 			{
-				InLipWeight = Sheet->GetFloatCheck("lip_weight", InType);
+				InLipWeight = EVT_facial_lip_weight(InType, Sheet);
 			}
 
 			if (InBlendInDuration < 0.0f)
 			{
-				BlendInDuration = Sheet->GetInt16Check("facial_blend", InType);
+				BlendInDuration = EVT_facial_facial_blend(InType, Sheet);
 			}
 			else
 			{
@@ -125,7 +124,7 @@ void event::CharaCmdPlayFacial::Play(event::CharaFacialType InType, float InDura
 
 			if (InBlendOutDuration < 0.0f)
 			{
-				BlendOutDuration = Sheet->GetInt16Check("facial_blend", Type);
+				BlendOutDuration = EVT_facial_facial_blend(Type, Sheet);
 			}
 			else
 			{

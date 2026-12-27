@@ -932,10 +932,8 @@ void GfMenuObjWorldMap::SetupIconTable(ui::ObjAcc InMainLayAcc)
 						case GfWorldMapIconType_Location:
 						{
 							GfMenuZoneMapInfo& ZoneInfo = ZoneList->GetSelectContents();
-							uint32 GroupId = GmkSheet->GetUInt16("menuGroup", GmkId);
-							uint32 MapAreaId = GmkSheet->GetUInt16("menuMapImage", GmkId);
 
-							if (ZoneInfo.Id != GroupId or ZoneImageMapAreaId != MapAreaId)
+							if (GmkObjType != gmk::Type_Landmark or ZoneInfo.Id != FLD_LandmarkPop_menuGroup(GmkId, GmkSheet) or ZoneImageMapAreaId != FLD_LandmarkPop_menuMapImage(GmkId, GmkSheet))
 							{
 								IconType = GfWorldMapIconType_COUNT;
 							}
@@ -978,9 +976,9 @@ void GfMenuObjWorldMap::SetupIconTable(ui::ObjAcc InMainLayAcc)
 					{
 						uint32 MapJumpId = 0;
 
-						if ((GmkObjType == gmk::Type_Landmark and GfGameUtil::IsLandmarkFound(GmkId)) or GmkObjType == gmk::Type_MapJump)
+						if (GmkObjType == gmk::Type_Landmark and GfGameUtil::IsLandmarkFound(GmkId))
 						{
-							MapJumpId = GmkSheet->GetUInt16("MAPJUMPID", GmkId);
+							MapJumpId = FLD_LandmarkPop_MAPJUMPID(GmkId, GmkSheet);
 						}
 
 						if (not MapJumpId)
@@ -988,16 +986,16 @@ void GfMenuObjWorldMap::SetupIconTable(ui::ObjAcc InMainLayAcc)
 							continue;
 						}
 
-						Offset.X = GmkSheet->GetUInt16("menu_transX", GmkId);
-						Offset.Y = GmkSheet->GetUInt16("menu_transY", GmkId);
+						Offset.X = FLD_LandmarkPop_menu_transX(GmkId, GmkSheet);
+						Offset.Y = FLD_LandmarkPop_menu_transY(GmkId, GmkSheet);
 
 						if (not PointList->IsGroupMode())
 						{
 							GfMenuZoneMapInfo PointInfo;
 
 							PointInfo.Id = MapJumpId;
-							PointInfo.TextId = GmkSheet->GetUInt16("MSGID", GmkId);
-							PointInfo.OffConditionId = GmkSheet->GetUInt16("stoff_cndID", GmkId);
+							PointInfo.TextId = FLD_LandmarkPop_MSGID(GmkId, GmkSheet);
+							PointInfo.OffConditionId = FLD_LandmarkPop_stoff_cndID(GmkId, GmkSheet);
 							PointInfo.IconType = IconType;
 							PointInfo.IconIndex = IconTables[IconType].GetSize();
 
@@ -1020,14 +1018,14 @@ void GfMenuObjWorldMap::SetupIconTable(ui::ObjAcc InMainLayAcc)
 					{
 						GfMenuZoneMapInfo PointInfo;
 
-						PointInfo.TextId = GmkSheet->GetUInt16("MSGID", GmkId);
+						PointInfo.TextId = FLD_LandmarkPop_MSGID(GmkId, GmkSheet);
 						PointInfo.IconType = IconType;
 						PointInfo.IconIndex = IconTables[IconType].GetSize();
 
 						LandmarkPointList->AddContents(PointInfo);
 
-						Offset.X = GmkSheet->GetUInt16("menu_transX", GmkId);
-						Offset.Y = GmkSheet->GetUInt16("menu_transY", GmkId);
+						Offset.X = FLD_LandmarkPop_menu_transX(GmkId, GmkSheet);
+						Offset.Y = FLD_LandmarkPop_menu_transY(GmkId, GmkSheet);
 					}
 					else if (IconType == GfWorldMapIconType_FieldSkill)
 					{

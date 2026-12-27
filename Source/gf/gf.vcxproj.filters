@@ -2690,6 +2690,24 @@
     <ClCompile Include="GfBdat_FLD_AutoTalk.cpp">
       <Filter>Data\Bdat</Filter>
     </ClCompile>
+    <ClCompile Include="GfBdat_EVT_chg.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_EVT_facial.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_LookSet.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_FLD_LookType.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_MNU_Option_All.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
+    <ClCompile Include="GfBdat_RSC_GmkObjList_All.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
     <ClCompile Include="GfBdat_FLD_AntiBladeArea.cpp">
       <Filter>Data\Bdat</Filter>
     </ClCompile>
@@ -6549,6 +6567,24 @@
       <Filter>Data\Bdat</Filter>
     </ClInclude>
     <ClInclude Include="GfBdat_FLD_AutoTalk.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_EVT_chg.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_EVT_facial.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_LookSet.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_FLD_LookType.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_MNU_Option_All.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
+    <ClInclude Include="GfBdat_RSC_GmkObjList_All.h">
       <Filter>Data\Bdat</Filter>
     </ClInclude>
     <ClInclude Include="GfBdat_FLD_AntiBladeArea.h">

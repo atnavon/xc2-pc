@@ -1,5 +1,8 @@
 #include "GfGameLookAt.h"
 
+#include "GfBdat_FLD_LookSet.h"
+#include "GfBdat_FLD_LookType.h"
+
 #include "bdat/Sheet.h"
 
 #include "fw/BdatManager.h"
@@ -98,7 +101,7 @@ GfGameLookAt::GfGameLookAt()
 
 			for (uint32 IterLookSetId : Sheet)
 			{
-				uint32 RefId = Sheet->GetUInt16Check("RefID", IterLookSetId);
+				uint32 RefId = FLD_LookSet_RefID(IterLookSetId, Sheet);
 
 				RefIdMin = mm::Math::Min(RefIdMin, RefId);
 				RefIdMax = mm::Math::Max(RefIdMax, RefId);
@@ -111,15 +114,15 @@ GfGameLookAt::GfGameLookAt()
 
 			for (uint32 IterLookSetId : Sheet)
 			{
-				uint32 RefId = Sheet->GetUInt16Check("RefID", IterLookSetId);
+				uint32 RefId = FLD_LookSet_RefID(IterLookSetId, Sheet);
 				uint32 Index = RefId - RefIdMin;
 				GfLookAtCharaInfo& CharaInfo = CharaTable.Infos[Index];
 
-				CharaInfo.CharaType = Sheet->GetUInt16Check("Chara", IterLookSetId);
+				CharaInfo.CharaType = FLD_LookSet_Chara(IterLookSetId, Sheet);
 
 				if (mm::OneOf(i, GfObjType_Driver, GfObjType_Blade))
 				{
-					CharaInfo.LookType = Sheet->GetUInt16Check("LookType", IterLookSetId);
+					CharaInfo.LookType = FLD_LookSet_LookType(IterLookSetId, Sheet);
 				}
 			}
 		}
@@ -138,14 +141,14 @@ GfGameLookAt::GfGameLookAt()
 
 		for (uint32 IterLookTypeId : Sheet)
 		{
-			GfLookAtLookInfo& LookInfo = LookInfos[i][Sheet->GetUInt16Check("Chara", IterLookTypeId)];
+			GfLookAtLookInfo& LookInfo = LookInfos[i][FLD_LookType_Chara(IterLookTypeId, Sheet)];
 
-			LookInfo.Radius = Sheet->GetFloatCheck("Radius", IterLookTypeId);
-			LookInfo.UpperHeight = Sheet->GetFloatCheck("UpperHeight", IterLookTypeId);
-			LookInfo.LowerHeight = Sheet->GetFloatCheck("LowerHeight", IterLookTypeId);
-			LookInfo.LookDuration = Sheet->GetFloatCheck("LookTime", IterLookTypeId);
-			LookInfo.Interval = Sheet->GetFloatCheck("Interval", IterLookTypeId);
-			LookInfo.Priority = Sheet->GetInt8Check("Priority", IterLookTypeId);
+			LookInfo.Radius = FLD_LookType_Radius(IterLookTypeId, Sheet);
+			LookInfo.UpperHeight = FLD_LookType_UpperHeight(IterLookTypeId, Sheet);
+			LookInfo.LowerHeight = FLD_LookType_LowerHeight(IterLookTypeId, Sheet);
+			LookInfo.LookDuration = FLD_LookType_LookTime(IterLookTypeId, Sheet);
+			LookInfo.Interval = FLD_LookType_Interval(IterLookTypeId, Sheet);
+			LookInfo.Priority = FLD_LookType_Priority(IterLookTypeId, Sheet);
 
 			MaxRadius = mm::Math::Max(MaxRadius, LookInfo.Radius);
 			MaxUpper = mm::Math::Max(MaxUpper, LookInfo.UpperHeight);

@@ -17,7 +17,11 @@
 				new("BTL_Arts", ["BTL_Arts_Dr", "BTL_Arts_Bl", "BTL_Arts_En", "BTL_Arts_BlSp"]),
 				new("BTL_Skill_Dr_Table", ["BTL_Skill_Dr_Table01", "BTL_Skill_Dr_Table02", "BTL_Skill_Dr_Table03", "BTL_Skill_Dr_Table04", "BTL_Skill_Dr_Table05", "BTL_Skill_Dr_Table06"]),
 				new("Vo_Battle", ["Vo_Battle_Driver", "Vo_Battle_Blade", "Vo_Battle_Enemy"]),
-				new("EVT_list", ["EVT_listBf", "EVT_listBl", "EVT_listQst01", "EVT_listFev01", "EVT_listTlk01"]),
+				new("EVT_list", ["EVT_listBf", "EVT_listBl", "EVT_listQst01", "EVT_listFev01", "EVT_listTlk01", "EVT_listDeb01"]),
+				new("EVT_chg", ["EVT_chg*"]),
+				new("EVT_facial", ["EVT_facialTemplate*", "EVT_facial_*"]),
+				new("MNU_Option_All", ["MNU_OptionCamera", "MNU_OptionSound", "MNU_OptionGame", "MNU_OptionGameDlc", "MNU_OptionGameDif", "MNU_OptionDisp"]),
+				new("RSC_GmkObjList_All", ["RSC_MapObjList", "RSC_TboxList"]),
 			],
 			[
 				new("BLD_BladeModelList", ["Parts{0}"]),
@@ -118,11 +122,18 @@
 			],
 			[
 				new("FLD_EnemyPop", ["ene{0}ID", "ene{0}Lv", "ene{0}Per", "ene{0}num", "ene{0}move", "pop_smn{0}"]),
+				new("FLD_NpcPop", ["FSID{0}"]),
 				new("FLD_MapGimmick", ["G{0}_LODmodel", "G{0}_LODanime_play", "G{0}_LOD_switchtype", "G{0}_LOD_SE", "G{0}_LOD_SE_type", "G{0}_LOD_size", "nextwait{0}"]),
 				new("FLD_MobGroupList", ["MOBID{0}"]),
 				new("FLD_SalvagePointList", ["BtnChallenge{0}", "SalvageTable{0}"]),
 				new("RSC_dropitemList", ["paramid{0}"]),
 			]),
+			new("bdat/lookat.bdat", 15, "",
+			[
+				new("FLD_LookSet", ["FLD_LookSet*"]),
+				new("FLD_LookType", ["FLD_LookType*"]),
+			],
+			[]),
 		];
 
 		private static readonly string[] _ignoredPrefixes =

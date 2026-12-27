@@ -19,10 +19,10 @@ public:
 	static GfObjHandle CreateGmkEnemy(uint32 InArrangeId, int8 InLevelRev, uint16 InPriority, const mm::Vec3& InPosition, const mm::Vec3& InRotation, bool bInFadeIn);
 	static GfObjHandle CreateSummonEnemy(uint32 InArrangeId, const mm::Vec3& InPosition, const mm::Vec3& InRotation, bool bInFadeIn);
 	static GfObjHandle CreateGmkMob(uint32 InId, uint16 InMountPoint, uint16 InMountResourceId, uint16 InMountPoint2, uint16 InMountResourceId1);
-	static GfObjHandle CreateGmkBlade(const bdat::Sheet* InSheet, uint32 InId, uint32 InBladeId);
+	static GfObjHandle CreateGmkBlade(uint32 InId, uint32 InBladeId);
 	static GfObjHandle CreateGmkMapObj(GfObjParamsGimmick& InParams);
 	static GfObjHandle CreateGmkMapObj(const bdat::Sheet* InSheet, uint32 InId);
-	static GfObjHandle CreateGmkMapGimmick(const bdat::Sheet* InSheet, uint32 InId);
+	static GfObjHandle CreateGmkMapGimmick(uint32 InId);
 	static GfObjHandle CreateGmkTreasureBox(const bdat::Sheet* InSheet, uint32 InId);
 	static GfObjHandle CreateGmkEvent(const bdat::Sheet* InSheet, uint32 InId);
 	static GfObjHandle CreateGmkCollection(const bdat::Sheet* InSheet, uint32 InId);

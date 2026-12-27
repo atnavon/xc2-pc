@@ -3,9 +3,8 @@
 #include "GfAssetFiles.h"
 #include "GfAssetManager.h"
 #include "GfAssetPack.h"
+#include "GfBdat_RSC_GmkObjList_All.h"
 #include "GfObjSetupGimmick.h"
-
-#include "bdat/Sheet.h"
 
 GfAssetSetupGimmick::GfAssetSetupGimmick()
 {
@@ -24,7 +23,7 @@ const char* GfAssetSetupGimmick::GetModelFileName(GfAssetType InType)
 		return ResourceRef->Path;
 	}
 
-	const char* Path = ObjSheet->GetStringCheck("Model", ObjId);
+	const char* Path = RSC_GmkObjList_All_Model(ObjId, ObjSheet);
 
 	if (mm::String::IsNullOrEmpty(Path))
 	{
@@ -53,7 +52,7 @@ const char* GfAssetSetupGimmick::GetMotionFileName(GfAssetType InType)
 		return ResourceRef->Path;
 	}
 
-	const char* Path = ObjSheet->GetStringCheck("Motion", ObjId);
+	const char* Path = RSC_GmkObjList_All_Motion(ObjId, ObjSheet);
 
 	if (mm::String::IsNullOrEmpty(Path))
 	{
@@ -77,11 +76,11 @@ const char* GfAssetSetupGimmick::GetEffectAnimFileName(GfAssetType InType)
 		return ResourceRef->Path;
 	}
 
-	const char* Path = ObjSheet->GetStringCheck("Comp_Eff", ObjId);
+	const char* Path = RSC_GmkObjList_All_Comp_Eff(ObjId, ObjSheet);
 
 	if (mm::String::IsNullOrEmpty(Path))
 	{
-		Path = ObjSheet->GetStringCheck("Model", ObjId);
+		Path = RSC_GmkObjList_All_Model(ObjId, ObjSheet);
 
 		if (mm::String::IsNullOrEmpty(Path))
 		{
@@ -109,7 +108,7 @@ const char* GfAssetSetupGimmick::GetSoundAnimFileName(GfAssetType InType)
 		return nullptr;
 	}
 
-	const char* Path = ObjSheet->GetStringCheck("Motion", ObjId);
+	const char* Path = RSC_GmkObjList_All_Motion(ObjId, ObjSheet);
 
 	if (mm::String::IsNullOrEmpty(Path))
 	{

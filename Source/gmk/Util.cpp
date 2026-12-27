@@ -7,15 +7,19 @@
 #include "ObjMapGimmick.h"
 #include "ObjTreasureBox.h"
 
-#include "bdat/Sheet.h"
-
 #include "fw/ColiCommon.h"
 #include "fw/ColiQuery.h"
 #include "fw/NaviUtil.h"
 
 #include "gf/GfAssetMultiBind.h"
+#include "gf/GfBdat_FLD_BladePop.h"
+#include "gf/GfBdat_FLD_JumpGimmick.h"
+#include "gf/GfBdat_FLD_MapGimmick.h"
+#include "gf/GfBdat_FLD_MobPop.h"
 #include "gf/GfBdat_FLD_NpcMobMotionId.h"
+#include "gf/GfBdat_FLD_NpcPop.h"
 #include "gf/GfBdat_FLD_TboxPop.h"
+#include "gf/GfBdat_FLD_WarpGimmick.h"
 #include "gf/GfBdat_MSG_fld_helpms.h"
 #include "gf/GfComBehaviorEnemy.h"
 #include "gf/GfComBehaviorNpc.h"
@@ -349,10 +353,16 @@ uint32 gmk::Util::GetFieldSkillSettingId(gmk::Obj* InObj)
 	switch (InObj->GetType())
 	{
 		case gmk::Type_MapGimmick:
+		{
+			return FLD_MapGimmick_FSID(BdatId);
+		}
 		case gmk::Type_Jump:
+		{
+			return FLD_JumpGimmick_FSID(BdatId);
+		}
 		case gmk::Type_Warp:
 		{
-			return Sheet->GetUInt16Check("FSID", BdatId);
+			return FLD_WarpGimmick_FSID(BdatId);
 		}
 		case gmk::Type_TreasureBox:
 		{
@@ -485,7 +495,34 @@ bool gmk::Util::AddFailedPopDistanceSqr(float InDistanceSqr)
 
 bool gmk::Util::HasEyeBlink(gmk::Obj* InObj)
 {
-	if (uint32 MotionId = InObj->GetSheet()->GetUInt16Check("Mot", InObj->GetId()))
+	uint32 MotionId = 0;
+
+	switch (InObj->GetType())
+	{
+		case gmk::Type_Npc:
+		case gmk::Type_RoutedNpc:
+		case gmk::Type_BattleChallengePortal:
+		{
+			MotionId = FLD_NpcPop_Mot(InObj->GetId(), InObj->GetSheet());
+
+			break;
+		}
+		case gmk::Type_Mob:
+		case gmk::Type_RoutedMob:
+		{
+			MotionId = FLD_MobPop_Mot(InObj->GetId(), InObj->GetSheet());
+
+			break;
+		}
+		case gmk::Type_Blade:
+		{
+			MotionId = FLD_BladePop_Mot(InObj->GetId());
+
+			break;
+		}
+	}
+
+	if (MotionId)
 	{
 		return not FLD_NpcMobMotionId_notEyeBlink(MotionId);
 	}

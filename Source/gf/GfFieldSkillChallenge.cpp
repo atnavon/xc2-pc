@@ -1,5 +1,6 @@
 #include "GfFieldSkillChallenge.h"
 
+#include "GfBdat_FLD_MapGimmick.h"
 #include "GfComBehaviorGmk.h"
 #include "GfGameUtil.h"
 #include "GfMenuFieldSkill.h"
@@ -7,8 +8,6 @@
 #include "GfObjAcc.h"
 #include "GfObjUtil.h"
 #include "IGfEvent.h"
-
-#include "bdat/Sheet.h"
 
 #include "gmk/Obj.h"
 #include "gmk/Util.h"
@@ -86,7 +85,7 @@ void GfFieldSkillChallenge::SeqCheckSkill(float InDeltaTime)
 		return;
 	}
 
-	uint32 FieldSkillSettingId = GmkObj->GetSheet()->GetUInt16Check("FSID", GmkObj->GetId());
+	uint32 FieldSkillSettingId = FLD_MapGimmick_FSID(GmkObj->GetId());
 
 	if (FieldSkillSettingId)
 	{
