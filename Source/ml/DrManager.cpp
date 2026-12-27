@@ -1270,7 +1270,19 @@ void ml::DrManager::SetUpscaleParams(const ml::DrUpscaleParams& InParams)
 
 void ml::DrManager::ApplyUpscaleParams(ml::DrPostParams& OutPostParams, const ml::DrUpscaleParams& InParams)
 {
-	OutPostParams.TMAAUpscaleMethod = InParams.Method;
+	bool bTMAA = InParams.Method != ml::DrUpscaleMethod_Off;
+
+	if (OutPostParams.bTMAA != bTMAA)
+	{
+		OutPostParams.bTMAA = bTMAA;
+		OutPostParams.bTMAAReset = true;
+	}
+
+	if (bTMAA)
+	{
+		OutPostParams.TMAAUpscaleMethod = InParams.Method;
+	}
+
 	OutPostParams.TMAAUpscaleQuality = InParams.Quality;
 }
 
@@ -1534,7 +1546,7 @@ ml::DrUpscaleParams ml::DrManager::GetUpscaleParams() const
 	const ml::DrPostParams& Params = GetPostParams(0);
 	ml::DrUpscaleParams UpscaleParams;
 
-	UpscaleParams.Method = PixelManager->GetPostManager(0).GetSuperResolution().GetValidUpscaleMethod(Params.TMAAUpscaleMethod);
+	UpscaleParams.Method = Params.bTMAA ? PixelManager->GetPostManager(0).GetSuperResolution().GetValidUpscaleMethod(Params.TMAAUpscaleMethod) : ml::DrUpscaleMethod_Off;
 	UpscaleParams.Quality = Params.TMAAUpscaleQuality;
 
 	return UpscaleParams;

@@ -181,7 +181,7 @@ struct DrPostParams
 	float DepthOfFieldFocusRatio = 0.5f;
 	float DepthOfFieldFocusMin = 6.0f;
 	bool bFrameGeneration = false;
-	bool bTMAA = false;
+	bool bTMAA = true;
 	bool bTMAASampleBloom = false;
 	bool bTMAAReset = false;
 	bool bTMAASharpenAwareUpscale = false;

@@ -102,6 +102,7 @@ enum DrUpscaleMethod : uint8
 	DrUpscaleMethod_TAA,
 	DrUpscaleMethod_DLSS,
 	DrUpscaleMethod_FSR,
+	DrUpscaleMethod_Off,
 };
 
 struct DrUpscaleParams

@@ -15,7 +15,6 @@ static constexpr const char* IniTable[] =
 	"ssao",
 	"bloom",
 	"AntiAliasing",
-	"tmaa",
 	"ColReduction",
 	"godray",
 	"dof",
@@ -227,7 +226,6 @@ enum IniFileKey : uint32
 	IniFileKey_ssao,
 	IniFileKey_bloom,
 	IniFileKey_AntiAliasing,
-	IniFileKey_tmaa,
 	IniFileKey_ColReduction,
 	IniFileKey_godray,
 	IniFileKey_dof,
@@ -566,12 +564,6 @@ void ml::DrIniManager::ReadIniFile()
 					case IniFileKey_bloom:
 					{
 						DefaultPostParams.bBloom = ParseBool(Value);
-
-						break;
-					}
-					case IniFileKey_tmaa:
-					{
-						DefaultPostParams.bTMAA = ParseBool(Value);
 
 						break;
 					}

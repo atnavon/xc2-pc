@@ -106,7 +106,7 @@ static constexpr GfMenuOptionsListInfo DisplayListInfos[] =
 	{ GfMenuPcMsgId_HDR, GfMenuPcMsgId_HDRCaption, 1, 2, { GfMenuPcMsgId_Off, GfMenuPcMsgId_On } },
 	{ GfMenuPcMsgId_WindowMode, GfMenuPcMsgId_WindowModeCaption, 1, 2, { GfMenuPcMsgId_Windowed, GfMenuPcMsgId_Borderless } },
 	{ GfMenuPcMsgId_FrameRateLimit, GfMenuPcMsgId_FrameRateLimitCaption, 1, 4, { GfMenuPcMsgId_FrameRate30, GfMenuPcMsgId_FrameRate60, GfMenuPcMsgId_FrameRate120, GfMenuPcMsgId_FrameRate144 } },
-	{ GfMenuPcMsgId_UpscalingMethod, GfMenuPcMsgId_UpscalingMethodCaption, 1, 3, { GfMenuPcMsgId_TAA, GfMenuPcMsgId_DLSS, GfMenuPcMsgId_FSR } },
+	{ GfMenuPcMsgId_UpscalingMethod, GfMenuPcMsgId_UpscalingMethodCaption, 1, 4, { GfMenuPcMsgId_TAA, GfMenuPcMsgId_DLSS, GfMenuPcMsgId_FSR, GfMenuPcMsgId_Off } },
 	{ GfMenuPcMsgId_UpscalingQuality, GfMenuPcMsgId_UpscalingQualityCaption, 5, 5, { GfMenuPcMsgId_UltraPerformance, GfMenuPcMsgId_Performance, GfMenuPcMsgId_Balanced, GfMenuPcMsgId_Quality, GfMenuPcMsgId_Native } },
 	{ GfMenuPcMsgId_FrameGeneration, GfMenuPcMsgId_FrameGenerationCaption, 1, 2, { GfMenuPcMsgId_Off, GfMenuPcMsgId_On } },
 	{ GfMenuPcMsgId_ShadowQuality, GfMenuPcMsgId_ShadowQualityCaption, 2, 4, { GfMenuPcMsgId_Low, GfMenuPcMsgId_Medium, GfMenuPcMsgId_High, GfMenuPcMsgId_Ultra } },
@@ -331,7 +331,7 @@ void GfMenuObjOptions::ApplyDisplayOptions(const GfOptionsData& InOptionsData)
 
 	ml::DrUpscaleParams UpscaleParams = SystemAcc.GetUpscaleParams();
 
-	if (mm::Math::IsWithin(InOptionsData.UpscalingMethod, 1, 3))
+	if (mm::Math::IsWithin(InOptionsData.UpscalingMethod, 1, 4))
 	{
 		UpscaleParams.Method = ml::DrUpscaleMethod(InOptionsData.UpscalingMethod - 1);
 	}
@@ -481,7 +481,6 @@ void GfMenuObjOptions::GetDefaultSettings(GfMenuOptionsCategory InCategory, mm::
 				SettingInfo.Type = GfMenuOptionsSettingType_List;
 			}
 
-			OutSettings[GfMenuOptionsDisplayItem_UpscalingMethod].bEnable = SystemAcc.IsSupportUpscaleMethod(ml::DrUpscaleMethod_DLSS) or SystemAcc.IsSupportUpscaleMethod(ml::DrUpscaleMethod_FSR);
 			OutSettings[GfMenuOptionsDisplayItem_FrameGeneration].bEnable = SystemAcc.IsSupportFrameGeneration();
 
 			break;
@@ -659,6 +658,7 @@ void GfMenuObjOptions::ConvertSettingsToSaveData(GfMenuOptionsCategory InCategor
 		{
 			OutSaveData.WindowMode = InSettings[GfMenuOptionsDisplayItem_WindowMode].Level;
 			OutSaveData.FrameRate = InSettings[GfMenuOptionsDisplayItem_FrameRate].Level;
+			OutSaveData.UpscalingMethod = InSettings[GfMenuOptionsDisplayItem_UpscalingMethod].Level;
 			OutSaveData.UpscalingQuality = InSettings[GfMenuOptionsDisplayItem_UpscalingQuality].Level + 1;
 			OutSaveData.HDR = InSettings[GfMenuOptionsDisplayItem_HDR].Level;
 			OutSaveData.ShadowQuality = InSettings[GfMenuOptionsDisplayItem_ShadowQuality].Level;
@@ -666,11 +666,6 @@ void GfMenuObjOptions::ConvertSettingsToSaveData(GfMenuOptionsCategory InCategor
 			OutSaveData.PostProcessingQuality = InSettings[GfMenuOptionsDisplayItem_PostProcessingQuality].Level;
 			OutSaveData.EnvironmentQuality = InSettings[GfMenuOptionsDisplayItem_EnvironmentQuality].Level;
 			OutSaveData.CloudQuality = InSettings[GfMenuOptionsDisplayItem_CloudQuality].Level;
-
-			if (InSettings[GfMenuOptionsDisplayItem_UpscalingMethod].bEnable)
-			{
-				OutSaveData.UpscalingMethod = InSettings[GfMenuOptionsDisplayItem_UpscalingMethod].Level;
-			}
 
 			if (InSettings[GfMenuOptionsDisplayItem_FrameGeneration].bEnable)
 			{
@@ -1169,7 +1164,11 @@ void GfMenuObjOptions::UpdateSettings(GfMenuOptionsCategory InCategory)
 {
 	ui::ObjAcc ListLayAcc = RootAcc[CategoryLayoutNames[InCategory]];
 
-	if (InCategory == GfMenuOptionsCategory_HDR)
+	if (InCategory == GfMenuOptionsCategory_Display)
+	{
+		Settings[GfMenuOptionsDisplayItem_UpscalingQuality].bEnable = Settings[GfMenuOptionsDisplayItem_UpscalingMethod].Level != ml::DrUpscaleMethod_Off + 1;
+	}
+	else if (InCategory == GfMenuOptionsCategory_HDR)
 	{
 		UpdateHDRItems();
 	}
@@ -1239,12 +1238,14 @@ void GfMenuObjOptions::UpdateSettings(GfMenuOptionsCategory InCategory)
 				ListTxtAcc.SetText(ui::Str(menu_pc_ms, ListInfo->ValueIds[SettingInfo.Level - 1]));
 				ListTxtAcc.SetDisp(true);
 
-				if (not SettingInfo.bEnable)
+				if (InCategory == GfMenuOptionsCategory_Display)
 				{
-					ItemLayAcc[TXT_gam_dlc_item_name$(0)].SetColor("txt_disable");
-					ItemLayAcc[LAY_dis_item_arrow$(i)].SetDisp(false);
+					const char* ColorName = SettingInfo.bEnable ? "txt_normal" : "txt_disable";
 
-					ListTxtAcc.SetColor("txt_disable");
+					ItemLayAcc[TXT_gam_dlc_item_name$(0)].SetColor(ColorName);
+					ItemLayAcc[LAY_dis_item_arrow$(i)].SetDisp(SettingInfo.bEnable);
+
+					ListTxtAcc.SetColor(ColorName);
 				}
 
 				continue;

@@ -71,6 +71,8 @@ void ml::DrPixelPostObjTMAA::Render()
 
 	if (not PostParams.bTMAA)
 	{
+		PixelManager->GetColorTarget(ml::DrPixelColorTargetType_VelocityWeight)->ClearColor(mm::Col4::Transparent.V);
+
 		return;
 	}
 

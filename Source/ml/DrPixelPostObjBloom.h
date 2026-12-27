@@ -17,8 +17,9 @@ public:
 	void RenderCollect();
 	void RenderCollectBlur();
 	void RenderBloom();
+	void RenderSource();
 	void RenderDownscaleSource();
-	void RenderDownscale(bool bInExtract);
+	void RenderDownscale();
 	void RenderDownscaleBlur();
 	void RenderGaussianBlur();
 	void RenderBlur(grlib::ColorTarget* InInputTarget, grlib::ColorTarget* InOutputTarget, mm::Vec4(&InOffsets)[5], bool bInWide, const mm::Vec4& InSize);

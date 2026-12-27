@@ -143,17 +143,14 @@ void ml::DrPixelPostObjBloom::RenderExtract()
 
 	const ml::DrPostParams& PostParams = DrawManager->GetPostParams();
 
-	if (PostParams.bTMAA)
+	if (not PostParams.bTMAA)
 	{
-		RenderDownscaleSource();
-		RenderDownscaleBlur();
-		RenderDownscale(true);
-	}
-	else
-	{
-		RenderDownscale(false);
+		RenderSource();
 	}
 
+	RenderDownscaleSource();
+	RenderDownscaleBlur();
+	RenderDownscale();
 	RenderGaussianBlur();
 }
 
@@ -359,6 +356,56 @@ void ml::DrPixelPostObjBloom::RenderBloom()
 	ShaderDataManager.DrawScreenQuad();
 }
 
+void ml::DrPixelPostObjBloom::RenderSource()
+{
+	GRL_DRAW_SCOPE("Source");
+
+	grlib::ColorTarget* BloomTarget = PixelManager->GetColorTarget(ml::DrPixelColorTargetType_Bloom);
+	grlib::ColorTarget* ColorTarget = PixelManager->GetActiveColorBufferTarget();
+
+	grlib::State::BarrierColorRead(BloomTarget);
+	grlib::State::BarrierColorRead(ColorTarget);
+	grlib::State::SetColorTargetOnly(PostManager->GetTMAA().GetBloomColorTarget(), true);
+
+	const ml::DrPostParams& PostParams = DrawManager->GetPostParams();
+	ml::DrAPCache& APCache = DrawManager->GetAPCache();
+	ml::DrShdDataManager& ShaderDataManager = DrawManager->GetShaderManager().GetDataManager();
+	ml::DrShdDataShader& Shader = ShaderDataManager.GetPostShader(ml::DrShdDataPostType_toneBlm);
+
+	Shader.BindShader(0);
+
+	grlib::ShaderProgram* Program = Shader.GetActiveProgram();
+	grlib::UniformUtility UniformUtil(Program, "U_POST");
+
+	if (UniformUtil.BeginUniformBlock())
+	{
+		constexpr float ColorScale = 0.00001f;
+
+		float ExposureScale = PixelManager->GetTonemapExposure() / ColorScale;
+		float Params[8] = {};
+		float Offsets[8] = {};
+
+		Params[0] = PostParams.BloomBorderThreshold / ExposureScale;
+		Params[1] = (PostParams.BloomBorderStrength / 3.0f) * ExposureScale;
+		Params[2] = 0.25f;
+		Params[3] = ColorScale;
+		Params[7] = 1.0f / (ColorScale * PostParams.BloomEmissiveStrength);
+
+		UniformUtil.SetValueVec4("gScal", 1.0f, 1.0f, 0.0f, 0.0f);
+		UniformUtil.SetValueFloatArray("ratio[0]", Params);
+		UniformUtil.SetValueFloatArray("ofs[0]", Offsets);
+
+		UniformUtil.EndUniformBlock();
+	}
+
+	APCache.BeginTextureSampling(ml::DrAPTextureAddress_Clamp, ml::DrAPTextureFilter_Point);
+	APCache.SetTexture(BloomTarget, Program->GetTextureLocation("s0"));
+	APCache.SetTexture(ColorTarget, Program->GetTextureLocation("s1"));
+
+	ShaderDataManager.BindScreenQuadTex();
+	ShaderDataManager.DrawScreenQuad();
+}
+
 void ml::DrPixelPostObjBloom::RenderDownscaleSource()
 {
 	GRL_DRAW_SCOPE("Downscale source");
@@ -399,37 +446,17 @@ void ml::DrPixelPostObjBloom::RenderDownscaleSource()
 	}
 }
 
-void ml::DrPixelPostObjBloom::RenderDownscale(bool bInExtract)
+void ml::DrPixelPostObjBloom::RenderDownscale()
 {
 	GRL_DRAW_SCOPE("Downscale");
 
-	const ml::DrPostParams& PostParams = DrawManager->GetPostParams();
-
-	grlib::ColorTarget* InputTarget = nullptr;
-	grlib::Texture* ColorTexture = PixelManager->GetActiveColorBufferTarget();
-
-	if (bInExtract)
-	{
-		InputTarget = ExtractTargets[1];
-	}
-	else
-	{
-		InputTarget = PixelManager->GetColorTarget(ml::DrPixelColorTargetType_Bloom);
-	}
-
-	grlib::State::BarrierColorRead(InputTarget);
-	grlib::State::BarrierColorRead(PixelManager->GetActiveColorBufferTarget());
 	grlib::State::SetColorTargetOnly(DownTarget, true);
 
 	ml::DrAPCache& APCache = DrawManager->GetAPCache();
 	ml::DrShdDataManager& ShaderDataManager = DrawManager->GetShaderManager().GetDataManager();
-	ml::DrShdDataShader& Shader = ShaderDataManager.GetPostShader(bInExtract ? ml::DrShdDataPostType_blmDown2Pass : ml::DrShdDataPostType_toneBlm);
+	ml::DrShdDataShader& Shader = ShaderDataManager.GetPostShader(ml::DrShdDataPostType_blmDown2Pass);
 
-	if (bInExtract)
-	{
-		Shader.SetDeclarationByName("DECL_PASS", 2);
-	}
-
+	Shader.SetDeclarationByName("DECL_PASS", 2);
 	Shader.BindShader(0);
 
 	grlib::ShaderProgram* Program = Shader.GetActiveProgram();
@@ -437,67 +464,16 @@ void ml::DrPixelPostObjBloom::RenderDownscale(bool bInExtract)
 
 	if (UniformUtil.BeginUniformBlock())
 	{
-		float Scale[4];
+		float Params[8] = { 0.0f, 0.0f, 0.0f, PixelManager->GetTonemapExposure(), 0.0f, 0.0f, 0.0f, 0.0f };
 
-		if (not bInExtract)
-		{
-			float TargetWidth = DownTarget->GetWidth();
-			float TargetHeight = DownTarget->GetHeight();
-
-			Scale[0] = (2.0f / TargetWidth) + 1.0f;
-			Scale[1] = (2.0f / TargetHeight) + 1.0f;
-			Scale[2] = (0.5f - (Scale[0] * 0.5f));
-			Scale[3] = (0.5f - (Scale[1] * 0.5f));
-		}
-		else
-		{
-			Scale[0] = 1.0f;
-			Scale[1] = 1.0f;
-			Scale[2] = 0.0f;
-			Scale[3] = 0.0f;
-		}
-
-		float Params[8];
-
-		Params[0] = PostParams.BloomBorderThreshold;
-		Params[1] = PostParams.BloomBorderStrength / 3.0f;
-		Params[2] = PostParams.BloomEmissiveStrength * 0.25f;
-		Params[3] = PixelManager->GetTonemapExposure();
-		Params[4] = PostParams.BloomBorderThreshold2;
-		Params[5] = PostParams.BloomBorderStrength2 / 3.0f;
-		Params[6] = PixelManager->GetTonemapBloomStrength();
-		Params[7] = 1.0f / PixelManager->GetTonemapExposure();
-
-		UniformUtil.SetValueFloatArray("gScal", Scale);
+		UniformUtil.SetValueVec4("gScal", 1.0f, 1.0f, 0.0f, 0.0f);
 		UniformUtil.SetValueFloatArray("ratio[0]", Params);
-
-		if (not bInExtract)
-		{
-			float WidthOffset = 1.0f / ColorTexture->GetWidth();
-			float HeightOffset = 1.0f / ColorTexture->GetHeight();
-			float Offsets[8];
-
-			Offsets[0] = -WidthOffset;
-			Offsets[1] = -HeightOffset;
-			Offsets[2] = -WidthOffset;
-			Offsets[3] = HeightOffset;
-			Offsets[4] = WidthOffset;
-			Offsets[5] = -HeightOffset;
-			Offsets[6] = WidthOffset;
-			Offsets[7] = HeightOffset;
-
-			UniformUtil.SetValueFloatArray("ofs[0]", Offsets);
-		}
 
 		UniformUtil.EndUniformBlock();
 	}
 
-	uint32 InputTexLocation = Program->GetTextureLocation("s0");
-	uint32 ColorTexLocation = Program->GetTextureLocation("s1");
-
 	APCache.BeginTextureSampling(ml::DrAPTextureAddress_Clamp, ml::DrAPTextureFilter_Linear);
-	APCache.SetTexture(InputTarget, InputTexLocation);
-	APCache.SetTexture(ColorTexture, ColorTexLocation);
+	APCache.SetTexture(ExtractTargets[1], Program->GetTextureLocation("s0"));
 
 	ShaderDataManager.BindScreenQuadTex();
 	ShaderDataManager.DrawScreenQuad();

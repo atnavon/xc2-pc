@@ -58,7 +58,7 @@ static constexpr ColorTargetInfo ColorTargets[] =
 	{ "Diffuse IBL temporal", grlib::Format_R11G11B10F, 2, true, grlib::TextureUsageFlag_Clear },
 	{ "Light accum", grlib::Format_R11G11B10F, 1, false, grlib::TextureUsageFlag_Clear },
 	{ "Down color", grlib::Format_RGBA8, 2, false, grlib::TextureUsageFlag_None },
-	{ "Velocity weight", grlib::Format_R16F, 1, true, grlib::TextureUsageFlag_None },
+	{ "Velocity weight", grlib::Format_R16F, 1, true, grlib::TextureUsageFlag_Clear },
 	{ "Responsive AA mask", grlib::Format_R8, 1, false, grlib::TextureUsageFlag_Clear },
 };
 
