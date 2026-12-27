@@ -1,6 +1,7 @@
 #include "GfMenuObjTutorial.h"
 
 #include "GfBdat_MSG_menu_tutorial.h"
+#include "GfMenuManager.h"
 #include "GfMenuObjUtil.h"
 #include "UIO_mnu069_tutorial.h"
 
@@ -143,17 +144,17 @@ void GfMenuObjTutorial::Update()
 {
 	Sequence.Update();
 
-	bool bPointer = false;
+	bool bEnableHUDScale = not GfMenuManager::IsOpenBattleChallengeTutorial();
 
 	for (uint32 i = 0; i < 4; ++i)
 	{
 		if (RootAcc[LAY_focus$(i)].IsDisp() or RootAcc[LAY_icon$(i)].IsDisp())
 		{
-			bPointer = true;
+			bEnableHUDScale = false;
 		}
 	}
 
-	ui::Util::SetHUDScaleEnable(not bPointer);
+	ui::Util::SetHUDScaleEnable(bEnableHUDScale);
 }
 
 bool GfMenuObjTutorial::SeqTelopStart(uint32& InOutState)

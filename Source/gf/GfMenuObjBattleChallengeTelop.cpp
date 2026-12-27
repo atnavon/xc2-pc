@@ -73,6 +73,8 @@ void GfMenuObjBattleChallengeTelop::Initialize()
 
 	GfMenuAdapterManager::EndCategory();
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_Center);
+
 	GfMenuObj::Initialize();
 }
 

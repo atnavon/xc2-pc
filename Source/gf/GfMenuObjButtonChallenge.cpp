@@ -139,6 +139,8 @@ void GfMenuObjButtonChallenge::Initialize()
 		MainLayAcc[IMG_challenge_btn_push_eff$(i)].SetIgnoreSize(true);
 	}
 
+	MainLayAcc.SetScaleAnchor(ui::ObjScaleAnchor_Center);
+
 	GfMenuObj::Initialize();
 }
 
