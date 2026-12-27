@@ -53,7 +53,7 @@ namespace BuildSetup
 
 			_fileCount = _projectFileCounts.Values.Sum();
 
-			var startInfo = new ProcessStartInfo(_msBuildPath, [solutionPath, "-restore", "-maxCpuCount", "-nodeReuse:false", "-noLogo", "-verbosity:minimal", "-property:Configuration=Release", "-property:Platform=x64"])
+			var startInfo = new ProcessStartInfo(_msBuildPath, [solutionPath, "-restore", "-target:Rebuild", "-maxCpuCount", "-nodeReuse:false", "-noLogo", "-verbosity:minimal", "-property:Configuration=Release", "-property:Platform=x64"])
 			{
 				RedirectStandardOutput = true,
 				UseShellExecute = false,
