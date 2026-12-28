@@ -6,10 +6,14 @@
 		private const float POSE_JUMP_RATIO = 0.3f;
 		private const float BEND_RATIO = 0.3f;
 		private const float JUMP_TOLERANCE_SCALE = 0.05f;
+		private const float MOTION_RATIO = 0.2f;
+		private const float STRAIGHT_TOLERANCE_SCALE = 0.5f;
 		private const float MOVING_STEP_MIN = 0.05f;
 		private const float MERGE_TOLERANCE = 0.00001f;
 
 		private static readonly float[] _jumpMin = [0.01f, 3.0f * MathF.PI / 180.0f, 0.01f];
+		private static readonly float[] _localJumpMin = [0.01f, 10.0f * MathF.PI / 180.0f, 0.01f];
+		private static readonly float[] _localHoldMin = [1.0f, 150.0f * MathF.PI / 180.0f, 1.0f];
 		private static readonly float[] _holdStepMin = [0.00001f, 0.05f * MathF.PI / 180.0f, 0.00001f];
 		private static readonly float[] _tolerances = [0.005f, 0.5f * MathF.PI / 180.0f, 0.005f];
 
@@ -208,13 +212,15 @@
 				}
 			}
 
+			var straightFrames = animation.SpaceMode == AnimationSpaceMode.Local ? FindStraightFrames(tracks, animation.FrameCount, holds) : null;
+
 			foreach (var track in tracks)
 			{
 				foreach (var channel in track)
 				{
 					if (!channel.IsConstant)
 					{
-						BakeChannel(channel, animation, holds, averageSteps);
+						BakeChannel(channel, animation, holds, averageSteps, straightFrames);
 					}
 				}
 			}
@@ -222,7 +228,43 @@
 			return poseHolds;
 		}
 
-		private static void BakeChannel(Channel channel, Animation animation, bool[] holds, float[] averageSteps)
+		private static bool[] FindStraightFrames(Channel[][] tracks, int frameCount, bool[] holds)
+		{
+			var straightFrames = new bool[frameCount - 1];
+
+			foreach (var channel in tracks.SelectMany(track => track).Where(channel => !channel.IsConstant))
+			{
+				bool IsJump(int frame)
+				{
+					return (channel.Jumps[frame] && channel.Steps[frame] > _localJumpMin[(int)channel.Type]) || (holds[frame] && channel.Steps[frame] > _holdStepMin[(int)channel.Type]);
+				}
+
+				for (int i = 0; i < channel.Curves.Count; ++i)
+				{
+					var start = channel.Curves.GetFrame(i);
+					var end = channel.GetEndFrame(i, frameCount);
+					var maxStep = 0.0f;
+					var hasJump = false;
+
+					for (int j = start; j < end; ++j)
+					{
+						maxStep = Math.Max(maxStep, channel.Steps[j]);
+						hasJump |= IsJump(j);
+					}
+
+					for (int j = start; j < end; ++j)
+					{
+						var tolerance = hasJump ? CalcTolerance(channel, j, JUMP_TOLERANCE_SCALE) : Math.Max(CalcTolerance(channel, j, 1.0f), maxStep * MOTION_RATIO);
+
+						straightFrames[j] |= IsJump(j) || IsStray(channel, i, j, tolerance);
+					}
+				}
+			}
+
+			return straightFrames;
+		}
+
+		private static void BakeChannel(Channel channel, Animation animation, bool[] holds, float[] averageSteps, bool[]? straightFrames)
 		{
 			bool IsHold(int frame)
 			{
@@ -241,12 +283,27 @@
 					return false;
 				}
 
-				if (channel.Type == AnimationChannel.Position && animation.SpaceMode == AnimationSpaceMode.Model)
+				if (animation.SpaceMode == AnimationSpaceMode.Local)
+				{
+					return channel.Steps[frame] > _localHoldMin[(int)channel.Type];
+				}
+
+				if (channel.Type == AnimationChannel.Position)
 				{
 					return averageSteps[frame] <= MOVING_STEP_MIN && channel.Steps[frame] > averageSteps[frame] * JUMP_RATIO;
 				}
 
 				return true;
+			}
+
+			bool IsStraight(int curveIndex, int frame, float toleranceScale)
+			{
+				if (straightFrames != null)
+				{
+					return straightFrames[frame] && IsStray(channel, curveIndex, frame, _tolerances[(int)channel.Type] * STRAIGHT_TOLERANCE_SCALE);
+				}
+
+				return IsStray(channel, curveIndex, frame, CalcTolerance(channel, frame, toleranceScale));
 			}
 
 			var builder = new CurveBuilder(channel.Curves.ComponentCount);
@@ -269,7 +326,7 @@
 
 				for (int j = start; j < end; ++j)
 				{
-					isKept &= !IsHold(j) && !IsStray(channel, i, j, toleranceScale);
+					isKept &= !IsHold(j) && !IsStraight(i, j, toleranceScale);
 				}
 
 				if (isKept)
@@ -290,7 +347,7 @@
 						builder.AddLinear(j, channel.GetValue(j), channel.GetValue(j), false);
 						isCubicOpen = false;
 					}
-					else if (IsStray(channel, i, j, toleranceScale))
+					else if (IsStraight(i, j, toleranceScale))
 					{
 						builder.AddLinear(j, channel.GetValue(j), channel.GetValue(j + 1), channel.Type == AnimationChannel.Rotation);
 						isCubicOpen = false;
@@ -318,15 +375,19 @@
 			channel.Curves.SetValues(builder.ToArray());
 		}
 
-		private static bool IsStray(Channel channel, int curveIndex, int frame, float toleranceScale)
+		private static float CalcTolerance(Channel channel, int frame, float scale)
+		{
+			var bend = Math.Min(channel.Bends[frame], channel.Bends[frame + 1]);
+
+			return Math.Max(_tolerances[(int)channel.Type] * scale, bend * BEND_RATIO);
+		}
+
+		private static bool IsStray(Channel channel, int curveIndex, int frame, float tolerance)
 		{
 			var componentCount = channel.Curves.ComponentCount;
 			var value = channel.GetValue(frame);
 			var nextValue = channel.GetValue(frame + 1);
 			var sign = channel.Type == AnimationChannel.Rotation ? GetSign(value, nextValue) : 1.0f;
-
-			var bend = Math.Min(channel.Bends[frame], channel.Bends[frame + 1]);
-			var tolerance = Math.Max(_tolerances[(int)channel.Type] * toleranceScale, bend * BEND_RATIO);
 
 			Span<float> curveValue = stackalloc float[componentCount];
 			Span<float> lineValue = stackalloc float[componentCount];
