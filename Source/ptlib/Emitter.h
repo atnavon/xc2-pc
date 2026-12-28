@@ -308,7 +308,7 @@ public:
 	void UpdateParticleWind(ptlib::Particle* InParticle, mm::Vec3& InOutVelocity);
 	void UpdateParticleNoise(ptlib::Particle* InParticle, float InUnscaledDeltaFrame, mm::Vec3& InOutVelocity);
 	void UpdateParticleVortex(ptlib::Particle* InParticle, mm::Vec3& InOutVelocity);
-	void UpdateParticleFlowMap(ptlib::Particle* InParticle, float InDeltaFrame);
+	void UpdateParticleFlowMap(ptlib::Particle* InParticle, float InDeltaFrame, bool bInNewFrame);
 	void UpdateParticleField(ptlib::Particle* InParticle, const mm::Vec3& InCenter, const mm::Vec3& InSize);
 	void UpdateParticleModel(ptlib::Particle* InParticle);
 	void UpdateParticleLight(ptlib::Particle* InParticle);

@@ -278,7 +278,7 @@ uint32 ptlib::Emitter::UpdateParticlesNormal(float InDeltaFrame, bool bInNewFram
 		UpdateParticleUv23(Particle, InDeltaFrame, false);
 		UpdateParticleMove(Particle, InDeltaFrame, true);
 		UpdateParticleField(Particle, FieldCenter, FieldSize);
-		UpdateParticleFlowMap(Particle, InDeltaFrame);
+		UpdateParticleFlowMap(Particle, InDeltaFrame, bInNewFrame);
 	}
 
 	return ActiveParticleCount;
@@ -515,7 +515,7 @@ uint32 ptlib::Emitter::UpdateParticlesWeaponTrail(float InDeltaFrame, bool bInNe
 		UpdateParticleAnimation(Particle, InDeltaFrame, false);
 		UpdateParticleMove(Particle, InDeltaFrame, false);
 		UpdateParticleUv23(Particle, InDeltaFrame, false);
-		UpdateParticleFlowMap(Particle, InDeltaFrame);
+		UpdateParticleFlowMap(Particle, InDeltaFrame, bInNewFrame);
 
 		PrevPrevParticle = PrevParticle;
 		PrevParticle = Particle;
@@ -2693,9 +2693,20 @@ void ptlib::Emitter::UpdateParticleVortex(ptlib::Particle* InParticle, mm::Vec3&
 	InOutVelocity += InParticle->Ext->Vortex;
 }
 
-void ptlib::Emitter::UpdateParticleFlowMap(ptlib::Particle* InParticle, float InDeltaFrame)
+void ptlib::Emitter::UpdateParticleFlowMap(ptlib::Particle* InParticle, float InDeltaFrame, bool bInNewFrame)
 {
-	InParticle->Ext->FlowMapValue = mm::Math::Fwrap(InParticle->Ext->FlowMapValue + InParticle->Ext->Texture3.UserParams.Y * InDeltaFrame, 0.0f, 1.0f);
+	float Step = InParticle->Ext->Texture3.UserParams.Y;
+
+	if (Step < 0.5f)
+	{
+		Step *= InDeltaFrame;
+	}
+	else if (not bInNewFrame)
+	{
+		return;
+	}
+
+	InParticle->Ext->FlowMapValue = mm::Math::Fwrap(InParticle->Ext->FlowMapValue + Step, 0.0f, 1.0f);
 }
 
 void ptlib::Emitter::UpdateParticleField(ptlib::Particle* InParticle, const mm::Vec3& InCenter, const mm::Vec3& InSize)
