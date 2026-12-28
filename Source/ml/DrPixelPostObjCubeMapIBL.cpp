@@ -31,6 +31,14 @@ ml::DrPixelPostObjCubeMapIBL::DrPixelPostObjCubeMapIBL(ml::DrManager* InDrawMana
 
 	UniformBlock = mm::New<grlib::Buffer2>(MM_TAG_ALLOC(InDrawManager->GetSysMem()));
 	UniformBlock->Initialize(272, grlib::BufferUsageFlag_Uniform, grlib::BufferAccessFlag_Write);
+
+	mm::Mem::Zero(SHMatrices_Dbl);
+
+	UpdateUniformBlock(UniformBlock->GetBuffer(), SHMatrices_Dbl[DblNow], mm::Mat44::Identity, PrevPosition);
+	UpdateUniformBlock(UniformBlock->GetOldBuffer(), SHMatrices_Dbl[DblNow], mm::Mat44::Identity, PrevPosition);
+
+	UniformBlock->Flush();
+	UniformBlock->FlushOld();
 }
 
 ml::DrPixelPostObjCubeMapIBL::~DrPixelPostObjCubeMapIBL()
@@ -160,20 +168,25 @@ void ml::DrPixelPostObjCubeMapIBL::Render()
 
 	grlib::State::BarrierColorRead(CubeTarget_Dbl[DblNow]);
 
-	grlib::BufferWriter Writer(UniformBlock->GetBuffer());
-
-	for (uint32 i = 0; i < 3; ++i)
-	{
-		Writer.Mat44Transpose(SHMatrices_Dbl[DblNow][i]);
-	}
-
-	Writer.Mat44Transpose(LightObj->GetInvWorldMatrix());
-	Writer.Vec3(Position);
-	Writer.Float(1.0f);
+	UpdateUniformBlock(UniformBlock->GetBuffer(), SHMatrices_Dbl[DblNow], LightObj->GetInvWorldMatrix(), Position);
 
 	UniformBlock->Flush();
 
 	DblNow = DblNext;
+}
+
+void ml::DrPixelPostObjCubeMapIBL::UpdateUniformBlock(void* OutBuffer, const mm::Mat44* InSHMatrices, const mm::Mat44& InProxyMatrix, const mm::Vec3& InPosition) const
+{
+	grlib::BufferWriter Writer(OutBuffer);
+
+	for (uint32 i = 0; i < 3; ++i)
+	{
+		Writer.Mat44Transpose(InSHMatrices[i]);
+	}
+
+	Writer.Mat44Transpose(InProxyMatrix);
+	Writer.Vec3(InPosition);
+	Writer.Float(1.0f);
 }
 
 mm::Mat44 ml::DrPixelPostObjCubeMapIBL::GetCubeFaceMatrix(grlib::CubeFace InFace) const

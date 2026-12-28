@@ -12,6 +12,7 @@ public:
 	explicit DrPixelPostObjCubeMapIBL(ml::DrManager* InDrawManager, ml::DrPixelManager* InPixelManager, ml::DrPixelPostManager* InPixelPostManager);
 	~DrPixelPostObjCubeMapIBL();
 	void Render();
+	void UpdateUniformBlock(void* OutBuffer, const mm::Mat44* InSHMatrices, const mm::Mat44& InProxyMatrix, const mm::Vec3& InPosition) const;
 	mm::Mat44 GetCubeFaceMatrix(grlib::CubeFace InFace) const;
 	grlib::Texture* GetCubeTexture() const;
 	grlib::Buffer2* GetUniformBlock() const;
