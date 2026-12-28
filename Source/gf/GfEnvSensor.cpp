@@ -172,9 +172,9 @@ void GfEnvSensor::SearchVertical(const mm::Vec3& InPosition, GfEnvSensorVertPack
 
 		QueryParams.Type = fw::ColiQueryType_ResultOne;
 		QueryParams.Flags = fw::ColiQueryFlag_Grand | fw::ColiQueryFlag_GrandChar;
-		QueryParams.MaterialFlags = fw::ColiMaterialFlag_Damage | fw::ColiMaterialFlag_Climb;
+		QueryParams.MaterialFlags = fw::ColiMaterialFlag_Damage | fw::ColiMaterialFlag_Climb | fw::ColiMaterialFlag_Solid;
 
-		fw::ColiQuery::TestLine(QueryResult, InPosition + InOutPacket.DownDir * InOutPacket.StartDistance, InPosition + InOutPacket.DownDir * InOutPacket.EndDistance, QueryParams);
+		fw::ColiQuery::TestLine(QueryResult, InPosition + InOutPacket.DownDir * InOutPacket.StartDistance, InPosition - InOutPacket.DownDir * InOutPacket.EndDistance, QueryParams);
 
 		if (QueryResult.HitCount > 0)
 		{
@@ -312,7 +312,7 @@ void GfEnvSensor::SearchGroundWallEnd(const mm::Vec3& InPosition, GfEnvSensorGro
 
 			fw::ColiQuery::TestLine(QueryResult, SearchLineStartVert, SearchLineEndVert, QueryParams);
 
-			if (QueryResult.HitCount > 0)
+			if (QueryResult.HitCount > 0 and QueryResult.Hits[0].Position.Y >= InPosition.Y)
 			{
 				const fw::ColiQueryHit* GroundWallEndHit = &QueryResult.Hits[0];
 
@@ -359,7 +359,7 @@ void GfEnvSensor::SearchWallDescend(const mm::Vec3& InPosition, GfEnvSensorWallD
 
 			fw::ColiQuery::TestLine(QueryResult, SearchLineStartHorz, SearchLineEndHorz, QueryParams);
 
-			if (QueryResult.HitCount > 0)
+			if (QueryResult.HitCount > 0 and (QueryResult.Hits[0].Material->PropertyBitmap & (fw::ColiMaterialFlag_Climb | fw::ColiMaterialFlag_Ladder)))
 			{
 				const fw::ColiQueryHit* WallDescendHit = &QueryResult.Hits[0];
 

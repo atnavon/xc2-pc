@@ -678,11 +678,11 @@ GfPcWallMoveDir GfComPropertyPc::DecideWallMoveDir()
 	{
 		if (InputCosAngle < 0.0f)
 		{
-			return GfPcWallMoveDir_Up;
+			return GfPcWallMoveDir_Down;
 		}
 		else
 		{
-			return GfPcWallMoveDir_Down;
+			return GfPcWallMoveDir_Up;
 		}
 	}
 	else
@@ -1569,13 +1569,13 @@ void GfComPropertyPc::UpdateMoveWall(const fw::UpdateInfo& InUpdateInfo)
 			Velocity = (UpMoveDir * WallMoveParams->UpSpeed) + (RightMoveDir * -WallMoveParams->SideSpeed);
 			break;
 		case GfPcWallMoveDir_Down:
-			Velocity = UpMoveDir * -WallMoveParams->UpSpeed;
+			Velocity = UpMoveDir * -WallMoveParams->DownSpeed;
 			break;
 		case GfPcWallMoveDir_DownRight:
-			Velocity = (UpMoveDir * -WallMoveParams->UpSpeed) + (RightMoveDir * WallMoveParams->SideSpeed);
+			Velocity = (UpMoveDir * -WallMoveParams->DownSpeed) + (RightMoveDir * WallMoveParams->SideSpeed);
 			break;
 		case GfPcWallMoveDir_DownLeft:
-			Velocity = (UpMoveDir * -WallMoveParams->UpSpeed) + (RightMoveDir * -WallMoveParams->SideSpeed);
+			Velocity = (UpMoveDir * -WallMoveParams->DownSpeed) + (RightMoveDir * -WallMoveParams->SideSpeed);
 			break;
 		case GfPcWallMoveDir_Right:
 			Velocity = RightMoveDir * WallMoveParams->SideSpeed;
