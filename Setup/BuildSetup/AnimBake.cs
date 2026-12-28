@@ -1,7 +1,13 @@
-﻿namespace BuildSetup
+﻿using System.Numerics;
+using System.Runtime.InteropServices;
+
+namespace BuildSetup
 {
 	public class AnimBake(SetupContext context) : SetupStep(context)
 	{
+		private const float CAMERA_CUT_TIME_MAX = 1.0f;
+		private const float CAMERA_FLIP_MIN = MathF.PI / 2.0f;
+
 		private static readonly HashSet<int> _noFrames = [];
 		private readonly TaskRunner _runner = new();
 
@@ -9,6 +15,8 @@
 		private int _changedCount;
 		private int _poseHoldCount;
 		private int _trackHoldCount;
+		private int _cameraCutCount;
+		private int _cameraTurnCount;
 		private int _fileCount;
 		private int _completedFileCount;
 		private long _oldSize;
@@ -23,6 +31,7 @@
 			files.AddRange(Context.GameFiles.Find(".mot").Select(file => (file, (Action<string>)BakeMotionFile)));
 			files.AddRange(Context.GameFiles.Find(".evpa", "event").Select(file => (file, (Action<string>)BakeEventPack)));
 			files.AddRange(Context.GameFiles.Find(".motstm", "event").Select(file => (file, (Action<string>)BakeEventStreamPack)));
+			files.AddRange(Context.GameFiles.Find(".gca", "camera").Select(file => (file, (Action<string>)BakeCameraArchive)));
 
 			_fileCount = files.Count;
 
@@ -39,6 +48,7 @@
 			_runner.Wait();
 
 			Context.Log(SetupMessageType.Info, $"Animations: {_animationCount}, changed: {_changedCount}, whole poses held: {_poseHoldCount}, tracks with holds: {_trackHoldCount}");
+			Context.Log(SetupMessageType.Info, $"Battle cameras: cuts held: {_cameraCutCount}, full turns removed: {_cameraTurnCount}");
 			Context.Log(SetupMessageType.Info, $"Size of the written files: {_oldSize >> 20} MB before, {_newSize >> 20} MB now");
 
 			if (ErrorCount > 0)
@@ -152,6 +162,79 @@
 
 			pack.Write(outputPath);
 			AddSizes(data.Length, new FileInfo($"{outputPath}_data").Length);
+		}
+
+		private void BakeCameraArchive(string file)
+		{
+			var data = Context.GameFiles.Read(file).ToArray();
+			var header = Utils.Read<CameraArchiveHeader>(data, 0);
+
+			foreach (var info in Utils.ReadArray<CameraArchiveItem>(data, Marshal.SizeOf<CameraArchiveHeader>(), header.CameraCount))
+			{
+				var offset = header.ParamsOffset + info.ParamsOffset;
+				var camera = Utils.Read<CameraHeader>(data, offset);
+
+				if (camera.Magic != CameraHeader.MAGIC)
+				{
+					throw new InvalidDataException($"{file} has a bad camera");
+				}
+
+				BakeCamera(MemoryMarshal.Cast<byte, CameraKeyFrame>(data.AsSpan(offset + Marshal.SizeOf<CameraHeader>(), camera.KeyFrameCount * Marshal.SizeOf<CameraKeyFrame>())));
+			}
+
+			var outputPath = Context.GetWorkPath(file);
+
+			Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
+			File.WriteAllBytes(outputPath, data);
+			AddSizes(data.Length, data.Length);
+		}
+
+		private void BakeCamera(Span<CameraKeyFrame> keyFrames)
+		{
+			var positions = new Vector3[keyFrames.Length];
+			var rotations = new Quaternion[keyFrames.Length];
+
+			for (int i = 0; i < keyFrames.Length; ++i)
+			{
+				var rotation = keyFrames[i].Rotation;
+
+				positions[i] = keyFrames[i].Position;
+				rotations[i] = Quaternion.CreateFromYawPitchRoll(rotation.Y, rotation.X, rotation.Z);
+			}
+
+			var positionJumps = Rcha.FindPositionJumps(positions);
+			var rotationJumps = Rcha.FindRotationJumps(rotations);
+			var turns = Vector3.Zero;
+
+			for (int i = 0; i + 1 < keyFrames.Length; ++i)
+			{
+				if (keyFrames[i].BlendType == CameraBlendType.Blend && keyFrames[i].Time <= CAMERA_CUT_TIME_MAX)
+				{
+					var step = keyFrames[i + 1].Rotation + turns - keyFrames[i].Rotation;
+					var stepTurns = new Vector3(CalcTurn(step.X), CalcTurn(step.Y), CalcTurn(step.Z));
+					var flip = Vector3.Abs(step - stepTurns);
+
+					if (positionJumps[i] || rotationJumps[i] || MathF.Max(flip.X, MathF.Max(flip.Y, flip.Z)) > CAMERA_FLIP_MIN)
+					{
+						keyFrames[i].BlendType = CameraBlendType.None;
+
+						Interlocked.Increment(ref _cameraCutCount);
+					}
+					else if (stepTurns != Vector3.Zero)
+					{
+						turns -= stepTurns;
+
+						Interlocked.Increment(ref _cameraTurnCount);
+					}
+				}
+
+				keyFrames[i + 1].Rotation += turns;
+			}
+		}
+
+		private static float CalcTurn(float step)
+		{
+			return MathF.Round(step / MathF.Tau) * MathF.Tau;
 		}
 
 		private static bool IsValidStreamFile(EventPackFile packFile)

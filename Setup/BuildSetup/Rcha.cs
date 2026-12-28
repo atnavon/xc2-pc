@@ -259,17 +259,22 @@ namespace BuildSetup
 			var y = GetTrack(trackY);
 			var z = GetTrack(trackZ);
 
-			return FindJumps(frame => Vector3.Distance(new Vector3(x[frame], y[frame], z[frame]), new Vector3(x[frame + 1], y[frame + 1], z[frame + 1])), POSITION_JUMP_MIN);
+			return FindPositionJumps([.. Enumerable.Range(0, FrameCount).Select(frame => new Vector3(x[frame], y[frame], z[frame]))]);
 		}
 
-		private bool[] FindRotationJumps(Quaternion[] rotations)
+		public static bool[] FindPositionJumps(Vector3[] positions)
 		{
-			return FindJumps(frame => MathF.Acos(Math.Min(MathF.Abs(Quaternion.Dot(rotations[frame], rotations[frame + 1])), 1.0f)) * 2.0f, ROTATION_JUMP_MIN);
+			return FindJumps(positions.Length, frame => Vector3.Distance(positions[frame], positions[frame + 1]), POSITION_JUMP_MIN);
 		}
 
-		private bool[] FindJumps(Func<int, float> calcStep, float jumpMin)
+		public static bool[] FindRotationJumps(Quaternion[] rotations)
 		{
-			var steps = new float[Math.Max(FrameCount - 1, 0)];
+			return FindJumps(rotations.Length, frame => MathF.Acos(Math.Min(MathF.Abs(Quaternion.Dot(rotations[frame], rotations[frame + 1])), 1.0f)) * 2.0f, ROTATION_JUMP_MIN);
+		}
+
+		private static bool[] FindJumps(int frameCount, Func<int, float> calcStep, float jumpMin)
+		{
+			var steps = new float[Math.Max(frameCount - 1, 0)];
 			var jumps = new bool[steps.Length];
 
 			for (int i = 0; i < steps.Length; ++i)
