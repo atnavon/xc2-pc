@@ -486,12 +486,9 @@ bool GfAssetPack::IsExistResourceName(const char* InFileName) const
 {
 	for (const GfAssetResourceInfo& ResourceInfo : ResourceInfos)
 	{
-		if (const char* AssetFileName = mm::Path::FindFileName(ResourceInfo.Resource->GetAssetPath()))
+		if (mm::String::Contains(ResourceInfo.Resource->GetAssetPath(), InFileName))
 		{
-			if (mm::String::Equals(AssetFileName, InFileName))
-			{
-				return true;
-			}
+			return true;
 		}
 	}
 

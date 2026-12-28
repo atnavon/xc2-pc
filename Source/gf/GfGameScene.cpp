@@ -487,8 +487,7 @@ void GfGameScene::Event_ItemAdd(uint32 InItemId, int32 InCount)
 
 static void ProcessModelChange(GfObjHandle InObjHandle, const char* InResourceName)
 {
-	if (not InObjHandle
-		or not GfGameManager::IsFullscreenMenu()
+	if (not GfGameManager::IsFullscreenMenu()
 		or GfManager::IsExecModeTitle()
 		or GfManager::IsExecModeTheater()
 		or not GfMapManager::GetMapId())
