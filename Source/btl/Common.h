@@ -302,7 +302,7 @@ enum EnhanceType : uint16
 	EnhanceType_GoldDropRateUp,
 	EnhanceType_ItemDropRateUp,
 	EnhanceType_WeaponAttackUp,
-	EnhanceType_DeadNoKizunaDown = EnhanceType_WeaponAttackUp + 36,
+	EnhanceType_DeadNoKizunaDown = EnhanceType_WeaponAttackUp + 50,
 	EnhanceType_ArtsButtonChallengeSuccessKizunaUp,
 	EnhanceType_PartyMissKizunaUp,
 	EnhanceType_PartyHitAffinityUp,
