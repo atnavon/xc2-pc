@@ -16,8 +16,9 @@
 #include "GfObjSetupBlade.h"
 #include "GfObjSetupDriver.h"
 #include "GfObjSetupUI.h"
-#include "GfObjSetupWeapon.h"
 #include "GfObjUtil.h"
+
+#include "anm/AsmCommon.h"
 
 #include "fw/CommonResource.h"
 #include "fw/EffectManager.h"
@@ -308,7 +309,13 @@ void GfMenuModelView::SendObjCommand(GfObjHandle InObjHandle, const char* InComm
 		{
 			if (not AsmComponent->ExecCommand(InCommand))
 			{
-				AsmComponent->SetState("S_idle");
+				anm::AsmBlendParams BlendParams;
+
+				BlendParams.Duration = 0.2f;
+				BlendParams.Curve = anm::AsmBlendCurve_Linear;
+				BlendParams.Mode = anm::AsmBlendMode_Fade;
+
+				AsmComponent->BlendState("S_idle", BlendParams);
 			}
 		}
 	}
