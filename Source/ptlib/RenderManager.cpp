@@ -812,13 +812,13 @@ void ptlib::RenderManager::RenderEmitter(ptlib::Emitter* InEmitter, bool bInSepa
 					{
 						if (InEmitter->BinArg->RotationType == ptlib::bin::RotationType_FitDir)
 						{
-							if (mm::Vec3::IsNearlyEqual(Particle->Params.Position, Particle->Params.PrevPosition))
+							if (mm::Vec3::IsNearlyZero(Particle->Params.Velocity))
 							{
 								Particle->Params.Rotation = Particle->Params.Direction;
 							}
 							else
 							{
-								Particle->Params.Rotation = Particle->Params.Position - Particle->Params.PrevPosition;
+								Particle->Params.Rotation = Particle->Params.Velocity;
 							}
 						}
 

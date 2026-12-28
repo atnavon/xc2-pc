@@ -1250,6 +1250,7 @@ ptlib::Particle* ptlib::Emitter::AllocParticle(bool bInFront)
 	Particle->bModel = BinArg->Type == ptlib::bin::EmitterType_Model;
 	Particle->bLight = BinArg->Type == ptlib::bin::EmitterType_Light;
 	Particle->RollOffset = 0.0f;
+	Particle->Params.Velocity = mm::Vec3::Zero;
 	Particle->Params.Force = mm::Vec3::Zero;
 	Particle->Params.PrevPosition = Particle->Params.Position;
 	Particle->Ext->Emitter = this;
@@ -2018,6 +2019,7 @@ void ptlib::Emitter::UpdateParticleMove(ptlib::Particle* InParticle, float InDel
 	UpdateParticleNewton(InParticle, UnscaledDeltaFrame, Velocity);
 
 	InParticle->Params.Position += Velocity * InDeltaFrame;
+	InParticle->Params.Velocity = Velocity;
 
 	if (bInFit)
 	{

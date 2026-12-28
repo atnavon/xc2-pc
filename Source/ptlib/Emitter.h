@@ -107,6 +107,7 @@ struct ParticleParams
 {
 	mm::Vec3 Position = mm::Vec3::Zero;
 	mm::Vec3 PrevPosition = mm::Vec3::Zero;
+	mm::Vec3 Velocity = mm::Vec3::Zero;
 	mm::Vec3 Force = mm::Vec3::Zero;
 	mm::Quat Quat = mm::Quat::Identity;
 	mm::Vec3 Direction = mm::Vec3::Zero;
