@@ -154,7 +154,10 @@ fw::ReferenceFrame* fw::EffectPointPack::CreateBoneFrame(const char* InBoneName)
 
 void fw::EffectPointPack::DestroyBoneFrame(const char* InBoneName)
 {
-	DestroyBoneFrameDelegate(InBoneName);
+	if (DestroyBoneFrameDelegate)
+	{
+		DestroyBoneFrameDelegate(InBoneName);
+	}
 }
 
 uint32 fw::EffectPointPack::GetCount() const

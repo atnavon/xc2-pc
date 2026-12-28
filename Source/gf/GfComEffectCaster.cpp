@@ -109,11 +109,6 @@ bool GfComEffectCaster::ReceiveMessage(fw::MessageObj* InSender, fw::Message& In
 
 void GfComEffectCaster::Cleanup()
 {
-	if (PointPack)
-	{
-		PointPack->Finalize();
-	}
-
 	EventMounts.Clear();
 
 	fw::EffectManager& EffectManager = fw::EffectManager::Get();
@@ -132,6 +127,11 @@ void GfComEffectCaster::Cleanup()
 	}
 
 	Effects.Clear();
+
+	if (PointPack)
+	{
+		PointPack->Finalize();
+	}
 
 	mm::SafeRelease(EffectPack);
 
