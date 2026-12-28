@@ -118,6 +118,7 @@ uint32 ml::DeviceGraphics::FinalizeThreadEntry(void* InParam1, void* InParam2)
 
 uint32 ml::DeviceGraphics::SyncThreadEntry(void* InParam1, void* InParam2)
 {
+	grlib::Display::Get().SetUnlimitedFrameRate(GetMaxFrameRate() == 0);
 	grlib::Device::Get().Swap();
 
 	return 0;

@@ -29,6 +29,7 @@ public:
 	void DestroyFidelityFXSwapchain();
 #endif
 	void SetHDREnable(bool bInEnable);
+	void SetUnlimitedFrameRate(bool bInEnable);
 	grlib::ColorTarget* GetMainRenderTarget();
 	grlib::ColorTarget* GetHDROutputTarget();
 	uint16 GetWidth() const;
@@ -69,6 +70,7 @@ private:
 	bool bSwapchainDirty = false;
 	bool bHDRRequest = false;
 	bool bHDREnable = false;
+	bool bUnlimitedFrameRate = false;
 };
 
 MM_NAMESPACE_END()

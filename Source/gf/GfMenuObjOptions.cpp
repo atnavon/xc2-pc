@@ -108,7 +108,7 @@ static constexpr GfMenuOptionsListInfo DisplayListInfos[] =
 {
 	{ GfMenuPcMsgId_HDR, GfMenuPcMsgId_HDRCaption, 1, 2, { GfMenuPcMsgId_Off, GfMenuPcMsgId_On } },
 	{ GfMenuPcMsgId_WindowMode, GfMenuPcMsgId_WindowModeCaption, 1, 2, { GfMenuPcMsgId_Windowed, GfMenuPcMsgId_Borderless } },
-	{ GfMenuPcMsgId_FrameRateLimit, GfMenuPcMsgId_FrameRateLimitCaption, 1, 4, { GfMenuPcMsgId_FrameRate30, GfMenuPcMsgId_FrameRate60, GfMenuPcMsgId_FrameRate120, GfMenuPcMsgId_FrameRate144 } },
+	{ GfMenuPcMsgId_FrameRateLimit, GfMenuPcMsgId_FrameRateLimitCaption, 1, 5, { GfMenuPcMsgId_FrameRate30, GfMenuPcMsgId_FrameRate60, GfMenuPcMsgId_FrameRate120, GfMenuPcMsgId_FrameRate144, GfMenuPcMsgId_FrameRateUnlimited } },
 	{ GfMenuPcMsgId_UpscalingMethod, GfMenuPcMsgId_UpscalingMethodCaption, 1, 4, { GfMenuPcMsgId_TAA, GfMenuPcMsgId_DLSS, GfMenuPcMsgId_FSR, GfMenuPcMsgId_Off } },
 	{ GfMenuPcMsgId_UpscalingQuality, GfMenuPcMsgId_UpscalingQualityCaption, 5, 5, { GfMenuPcMsgId_UltraPerformance, GfMenuPcMsgId_Performance, GfMenuPcMsgId_Balanced, GfMenuPcMsgId_Quality, GfMenuPcMsgId_Native } },
 	{ GfMenuPcMsgId_FrameGeneration, GfMenuPcMsgId_FrameGenerationCaption, 1, 2, { GfMenuPcMsgId_Off, GfMenuPcMsgId_On } },
@@ -141,7 +141,7 @@ static constexpr GfMenuOptionsSliderInfo HDRSliderInfos[] =
 	{ GfMenuPcMsgId_PeakBrightness, GfMenuPcMsgId_PeakBrightnessCaption, GfMenuPcMsgId_UnitNits, 9, 39, 200.0f, 100.0f },
 };
 
-static constexpr uint32 FrameRateValues[] = { 30, 60, 120, 144 };
+static constexpr uint32 FrameRateValues[] = { 30, 60, 120, 144, 0 };
 
 static constexpr fw::LanguageType LanguageValues[] =
 {

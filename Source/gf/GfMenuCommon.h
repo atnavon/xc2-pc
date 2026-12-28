@@ -524,6 +524,7 @@ enum GfMenuPcMsgId : uint16
 	GfMenuPcMsgId_MainMenuQuitGameConfirm = 71,
 	GfMenuPcMsgId_HUDScale = 72,
 	GfMenuPcMsgId_HUDScaleCaption = 73,
+	GfMenuPcMsgId_FrameRateUnlimited = 74,
 };
 
 MM_NAMESPACE_END()

@@ -53,6 +53,49 @@ static VkSurfaceFormatKHR SelectSurfaceFormatVk(VkSurfaceKHR InSurfaceVk, bool b
 	return Result;
 }
 
+static VkPresentModeKHR SelectPresentModeVk(VkSurfaceKHR InSurfaceVk, bool bInUnlimitedFrameRate)
+{
+	struct PresentModeInfo
+	{
+		VkPresentModeKHR ModeVk;
+		const char* Name;
+		bool bUnlimitedFrameRate;
+	};
+
+	static constexpr PresentModeInfo PresentModeInfos[] =
+	{
+		{ VK_PRESENT_MODE_MAILBOX_KHR, "mailbox", true },
+		{ VK_PRESENT_MODE_IMMEDIATE_KHR, "immediate", true },
+		{ VK_PRESENT_MODE_FIFO_RELAXED_KHR, "FIFO relaxed", false },
+		{ VK_PRESENT_MODE_FIFO_KHR, "FIFO", false },
+	};
+
+	VkPresentModeKHR PresentModesVk[16];
+	uint32 PresentModeCount = mm::CountOf(PresentModesVk);
+
+	vkGetPhysicalDeviceSurfacePresentModesKHR(grlib::PipelineVk::GetPhysicalDevice(), InSurfaceVk, &PresentModeCount, PresentModesVk);
+
+	for (const PresentModeInfo& Info : PresentModeInfos)
+	{
+		if (Info.bUnlimitedFrameRate and not bInUnlimitedFrameRate)
+		{
+			continue;
+		}
+
+		for (uint32 i = 0; i < PresentModeCount; ++i)
+		{
+			if (PresentModesVk[i] == Info.ModeVk)
+			{
+				mm::Log::Info("Display", "Present mode: %s", Info.Name);
+
+				return Info.ModeVk;
+			}
+		}
+	}
+
+	MM_UNREACHABLE();
+}
+
 static float QuerySDRWhiteLevel(::HMONITOR InMonitorHandle)
 {
 	constexpr float DefaultWhiteLevel = 200.0f;
@@ -482,20 +525,6 @@ void grlib::Display::UpdateSize()
 
 	if (Width > 0 and Height > 0)
 	{
-		VkPresentModeKHR PresentModeVk = VK_PRESENT_MODE_FIFO_KHR;
-		VkPresentModeKHR PresentModesVk[16];
-		uint32 PresentModeCount = mm::CountOf(PresentModesVk);
-
-		vkGetPhysicalDeviceSurfacePresentModesKHR(grlib::PipelineVk::GetPhysicalDevice(), SurfaceVk, &PresentModeCount, PresentModesVk);
-
-		for (uint32 i = 0; i < PresentModeCount; ++i)
-		{
-			if (PresentModesVk[i] == VK_PRESENT_MODE_FIFO_RELAXED_KHR)
-			{
-				PresentModeVk = VK_PRESENT_MODE_FIFO_RELAXED_KHR;
-			}
-		}
-
 		VkSurfaceFormatKHR SurfaceFormatVk = SelectSurfaceFormatVk(SurfaceVk, bHDRRequest);
 
 		bHDREnable = SurfaceFormatVk.colorSpace == VK_COLOR_SPACE_HDR10_ST2084_EXT;
@@ -515,7 +544,7 @@ void grlib::Display::UpdateSize()
 		SwapchainCreateInfo.imageSharingMode = VK_SHARING_MODE_EXCLUSIVE;
 		SwapchainCreateInfo.preTransform = VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR;
 		SwapchainCreateInfo.compositeAlpha = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
-		SwapchainCreateInfo.presentMode = PresentModeVk;
+		SwapchainCreateInfo.presentMode = SelectPresentModeVk(SurfaceVk, bUnlimitedFrameRate);
 		SwapchainCreateInfo.clipped = VK_TRUE;
 
 #if GRLIB_FIDELITYFX
@@ -699,6 +728,17 @@ void grlib::Display::SetHDREnable(bool bInEnable)
 	}
 
 	bHDRRequest = bInEnable;
+	bSwapchainDirty = true;
+}
+
+void grlib::Display::SetUnlimitedFrameRate(bool bInEnable)
+{
+	if (bUnlimitedFrameRate == bInEnable)
+	{
+		return;
+	}
+
+	bUnlimitedFrameRate = bInEnable;
 	bSwapchainDirty = true;
 }
 
