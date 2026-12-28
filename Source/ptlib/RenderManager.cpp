@@ -631,7 +631,7 @@ void ptlib::RenderManager::SortEmitters(mm::InlineVector<ptlib::EmitterDrawInfo,
 		IterEmitter = IterEmitter->RenderListNext;
 	}
 
-	OutEmitterDrawInfos.Sort([](const ptlib::EmitterDrawInfo& DrawInfo1, const ptlib::EmitterDrawInfo& DrawInfo2)
+	OutEmitterDrawInfos.StableSort([](const ptlib::EmitterDrawInfo& DrawInfo1, const ptlib::EmitterDrawInfo& DrawInfo2)
 	{
 		if (DrawInfo1.Priority < DrawInfo2.Priority)
 		{
@@ -651,16 +651,7 @@ void ptlib::RenderManager::SortEmitters(mm::InlineVector<ptlib::EmitterDrawInfo,
 			return false;
 		}
 
-		if (DrawInfo1.Depth > DrawInfo2.Depth)
-		{
-			return true;
-		}
-		else if (DrawInfo1.Depth < DrawInfo2.Depth)
-		{
-			return false;
-		}
-
-		return DrawInfo1.Emitter->Key < DrawInfo2.Emitter->Key;
+		return DrawInfo1.Depth < DrawInfo2.Depth;
 	});
 }
 

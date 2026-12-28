@@ -352,6 +352,12 @@ static void Sort(TItemType* InStart, TItemType* InEnd, const TFunction& InFuncti
 	std::sort(InStart, InEnd, InFunction);
 }
 
+template <typename TItemType, C_Invocable<bool, TItemType, TItemType> TFunction>
+static void StableSort(TItemType* InStart, TItemType* InEnd, const TFunction& InFunction)
+{
+	std::stable_sort(InStart, InEnd, InFunction);
+}
+
 template <typename TItemType, C_Invocable<int32, TItemType> TFunction>
 static uint32 BinarySearch(const TItemType* InStart, const TItemType* InEnd, const TFunction& InFunction)
 {
@@ -663,6 +669,7 @@ MM_NAMESPACE_END()
 #define MM_COLLECTION_SORT_BOILERPLATE(first_elem, last_elem) \
 	MM_FORCEINLINE void Sort() { mm::Algo::Sort(first_elem, last_elem); } \
 	template <C_Invocable<bool, T_Dereference<IteratorType>, T_Dereference<IteratorType>> TFunction> MM_FORCEINLINE void Sort(const TFunction& InFunction) { mm::Algo::Sort(first_elem, last_elem, InFunction); } \
+	template <C_Invocable<bool, T_Dereference<IteratorType>, T_Dereference<IteratorType>> TFunction> MM_FORCEINLINE void StableSort(const TFunction& InFunction) { mm::Algo::StableSort(first_elem, last_elem, InFunction); } \
 
 #define MM_COLLECTION_RAND_BOILERPLATE(data, count) \
 	MM_FORCEINLINE T_Dereference<IteratorType> Rand() { return mm::Algo::Rand(data, count); } \
