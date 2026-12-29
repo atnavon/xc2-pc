@@ -53,6 +53,8 @@ public:
 	void EndTagRuby();
 	void StartTagIcon(const layer::TagProperty* InProperties, uint32 InPropertyCount);
 	void StartTagWide();
+	void StartTagParticle(const layer::TagProperty* InProperties, uint32 InPropertyCount);
+	const char16_t* FindParticle(const layer::TagProperty* InProperties, uint32 InPropertyCount) const;
 	layer::FontDrawData* Plot(const char* InText);
 	void CreateWork();
 	void SetupWork();
@@ -102,6 +104,7 @@ private:
 	uint32 IconInstanceCount = 0;
 	uint16 RubyBuffer[512] = {};
 	uint32 RubyLength = 0;
+	uint16 LastFontCode = 0;
 	mm::Vec2i16 RubyCurPixelPos = mm::Vec2i16::Zero;
 };
 

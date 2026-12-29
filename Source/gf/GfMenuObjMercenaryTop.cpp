@@ -35,6 +35,12 @@ static constexpr uint32 FS_INPUT_ZONE = 0;
 static constexpr uint32 FS_INPUT_MISSION = 1;
 static constexpr uint32 COND_ID_MISSION_COMPLETE = 0;
 
+#ifdef SWITCH2_EDITION
+static constexpr float ZONE_SELECT_SCALE = 0.5f;
+#else
+static constexpr float ZONE_SELECT_SCALE = 1.0f;
+#endif
+
 void GfMenuObjMercenaryTop::SetOpenMissionId(uint32 InMissionId)
 {
 	RegisterFSLayerParam(GfMenuLayerId_MercenaryTop, InMissionId);
@@ -671,7 +677,7 @@ void GfMenuObjMercenaryTop::ZoneListener::ReceiveEvent(const ui::ObjEvent& InEve
 
 				StartControl(SelectZoneAcc[IMG_zone_sel_flag$(ZoneId - 1)], GfMenuControlBuilder()
 					.ColorAdd(GfMenuObjUtil::GetPresetColor("mer_flag_sel"))
-					.Scale(1.0f)
+					.Scale(ZONE_SELECT_SCALE)
 					.Duration(Event.PrevIndex == NO_INDEX ? 0.0f : 0.25f)
 					.EndKeepSlot());
 				SelectZoneAcc[LAY_zone_sel_flag_notice$(ZoneId - 1)].SetDisp(false);

@@ -7,6 +7,7 @@
 #include "GfDataNpc.h"
 #include "GfItemCommon.h"
 #include "GfMercenariesCommon.h"
+#include "GfMomoManager.h"
 #include "GfQuestManager.h"
 #include "GfQuestTaskUtil.h"
 #include "GfQuestUtil.h"
@@ -62,7 +63,14 @@ void GfGameAchievement::IncreaseAchievement(uint32 InStatsId, int32 InCount)
 
 void GfGameAchievement::IncreaseAchievementWithBlade(uint32 InStatsId, int32 InCount, const GfBladeIdList& InBladeIds)
 {
-	for (uint32 BladeId : InBladeIds)
+	GfBladeIdList BladeIds = InBladeIds;
+
+	if (mm::Math::IsWithin(InStatsId, GfStatsId_CollectTotal, GfStatsId_Pouch))
+	{
+		GfMomoManager::AddOtherBladeId(BladeIds);
+	}
+
+	for (uint32 BladeId : BladeIds)
 	{
 		for (uint32 i = 0; i < GF_BLADE_ACHIEV_LINE_MAX; ++i)
 		{
@@ -148,6 +156,7 @@ bool GfGameAchievement::GetBladeByAchievementSet(GfBladeIdList& OutBladeIds, uin
 		GfBladeId_Kamuya,
 		GfBladeId_Hibana,
 		GfBladeId_Elma,
+		GfBladeId_Momo,
 	};
 
 	for (uint16 BladeId : ExtraBladeIds)

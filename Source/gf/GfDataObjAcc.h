@@ -31,6 +31,7 @@ public:
 	uint32 GetAccessoryItemId(uint32 InSlot, bool bInVirtual = false) const;
 	uint32 GetOrbItemId(uint32 InSlot, bool bInVirtual = false) const;
 	uint32 GetActiveBladeSlot(bool bInVirtual = false) const;
+	uint32 GetCurrentBladeSlot(uint32 InBladeSlot = NO_INDEX) const;
 	void SetActiveBladeSlot(uint32 InBladeSlot) const;
 	uint32 GetEnemyArrangeId() const;
 	uint32 GetEnemyParamId() const;

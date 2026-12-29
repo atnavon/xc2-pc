@@ -17,6 +17,7 @@
 #include "gf/GfGameObjManager.h"
 #include "gf/GfGameUtil.h"
 #include "gf/GfMessage.h"
+#include "gf/GfMomoManager.h"
 #include "gf/GfMountManager.h"
 #include "gf/GfObj.h"
 #include "gf/GfObjAcc.h"
@@ -228,7 +229,16 @@ bool btl::BladeChangeManager::UpdateProc(btl::BladeChangeProc& InProc, float InD
 				Group->SetBladeChange();
 			}
 
-			GfGameUtil::SetActiveBladeSlot(InProc.DriverObjHandle, InProc.SlotIndex);
+			GfMomoManager::SetNext(InProc.MomoObjHandle);
+
+			if (InProc.SlotIndex == GF_DRIVER_BLADE_SLOT_MOMO)
+			{
+				GfDataObjAcc(InProc.DriverObjHandle).SetActiveBladeSlot(GfMomoManager::GetHomeBladeSlot(InProc.SlotIndex));
+			}
+			else
+			{
+				GfGameUtil::SetActiveBladeSlot(InProc.DriverObjHandle, InProc.SlotIndex);
+			}
 
 			BladeCharacter->SetBanOperateFlag(btl::BanOperateFlag_BladeChange, false);
 
@@ -243,8 +253,18 @@ bool btl::BladeChangeManager::UpdateProc(btl::BladeChangeProc& InProc, float InD
 			DriverCharacter->GetParameter()->ResetAttackData();
 			BladeCharacter->GetParameter()->ResetAttackData();
 
-			InProc.BladeObjHandle = GfMountManager::GetObjHandle(InProc.DriverObjHandle, GfObjMountSlot_Weapon, GfObjMountType_Blade);
+			if (InProc.MomoObjHandle)
+			{
+				InProc.BladeObjHandle = InProc.MomoObjHandle;
+			}
+			else
+			{
+				InProc.BladeObjHandle = GfMountManager::GetObjHandle(InProc.DriverObjHandle, GfObjMountSlot_Weapon, GfObjMountType_Blade);
+			}
+
 			InProc.NewBladeObjHandle = InProc.BladeObjHandle;
+
+			GfMomoManager::SetCurrent(InProc.BladeObjHandle);
 
 			GfObjUtil::CopyTransformToSetup(InProc.BladeObjHandle, BladeTransform);
 			GfGameObjManager::EnterStayObjWithVolumeFade(InProc.BladeObjHandle);
@@ -1192,7 +1212,7 @@ bool btl::BladeChangeManager::IsReceiveLater(GfObjHandle InObjHandle)
 	return false;
 }
 
-bool btl::BladeChangeManager::StartBladeChange(GfObjHandle InDriverObjHandle, GfObjHandle InBladeObjHandle, uint32 InSlotIndex, btl::BladeChangeType InType, bool bInUseCooldown)
+bool btl::BladeChangeManager::StartBladeChange(GfObjHandle InDriverObjHandle, GfObjHandle InBladeObjHandle, uint32 InSlotIndex, btl::BladeChangeType InType, bool bInUseCooldown, GfObjHandle InMomoObjHandle)
 {
 	bool bForcedGrailReturn = false;
 
@@ -1303,6 +1323,7 @@ bool btl::BladeChangeManager::StartBladeChange(GfObjHandle InDriverObjHandle, Gf
 
 	Proc.DriverObjHandle = InDriverObjHandle;
 	Proc.BladeObjHandle = InBladeObjHandle;
+	Proc.MomoObjHandle = InMomoObjHandle;
 	Proc.SlotIndex = InSlotIndex;
 	Proc.BladeId = BladeCharacter->GetObjId();
 	Proc.Type = InType;

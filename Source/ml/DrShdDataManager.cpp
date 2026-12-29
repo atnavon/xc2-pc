@@ -151,9 +151,14 @@ void ml::DrShdDataManager::InitializeWork()
 	ParticleMeshIndexBuffer.SetDebugName("Particle mesh idx");
 
 	uint32 StreamOutBufferSize = (sizeof(float) * 4 * 3) * 8000;
+#ifdef SWITCH2_EDITION
+	grlib::BufferUsageFlags StreamOutUsageFlags = grlib::BufferUsageFlag_Storage | grlib::BufferUsageFlag_Vertex;
+#else
+	grlib::BufferUsageFlags StreamOutUsageFlags = grlib::BufferUsageFlag_Storage | grlib::BufferUsageFlag_StreamOut | grlib::BufferUsageFlag_Vertex;
+#endif
 
-	StreamOutBuffers[0].Initialize(StreamOutBufferSize, grlib::BufferUsageFlag_Storage | grlib::BufferUsageFlag_StreamOut | grlib::BufferUsageFlag_Vertex, grlib::BufferAccessFlag_None);
-	StreamOutBuffers[1].Initialize(StreamOutBufferSize, grlib::BufferUsageFlag_Storage | grlib::BufferUsageFlag_StreamOut | grlib::BufferUsageFlag_Vertex, grlib::BufferAccessFlag_None);
+	StreamOutBuffers[0].Initialize(StreamOutBufferSize, StreamOutUsageFlags, grlib::BufferAccessFlag_None);
+	StreamOutBuffers[1].Initialize(StreamOutBufferSize, StreamOutUsageFlags, grlib::BufferAccessFlag_None);
 	StreamOutBuffers[0].SetDebugName("Stream out[0]");
 	StreamOutBuffers[1].SetDebugName("Stream out[1]");
 

@@ -45,6 +45,7 @@
 #include "GfDataWeapon.h"
 #include "GfEventManager.h"
 #include "GfGameUtil.h"
+#include "GfMomoManager.h"
 #include "GfObjCommon.h"
 #include "GfQuestListAcc.h"
 #include "GfQuestUtil.h"
@@ -214,7 +215,7 @@ void GfDataBlade::SetupBladeData(GfBladeData& InBladeData, uint32 InBladeId, boo
 			{
 				uint32 LevelMax = FLD_FieldSkillList_MaxLevel(FieldSkillId);
 
-				if (mm::OneOf(InBladeId, GfBladeId_Kamuya, GfBladeId_Hibana, GfBladeId_Elma))
+				if (mm::OneOf(InBladeId, GfBladeId_Kamuya, GfBladeId_Hibana, GfBladeId_Elma, GfBladeId_Momo, GfBladeId_MomoImaginary))
 				{
 					if (uint32 AchievementSetId = CHR_Bl_FskillAchivement(InBladeId, i))
 					{
@@ -506,10 +507,8 @@ uint32 GfDataBlade::AddCommonBlade(const GfBladeData& InBladeData)
 	SetActivateReserve(BladeId);
 
 	uint32 DriverId = GetCreatorDriverId(BladeId);
-	GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
-	GfDataDriver::SetActivateWeaponType(DriverId, BladeDataAcc.GetWeaponTypeId());
-	GfDataDriver::ReleaseArts(DriverId, BladeId, false);
+	GfDataDriver::ReleaseWeapon(DriverId, BladeId);
 
 	return BladeId;
 }
@@ -535,10 +534,8 @@ uint32 GfDataBlade::AddRareBlade(const GfBladeData& InBladeData)
 	SetActivateReserve(BladeId);
 
 	uint32 DriverId = GetCreatorDriverId(BladeId);
-	GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
-	GfDataDriver::SetActivateWeaponType(DriverId, BladeDataAcc.GetWeaponTypeId());
-	GfDataDriver::ReleaseArts(DriverId, BladeId, false);
+	GfDataDriver::ReleaseWeapon(DriverId, BladeId);
 
 	if (BladeData.TrustRank >= GfTrustRank_S and BladeData.KeyAchievementReleaseLevel < GF_BLADE_ACHIEV_LEVEL_MAX)
 	{
@@ -656,6 +653,10 @@ const char* GfDataBlade::GetFieldSkillVoice(uint32 InBladeId, uint32 InFieldSkil
 	else if (InBladeId == GfBladeId_Elma)
 	{
 		return FLD_VoiceTableRare_RareBlade(InCategory, 43);
+	}
+	else if (GfMomoManager::IsMomo(InBladeId))
+	{
+		return FLD_VoiceTableRare_RareBlade(InCategory, 44 + (InBladeId - GfBladeId_Momo));
 	}
 	else if (IsCommonBlade(InBladeId))
 	{
@@ -872,6 +873,12 @@ void GfDataBlade::GetListRare(GfBladeIdList& InOutBladeIds)
 	}
 
 	InOutBladeIds.Add(GfBladeId_T_Elos);
+
+	if (GfMomoManager::IsEnable())
+	{
+		InOutBladeIds.Add(GfBladeId_Momo);
+		InOutBladeIds.Add(GfBladeId_MomoImaginary);
+	}
 }
 
 void GfDataBlade::GetListDlcRare(GfBladeIdList& InOutBladeIds)
@@ -975,6 +982,11 @@ void GfDataBlade::GetListForFieldSkill(GfBladeIdList& InOutBladeIds)
 					if (not GfDataBlade::IsUnselect(BladeId))
 					{
 						InOutBladeIds.Add(BladeId);
+
+						if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(BladeId))
+						{
+							InOutBladeIds.Add(OtherBladeId);
+						}
 					}
 				}
 			}
@@ -1197,6 +1209,10 @@ void GfDataBlade::SetCreatorDriverId(uint32 InBladeId, uint32 InDriverId)
 	if (InBladeId == GfBladeId_Kubira_Powered)
 	{
 		GetBladeData(GfBladeId_Kubira).CreatorDriverId = InDriverId;
+	}
+	else if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(InBladeId))
+	{
+		GetBladeData(OtherBladeId).CreatorDriverId = InDriverId;
 	}
 }
 
@@ -2590,6 +2606,30 @@ bool GfDataBlade::IsHikariCurrent(const GfGameData& InGameData)
 	return InGameData.bHikariCurrent;
 }
 
+void GfDataBlade::SetMomoImaginaryCurrent(bool bInEnable)
+{
+	GfDataManager::GetGameData().bMomoImaginaryCurrent = bInEnable;
+}
+
+bool GfDataBlade::IsMomoImaginaryCurrent()
+{
+	return GfDataManager::GetGameData().bMomoImaginaryCurrent;
+}
+
+bool GfDataBlade::IsDisableMomo(uint32 InBladeId)
+{
+	if (InBladeId == GfBladeId_Momo)
+	{
+		return IsMomoImaginaryCurrent();
+	}
+	else if (InBladeId == GfBladeId_MomoImaginary)
+	{
+		return not IsMomoImaginaryCurrent();
+	}
+
+	return false;
+}
+
 bool GfDataBlade::IsPneumaNameHikari()
 {
 	return IsPneumaNameHikari(GfDataManager::GetGameData());
@@ -3070,6 +3110,10 @@ void GfDataBlade::SetFavoriteItemKnown(uint32 InBladeId, uint32 InItemId)
 		{
 			return;
 		}
+	}
+	else if (IsDisableMomo(InBladeId))
+	{
+		return;
 	}
 
 	GfBladeData& BladeData = GfDataBlade::GetBladeData(InBladeId);

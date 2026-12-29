@@ -145,7 +145,7 @@ namespace BuildSetup
 
 			text.AppendLine("#pragma once");
 			text.AppendLine();
-			text.AppendLine("#include \"gf.h\"");
+			text.AppendLine("#include \"../gf.h\"");
 			text.AppendLine();
 			text.AppendLine("MM_NAMESPACE(gf)");
 			text.AppendLine();

@@ -263,7 +263,7 @@ bool GfObjUtil::IsFollowObjNotReady(GfObjHandle InObjHandle)
 	{
 		if (GfObjSetup* ObjSetup = ObjInfo->Setup)
 		{
-			if (GfObjUseIsParty(ObjSetup->Use))
+			if (GfObjUseIsParty(ObjSetup->Use) or GfObjUseIsPartyMomo(ObjSetup->Use))
 			{
 				switch (GetType(InObjHandle))
 				{

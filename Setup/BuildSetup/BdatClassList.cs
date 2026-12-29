@@ -101,7 +101,7 @@
 				new("RSC_En", ["ExtraParts{0}", "WeaponNum{0}"]),
 				new("RSC_MobList", ["ExtraParts{0}"]),
 				new("RSC_NpcList", ["ExtraParts{0}"]),
-				new("RSC_PcWpnMount", ["Wpn{0:00}rOut", "Wpn{0:00}rIn", "Wpn{0:00}lOut", "Wpn{0:00}lIn"], 0, 36),
+				new("RSC_PcWpnMount", ["Wpn{0:00}rOut", "Wpn{0:00}rIn", "Wpn{0:00}lOut", "Wpn{0:00}lIn"], 0, 38),
 				new("BTL_Arts", ["DmgMgn{0}", "Enhance{0}", "Recast{0}"], 1, 6),
 				new("BTL_Arts", ["HitFrm{0}", "HitDirID{0}", "DmgRt{0}", "ReAct{0}", "Efp{0}"]),
 				new("FLD_QuestTask_All", ["TaskType{0}", "TaskID{0}", "Branch{0}", "TaskLog{0}", "TaskUI{0}", "TaskCondition{0}"]),

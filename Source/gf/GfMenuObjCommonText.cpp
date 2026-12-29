@@ -435,8 +435,13 @@ void GfMenuObjCommonText::Close()
 
 void GfMenuObjCommonText::SetupDialog(ui::ObjAcc InObjAcc)
 {
+#ifdef SWITCH2_EDITION
+	GfMenuObjUtil::CreateFitPlugin(InObjAcc[IMG_dialog_win$01], InObjAcc[LAY_dialog_text], ui::ObjFitFlag_Additive | ui::ObjFitFlag_KeepWidth | ui::ObjFitFlag_LargeHeight, mm::Vec2i16(0, 4));
+	GfMenuObjUtil::CreateFitPlugin(InObjAcc[IMG_dialog_win$02], InObjAcc[LAY_dialog_text], ui::ObjFitFlag_Additive | ui::ObjFitFlag_KeepWidth | ui::ObjFitFlag_LargeHeight, mm::Vec2i16(0, 4));
+#else
 	GfMenuObjUtil::CreateFitPlugin(InObjAcc[IMG_dialog_win$01], InObjAcc[LAY_dialog_text], ui::ObjFitFlag_Additive | ui::ObjFitFlag_KeepWidth);
 	GfMenuObjUtil::CreateFitPlugin(InObjAcc[IMG_dialog_win$02], InObjAcc[LAY_dialog_text], ui::ObjFitFlag_Additive | ui::ObjFitFlag_KeepWidth);
+#endif
 
 	ui::ObjAcc CursorLayAcc = InObjAcc[LAY_dialog_cursor];
 
@@ -1012,7 +1017,11 @@ void GfMenuObjCommonText::MercenaryListener::ReceiveEvent(const ui::ObjEvent& In
 
 			GfMenuAdapterManager::EndCategory();
 
+#ifdef SWITCH2_EDITION
+			GfMenuObjUtil::CreateFitPlugin(MercenaryLayAcc[IMG_dialog_mer_win], MercenaryLayAcc[LAY_dialog_mer_main], ui::ObjFitFlag_Additive | ui::ObjFitFlag_KeepWidth | ui::ObjFitFlag_LargeHeight, mm::Vec2i16(0, 40));
+#else
 			GfMenuObjUtil::CreateFitPlugin(MercenaryLayAcc[IMG_dialog_mer_win], MercenaryLayAcc[LAY_dialog_mer_main], ui::ObjFitFlag_Additive | ui::ObjFitFlag_KeepWidth);
+#endif
 
 			This->MercenaryObjList <<= ui::SelectObjList::Create(MM_TAG_CALL(), GfMem_Program);
 

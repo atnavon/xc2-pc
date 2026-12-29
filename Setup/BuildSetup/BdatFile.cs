@@ -2,7 +2,21 @@
 
 namespace BuildSetup
 {
-	internal record BdatMember(string Name, BdatMemberType Type, BdatValueType ValueType, string? FlagMember);
+	internal record BdatMember(string Name, BdatMemberType Type, BdatValueType ValueType, string? FlagMember = null)
+	{
+		public int ValueCount { get; init; } = 1;
+		public byte FlagShift { get; init; }
+		public uint FlagMask { get; init; }
+
+		public int ValueSize => ValueType switch
+		{
+			BdatValueType.UInt8 or BdatValueType.Int8 => 1,
+			BdatValueType.UInt16 or BdatValueType.Int16 => 2,
+			_ => 4,
+		};
+
+		public int Size => Type == BdatMemberType.Flag ? 0 : ValueSize * ValueCount;
+	}
 
 	internal record BdatSheet(string Name, BdatMember[] Members);
 
@@ -11,43 +25,63 @@ namespace BuildSetup
 		private const int SHEET_OFFSETS_OFFSET = 0x8;
 		private const int SHEET_ALIGNMENT = 0x8;
 
-		public BdatSheet[] Sheets { get; }
+		private readonly List<(string Name, byte[] Data)> _sheets = [];
+
+		public IEnumerable<BdatSheet> Sheets => _sheets.Select(sheet => ReadSheet(sheet.Data));
 
 		public BdatFile(ReadOnlySpan<byte> data)
 		{
-			var sheetOffsets = Utils.ReadArray<int>(data, SHEET_OFFSETS_OFFSET, Utils.Read<int>(data, 0));
-
-			Sheets = new BdatSheet[sheetOffsets.Length];
-
-			for (int i = 0; i < Sheets.Length; ++i)
-			{
-				Sheets[i] = ReadSheet(data[sheetOffsets[i]..]);
-			}
-		}
-
-		public static byte[] AddSheet(ReadOnlySpan<byte> data, string name, byte[] sheet)
-		{
-			var names = new BdatFile(data).Sheets.Select(sheet => sheet.Name).ToList();
-			var offsets = Utils.ReadArray<int>(data, SHEET_OFFSETS_OFFSET, names.Count);
-			var sheets = new List<byte[]>();
-
-			if (names.Contains(name))
-			{
-				throw new InvalidDataException($"The file already has the sheet {name}");
-			}
+			var offsets = Utils.ReadArray<int>(data, SHEET_OFFSETS_OFFSET, Utils.Read<int>(data, 0));
 
 			for (int i = 0; i < offsets.Length; ++i)
 			{
-				sheets.Add(data[offsets[i]..(i + 1 < offsets.Length ? offsets[i + 1] : data.Length)].ToArray());
+				var sheetData = data[offsets[i]..(i + 1 < offsets.Length ? offsets[i + 1] : data.Length)].ToArray();
+
+				Unscramble(sheetData);
+
+				_sheets.Add((ReadName(sheetData), sheetData));
+			}
+		}
+
+		public bool HasSheet(string name)
+		{
+			return _sheets.Any(sheet => sheet.Name == name);
+		}
+
+		public BdatTable ReadTable(string name)
+		{
+			var index = _sheets.FindIndex(sheet => sheet.Name == name);
+
+			if (index < 0)
+			{
+				throw new InvalidDataException($"There is no sheet {name}");
 			}
 
-			var index = names.FindIndex(other => string.CompareOrdinal(other, name) > 0);
+			return new BdatTable(ReadSheet(_sheets[index].Data), _sheets[index].Data);
+		}
 
-			sheets.Insert(index >= 0 ? index : sheets.Count, sheet);
+		public void WriteTable(BdatTable table)
+		{
+			var name = table.Sheet.Name;
+			var index = _sheets.FindIndex(sheet => string.CompareOrdinal(sheet.Name, name) >= 0);
 
+			if (index < 0)
+			{
+				index = _sheets.Count;
+			}
+
+			if (index < _sheets.Count && _sheets[index].Name == name)
+			{
+				_sheets.RemoveAt(index);
+			}
+
+			_sheets.Insert(index, (name, table.ToArray()));
+		}
+
+		public byte[] ToArray()
+		{
 			var writer = new StructWriter();
-
-			offsets = new int[sheets.Count];
+			var offsets = new int[_sheets.Count];
 
 			writer.Skip<byte>(SHEET_OFFSETS_OFFSET);
 			writer.Skip<int>(offsets.Length);
@@ -56,7 +90,7 @@ namespace BuildSetup
 			{
 				writer.Align(SHEET_ALIGNMENT);
 
-				offsets[i] = writer.Write<byte>(sheets[i]);
+				offsets[i] = writer.Write<byte>(_sheets[i].Data);
 			}
 
 			writer.WriteAt<int>([offsets.Length, writer.Size], 0);
@@ -65,28 +99,20 @@ namespace BuildSetup
 			return writer.ToArray();
 		}
 
+		private static string ReadName(ReadOnlySpan<byte> data)
+		{
+			return Utils.ReadString(data[Utils.Read<BdatSheetHeader>(data, 0).NamesOffset..]);
+		}
+
 		private static BdatSheet ReadSheet(ReadOnlySpan<byte> data)
 		{
 			var header = Utils.Read<BdatSheetHeader>(data, 0);
-
-			if (header.Magic != BdatSheetHeader.BDAT_MAGIC)
-			{
-				throw new InvalidDataException("Not a bdat file");
-			}
-
-			var structure = data[..header.HashTableOffset].ToArray();
-
-			if (header.Flags.HasFlag(BdatSheetFlags.Scrambled))
-			{
-				Unscramble(structure.AsSpan(header.NamesOffset), header.ScrambleKey);
-			}
-
-			var memberHeaders = Utils.ReadArray<BdatMemberHeader>(structure, header.MembersOffset, header.MemberCount);
+			var memberHeaders = Utils.ReadArray<BdatMemberHeader>(data, header.MembersOffset, header.MemberCount);
 			var memberNames = new List<string>();
 
 			foreach (var memberHeader in memberHeaders)
 			{
-				var name = Utils.ReadString(structure.AsSpan(memberHeader.NameOffset));
+				var name = Utils.ReadString(data[memberHeader.NameOffset..]);
 				var uniqueName = name;
 
 				for (int i = 1; memberNames.Contains(uniqueName); ++i)
@@ -101,17 +127,36 @@ namespace BuildSetup
 
 			for (int i = 0; i < members.Length; ++i)
 			{
-				var info = Utils.Read<BdatMemberInfo>(structure, memberHeaders[i].InfoOffset);
+				var info = Utils.Read<BdatMemberInfo>(data, memberHeaders[i].InfoOffset);
 
 				members[i] = info.Type switch
 				{
-					BdatMemberType.Value or BdatMemberType.Array => new(memberNames[i], info.Type, info.ValueType, null),
-					BdatMemberType.Flag => new(memberNames[i], info.Type, BdatValueType.UInt32, memberNames[(info.FlagMemberOffset - header.MembersOffset) / Marshal.SizeOf<BdatMemberHeader>()]),
+					BdatMemberType.Value => new(memberNames[i], info.Type, info.ValueType),
+					BdatMemberType.Array => new(memberNames[i], info.Type, info.ValueType) { ValueCount = info.ValueCount },
+					BdatMemberType.Flag => new(memberNames[i], info.Type, BdatValueType.UInt32, memberNames[(info.FlagMemberOffset - header.MembersOffset) / Marshal.SizeOf<BdatMemberHeader>()]) { FlagShift = info.FlagShift, FlagMask = info.FlagMask },
 					_ => throw new InvalidDataException($"Unknown type of {memberNames[i]}"),
 				};
 			}
 
-			return new BdatSheet(Utils.ReadString(structure.AsSpan(header.NamesOffset)), members);
+			return new BdatSheet(ReadName(data), members);
+		}
+
+		private static void Unscramble(Span<byte> data)
+		{
+			ref var header = ref MemoryMarshal.AsRef<BdatSheetHeader>(data);
+
+			if (header.Magic != BdatSheetHeader.BDAT_MAGIC)
+			{
+				throw new InvalidDataException("Not a bdat file");
+			}
+
+			if (header.Flags.HasFlag(BdatSheetFlags.Scrambled))
+			{
+				Unscramble(data[header.NamesOffset..header.HashTableOffset], header.ScrambleKey);
+				Unscramble(data.Slice(header.StringsOffset, header.StringsSize), header.ScrambleKey);
+
+				header.Flags &= ~BdatSheetFlags.Scrambled;
+			}
 		}
 
 		private static void Unscramble(Span<byte> data, ushort key)

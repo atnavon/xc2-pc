@@ -407,6 +407,12 @@ bool GfGameCondition::IsParty(uint32 InId)
 			case GfBladeId_Kubira_Powered:
 				AltObjId = GfBladeId_Kubira;
 				break;
+			case GfBladeId_Momo:
+				AltObjId = GfBladeId_MomoImaginary;
+				break;
+			case GfBladeId_MomoImaginary:
+				AltObjId = GfBladeId_Momo;
+				break;
 		}
 
 		switch (Category)

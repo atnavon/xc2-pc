@@ -620,6 +620,7 @@ void GfMenuObjEventTheater::UpdateSubList(GfEventTheaterCategory InCategory)
 						GfBladeId_Kamuya,
 						GfBladeId_Hibana,
 						GfBladeId_Elma,
+						GfBladeId_Momo,
 					};
 
 					SubItemList->AddMsgId(IterListId, GetBladeSortId(BladeIds[IterListId - 1]));

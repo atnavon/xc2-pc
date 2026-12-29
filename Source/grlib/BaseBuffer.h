@@ -18,7 +18,9 @@ public:
 	void BindBaseVertexBuffer(uint32 InLocation, uint32 InOffset, uint32 InStride) const;
 	void BindBaseVertexBufferInstanced(uint32 InLocation, uint32 InOffset, uint32 InStride) const;
 	void BindBaseIndexBuffer(uint32 InOffset, grlib::IndexType InIndexType) const;
+#ifndef SWITCH2_EDITION
 	void BindBaseStreamOut(uint32 InLocation, uint32 InOffset, uint32 InSize) const;
+#endif
 	void SetDebugName(const char* InName);
 	void* GetBaseBuffer();
 	const void* GetBaseBuffer() const;

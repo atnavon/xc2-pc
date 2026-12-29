@@ -173,6 +173,8 @@ const char* GfDataMenu::GetSortKeyName()
 			return "sortSP";
 		case fw::LanguageType_CN:
 			return "sortCN";
+		case fw::LanguageType_KO:
+			return "sortKR";
 		case fw::LanguageType_TW:
 			return "sortTW";
 	}

@@ -82,6 +82,7 @@ enum DrMdoMaterialRenderFlags : uint32
 	DrMdoMaterialRenderFlag_Emissive = 0x1000,
 	DrMdoMaterialRenderFlag_Bloom = 0x2000,
 	DrMdoMaterialRenderFlag_Monitor = 0x4000,
+	DrMdoMaterialRenderFlag_FurAlpha = 0x10000,
 };
 
 enum DrMdoMaterialGBufferWriteFlags : uint16

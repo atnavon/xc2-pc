@@ -87,7 +87,7 @@ bool GfDataEvent::IsSaveScenarioEvent(uint32 InEventId)
 
 bool GfDataEvent::IsBladeCreateEvent(uint32 InEventId)
 {
-	return mm::Math::IsWithin(InEventId, 19001, 19061);
+	return mm::Math::IsWithin(InEventId, 19001, 19062);
 }
 
 bool GfDataEvent::IsBladeQuestEvent(uint32 InEventId)
@@ -410,6 +410,8 @@ uint32 GfDataEvent::GetBladeQuestBlade(uint32 InEventId)
 		0,
 		GfBladeId_Kamuya,
 		GfBladeId_Hibana,
+		0,
+		GfBladeId_Momo,
 	};
 
 	for (uint32 IterTheaterId : MNU_EventTheater)

@@ -29,6 +29,7 @@
 #include "GfGameParty.h"
 #include "GfGameUtil.h"
 #include "GfManager.h"
+#include "GfMomoManager.h"
 #include "GfObjCommon.h"
 #include "GfSaveData.h"
 
@@ -407,8 +408,22 @@ bool GfDataDriver::GetEnhance(mm::InlineVector<uint16, 64>& OutEnhanceIds, const
 
 	for (uint32 i = 0; i < BladeSlotCount; ++i)
 	{
-		if (uint32 BladeId = InDriverData.BladeIds[i])
+		if (uint32 BladeId = GfMomoManager::GetCurrentBladeId(InDriverData.BladeIds[i]))
 		{
+			if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(BladeId))
+			{
+				mm::InlineVector<uint16, 64> OtherOrbEnhanceIds;
+
+				GfDataBlade::GetOrbEnhance(OtherOrbEnhanceIds, OtherBladeId);
+
+				FilterEnhanceCondition(OtherOrbEnhanceIds, false);
+
+				for (uint16 EnhanceId : OtherOrbEnhanceIds)
+				{
+					OutEnhanceIds.Add(EnhanceId);
+				}
+			}
+
 			mm::InlineVector<uint16, 64> OrbEnhanceIds;
 
 			GfDataBlade::GetOrbEnhance(OrbEnhanceIds, BladeId);
@@ -424,8 +439,22 @@ bool GfDataDriver::GetEnhance(mm::InlineVector<uint16, 64>& OutEnhanceIds, const
 
 	for (uint32 i = 0; i < BladeSlotCount; ++i)
 	{
-		if (uint32 BladeId = InDriverData.BladeIds[i])
+		if (uint32 BladeId = GfMomoManager::GetCurrentBladeId(InDriverData.BladeIds[i]))
 		{
+			if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(BladeId))
+			{
+				mm::InlineVector<uint16, 64> OtherWeaponEnhanceIds;
+
+				GfDataBlade::GetWeaponEnhance(OtherWeaponEnhanceIds, OtherBladeId);
+
+				FilterEnhanceCondition(OtherWeaponEnhanceIds, false);
+
+				for (uint16 EnhanceId : OtherWeaponEnhanceIds)
+				{
+					OutEnhanceIds.Add(EnhanceId);
+				}
+			}
+
 			mm::InlineVector<uint16, 64> WeaponEnhanceIds;
 
 			GfDataBlade::GetWeaponEnhance(WeaponEnhanceIds, BladeId);
@@ -441,8 +470,22 @@ bool GfDataDriver::GetEnhance(mm::InlineVector<uint16, 64>& OutEnhanceIds, const
 
 	for (uint32 i = 0; i < BladeSlotCount; ++i)
 	{
-		if (uint32 BladeId = InDriverData.BladeIds[i])
+		if (uint32 BladeId = GfMomoManager::GetCurrentBladeId(InDriverData.BladeIds[i]))
 		{
+			if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(BladeId))
+			{
+				mm::InlineVector<uint16, 64> OtherSkillEnhanceIds;
+
+				GfDataBlade::GetSkillEnhance(OtherSkillEnhanceIds, OtherBladeId);
+
+				FilterEnhanceCondition(OtherSkillEnhanceIds, false);
+
+				for (uint16 EnhanceId : OtherSkillEnhanceIds)
+				{
+					OutEnhanceIds.Add(EnhanceId);
+				}
+			}
+
 			mm::InlineVector<uint16, 64> SkillEnhanceIds;
 
 			GfDataBlade::GetSkillEnhance(SkillEnhanceIds, BladeId);
@@ -747,10 +790,7 @@ bool GfDataDriver::SetBlade(uint32 InDriverId, uint32 InBladeId, uint32 InBladeS
 		}
 	}
 
-	GfDataObjAcc BladeDataAcc(GfObjType_Blade, InBladeId);
-
-	SetActivateWeaponType(InDriverId, BladeDataAcc.GetWeaponTypeId());
-	ReleaseArts(InDriverId, InBladeId, false);
+	ReleaseWeapon(InDriverId, InBladeId);
 
 	if (bChanged)
 	{
@@ -982,6 +1022,11 @@ static bool EquipDriverBladeFromReserveBladeInternal(uint32 InDriverId, GfBladeI
 			continue;
 		}
 
+		if (GfDataBlade::IsDisableMomo(BladeId))
+		{
+			continue;
+		}
+
 		if (not GfDataDriver::IsEnableEquipBlade(InDriverId, BladeId))
 		{
 			continue;
@@ -1141,6 +1186,19 @@ uint32 GfDataDriver::GetBladeId(const GfDriverData& InDriverData, uint32 InBlade
 		return 0;
 	}
 
+	if (InBladeSlot == GF_DRIVER_BLADE_SLOT_MOMO)
+	{
+		for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX; ++i)
+		{
+			if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(InDriverData.BladeIds[i]))
+			{
+				return OtherBladeId;
+			}
+		}
+
+		return 0;
+	}
+
 	return InDriverData.BladeIds[InBladeSlot];
 }
 
@@ -1158,6 +1216,22 @@ void GfDataDriver::SetActivateWeaponType(uint32 InDriverId, uint32 InWeaponTypeI
 	else
 	{
 		mm::Bit::Set(GetDriverExData(InDriverId).ActivateWeaponBitmap, InWeaponTypeId - 28);
+	}
+}
+
+void GfDataDriver::ReleaseWeapon(uint32 InDriverId, uint32 InBladeId)
+{
+	uint32 BladeIds[] = { InBladeId, GfMomoManager::GetOtherBladeId(InBladeId) };
+
+	for (uint32 BladeId : BladeIds)
+	{
+		if (BladeId)
+		{
+			GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
+
+			SetActivateWeaponType(InDriverId, BladeDataAcc.GetWeaponTypeId());
+			ReleaseArts(InDriverId, BladeId, false);
+		}
 	}
 }
 
@@ -1306,6 +1380,11 @@ uint32 GfDataDriver::GetHpMaxRev(const GfDriverData& InDriverData)
 		{
 			HpMaxRev += GfDataBlade::GetHpMaxRev(BladeId);
 
+			if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(BladeId))
+			{
+				HpMaxRev += GfDataBlade::GetHpMaxRev(OtherBladeId);
+			}
+
 			if (BladeId == GfBladeId_Hikari)
 			{
 				bHikari = true;
@@ -1336,6 +1415,11 @@ uint32 GfDataDriver::GetStrengthRev(const GfDriverData& InDriverData)
 		if (uint32 BladeId = InDriverData.BladeIds[i])
 		{
 			StrengthRev += GfDataBlade::GetStrengthRev(BladeId);
+
+			if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(BladeId))
+			{
+				StrengthRev += GfDataBlade::GetStrengthRev(OtherBladeId);
+			}
 		}
 	}
 
@@ -1357,6 +1441,11 @@ uint32 GfDataDriver::GetEtherRev(const GfDriverData& InDriverData)
 		if (uint32 BladeId = InDriverData.BladeIds[i])
 		{
 			EtherRev += GfDataBlade::GetEtherRev(BladeId);
+
+			if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(BladeId))
+			{
+				EtherRev += GfDataBlade::GetEtherRev(OtherBladeId);
+			}
 		}
 	}
 
@@ -1378,6 +1467,11 @@ uint32 GfDataDriver::GetDexterityRev(const GfDriverData& InDriverData)
 		if (uint32 BladeId = InDriverData.BladeIds[i])
 		{
 			DexterityRev += GfDataBlade::GetDexterityRev(BladeId);
+
+			if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(BladeId))
+			{
+				DexterityRev += GfDataBlade::GetDexterityRev(OtherBladeId);
+			}
 		}
 	}
 
@@ -1399,6 +1493,11 @@ uint32 GfDataDriver::GetAgilityRev(const GfDriverData& InDriverData)
 		if (uint32 BladeId = InDriverData.BladeIds[i])
 		{
 			AgilityRev += GfDataBlade::GetAgilityRev(BladeId);
+
+			if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(BladeId))
+			{
+				AgilityRev += GfDataBlade::GetAgilityRev(OtherBladeId);
+			}
 		}
 	}
 
@@ -1420,6 +1519,11 @@ uint32 GfDataDriver::GetLuckRev(const GfDriverData& InDriverData)
 		if (uint32 BladeId = InDriverData.BladeIds[i])
 		{
 			LuckRev += GfDataBlade::GetLuckRev(BladeId);
+
+			if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(BladeId))
+			{
+				LuckRev += GfDataBlade::GetLuckRev(OtherBladeId);
+			}
 		}
 	}
 

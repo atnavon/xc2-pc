@@ -28,7 +28,7 @@ public:
 	void InitializeCoolTime(float InStartRatio);
 	void ProgressCoolTime(float InDeltaTime);
 	void FinishCoolTime();
-	void SyncHomuraData(const btl::GroupBladeData& InSource);
+	void SyncData(const btl::GroupBladeData& InSource);
 	void SetFightComboOpportunity(bool bInEnable);
 	void SetElementalComboOpportunity(bool bInEnable);
 	btl::KizunaGaugeData& GetKizunaGauge();

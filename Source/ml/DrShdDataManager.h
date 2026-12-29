@@ -159,11 +159,20 @@ enum DrShdDataPostType : uint32
 	DrShdDataPostType_motMask2,
 	DrShdDataPostType_tssao_upscale_middle,
 	DrShdDataPostType_LutBlend,
+#ifdef SWITCH2_EDITION
+	DrShdDataPostType_hdrConvert,
+	DrShdDataPostType_LutHdrConvert,
+	DrShdDataPostType_dofTmss,
+	DrShdDataPostType_blmTmss,
+	DrShdDataPostType_depth_out,
+#endif
 	DrShdDataPostType_HdrDebug,
 	DrShdDataPostType_HdrOutput,
 	DrShdDataPostType_HdrLut,
 	DrShdDataPostType_HdrResolve,
+#ifndef SWITCH2_EDITION
 	DrShdDataPostType_superResMvec,
+#endif
 	DrShdDataPostType_superResMvecCloud,
 	DrShdDataPostType_blmBlurWide,
 	DrShdDataPostType_COUNT,

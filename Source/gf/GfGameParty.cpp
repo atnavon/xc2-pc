@@ -15,6 +15,7 @@
 #include "GfGameUtil.h"
 #include "GfManager.h"
 #include "GfMessage.h"
+#include "GfMomoManager.h"
 #include "GfMountManager.h"
 #include "GfObj.h"
 #include "GfObjAcc.h"
@@ -100,7 +101,7 @@ void GfGameParty::Event_BladeChange(GfObjHandle InObjHandle, uint32 InPrevIndex,
 	}
 
 	GfObjHandle DriverObjHandle = GetHandleDriver(PartyIndex);
-	GfObjHandle BladeObjHandle = GetHandleBlade(PartyIndex);
+	GfObjHandle BladeObjHandle = GfMomoManager::GetNextObjHandle(GetHandleBlade(PartyIndex));
 	GfObjMountType MountType = GfMountManager::GetMountType(DriverObjHandle, GfObjMountSlot_Weapon);
 	GfMountHandle MountHandle = GfObjUtil::GetMountHandle(BladeObjHandle, GfObjMountSlot_Weapon);
 
@@ -123,7 +124,7 @@ bool GfGameParty::IsExistDestroyObj()
 			}
 		}
 
-		if (GfObjHandle BladeObjHandle = GetHandleBlade(i))
+		if (GfObjHandle BladeObjHandle = GetHandleBlade(i, NO_INDEX, false))
 		{
 			GfObjAcc BladeObjAcc(BladeObjHandle);
 
@@ -163,7 +164,7 @@ bool GfGameParty::IsReadyObj()
 
 		for (uint32 j = 0; j < BladeSlotCount; ++j)
 		{
-			if (GfObjHandle BladeObjHandle = GetHandleBlade(i, j))
+			if (GfObjHandle BladeObjHandle = GetHandleBlade(i, j, false))
 			{
 				GfObjAcc BladeObjAcc(BladeObjHandle);
 
@@ -596,7 +597,7 @@ void GfGameParty::DestroyParty(mm::InlineVector<GfObjHandle, 32>& OutObjHandles)
 
 			for (uint32 j = 0; j < BladeSlotCount; ++j)
 			{
-				GfObjHandle BladeObjHandle = GetHandleBlade(i, j);
+				GfObjHandle BladeObjHandle = GetHandleBlade(i, j, false);
 				GfObjAcc BladeObjAcc(BladeObjHandle);
 
 				if (BladeObjAcc)
@@ -605,10 +606,12 @@ void GfGameParty::DestroyParty(mm::InlineVector<GfObjHandle, 32>& OutObjHandles)
 
 					OutObjHandles.Add(BladeObjHandle);
 
-					if (GfAppendHandles* AppendHandles = GfGameParty::GetWeaponAppendHandles(i, j))
+					if (GfAppendHandles* AppendHandles = GfGameParty::GetWeaponAppendHandles(i, j, false))
 					{
 						AppendHandles->DestroyObjHandles();
 					}
+
+					GfMomoManager::DestroyExtraBlade(BladeObjHandle);
 				}
 			}
 		}
@@ -785,6 +788,8 @@ void GfGameParty::JudgeRandomTalkWarp()
 
 uint32 GfGameParty::GetPartyIndex(GfObjHandle InObjHandle)
 {
+	InObjHandle = GfMomoManager::GetHomeObjHandle(InObjHandle);
+
 	for (uint32 i = 0; i < GF_PARTY_ACTIVE_MAX; ++i)
 	{
 		GfGamePartyActiveMemberInfo& Member = This->Members[i];
@@ -823,6 +828,11 @@ uint32 GfGameParty::GetPartyIndex(GfObjHandle InObjHandle)
 
 uint32 GfGameParty::GetPartyIndex(GfObjType InObjType, uint32 InObjId)
 {
+	if (InObjType == GfObjType_Blade)
+	{
+		InObjId = GfMomoManager::GetHomeBladeId(InObjId);
+	}
+
 	for (uint32 i = 0; i < GF_PARTY_ACTIVE_MAX; ++i)
 	{
 		GfGamePartyActiveMemberInfo& Member = This->Members[i];
@@ -1028,7 +1038,7 @@ GfObjHandle GfGameParty::GetHandleBladeById(uint32 InBladeId)
 	return GfObjHandle();
 }
 
-GfObjHandle GfGameParty::GetHandleBlade(uint32 InPartyIndex, uint32 InBladeSlot)
+GfObjHandle GfGameParty::GetHandleBlade(uint32 InPartyIndex, uint32 InBladeSlot, bool bInMomoCurrent)
 {
 	if (InPartyIndex == NO_INDEX)
 	{
@@ -1045,12 +1055,31 @@ GfObjHandle GfGameParty::GetHandleBlade(uint32 InPartyIndex, uint32 InBladeSlot)
 		return GfObjHandle();
 	}
 
-	return This->Members[InPartyIndex].BladeObjHandles[InBladeSlot];
+	if (InBladeSlot == GF_DRIVER_BLADE_SLOT_MOMO)
+	{
+		uint32 HomeBladeSlot = GfMomoManager::GetHomeBladeSlot(InBladeSlot);
+
+		if (HomeBladeSlot != InBladeSlot)
+		{
+			GfObjHandle HomeObjHandle = This->Members[InPartyIndex].BladeObjHandles[HomeBladeSlot];
+
+			if (GfMomoManager::IsMomo(HomeObjHandle))
+			{
+				return GfMomoManager::GetModeInfoBySlot(InBladeSlot)->ObjHandle;
+			}
+		}
+
+		return GfObjHandle();
+	}
+
+	GfObjHandle BladeObjHandle = This->Members[InPartyIndex].BladeObjHandles[InBladeSlot];
+
+	return bInMomoCurrent ? GfMomoManager::GetCurrentObjHandle(BladeObjHandle) : BladeObjHandle;
 }
 
-GfAppendHandles* GfGameParty::GetWeaponAppendHandles(uint32 InPartyIndex, uint32 InBladeSlot)
+GfAppendHandles* GfGameParty::GetWeaponAppendHandles(uint32 InPartyIndex, uint32 InBladeSlot, bool bInMomoCurrent)
 {
-	return GfMountManager::GetAppendHandles(GetHandleBlade(InPartyIndex, InBladeSlot), GfObjMountSlot_Weapon);
+	return GfMountManager::GetAppendHandles(GetHandleBlade(InPartyIndex, InBladeSlot, bInMomoCurrent), GfObjMountSlot_Weapon);
 }
 
 GfStatusProperty* GfGameParty::GetStatusProperty(uint32 InPartyIndex)
@@ -1089,14 +1118,17 @@ uint32 GfGameParty::GetPartyMemberCount()
 
 			for (uint32 j = 0; j < BladeSlotCount; ++j)
 			{
-				if (j != BladeSlot)
-				{
-					GfDataObjAcc DriverDataAcc(GfObjType_Driver, DriverId);
+				GfDataObjAcc DriverDataAcc(GfObjType_Driver, DriverId);
+				uint32 BladeId = DriverDataAcc.GetBladeId(j);
 
-					if (DriverDataAcc.GetBladeId(j))
-					{
-						MemberCount++;
-					}
+				if (j != BladeSlot and BladeId)
+				{
+					MemberCount++;
+				}
+
+				if (GfMomoManager::IsMomo(BladeId))
+				{
+					MemberCount++;
 				}
 			}
 		}
@@ -1257,7 +1289,7 @@ void GfGameParty::AddObjHandle(GfObjHandle InObjHandle, GfObjType InObjType)
 		{
 			GfObjSetupBlade* ObjSetup = GfObjUtil::GetSetupBlade(InObjHandle);
 
-			if (ObjSetup->PartyIndex != NO_INDEX)
+			if (ObjSetup->PartyIndex != NO_INDEX and not GfObjUseIsPartyMomo(ObjSetup->Use))
 			{
 				if (GfObjUtil::IsTrinityBlade(InObjHandle))
 				{
@@ -1279,7 +1311,16 @@ void GfGameParty::AddObjHandle(GfObjHandle InObjHandle, GfObjType InObjType)
 
 			if (ObjSetup->PartyIndex != NO_INDEX)
 			{
-				GfObjHandle BladeObjHandle = GetHandleBlade(ObjSetup->PartyIndex, ObjSetup->BladeSlot);
+				GfObjHandle BladeObjHandle;
+
+				if (GfObjUseIsPartyMomo(ObjSetup->Use))
+				{
+					BladeObjHandle = GfObjManager::GetObjInfo(InObjHandle)->MasterObjHandle;
+				}
+				else
+				{
+					BladeObjHandle = GetHandleBlade(ObjSetup->PartyIndex, ObjSetup->BladeSlot);
+				}
 
 				if (GfAppendHandles* AppendHandles = GfMountManager::GetAppendHandles(BladeObjHandle, GfObjMountSlot_Weapon))
 				{
@@ -1316,7 +1357,7 @@ void GfGameParty::RemoveObjHandle(GfObjHandle InObjHandle)
 		{
 			GfObjSetupBlade* ObjSetup = GfObjUtil::GetSetupBlade(InObjHandle);
 
-			if (ObjSetup->PartyIndex != NO_INDEX)
+			if (ObjSetup->PartyIndex != NO_INDEX and not GfObjUseIsPartyMomo(ObjSetup->Use))
 			{
 				GfGamePartyActiveMemberInfo& Member = Members[ObjSetup->PartyIndex];
 
@@ -1340,7 +1381,16 @@ void GfGameParty::RemoveObjHandle(GfObjHandle InObjHandle)
 
 			if (ObjSetup->PartyIndex != NO_INDEX)
 			{
-				GfObjHandle BladeObjHandle = GetHandleBlade(ObjSetup->PartyIndex, ObjSetup->BladeSlot);
+				GfObjHandle BladeObjHandle;
+
+				if (GfObjUseIsPartyMomo(ObjSetup->Use))
+				{
+					BladeObjHandle = GfObjManager::GetObjInfo(InObjHandle)->MasterObjHandle;
+				}
+				else
+				{
+					BladeObjHandle = GetHandleBlade(ObjSetup->PartyIndex, ObjSetup->BladeSlot);
+				}
 
 				if (GfAppendHandles* AppendHandles = GfMountManager::GetAppendHandles(BladeObjHandle, GfObjMountSlot_Weapon))
 				{
@@ -1380,7 +1430,7 @@ void GfGameParty::CreatedObject(GfObjHandle InObjHandle)
 		{
 			GfObjSetupBlade* ObjSetup = GfObjUtil::GetSetupBlade(InObjHandle);
 
-			if (ObjSetup->PartyIndex != NO_INDEX)
+			if (ObjSetup->PartyIndex != NO_INDEX and not GfObjUseIsPartyMomo(ObjSetup->Use))
 			{
 				GfGamePartyActiveMemberInfo& Member = Members[ObjSetup->PartyIndex];
 

@@ -171,6 +171,9 @@ public:
 	static void SetHikariCurrent(bool bInEnable);
 	static bool IsHikariCurrent();
 	static bool IsHikariCurrent(const GfGameData& InGameData);
+	static void SetMomoImaginaryCurrent(bool bInEnable);
+	static bool IsMomoImaginaryCurrent();
+	static bool IsDisableMomo(uint32 InBladeId);
 	static bool IsPneumaNameHikari();
 	static void SetPneumaNameHikari(bool bInEnable);
 	static bool IsPneumaNameHikari(const GfGameData& InGameData);

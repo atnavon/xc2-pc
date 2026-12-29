@@ -2,7 +2,7 @@
 
 namespace BuildSetupGUI
 {
-	internal record SetupSettings(string Root = "", bool IsStreamlineEnabled = true, bool IsFidelityFXEnabled = true, bool AreShortcutsEnabled = true, string Switch2Root = "")
+	internal record SetupSettings(string Root = "", bool IsStreamlineEnabled = true, bool IsFidelityFXEnabled = true, bool AreShortcutsEnabled = true)
 	{
 		private static readonly string _path = Path.Combine(SetupOptions.UserDir, "setup.json");
 		private static readonly JsonSerializerOptions _jsonOptions = new() { WriteIndented = true };

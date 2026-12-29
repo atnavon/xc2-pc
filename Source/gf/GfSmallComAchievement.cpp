@@ -11,6 +11,7 @@
 #include "GfGameParty.h"
 #include "GfGameUtil.h"
 #include "GfItemUtil.h"
+#include "GfMomoManager.h"
 #include "GfObjUtil.h"
 #include "GfQuestUtil.h"
 #include "GfReqSmallComManager.h"
@@ -74,7 +75,7 @@ void GfSmallComAchievement::CreatePartyBladeAll(uint32 InStatsId, int32 InCount)
 void GfSmallComAchievement::CreateCurrentBlade(GfObjHandle InDriverObjHandle, uint32 InStatsId, int32 InCount)
 {
 	GfDataObjAcc DriverDataAcc(InDriverObjHandle);
-	uint32 BladeId = DriverDataAcc.GetBladeId();
+	uint32 BladeId = GfMomoManager::GetCurrentBladeId(DriverDataAcc.GetBladeId());
 
 	if (not BladeId)
 	{
@@ -270,7 +271,7 @@ void GfSmallComAchievement::CreateBattle()
 			continue;
 		}
 
-		uint32 BladeId = DriverDataAcc.GetBladeId();
+		uint32 BladeId = GfMomoManager::GetCurrentBladeId(DriverDataAcc.GetBladeId());
 
 		Create(GfStatsId_Battle, 1, BladeId);
 

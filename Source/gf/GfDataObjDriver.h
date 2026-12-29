@@ -82,6 +82,8 @@ public:
 	virtual void SetVirtualWeaponItemId(uint32 InWeaponItemId, uint32 InBladeSlot) override;
 	virtual void SetVirtualAccessoryItemId(uint32 InSlot, uint32 InItemId) override;
 	void SetupVirtualData();
+	uint32 GetCurrentBladeId(bool bInVirtual) const;
+	uint32 GetCurrentWeaponItemId(bool bInVirtual) const;
 	GfDriverData& GetDriverData(bool bInVirtual) const;
 
 private:

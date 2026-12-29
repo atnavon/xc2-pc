@@ -45,7 +45,7 @@ namespace BuildSetupGUI
 			{
 				using var context = new SetupContext(options.Directories, WriteMessage);
 
-				var stepInfos = options.Steps.Select(step => options.IsStepEnabled(step) ? step : step.TurnedOffStep!).ToArray();
+				var stepInfos = options.Steps.Where(step => step.Version == null || step.Version == context.Version).Select(step => options.IsStepEnabled(step) ? step : step.TurnedOffStep!).ToArray();
 				var steps = stepInfos.Select(step => step.Create(context)).ToArray();
 
 				if (steps.Count(step => !step.Prepare()) > 0)

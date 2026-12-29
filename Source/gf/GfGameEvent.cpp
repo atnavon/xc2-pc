@@ -788,7 +788,11 @@ bool GfGameEvent::IsTemporaryCharacter(uint32 InDriverId)
 
 GfGameEvent::GfGameEvent()
 {
+#ifdef SWITCH2_EDITION
+	MemHandle = mm::CreateMemSection(ml::Mem_System, 0x4100000, "GfTalk", mm::MemSectionFlag_None);
+#else
 	MemHandle = mm::CreateMemSection(ml::Mem_System, 0x2500000, "GfTalk", mm::MemSectionFlag_None);
+#endif
 
 	if (not event::Manager::GetPtr())
 	{

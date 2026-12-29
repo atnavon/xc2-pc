@@ -18,6 +18,7 @@
 #include "GfMapManager.h"
 #include "GfMemManager.h"
 #include "GfMenuManager.h"
+#include "GfMomoManager.h"
 #include "GfMovieManager.h"
 #include "GfObjManager.h"
 #include "GfPauseManager.h"
@@ -415,6 +416,7 @@ void GfManager::Initialize()
 
 	GfPauseManager::Build();
 	GfInfo::Build();
+	GfMomoManager::Build();
 	GfDataManager::Build();
 	GfScriptManager::Build();
 	GfReqManager::Build();
@@ -486,6 +488,7 @@ void GfManager::Finalize()
 	GfGameManager::Destroy();
 	GfMapManager::Destroy();
 	GfSoundManager::Destroy();
+	GfMomoManager::Destroy();
 	GfObjManager::Destroy();
 	GfAssetManager::Destroy();
 	GfReqManager::Destroy();

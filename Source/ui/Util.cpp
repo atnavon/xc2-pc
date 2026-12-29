@@ -31,7 +31,11 @@
 void ui::Util::InitializeMemory(mm::MemHandle InMemHandle)
 {
 	ui::Mem_Proc = mm::CreateMemSection(InMemHandle, 0x500000, "MenuProgram", mm::MemSectionFlag_None);
+#ifdef SWITCH2_EDITION
+	ui::Mem_Resource = mm::CreateMemSection(InMemHandle, 0x1F400000, "MenuResource", mm::MemSectionFlag_BlockAllocator | mm::MemSectionFlag_Multithread);
+#else
 	ui::Mem_Resource = mm::CreateMemSection(InMemHandle, 0x15400000, "MenuResource", mm::MemSectionFlag_BlockAllocator | mm::MemSectionFlag_Multithread);
+#endif
 }
 
 void ui::Util::FinalizeMemory()
@@ -527,6 +531,7 @@ char ui::Util::GetMoneySeparator(fw::LanguageType InLanguageType)
 	{
 		case fw::LanguageType_GB:
 		case fw::LanguageType_CN:
+		case fw::LanguageType_KO:
 		case fw::LanguageType_TW:
 		case fw::LanguageType_US:
 			return ',';

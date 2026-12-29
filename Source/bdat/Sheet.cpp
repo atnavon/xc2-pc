@@ -52,7 +52,7 @@ bdat::Value bdat::Sheet::GetValue(const bdat::Property* InProperty, uint32 InRow
 	{
 		if (InRowId != 0)
 		{
-			mm::Log::Fatal("BdatSheet", "Invalid entry %s[%d]", GetName(), InRowId);
+			__debugbreak();
 		}
 
 		return EmptyValue;
@@ -123,7 +123,7 @@ bdat::Value bdat::Sheet::GetArrayValue(const bdat::Property* InProperty, uint32 
 	{
 		if (InRowId != 0)
 		{
-			mm::Log::Fatal("BdatSheet", "Invalid entry %s[%d]", GetName(), InRowId);
+			__debugbreak();
 		}
 
 		return EmptyValue;
@@ -195,7 +195,7 @@ uint32 bdat::Sheet::GetFlagValue(const bdat::Property* InProperty, uint32 InRowI
 	{
 		if (InRowId != 0)
 		{
-			mm::Log::Fatal("BdatSheet", "Invalid entry %s[%d]", GetName(), InRowId);
+			__debugbreak();
 		}
 
 		return 0;

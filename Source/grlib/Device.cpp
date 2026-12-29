@@ -437,8 +437,10 @@ void grlib::Device::Initialize(const grlib::DeviceParams& InParams)
 	CHECK_DESCRIPTOR(LegacyVertexAttributeFeatures, VkPhysicalDeviceLegacyVertexAttributesFeaturesEXT, VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_FEATURES_EXT);
 	CHECK_FEATURE(LegacyVertexAttributeFeatures, legacyVertexAttributes);
 
+#ifndef SWITCH2_EDITION
 	CHECK_DESCRIPTOR(TransformFeedbackFeatures, VkPhysicalDeviceTransformFeedbackFeaturesEXT, VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT);
 	CHECK_FEATURE(TransformFeedbackFeatures, transformFeedback);
+#endif
 
 	CHECK_DESCRIPTOR(ColorWriteEnableFeatures, VkPhysicalDeviceColorWriteEnableFeaturesEXT, VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COLOR_WRITE_ENABLE_FEATURES_EXT);
 	CHECK_FEATURE(ColorWriteEnableFeatures, colorWriteEnable);
@@ -552,7 +554,9 @@ void grlib::Device::Initialize(const grlib::DeviceParams& InParams)
 	DeviceExtensions.Add(VK_KHR_DEVICE_ADDRESS_COMMANDS_EXTENSION_NAME);
 	DeviceExtensions.Add(VK_EXT_SHADER_OBJECT_EXTENSION_NAME);
 	DeviceExtensions.Add(VK_EXT_LEGACY_VERTEX_ATTRIBUTES_EXTENSION_NAME);
+#ifndef SWITCH2_EDITION
 	DeviceExtensions.Add(VK_EXT_TRANSFORM_FEEDBACK_EXTENSION_NAME);
+#endif
 	DeviceExtensions.Add(VK_EXT_COLOR_WRITE_ENABLE_EXTENSION_NAME);
 	DeviceExtensions.Add(VK_EXT_EXTENDED_DYNAMIC_STATE_3_EXTENSION_NAME);
 	DeviceExtensions.Add(VK_EXT_VERTEX_INPUT_DYNAMIC_STATE_EXTENSION_NAME);

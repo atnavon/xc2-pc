@@ -91,6 +91,7 @@
 #include "GfMenuFieldSkill.h"
 #include "GfMercenariesCommon.h"
 #include "GfMessage.h"
+#include "GfMomoManager.h"
 #include "GfMountManager.h"
 #include "GfObj.h"
 #include "GfObjAcc.h"
@@ -625,6 +626,23 @@ void GfGameUtil::SetupGame()
 	}
 
 	AddDlcItems();
+
+	if (GfMomoManager::IsEnable())
+	{
+		static constexpr uint32 MomoBladeIds[] =
+		{
+			GfBladeId_Momo,
+			GfBladeId_MomoImaginary,
+		};
+
+		for (uint32 BladeId : MomoBladeIds)
+		{
+			if (not GfDataBlade::IsReleaseLock(BladeId))
+			{
+				GfDataBlade::SetupBladeData(GfDataBlade::GetBladeData(BladeId), BladeId, false);
+			}
+		}
+	}
 }
 
 void GfGameUtil::SetChangeClothes(GfGameData& InDestGameData, const GfGameData& InSrcGameData)
@@ -3773,7 +3791,10 @@ void GfGameUtil::AddWeaponPoint(uint32 InDriverId, uint32 InWeaponTypeId, int32 
 	{
 		GfDataObjAcc DriverDataAcc(GfObjType_Driver, InDriverId);
 
-		InWeaponTypeId = DriverDataAcc.GetWeaponTypeId();
+		if (uint32 BladeId = GfMomoManager::GetCurrentBladeId(DriverDataAcc.GetBladeId()))
+		{
+			InWeaponTypeId = GfDataBlade::GetWeaponTypeId(BladeId);
+		}
 	}
 
 	GfDataDriver::AddWeaponPoint(InDriverId, InWeaponTypeId, InAmount);
@@ -3975,6 +3996,19 @@ bool GfGameUtil::IsBladeInVillage(uint32 InBladeId)
 	if (GfDataBlade::GetDriverId(InBladeId))
 	{
 		return false;
+	}
+
+	if (GfMomoManager::IsMomo(InBladeId))
+	{
+		if (GfDataBlade::IsActivateParty(GfBladeId_Momo) or GfDataBlade::IsActivateParty(GfBladeId_MomoImaginary))
+		{
+			return false;
+		}
+
+		if (GfDataBlade::IsDisableMomo(InBladeId))
+		{
+			return false;
+		}
 	}
 
 	return true;

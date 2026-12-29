@@ -87,10 +87,7 @@ bool GfPlayComEventFade::Update(const fw::UpdateInfo& InUpdateInfo, bool bInExit
 						return true;
 					}
 
-					if (GfGameEvent::GetPlayEventId() != 41582)
-					{
-						GfMenuFade::SetFade(1, 0, mm::Col4::Black);
-					}
+					GfMenuFade::SetFade(1, 0, mm::Col4::Black);
 
 					State = 1;
 

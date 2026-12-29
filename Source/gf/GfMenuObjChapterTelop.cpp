@@ -225,7 +225,11 @@ void GfMenuObjChapterTelop::MainListener::ReceiveEvent(const ui::ObjEvent& InEve
 
 				ui::Str IndexText(menu_chapter_end_ms, IndexId);
 				bool bVertical = ui::TagParser::Get().ParseTag(IndexText.GetStr(), "ML:Vertical");
-				bool bCJK = mm::OneOf(fw::Language::GetTextLanguage(), fw::LanguageType_JP, fw::LanguageType_CN, fw::LanguageType_TW);
+				bool bCJK = mm::OneOf(fw::Language::GetTextLanguage(),
+					fw::LanguageType_JP,
+					fw::LanguageType_CN,
+					fw::LanguageType_KO,
+					fw::LanguageType_TW);
 
 				if (bVertical)
 				{

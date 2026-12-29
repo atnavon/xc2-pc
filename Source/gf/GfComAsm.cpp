@@ -198,6 +198,16 @@ bool GfComAsm::SetState(const char* InState, GfAnimLayer InLayer)
 	return Control->GetLayer(InLayer).SetState(InState, false);
 }
 
+bool GfComAsm::BlendState(const char* InState, const anm::AsmBlendParams& InBlendParams, GfAnimLayer InLayer)
+{
+	if (not GetState(InLayer))
+	{
+		return SetState(InState, InLayer);
+	}
+
+	return Control->GetLayer(InLayer).Transition(InState, anm::AsmTransitionParams(), InBlendParams, 0.0f, 0.0f);
+}
+
 const char* GfComAsm::GetState(GfAnimLayer InLayer)
 {
 	if (not Control)

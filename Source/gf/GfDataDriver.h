@@ -66,6 +66,7 @@ public:
 	static uint32 GetBladeId(uint32 InDriverId, uint32 InBladeSlot);
 	static uint32 GetBladeId(const GfDriverData& InDriverData, uint32 InBladeSlot);
 	static void SetActivateWeaponType(uint32 InDriverId, uint32 InWeaponTypeId);
+	static void ReleaseWeapon(uint32 InDriverId, uint32 InBladeId);
 	static bool IsActivateWeaponType(uint32 InDriverId, uint32 InWeaponTypeId);
 	static bool IsEnableEquipWeapon(uint32 InDriverId, uint32 InWeaponTypeId);
 	static bool IsEnableEquipWeapon(const GfDriverData& InDriverData, uint32 InWeaponTypeId);

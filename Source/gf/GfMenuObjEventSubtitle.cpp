@@ -1,6 +1,7 @@
 #include "GfMenuObjEventSubtitle.h"
 
 #include "GfDataManager.h"
+#include "GfMenuObjUtil.h"
 #include "GfSaveData.h"
 #include "UIO_mnu036_eventsubtitle.h"
 
@@ -68,13 +69,14 @@ void GfMenuObjEventSubtitle::Initialize()
 	CreateListener<MainListener>(this, MainLayAcc);
 	AttachExternalCall(GfMenuCallContextType_EventSubtitle, MainLayAcc);
 
-	if (fw::Language::GetTextLanguage() == fw::LanguageType_JP)
+	if (mm::OneOf(fw::Language::GetTextLanguage(), fw::LanguageType_JP, fw::LanguageType_KO))
 	{
 		if (ui::ObjAcc StrVTxtAcc = MainLayAcc[TXT_str_v])
 		{
 			layer::AccFontObj FontObjAcc(StrVTxtAcc.GetObj()->GetLayerObj());
 
 			FontObjAcc.SetDirection(layer::FontDirection_VerticalRightToLeft);
+			GfMenuObjUtil::AddPos(StrVTxtAcc, 92, 0);
 		}
 	}
 

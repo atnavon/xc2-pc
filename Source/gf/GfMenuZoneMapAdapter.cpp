@@ -6,6 +6,7 @@
 #include "GfBdat_MSG_menu_ms.h"
 #include "GfBdat_MSG_mnu_map_level_name_ms.h"
 #include "GfGameUtil.h"
+#include "GfMenuCommon.h"
 #include "GfMenuZoneMapList.h"
 
 #include "ui/Str.h"
@@ -180,7 +181,7 @@ bool GfMenuZoneMapAdapter::Update_Text_PointName()
 	else
 	{
 		TextSheet = menu_ms;
-		TextId = 1660;
+		TextId = GF_MENU_UNKNOWN_NAME_TEXT_ID;
 	}
 
 	SetText(ui::Str(TextSheet, TextId));

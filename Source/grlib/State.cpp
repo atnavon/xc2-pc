@@ -316,6 +316,7 @@ void grlib::State::SetColorWrite(uint32 InBuffer, bool bInRed, bool bInGreen, bo
 	grlib::PipelineVk::SetColorWrite(InBuffer, bInRed, bInGreen, bInBlue, bInAlpha);
 }
 
+#ifndef SWITCH2_EDITION
 void grlib::State::BeginStreamOut(grlib::PrimitiveType InPrimitiveType)
 {
 	grlib::PipelineVk::BeginStreamOut();
@@ -325,6 +326,7 @@ void grlib::State::EndStreamOut()
 {
 	grlib::PipelineVk::EndStreamOut();
 }
+#endif
 
 void grlib::State::Draw(grlib::PrimitiveType InPrimitiveType, uint32 InCount)
 {

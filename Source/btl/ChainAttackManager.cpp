@@ -376,7 +376,7 @@ void btl::ChainAttackManager::Update(const fw::UpdateInfo& InUpdateInfo)
 						if (GfObjHandle BladeObjHandle = GetBladeObjHandle(BladeSlot, i))
 						{
 							Group.Blades[j].Id = GfObjAcc(BladeObjHandle).GetId();
-							Group.Blades[j].Slot = BladeSlot;
+							Group.Blades[j].Slot = DriverDataAcc.GetCurrentBladeSlot(BladeSlot);
 							Group.Blades[j].Recast = 1.0f;
 
 							if (ActiveBladeSlot == BladeSlot)
@@ -1386,7 +1386,7 @@ void btl::ChainAttackManager::Update(const fw::UpdateInfo& InUpdateInfo)
 			if (btl::BladeArtsManager::IsRegister(DriverObjHandle) or btl::SpAttackManager::IsRegister(DriverObjHandle))
 			{
 				GfDataObjAcc DriverDataAcc(DriverObjHandle);
-				uint32 ActiveBladeSlot = DriverDataAcc.GetActiveBladeSlot();
+				uint32 ActiveBladeSlot = DriverDataAcc.GetCurrentBladeSlot();
 
 				if (not mm::Bit::Test(This->GroupBladeAchievBitmaps[GroupIndex], ActiveBladeSlot))
 				{
@@ -2114,7 +2114,7 @@ void btl::ChainAttackManager::RecoveryKizuna(uint32 InIndex)
 {
 	btl::GroupData& Group = btl::DataManager::GetGroup(GetGroupIndex(InIndex));
 
-	for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+	for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 	{
 		btl::GroupBladeData& GroupBlade = Group.GetBlade(i);
 

@@ -11,6 +11,7 @@
 #include "GfMenuManager.h"
 #include "GfMenuObjUtil.h"
 #include "GfMenuReference.h"
+#include "GfMomoManager.h"
 #include "GfObj.h"
 #include "GfObjAcc.h"
 #include "GfObjCommon.h"
@@ -1154,7 +1155,14 @@ bool GfMenuGameObjAdapter::Update_Num_BladeChangeRecast()
 		}
 		else
 		{
-			if (GfDataBlade::GetDriverId(BladeId) == GfDataBlade::GetDriverId(GfBladeId_Pneuma))
+			uint32 DriverId = GfDataBlade::GetDriverId(BladeId);
+
+			if (not DriverId and GfMomoManager::IsMomo(BladeId))
+			{
+				DriverId = GfDataBlade::GetDriverId(GfMomoManager::GetOtherBladeId(BladeId));
+			}
+
+			if (DriverId == GfDataBlade::GetDriverId(GfBladeId_Pneuma))
 			{
 				SetNumber(0);
 

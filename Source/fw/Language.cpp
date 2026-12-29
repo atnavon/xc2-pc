@@ -12,7 +12,6 @@ void fw::Language::Initialize(fw::LanguageType InTextLanguage)
 	{
 		case fw::LanguageType_JP:
 		case fw::LanguageType_CN:
-		case fw::LanguageType_KO:
 		case fw::LanguageType_TW:
 			VoiceLanguage = fw::LanguageType_JP;
 			break;
@@ -72,7 +71,7 @@ const char* fw::Language::GetTextFolder(fw::LanguageType InLanguage)
 		case fw::LanguageType_CN:
 			return "cn";
 		case fw::LanguageType_KO:
-			return "ko";
+			return "kr";
 		case fw::LanguageType_NL:
 			return "nl";
 		case fw::LanguageType_PT:
@@ -105,7 +104,7 @@ const char* fw::Language::GetVoiceFolder()
 		case fw::LanguageType_CN:
 			return "jp";
 		case fw::LanguageType_KO:
-			return "jp";
+			return "us";
 		case fw::LanguageType_NL:
 			return "us";
 		case fw::LanguageType_PT:

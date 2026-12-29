@@ -66,6 +66,7 @@ public:
 	void ProgressCoolTime(float InDeltaTime);
 	void FinishCoolTime();
 	void SyncHomuraData(uint32 InBladeSlot, uint32 InHomuraSlot);
+	void SyncMomoData(uint32 InBladeSlot, uint32 InOtherBladeSlot);
 	GfObjHandle GetObjHandle() const;
 	uint32 GetBuddyBladeIndex() const;
 	uint32 GetArtsSlotIndex() const;
@@ -100,7 +101,7 @@ private:
 	uint16 ElementalComboId = 0;
 	uint8 ElementalComboStage = 0;
 	uint16 BladeChangeCount = 0;
-	btl::GroupBladeData Blades[GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE];
+	btl::GroupBladeData Blades[GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO];
 	float RecastRate[btl::REGULAR_ARTS_SLOT_MAX] = {};
 	float BuddyBladeElapsed = 0.0f;
 	float MapAttackRev = 1.0f;

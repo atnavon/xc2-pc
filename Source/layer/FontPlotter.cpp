@@ -41,7 +41,7 @@ layer::FontPlotter::FontPlotter(layer::ObjFont* InFontObj)
 	const layer::bin::FontStyle* BinStyle = StyleSet->GetBinStyle(InFontObj->GetStyleIndex());
 
 	bMonospace = BinStyle->Flags & layer::bin::FontStyleFlag_Monospace;
-	Scale = BinStyle->Scale;
+	Scale = StyleSet->GetScale(InFontObj->GetStyleIndex());
 	LineMax = BinStyle->LineMax;
 	LineWidthMax = BinStyle->LineWidthMax;
 	LineSpacing = BinStyle->LineSpacing;
@@ -59,6 +59,7 @@ void layer::FontPlotter::Begin()
 	TextCurPixelPos = mm::Vec2i16::Zero;
 	LineIndex = 0;
 	RubyLength = 0;
+	LastFontCode = 0;
 }
 
 void layer::FontPlotter::NoTag(const char* InStr, uint32& InOutCursor)
@@ -95,6 +96,11 @@ void layer::FontPlotter::NoTag(const char* InStr, uint32& InOutCursor)
 
 		InOutCursor += Length;
 
+		if (FontCode > ' ' and not mm::OneOf(FontCode, 0x7F, 0x3000))
+		{
+			LastFontCode = FontCode;
+		}
+
 		if (bMeasuring)
 		{
 			FontCodeCount++;
@@ -110,6 +116,41 @@ static constexpr const char* ColorTagName = "System:Color";
 static constexpr const char* RubyTagName = "System:Ruby";
 static constexpr const char* IconTagName = "ML:icon";
 static constexpr const char* WideTagName = "ML:wide";
+static constexpr const char* ParticleTagName = "KR:Perticle";
+
+static constexpr uint16 HANGUL_START = 0xAC00;
+static constexpr uint16 HANGUL_END = 0xD7A3;
+static constexpr uint32 HANGUL_FINAL_COUNT = 28;
+static constexpr uint32 HANGUL_FINAL_RIEUL = 8;
+
+enum FontParticleType : uint8
+{
+	FontParticleType_Ha,
+	FontParticleType_Wo,
+	FontParticleType_Ga,
+	FontParticleType_To,
+	FontParticleType_Ni,
+	FontParticleType_Ya,
+	FontParticleType_San,
+};
+
+struct FontParticle
+{
+	const char* Name;
+	const char16_t* AfterVowel;
+	const char16_t* AfterConsonant;
+};
+
+static constexpr FontParticle FontParticles[] =
+{
+	{ "ha", u"\uB294", u"\uC740" },
+	{ "wo", u"\uB97C", u"\uC744" },
+	{ "ga", u"\uAC00", u"\uC774" },
+	{ "to", u"\uC640", u"\uACFC" },
+	{ "ni", u"\uB85C", u"\uC73C\uB85C" },
+	{ "ya", u"", u"\uC774" },
+	{ "san", u"\uC57C", u"\uC544" },
+};
 
 bool layer::FontPlotter::StartTag(const char* InName, const layer::TagProperty* InProperties, uint32 InPropertyCount)
 {
@@ -122,6 +163,13 @@ bool layer::FontPlotter::StartTag(const char* InName, const layer::TagProperty* 
 		else if (mm::String::Equals(InName, IconTagName, true))
 		{
 			IconCount++;
+		}
+		else if (mm::String::Equals(InName, ParticleTagName, true))
+		{
+			for (const char16_t* Particle = FindParticle(InProperties, InPropertyCount); *Particle; Particle++)
+			{
+				FontCodeCount++;
+			}
 		}
 	}
 	else
@@ -141,6 +189,10 @@ bool layer::FontPlotter::StartTag(const char* InName, const layer::TagProperty* 
 		else if (mm::String::Equals(InName, WideTagName, true))
 		{
 			StartTagWide();
+		}
+		else if (mm::String::Equals(InName, ParticleTagName, true))
+		{
+			StartTagParticle(InProperties, InPropertyCount);
 		}
 	}
 
@@ -517,6 +569,54 @@ void layer::FontPlotter::StartTagIcon(const layer::TagProperty* InProperties, ui
 void layer::FontPlotter::StartTagWide()
 {
 	bWide = true;
+}
+
+void layer::FontPlotter::StartTagParticle(const layer::TagProperty* InProperties, uint32 InPropertyCount)
+{
+	for (const char16_t* Particle = FindParticle(InProperties, InPropertyCount); *Particle; Particle++)
+	{
+		AddFontCode(*Particle);
+	}
+}
+
+const char16_t* layer::FontPlotter::FindParticle(const layer::TagProperty* InProperties, uint32 InPropertyCount) const
+{
+	for (uint32 i = 0; i < InPropertyCount; ++i)
+	{
+		if (not mm::String::Equals(InProperties[i].Name, "char"))
+		{
+			continue;
+		}
+
+		for (uint32 j = 0; j < mm::CountOf(FontParticles); ++j)
+		{
+			if (not mm::String::Equals(InProperties[i].Value, FontParticles[j].Name))
+			{
+				continue;
+			}
+
+			bool bAfterConsonant = false;
+
+			if (LastFontCode >= HANGUL_START and LastFontCode <= HANGUL_END)
+			{
+				uint32 Final = (LastFontCode - HANGUL_START) % HANGUL_FINAL_COUNT;
+
+				bAfterConsonant = Final != 0 and (Final != HANGUL_FINAL_RIEUL or j != FontParticleType_Ni);
+			}
+			else if (j == FontParticleType_Ni)
+			{
+				bAfterConsonant = mm::OneOf(LastFontCode, '0', '3', '6');
+			}
+			else
+			{
+				bAfterConsonant = mm::OneOf(LastFontCode, '0', '1', '3', '6', '7', '8');
+			}
+
+			return bAfterConsonant ? FontParticles[j].AfterConsonant : FontParticles[j].AfterVowel;
+		}
+	}
+
+	return u"";
 }
 
 layer::FontDrawData* layer::FontPlotter::Plot(const char* InText)

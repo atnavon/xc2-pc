@@ -269,8 +269,8 @@ void ml::DevicePad::IWorkCpuCallback_BeginFrame()
 
 			NewButtonBitmap.Set(ml::PadButton_A, XInputState.Gamepad.wButtons & XINPUT_GAMEPAD_B);
 			NewButtonBitmap.Set(ml::PadButton_B, XInputState.Gamepad.wButtons & XINPUT_GAMEPAD_A);
-			NewButtonBitmap.Set(ml::PadButton_X, XInputState.Gamepad.wButtons & XINPUT_GAMEPAD_X);
-			NewButtonBitmap.Set(ml::PadButton_Y, XInputState.Gamepad.wButtons & XINPUT_GAMEPAD_Y);
+			NewButtonBitmap.Set(ml::PadButton_X, XInputState.Gamepad.wButtons & XINPUT_GAMEPAD_Y);
+			NewButtonBitmap.Set(ml::PadButton_Y, XInputState.Gamepad.wButtons & XINPUT_GAMEPAD_X);
 			NewButtonBitmap.Set(ml::PadButton_L1, XInputState.Gamepad.wButtons & XINPUT_GAMEPAD_LEFT_SHOULDER);
 			NewButtonBitmap.Set(ml::PadButton_R1, XInputState.Gamepad.wButtons & XINPUT_GAMEPAD_RIGHT_SHOULDER);
 			NewButtonBitmap.Set(ml::PadButton_L2, XInputState.Gamepad.bLeftTrigger > XINPUT_GAMEPAD_TRIGGER_THRESHOLD);

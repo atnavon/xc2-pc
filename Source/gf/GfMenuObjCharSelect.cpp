@@ -20,6 +20,7 @@
 #include "GfMenuBladeList.h"
 #include "GfMenuCallContext.h"
 #include "GfMenuCharDataAdapter.h"
+#include "GfMenuCommon.h"
 #include "GfMenuDriverList.h"
 #include "GfMenuFullscreen.h"
 #include "GfMenuItemList.h"
@@ -31,10 +32,12 @@
 #include "GfMenuObjPartyStatus.h"
 #include "GfMenuObjUtil.h"
 #include "GfMenuReference.h"
+#include "GfMomoManager.h"
 #include "GfObjCommon.h"
 #include "GfSaveData.h"
 #include "GfSmallComAddIdea.h"
 #include "GfSmallComNiaBlade.h"
+#include "GfSmallComSetBlade.h"
 #include "UIO_mnu076_char_menu.h"
 
 #include "bdat/Sheet.h"
@@ -81,6 +84,8 @@ static constexpr uint8 SP_ACTION_HIKARI_TO_HOMURA = 1;
 static constexpr uint8 SP_ACTION_NIA_BLADE = 2;
 static constexpr uint8 SP_ACTION_NIA_DRIVER = 3;
 static constexpr uint8 SP_ACTION_TORA_IDEA_UP = 4;
+static constexpr uint8 SP_ACTION_MOMO_TO_IMAGINARY = 5;
+static constexpr uint8 SP_ACTION_MOMO_TO_REAL = 6;
 
 static constexpr uint32 ToraIdeaItemIds[GfIdea_COUNT]
 {
@@ -884,6 +889,14 @@ void GfMenuObjCharSelect::UpdateSpecialOperation()
 				SpecialActionIndex = SP_ACTION_NIA_DRIVER;
 			}
 		}
+		else if (BladeId == GfBladeId_Momo)
+		{
+			SpecialActionIndex = SP_ACTION_MOMO_TO_IMAGINARY;
+		}
+		else if (BladeId == GfBladeId_MomoImaginary)
+		{
+			SpecialActionIndex = SP_ACTION_MOMO_TO_REAL;
+		}
 	}
 
 	if (SpecialActionIndex == NO_INDEX)
@@ -1090,6 +1103,12 @@ bool GfMenuObjCharSelect::SeqSpecialConfirm(uint32& InOutState)
 			case SP_ACTION_NIA_DRIVER:
 				CommonWindowId = GfMenuCommonWindowId_MakeNiaDriver;
 				break;
+			case SP_ACTION_MOMO_TO_IMAGINARY:
+				CommonWindowId = GfMenuCommonWindowId_ChangeMomoToImaginary;
+				break;
+			case SP_ACTION_MOMO_TO_REAL:
+				CommonWindowId = GfMenuCommonWindowId_ChangeMomoToReal;
+				break;
 		}
 
 		GfMenuManager::OpenCommonWindow(CommonWindowId);
@@ -1125,6 +1144,12 @@ bool GfMenuObjCharSelect::SeqSpecialConfirm(uint32& InOutState)
 				break;
 			case SP_ACTION_NIA_DRIVER:
 				Sequence.Call(&GfMenuObjCharSelect::SeqSpecialNiaDriver);
+				break;
+			case SP_ACTION_MOMO_TO_IMAGINARY:
+				Sequence.Call(&GfMenuObjCharSelect::SeqSpecialMomoToImaginary);
+				break;
+			case SP_ACTION_MOMO_TO_REAL:
+				Sequence.Call(&GfMenuObjCharSelect::SeqSpecialMomoToReal);
 				break;
 			default:
 				Sequence.Call(&GfMenuObjCharSelect::SeqSpecialReturn);
@@ -1332,6 +1357,52 @@ bool GfMenuObjCharSelect::SeqSpecialNiaDriver()
 	GfSmallComNiaBlade::Create(false);
 
 	return true;
+}
+
+bool GfMenuObjCharSelect::SeqSpecialMomoToImaginary()
+{
+	ChangeMomoImaginaryCurrent(true);
+
+	return true;
+}
+
+bool GfMenuObjCharSelect::SeqSpecialMomoToReal()
+{
+	ChangeMomoImaginaryCurrent(false);
+
+	return true;
+}
+
+void GfMenuObjCharSelect::ChangeMomoImaginaryCurrent(bool bInEnable)
+{
+	GfDataBlade::SetMomoImaginaryCurrent(bInEnable);
+
+	uint32 PrevBladeId = bInEnable ? GfBladeId_Momo : GfBladeId_MomoImaginary;
+	uint32 NewBladeId = GfMomoManager::GetOtherBladeId(PrevBladeId);
+	uint32 DriverId = GfMenuReference::GetDriver(0);
+	GfDataObjAcc DriverDataAcc(GfObjType_Driver, DriverId);
+	GfSetBladeParams SetBladeParams;
+
+	SetBladeParams.DriverId = DriverId;
+	SetBladeParams.ActiveBladeId = DriverDataAcc.GetBladeId();
+
+	if (SetBladeParams.ActiveBladeId == PrevBladeId)
+	{
+		SetBladeParams.ActiveBladeId = NewBladeId;
+	}
+
+	for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+	{
+		SetBladeParams.BladeIds[i] = DriverDataAcc.GetBladeId(i);
+
+		if (SetBladeParams.BladeIds[i] == PrevBladeId)
+		{
+			SetBladeParams.BladeIds[i] = NewBladeId;
+		}
+	}
+
+	GfDataBlade::SetEnableEngageRex(NewBladeId, GfDataBlade::IsEnableEngageRex(PrevBladeId));
+	GfSmallComSetBlade::Create(SetBladeParams);
 }
 
 void GfMenuObjCharSelect::MainListener::ReceiveEvent(const ui::ObjEvent& InEvent, ui::ObjHandle InObjHandle)
@@ -2053,7 +2124,7 @@ void GfMenuObjCharSelect::SubMenuListener::ReceiveEvent(const ui::ObjEvent& InEv
 					}
 					else
 					{
-						SubMenuLayAcc[TXT_index_dr].SetText(ui::Str(menu_ms, 1660));
+						SubMenuLayAcc[TXT_index_dr].SetText(ui::Str(menu_ms, GF_MENU_UNKNOWN_NAME_TEXT_ID));
 					}
 				}
 			}
@@ -2070,7 +2141,7 @@ void GfMenuObjCharSelect::SubMenuListener::ReceiveEvent(const ui::ObjEvent& InEv
 					}
 					else
 					{
-						SubMenuLayAcc[TXT_index_bl].SetText(ui::Str(menu_ms, 1660));
+						SubMenuLayAcc[TXT_index_bl].SetText(ui::Str(menu_ms, GF_MENU_UNKNOWN_NAME_TEXT_ID));
 					}
 				}
 			}
@@ -2087,7 +2158,7 @@ void GfMenuObjCharSelect::SubMenuListener::ReceiveEvent(const ui::ObjEvent& InEv
 					}
 					else
 					{
-						SubMenuLayAcc[TXT_index_hana].SetText(ui::Str(menu_ms, 1660));
+						SubMenuLayAcc[TXT_index_hana].SetText(ui::Str(menu_ms, GF_MENU_UNKNOWN_NAME_TEXT_ID));
 					}
 				}
 			}

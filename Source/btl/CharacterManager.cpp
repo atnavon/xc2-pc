@@ -152,11 +152,11 @@ void btl::CharacterManager::UpdateAIId()
 
 				if (IterCharacter->IsBlade())
 				{
-					for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+					for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 					{
-						if (GfGameParty::GetHandleBlade(PartyIndex, i) == IterCharacter->GetObjHandle())
+						if (GfGameParty::GetHandleBlade(PartyIndex, i, false) == IterCharacter->GetObjHandle())
 						{
-							AIId = GF_PARTY_ACTIVE_MAX + (PartyIndex * GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE) + i;
+							AIId = GF_PARTY_ACTIVE_MAX + (PartyIndex * GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO) + i;
 
 							break;
 						}

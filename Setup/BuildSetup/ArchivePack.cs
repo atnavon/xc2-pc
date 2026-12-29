@@ -4,6 +4,7 @@
 	{
 		private const long BATCH_SIZE = 1L << 29;
 		private const string TEMP_DIR = "Pack";
+		private const string SOUND_PACKAGE_EXTENSION = ".pck";
 
 		private static readonly HashSet<string> _uncompressedExtensions = new(StringComparer.OrdinalIgnoreCase)
 		{
@@ -20,7 +21,7 @@
 			var changedFiles = Directory.GetFiles(Context.WorkDir, "*", SearchOption.AllDirectories).ToDictionary(file => Path.GetRelativePath(Context.WorkDir, file).Replace('\\', '/'), StringComparer.OrdinalIgnoreCase);
 
 			var files = Context.GameFiles.Find().Concat(changedFiles.Keys)
-				.Where(path => !path.StartsWith($"{StreamCopy.STREAM_DIR}/", StringComparison.OrdinalIgnoreCase))
+				.Where(path => !path.StartsWith($"{StreamCopy.STREAM_DIR}/", StringComparison.OrdinalIgnoreCase) && !path.EndsWith(SOUND_PACKAGE_EXTENSION, StringComparison.OrdinalIgnoreCase))
 				.Select(path => path.ToLowerInvariant())
 				.Distinct()
 				.Order(StringComparer.Ordinal)
@@ -90,7 +91,7 @@
 
 		private StoredFile ReadFile(string path, string? changedFile)
 		{
-			if (changedFile == null && Context.GameFiles.TryReadStored(path, out var storedFile))
+			if (changedFile == null && Context.GameFiles.TryReadStored(path, out var storedFile) && (storedFile.UncompressedSize == 0 || CompressedBlock.IsZlib(storedFile.Data)))
 			{
 				return storedFile;
 			}

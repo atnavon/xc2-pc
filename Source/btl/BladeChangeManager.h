@@ -17,6 +17,7 @@ enum BladeChangeType : uint8
 	BladeChangeType_AwakeningEndField,
 	BladeChangeType_AwakeningEndReset,
 	BladeChangeType_Tora,
+	BladeChangeType_Momo,
 	BladeChangeType_INVALID = UINT8_MAX,
 };
 
@@ -25,6 +26,7 @@ struct BladeChangeProc
 	GfObjHandle DriverObjHandle;
 	GfObjHandle BladeObjHandle;
 	GfObjHandle NewBladeObjHandle;
+	GfObjHandle MomoObjHandle;
 	uint32 SlotIndex = NO_INDEX;
 	uint32 BladeId = 0;
 	fw::EffectHandle EffectHandle;
@@ -51,7 +53,7 @@ public:
 	static void AppearBuff(btl::BladeChangeType InChangeType, btl::Character* InDriverCharacter, btl::Character* InBladeCharacter);
 	static bool IsRegister(GfObjHandle InObjHandle);
 	static bool IsReceiveLater(GfObjHandle InObjHandle);
-	static bool StartBladeChange(GfObjHandle InDriverObjHandle, GfObjHandle InBladeObjHandle, uint32 InSlotIndex, btl::BladeChangeType InType, bool bInUseCooldown);
+	static bool StartBladeChange(GfObjHandle InDriverObjHandle, GfObjHandle InBladeObjHandle, uint32 InSlotIndex, btl::BladeChangeType InType, bool bInUseCooldown, GfObjHandle InMomoObjHandle = GfObjHandle());
 	static void FinishBladeChange(GfObjHandle InObjHandle);
 	static btl::BladeChangeProc* FindProc(GfObjHandle InObjHandle);
 	static bool IsDisableCancel(GfObjHandle InObjHandle = GfObjHandle());

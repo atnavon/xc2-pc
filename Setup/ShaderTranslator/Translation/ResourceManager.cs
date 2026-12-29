@@ -274,7 +274,9 @@ namespace ShaderTranslator.Translation
                 usageFlags |= TextureUsageFlags.ImageCoherent;
             }
 
-            var info = new TextureInfo(cbufSlot, handle, format, isImage && write);
+            bool isSeparateWrite = isImage && write && _gpuAccessor.CreateImageBinding(handle, true) != _gpuAccessor.CreateImageBinding(handle, false);
+
+            var info = new TextureInfo(cbufSlot, handle, format, isSeparateWrite);
             var meta = new TextureMeta()
             {
                 AccurateType = accurateType,

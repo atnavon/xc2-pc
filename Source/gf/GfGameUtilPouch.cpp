@@ -5,6 +5,7 @@
 #include "GfDataDriver.h"
 #include "GfItemBox.h"
 #include "GfItemUtil.h"
+#include "GfMomoManager.h"
 #include "GfSaveData.h"
 #include "GfSmallComAchievement.h"
 #include "GfSmallComAddTrust.h"
@@ -38,6 +39,11 @@ bool GfGameUtilPouch::ApplyItem(uint32 InDriverId, uint32 InIndex, uint32 InItem
 				if (uint32 BladeId = GfDataDriver::GetBladeId(InDriverId, i))
 				{
 					GfSmallComAddTrust::Create(BladeId, TrustPoint);
+
+					if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(BladeId))
+					{
+						GfSmallComAddTrust::Create(OtherBladeId, TrustPoint);
+					}
 				}
 			}
 		}

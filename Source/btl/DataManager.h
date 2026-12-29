@@ -105,7 +105,7 @@ private:
 	btl::ElementalEffectType ElementalEffectType = btl::ElementalEffectType_None;
 	mm::Ref<GfMenuCallContext> ElementalComboRequestCallContext;
 	bool bSpecialEffects[btl::SpecialEffectType_COUNT] = {};
-	btl::PlayerParameter PlayerParameters[GF_PARTY_ACTIVE_MAX + GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE * GF_PARTY_ACTIVE_MAX];
+	btl::PlayerParameter PlayerParameters[GF_PARTY_ACTIVE_MAX + GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO * GF_PARTY_ACTIVE_MAX];
 	btl::EnemyParameter* EnemyParameters[btl::ENEMY_CHARACTER_END - btl::ENEMY_CHARACTER_START + 1] = {};
 	btl::GroupData Groups[btl::GROUP_MAX];
 	btl::EnemyGroupInfo EnemyGroups[btl::ENEMY_GROUP_MAX];

@@ -24,8 +24,10 @@ public:
 	void BindVertexBuffer(uint32 InLocation, uint32 InOffset, uint32 InStride) const;
 	void BindVertexBufferInstanced(uint32 InLocation, uint32 InStride) const;
 	void BindVertexBufferInstanced(uint32 InLocation, uint32 InOffset, uint32 InStride) const;
+#ifndef SWITCH2_EDITION
 	void BindStreamOut(uint32 InLocation) const;
 	void BindStreamOut(uint32 InLocation, uint32 InOffset, uint32 InSize) const;
+#endif
 	void* GetBuffer();
 	uint32 GetSize() const;
 };

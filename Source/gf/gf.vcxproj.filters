@@ -299,6 +299,9 @@
     <ClCompile Include="GfAppendInfo.cpp">
       <Filter>Game\Mount</Filter>
     </ClCompile>
+    <ClCompile Include="GfMomoManager.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
     <ClCompile Include="GfMountManager.cpp">
       <Filter>Game\Mount</Filter>
     </ClCompile>
@@ -3805,6 +3808,9 @@
     </ClInclude>
     <ClInclude Include="GfAppendInfo.h">
       <Filter>Game\Mount</Filter>
+    </ClInclude>
+    <ClInclude Include="GfMomoManager.h">
+      <Filter>Game</Filter>
     </ClInclude>
     <ClInclude Include="GfMountManager.h">
       <Filter>Game\Mount</Filter>

@@ -18,10 +18,13 @@ public:
 	void Render();
 	void RenderFrameGenerationBegin();
 	void RenderFrameGenerationEnd();
+#ifndef SWITCH2_EDITION
 	void RenderMotionVectors();
+#endif
 	void RenderCloudMotionVectors();
 	void RenderResolve();
 	bool GetRenderResolution(uint16 InOutputWidth, uint16 InOutputHeight, uint16& OutRenderWidth, uint16& OutRenderHeight) const;
+	grlib::ColorTarget* GetMotionVectorsTarget() const;
 	grlib::ColorTarget* GetFrameGenerationTarget() const;
 	ml::DrUpscaleMethod GetValidUpscaleMethod(ml::DrUpscaleMethod InMethod) const;
 	uint32 GetUpscaleQuality() const;
@@ -31,7 +34,9 @@ public:
 	bool IsSupportFrameGeneration() const;
 
 private:
+#ifndef SWITCH2_EDITION
 	grlib::ColorTarget* MotionVectorsTarget = nullptr;
+#endif
 	grlib::ColorTarget* ResolveTarget = nullptr;
 	grlib::ColorTarget* HudlessTarget = nullptr;
 	grlib::ColorTarget* HudlessSceneTarget = nullptr;

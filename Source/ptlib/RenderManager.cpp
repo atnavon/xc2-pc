@@ -331,6 +331,7 @@ ptlib::RenderManager::RenderManager()
 	PointSampler.Initialize(grlib::TextureAddress_ClampToEdge, grlib::TextureMinFilter_Point, grlib::TextureMagFilter_Point);
 
 	ComparisonSampler.InitializeComparison(grlib::BorderColor_White, grlib::TextureMinFilter_Linear, grlib::TextureMagFilter_Linear, grlib::ComparisonFunc_LessEqual);
+	ShadowSampler.InitializeBorder(grlib::BorderColor_White, grlib::TextureMinFilter_Linear, grlib::TextureMagFilter_Linear);
 
 	uint32 WhiteColor = 0xFFFFFFFF;
 
@@ -1187,8 +1188,14 @@ void ptlib::RenderManager::RenderEmitter(ptlib::RenderStreamEmitter* InStream, p
 	DrawWorkInfo->ShadowMapDepthTarget[2]->BindTexture(8);
 	DrawWorkInfo->CoverMapDepthTarget->BindTexture(9);
 
+#ifdef SWITCH2_EDITION
+	ShadowSampler.BindSampler(7);
+	ShadowSampler.BindSampler(8);
+#else
 	ComparisonSampler.BindSampler(7);
 	ComparisonSampler.BindSampler(8);
+#endif
+
 	ComparisonSampler.BindSampler(9);
 
 	ShadowUniformBlock[ViewIndex].BindUniformBlock(4);
@@ -1828,12 +1835,24 @@ void ptlib::RenderManager::UpdateShadowUniformBlock()
 	Writer.Mat44(DrawWorkInfo->ShadowMapMatrix[1]);
 	Writer.Mat44(DrawWorkInfo->ShadowMapMatrix[2]);
 	Writer.Mat44(DrawWorkInfo->CoverMapMatrix);
+
+#ifdef SWITCH2_EDITION
+	Writer.Vec4(DrawWorkInfo->ShadowMapDepthTarget[2]->GetWidth(), DrawWorkInfo->ShadowMapDepthTarget[2]->GetHeight(), -DrawWorkInfo->ShadowMapDepthBias[2], 0.0f);
+#else
 	Writer.Vec4(0.0f, 0.0f, -DrawWorkInfo->ShadowMapDepthBias[2], 0.0f);
+#endif
+
 	Writer.Vec4(ShadowMap0HalfPixel, ShadowMap0HalfPixel, -DrawWorkInfo->ShadowMapDepthBias[0], 0.0f);
 	Writer.Vec4(ShadowMap0HalfPixel, -ShadowMap0HalfPixel, -DrawWorkInfo->ShadowMapDepthBias[0], 0.0f);
 	Writer.Vec4(-ShadowMap0HalfPixel, -ShadowMap0HalfPixel, -DrawWorkInfo->ShadowMapDepthBias[0], 0.0f);
 	Writer.Vec4(-ShadowMap0HalfPixel, ShadowMap0HalfPixel, -DrawWorkInfo->ShadowMapDepthBias[0], 0.0f);
+
+#ifdef SWITCH2_EDITION
+	Writer.Vec4(DrawWorkInfo->ShadowMapDepthTarget[1]->GetWidth(), DrawWorkInfo->ShadowMapDepthTarget[1]->GetHeight(), -DrawWorkInfo->ShadowMapDepthBias[1], 0.0f);
+#else
 	Writer.Vec4(ShadowMap1HalfPixel, ShadowMap1HalfPixel, -DrawWorkInfo->ShadowMapDepthBias[1], 0.0f);
+#endif
+
 	Writer.Vec4(ShadowMap1HalfPixel, -ShadowMap1HalfPixel, -DrawWorkInfo->ShadowMapDepthBias[1], 0.0f);
 	Writer.Vec4(-ShadowMap1HalfPixel, -ShadowMap1HalfPixel, -DrawWorkInfo->ShadowMapDepthBias[1], 0.0f);
 	Writer.Vec4(-ShadowMap1HalfPixel, ShadowMap1HalfPixel, -DrawWorkInfo->ShadowMapDepthBias[1], 0.0f);

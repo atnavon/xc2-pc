@@ -35,6 +35,7 @@ enum GfObjUse : uint8
 {
 	GfObjUse_None,
 	GfObjUse_Party,
+	GfObjUse_PartyMomo,
 	GfObjUse_Event,
 	GfObjUse_EventCutscene,
 	GfObjUse_Enemy,
@@ -48,6 +49,11 @@ enum GfObjUse : uint8
 MM_FORCEINLINE bool GfObjUseIsParty(GfObjUse InUse)
 {
 	return InUse == GfObjUse_Party;
+}
+
+MM_FORCEINLINE bool GfObjUseIsPartyMomo(GfObjUse InUse)
+{
+	return InUse == GfObjUse_PartyMomo;
 }
 
 MM_FORCEINLINE bool GfObjUseIsEnemy(GfObjUse InUse)

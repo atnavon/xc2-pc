@@ -130,6 +130,29 @@ namespace ShaderTranslator.Instructions
                 throw new NotSupportedException($"Attribute offset 0x{offset:X} ({entry.IoVariable}) can't be read in stage {context.TranslatorContext.Definitions.Stage}.");
             }
 
+            if (!isOutput && context.TranslatorContext.Definitions.Stage == ShaderStage.Vertex && entry.IoVariable == IoVariable.UserDefined)
+            {
+                IGpuAccessor gpuAccessor = context.TranslatorContext.GpuAccessor;
+                int location = (offset - AttributeConsts.UserAttributeBase) / 16;
+
+                if (gpuAccessor.QueryInputAttributeInstanceIndex(location))
+                {
+                    return context.IConvertS32ToFP32(context.Load(StorageKind.Input, IoVariable.InstanceIndex));
+                }
+
+                if (gpuAccessor.QueryInputAttributeConstantBuffer(location, out int cbSlot, out int cbOffset))
+                {
+                    int cbWordOffset = (cbOffset + (offset % 16)) / 4;
+
+                    return context.Load(
+                        StorageKind.ConstantBuffer,
+                        context.ResourceManager.GetConstantBufferBinding(cbSlot),
+                        Const(0),
+                        Const(cbWordOffset / 4),
+                        Const(cbWordOffset % 4));
+                }
+            }
+
             if (HasInvocationId(context.TranslatorContext.Definitions.Stage, isOutput) && !isPerPatch)
             {
                 primVertex = context.Load(StorageKind.Input, IoVariable.InvocationId);

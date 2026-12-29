@@ -40,6 +40,12 @@
 #include "ui/TagParser.h"
 #include "ui/Util.h"
 
+#ifdef SWITCH2_EDITION
+static constexpr uint16 NAME_BORDER_REDUCTION = 40;
+#else
+static constexpr uint16 NAME_BORDER_REDUCTION = 0;
+#endif
+
 void GfMenuObjBalloon::OpenEventTalk(GfMenuCallContext* InCallContext, const GfMenuBalloonEventTalkParams& InParams)
 {
 	if (InCallContext->GetState() != GfMenuCallContextState_Inactive)
@@ -74,7 +80,7 @@ void GfMenuObjBalloon::OpenEventTalk(GfMenuCallContext* InCallContext, const GfM
 	}
 
 	GfMenuObjUtil::CreateDockPlugin(BalloonLayAcc[IMG_ev_talk_cursor], BalloonLayAcc[LAY_ev_talk_msg], ui::ObjDockMode_Bottom);
-	GfMenuObjUtil::CreateFitPlugin(BalloonLayAcc[IMG_ev_talk_name_base], BalloonLayAcc[TXT_ev_talk_name], ui::ObjFitFlag_Additive | ui::ObjFitFlag_KeepHeight);
+	GfMenuObjUtil::CreateFitPlugin(BalloonLayAcc[IMG_ev_talk_name_base], BalloonLayAcc[TXT_ev_talk_name], ui::ObjFitFlag_Additive | ui::ObjFitFlag_KeepHeight, mm::Vec2i16::Zero, mm::Vec2i16::Zero, mm::Vec2i16::Zero, NAME_BORDER_REDUCTION);
 	GfMenuObjUtil::CreateDockPlugin(BalloonLayAcc[LAY_ev_talk_name], BalloonLayAcc[LAY_ev_talk_win], ui::ObjDockMode_LeftTop, ui::ObjDockOffsetMode_Center, BalloonLayAcc[LAY_ev_talk_name].GetSize(false));
 
 	GfMenuStrHandle TextStrHandle;
@@ -161,7 +167,7 @@ void GfMenuObjBalloon::OpenEventSelect(GfMenuCallContext* InCallContext, const G
 	GfMenuObjUtil::CreateDockPlugin(BalloonLayAcc[LAY_ev_select_arrow], BalloonLayAcc[LAY_ev_select_main], ui::ObjDockMode_Bottom, ui::ObjDockOffsetMode_Center, mm::Vec2i16(0, -34));
 	GfMenuObjUtil::CreateSyncPlugin(BalloonLayAcc[LAY_ev_select_arrow_sh], BalloonLayAcc[LAY_ev_select_arrow], ui::ObjSyncFlag_AllCenter);
 	GfMenuObjUtil::CreateFitPlugin(BalloonLayAcc[IMG_ev_select_win], BalloonLayAcc[LAY_ev_select_msg], ui::ObjFitFlag_Additive, mm::Vec2i16(16), mm::Vec2i16(350, 0));
-	GfMenuObjUtil::CreateFitPlugin(BalloonLayAcc[IMG_ev_select_name_base], BalloonLayAcc[TXT_ev_select_name], ui::ObjFitFlag_Additive | ui::ObjFitFlag_KeepHeight);
+	GfMenuObjUtil::CreateFitPlugin(BalloonLayAcc[IMG_ev_select_name_base], BalloonLayAcc[TXT_ev_select_name], ui::ObjFitFlag_Additive | ui::ObjFitFlag_KeepHeight, mm::Vec2i16::Zero, mm::Vec2i16::Zero, mm::Vec2i16::Zero, NAME_BORDER_REDUCTION);
 	GfMenuObjUtil::CreateDockPlugin(BalloonLayAcc[LAY_ev_select_name], BalloonLayAcc[IMG_ev_select_win], ui::ObjDockMode_LeftTop, ui::ObjDockOffsetMode_Center, BalloonLayAcc[LAY_ev_select_name].GetSize(false));
 
 	GfMenuStrHandle TextStrHandle;

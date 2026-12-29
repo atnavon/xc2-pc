@@ -134,6 +134,11 @@ void ml::DrPixelPostObjLut3D::RenderApply(bool bInUpscale, bool bInSRGB)
 	Shader.SetDeclarationByName("DEP", bInUpscale ? 1 : 2);
 	Shader.SetDeclarationByName("SRGB", bInSRGB ? 1 : 2);
 	Shader.SetDeclarationByName("TRANS_Z", bDepthBlend ? 1 : 2);
+
+#ifdef SWITCH2_EDITION
+	Shader.SetDeclarationByName("HDR", 2);
+#endif
+
 	Shader.BindShader(0);
 
 	grlib::ShaderProgram* Program = Shader.GetActiveProgram();

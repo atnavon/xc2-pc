@@ -21,6 +21,8 @@
 #include "ui/Str.h"
 #include "ui/Util.h"
 
+static constexpr uint32 CHANGE_MODE_TEXT_ID = 133;
+
 void GfMenuObjOperationInfo::Open(ui::ObjHandle InObjHandle1, ui::ObjHandle InObjHandle2, ui::ObjHandle InObjHandle3, ui::ObjHandle InObjHandle4)
 {
 	ui::ObjAcc MainLayAcc(GetAttachedObj(GfMenuCallContextType_OperationInfo));
@@ -314,6 +316,12 @@ void GfMenuObjOperationInfo::SetupList(ui::ObjAcc InMainLayAcc, uint32 InInputTa
 					if (ActionInfo.TextIndex < mm::CountOf(Button.TextIds))
 					{
 						TextId = Button.TextIds[ActionInfo.TextIndex];
+
+						break;
+					}
+					else if (mm::OneOf(ActionInfo.TextIndex, 5, 6))
+					{
+						TextId = CHANGE_MODE_TEXT_ID;
 
 						break;
 					}

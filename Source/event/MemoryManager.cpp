@@ -6,6 +6,16 @@
 
 #include "mm/MemManager.h"
 
+#ifdef SWITCH2_EDITION
+static constexpr uint32 RESOURCE_MEM_SIZE = 0x2800000;
+static constexpr uint32 STREAM_MEM_SIZE = 0x1400000;
+static constexpr uint32 LARGE_STREAM_MEM_SIZE = 0x1AFB000;
+#else
+static constexpr uint32 RESOURCE_MEM_SIZE = 0x1600000;
+static constexpr uint32 STREAM_MEM_SIZE = 0xA00000;
+static constexpr uint32 LARGE_STREAM_MEM_SIZE = 0x1100000;
+#endif
+
 event::MemoryManager::MemoryManager()
 {
 }
@@ -37,8 +47,8 @@ void event::MemoryManager::Create()
 {
 	event::Mem_Static = mm::CreateMemSection(GfGameEvent::GetMem(), 0x10000, "EvStatic", mm::MemSectionFlag_Multithread | mm::MemSectionFlag_BlockAllocator);
 	event::Mem_System = mm::CreateMemSection(GfGameEvent::GetMem(), 0x4EB000, "EvSys", mm::MemSectionFlag_Multithread);
-	event::Mem_Resource = mm::CreateMemSection(GfGameEvent::GetMem(), 0x1600000, "EvRes", mm::MemSectionFlag_Multithread | mm::MemSectionFlag_BlockAllocator);
-	event::Mem_Stream = mm::CreateMemSection(GfGameEvent::GetMem(), 0xA00000, "EvMotstm", mm::MemSectionFlag_Multithread | mm::MemSectionFlag_BlockAllocator);
+	event::Mem_Resource = mm::CreateMemSection(GfGameEvent::GetMem(), RESOURCE_MEM_SIZE, "EvRes", mm::MemSectionFlag_Multithread | mm::MemSectionFlag_BlockAllocator);
+	event::Mem_Stream = mm::CreateMemSection(GfGameEvent::GetMem(), STREAM_MEM_SIZE, "EvMotstm", mm::MemSectionFlag_Multithread | mm::MemSectionFlag_BlockAllocator);
 }
 
 void event::MemoryManager::Destroy()
@@ -69,12 +79,12 @@ void event::MemoryManager::Login()
 		switch (NewMode)
 		{
 			case 0:
-				ResourceMemSize = 0x1600000;
-				MotionStreamMemSize = 0xA00000;
+				ResourceMemSize = RESOURCE_MEM_SIZE;
+				MotionStreamMemSize = STREAM_MEM_SIZE;
 				break;
 			case 1:
 				ResourceMemSize = 0xF00000;
-				MotionStreamMemSize = 0x1100000;
+				MotionStreamMemSize = LARGE_STREAM_MEM_SIZE;
 				break;
 		}
 

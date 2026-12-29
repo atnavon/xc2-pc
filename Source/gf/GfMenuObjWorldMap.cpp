@@ -60,6 +60,12 @@ static constexpr uint32 FS_INPUT_MAP = 0;
 static constexpr uint32 FS_INPUT_ZONE = 1;
 static constexpr uint32 FS_INPUT_POINT = 2;
 
+#ifdef SWITCH2_EDITION
+static constexpr float ZONE_ICON_SCALE = 0.5f;
+#else
+static constexpr float ZONE_ICON_SCALE = 1.0f;
+#endif
+
 static constexpr uint32 MapIds[] =
 {
 	GfMapId_Avaritia,
@@ -1298,6 +1304,7 @@ ui::ObjHandle GfMenuObjWorldMap::AddIcon(ui::ObjAcc InMainLayAcc, GfWorldMapIcon
 		IconImageAcc.SetDisp(true);
 		IconImageAcc.SetPositionCenter(InPosition);
 		IconImageAcc.SetImageIndex(InImageIndex);
+		IconImageAcc.SetScale(mm::Vec2(ZONE_ICON_SCALE));
 
 		IconTables[InType].Add(IconImgHandle);
 	}

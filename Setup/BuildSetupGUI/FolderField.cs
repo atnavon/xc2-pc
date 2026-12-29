@@ -6,20 +6,17 @@ namespace BuildSetupGUI
 	{
 		private readonly TextBox _textBox;
 		private readonly Label _statusLabel;
-		private readonly GameVersion _version;
 
 		public event Action? Changed;
 
 		public string Folder => _textBox.Text.Trim();
-		public bool IsEmpty => Folder == "";
 
-		public bool IsValid { get; private set; }
+		public GameVersion? Version { get; private set; }
 
-		public FolderField(TextBox textBox, Label statusLabel, GameVersion version)
+		public FolderField(TextBox textBox, Label statusLabel)
 		{
 			_textBox = textBox;
 			_statusLabel = statusLabel;
-			_version = version;
 
 			_statusLabel.Text = "";
 			_textBox.TextChanged += (sender, e) => Check();
@@ -29,7 +26,7 @@ namespace BuildSetupGUI
 		{
 			var folder = Folder;
 
-			IsValid = false;
+			Version = null;
 			_statusLabel.Text = "";
 
 			Changed?.Invoke();
@@ -46,9 +43,14 @@ namespace BuildSetupGUI
 				return;
 			}
 
-			IsValid = version == _version;
-			_statusLabel.Text = IsValid ? "\u2713" : "\u2717";
-			_statusLabel.ForeColor = IsValid ? Color.ForestGreen : Color.Firebrick;
+			Version = version;
+			_statusLabel.Text = version switch
+			{
+				GameVersion.Switch => "\u2713 Switch 1",
+				GameVersion.Switch2 => "\u2713 Switch 2",
+				_ => "\u2717",
+			};
+			_statusLabel.ForeColor = version != null ? Color.ForestGreen : Color.Firebrick;
 
 			Changed?.Invoke();
 		}

@@ -84,6 +84,9 @@ public:
 	bool SeqSpecialHikariToHomura();
 	bool SeqSpecialNiaBlade();
 	bool SeqSpecialNiaDriver();
+	bool SeqSpecialMomoToImaginary();
+	bool SeqSpecialMomoToReal();
+	void ChangeMomoImaginaryCurrent(bool bInEnable);
 
 private:
 	static constexpr uint32 CHARACTER_MAX = 4;

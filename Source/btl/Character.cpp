@@ -107,6 +107,7 @@
 #include "gf/GfMenuObjDamage.h"
 #include "gf/GfMenuReference.h"
 #include "gf/GfMessage.h"
+#include "gf/GfMomoManager.h"
 #include "gf/GfMountManager.h"
 #include "gf/GfObj.h"
 #include "gf/GfObjAcc.h"
@@ -373,6 +374,20 @@ void btl::Character::PreUpdate(const fw::UpdateInfo& InUpdateInfo)
 			}
 
 			GetArtsPalette(i).AddArtsRecast(Recast, true, NO_INDEX);
+
+			if (GfMomoManager::IsMomo(DataAcc.GetBladeId(i)))
+			{
+				if (Group and Group->GetBlade(GF_DRIVER_BLADE_SLOT_MOMO).IsCoolTimeEnd())
+				{
+					Recast = 1.0f;
+				}
+				else
+				{
+					Recast = -1.0f;
+				}
+
+				GetArtsPalette(GF_DRIVER_BLADE_SLOT_MOMO).AddArtsRecast(Recast, true, NO_INDEX);
+			}
 		}
 	}
 
@@ -9598,6 +9613,8 @@ void btl::Character::SelectChainAttackSlotProc()
 							IterBladeSlot = GF_DRIVER_BLADE_SLOT_HIKARI;
 						}
 
+						IterBladeSlot = DataAcc.GetCurrentBladeSlot(IterBladeSlot);
+
 						if (btl::ChainAttackManager::GetArtsRecast(GroupIndex, IterBladeSlot) >= 1.0f)
 						{
 							SlotAttributes[i] = DataAcc.GetAttribute(IterBladeSlot);
@@ -11002,6 +11019,7 @@ void btl::Character::AttackProc(const btl::ArtsSlotData& InArtsSlot, const btl::
 					}
 
 					SatisfyEnhanceCondition(btl::EnhanceType_HitHealParty, DamageResult.Damage);
+					SatisfyEnhanceCondition(btl::EnhanceType_CriticalDamageUpHitHealParty, DamageResult.Damage);
 
 					if (DamageResult.Flags.Test(btl::DamageResultFlag_Critical))
 					{
@@ -15684,7 +15702,7 @@ bool btl::Character::AI_BladeChange(btl::ActionType InAction, uint32 InSlotIndex
 	}
 
 	GfDataObjAcc DataAcc(ObjHandle);
-	uint32 CurBladeSlot = DataAcc.GetActiveBladeSlot();
+	uint32 CurBladeSlot = DataAcc.GetCurrentBladeSlot();
 
 	if (Parameter->IsDummyBuddy())
 	{
@@ -16060,9 +16078,9 @@ bool btl::Character::AI_BladeChange(btl::ActionType InAction, uint32 InSlotIndex
 				}
 
 				btl::GroupData* Group = GetGroup();
-				mm::InlineVector<uint32, GF_DRIVER_BLADE_SLOT_PNEUMA> SlotIndices;
+				mm::InlineVector<uint32, GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO> SlotIndices;
 
-				for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+				for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 				{
 					if (mm::OneOf(i, CurBladeSlot, GF_DRIVER_BLADE_SLOT_PNEUMA))
 					{
@@ -16132,17 +16150,17 @@ bool btl::Character::AI_BladeChange(btl::ActionType InAction, uint32 InSlotIndex
 				if (BladeChangeAIDelayRemaining <= 0.0f and not ActionFlags.Test(btl::ActionFlag_GuardArts))
 				{
 					btl::GroupData* Group = GetGroup();
-					GfAttribute SlotAttributes[GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE];
-					btl::FightComboTypeBitmap SlotFightComboBitmaps[GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE];
+					GfAttribute SlotAttributes[GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO];
+					btl::FightComboTypeBitmap SlotFightComboBitmaps[GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO];
 					btl::FightComboType CurArtsFightComboType = btl::FightComboType_None;
 
-					for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+					for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 					{
 						btl::GroupBladeData& GroupBlade = Group->GetBlade(i);
 
 						if (GroupBlade.IsActive())
 						{
-							SlotAttributes[i] = DataAcc.GetAttribute(i);
+							SlotAttributes[i] = GfDataBlade::GetAttribute(DataAcc.GetBladeId(i));
 							SlotFightComboBitmaps[i] = GetArtsPalette(i).GetFightComboBitmap(i == CurBladeSlot ? 0.7f : 0.0f);
 
 							if (InAction == btl::ActionType_Arts and not bCancelComboEnable and CurBladeSlot == i)
@@ -16176,7 +16194,17 @@ bool btl::Character::AI_BladeChange(btl::ActionType InAction, uint32 InSlotIndex
 						}
 					}
 
-					mm::InlineBitmap<GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE> FightComboSlotBitmap;
+					for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
+					{
+						uint32 BladeId = Group->GetBlade(i).IsActive() ? Group->GetBlade(i).GetBladeId() : 0;
+
+						if (GfMomoManager::GetCurrentBladeId(BladeId) != BladeId)
+						{
+							SlotFightComboBitmaps[i] = SlotFightComboBitmaps[GfMomoManager::GetCurrentBladeSlot(BladeId, i)];
+						}
+					}
+
+					mm::InlineBitmap<GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO> FightComboSlotBitmap;
 					btl::FightComboType FightComboType = btl::FightComboType_None;
 					uint32 ElementalComboId = 0;
 					btl::ReactionTypeBitmap InvalidReactionBitmap;
@@ -16222,7 +16250,7 @@ bool btl::Character::AI_BladeChange(btl::ActionType InAction, uint32 InSlotIndex
 
 							if (not InvalidReactionBitmap.Test(NextFightComboReactionType))
 							{
-								for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+								for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 								{
 									if (SlotFightComboBitmaps[i].Test(NextFightComboType))
 									{
@@ -16260,12 +16288,12 @@ bool btl::Character::AI_BladeChange(btl::ActionType InAction, uint32 InSlotIndex
 							}
 						}
 
-						mm::InlineBitmap<GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE> ElementalComboSlotBitmap;
-						mm::InlineBitmap<GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE> ElementalComboContinueSlotBitmap;
-						mm::InlineBitmap<GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE> ElementalComboFinishSlotBitmap;
-						mm::InlineBitmap<GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE> ElementalComboDirectFinishSlotBitmap;
+						mm::InlineBitmap<GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO> ElementalComboSlotBitmap;
+						mm::InlineBitmap<GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO> ElementalComboContinueSlotBitmap;
+						mm::InlineBitmap<GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO> ElementalComboFinishSlotBitmap;
+						mm::InlineBitmap<GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO> ElementalComboDirectFinishSlotBitmap;
 
-						for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+						for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 						{
 							if (SlotAttributes[i] != GfAttribute_None)
 							{
@@ -16295,7 +16323,7 @@ bool btl::Character::AI_BladeChange(btl::ActionType InAction, uint32 InSlotIndex
 							}
 						}
 
-						for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+						for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 						{
 							if (not ElementalComboSlotBitmap.Test(i) and SlotAttributes[i] != GfAttribute_None)
 							{
@@ -16325,14 +16353,19 @@ bool btl::Character::AI_BladeChange(btl::ActionType InAction, uint32 InSlotIndex
 							}
 						}
 
-						mm::InlineVector<uint32, GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE> ElementalComboFinishSwapSlots;
-						mm::InlineVector<uint32, GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE> ReadySlots;
+						mm::InlineVector<uint32, GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO> ElementalComboFinishSwapSlots;
+						mm::InlineVector<uint32, GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO> ReadySlots;
 						uint32 BladeChangePriority = 0;
 						uint32 BladeChangePersonality = Parameter->GetBladeChangePersonality();
 						bool bHikariPriority = ObjId == GfDriverId_Rex and btl::BattleGlobal::IsAlwaysHikari();
 
-						for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_PNEUMA; ++i)
+						for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 						{
+							if (i == GF_DRIVER_BLADE_SLOT_PNEUMA)
+							{
+								continue;
+							}
+
 							uint32 BladeId = DataAcc.GetBladeId(i);
 
 							if (not BladeId)
@@ -16340,7 +16373,7 @@ bool btl::Character::AI_BladeChange(btl::ActionType InAction, uint32 InSlotIndex
 								continue;
 							}
 
-							bool bSameSlot = false;
+							bool bSameSlot = GfMomoManager::IsMomo(BladeId);
 
 							if (ObjId == GfDriverId_Rex)
 							{
@@ -16615,6 +16648,46 @@ bool btl::Character::AI_BladeChange(btl::ActionType InAction, uint32 InSlotIndex
 		}
 	}
 
+	GfObjHandle MomoObjHandle;
+
+	if (bManualControl or CurBladeSlot != NewBladeSlot)
+	{
+		uint32 CurBladeId = DataAcc.GetBladeId(CurBladeSlot);
+		uint32 NewBladeId = DataAcc.GetBladeId(NewBladeSlot);
+
+		if (GfMomoManager::IsMomo(NewBladeId))
+		{
+			bool bMomoChange = GfMomoManager::IsMomo(CurBladeId);
+
+			if (not bMomoChange)
+			{
+				NewBladeId = GfMomoManager::GetCurrentBladeId(NewBladeId);
+			}
+			else if (bManualControl)
+			{
+				NewBladeId = GfMomoManager::GetOtherBladeId(CurBladeId);
+			}
+
+			const GfMomoModeInfo* ModeInfo = GfMomoManager::GetModeInfo(NewBladeId);
+
+			if (ModeInfo->ObjHandle)
+			{
+				MomoObjHandle = ModeInfo->ObjHandle;
+				NewBladeSlot = ModeInfo->BladeSlot;
+
+				if (not bManualControl)
+				{
+					BladeChangeType = btl::BladeChangeType_Momo;
+				}
+
+				if (bMomoChange)
+				{
+					bUseCooldown = false;
+				}
+			}
+		}
+	}
+
 	if (CurBladeSlot == NewBladeSlot)
 	{
 		return false;
@@ -16644,7 +16717,7 @@ bool btl::Character::AI_BladeChange(btl::ActionType InAction, uint32 InSlotIndex
 		BladeChangeType = btl::BladeChangeType_Tora;
 	}
 
-	if (not btl::BladeChangeManager::StartBladeChange(ObjHandle, GetBuddyObjHandle(), NewBladeSlot, BladeChangeType, bUseCooldown))
+	if (not btl::BladeChangeManager::StartBladeChange(ObjHandle, GetBuddyObjHandle(), NewBladeSlot, BladeChangeType, bUseCooldown, MomoObjHandle))
 	{
 		return false;
 	}
@@ -20394,7 +20467,7 @@ bool btl::Character::CheckRequestPermit()
 
 			GfDataObjAcc DriverDataAcc(Group.GetObjHandle());
 
-			for (uint32 j = 0; j < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++j)
+			for (uint32 j = 0; j < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++j)
 			{
 				btl::GroupBladeData& BladeData = Group.GetBlade(j);
 
@@ -20408,7 +20481,7 @@ bool btl::Character::CheckRequestPermit()
 					}
 					else
 					{
-						Attribute = DriverDataAcc.GetAttribute(j);
+						Attribute = GfDataBlade::GetAttribute(DriverDataAcc.GetBladeId(j));
 					}
 
 					if (j == ActiveBladeSlot)
@@ -23078,6 +23151,7 @@ float btl::Character::GetCriticalDamageRate(bool bInHeal)
 	}
 
 	Rate += SatisfyEnhanceCondition(btl::EnhanceType_CriticalDamageUp);
+	Rate += SatisfyEnhanceCondition(btl::EnhanceType_CriticalDamageUpHitHealParty);
 
 	return mm::Math::FNext(Rate);
 }
@@ -26205,7 +26279,15 @@ void btl::Character::ActionBladeChange()
 
 					if (Param1)
 					{
-						if (Param1 > 500)
+						if (Param1 == 231)
+						{
+							Param2 = 77;
+						}
+						else if (Param1 == 232)
+						{
+							Param2 = 78;
+						}
+						else if (Param1 > 500)
 						{
 							Param2 = Param1 - 431;
 						}
@@ -27096,7 +27178,10 @@ void btl::Character::ActionSpAttack()
 				return;
 			}
 
-			if (bAttackTiming and not ActionFlags.Test(btl::ActionFlag_WeaponAnimationFade) and not ActionFlags.Test(btl::ActionFlag_NoWeapon))
+			if (bAttackTiming
+				and ObjId != GfBladeId_Momo
+				and not ActionFlags.Test(btl::ActionFlag_WeaponAnimationFade)
+				and not ActionFlags.Test(btl::ActionFlag_NoWeapon))
 			{
 				RegisterAlphaAnimation(btl::AlphaType_WeaponSpAttack, 1.0f, ml::FrameToTime(3.0f), false);
 			}
@@ -28137,7 +28222,7 @@ void btl::Character::ActionDead()
 				{
 					if (btl::GroupData* Group = GetGroup())
 					{
-						for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+						for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 						{
 							btl::GroupBladeData& GroupBlade = Group->GetBlade(i);
 
@@ -29896,6 +29981,15 @@ bool btl::Character::SatisfyEnhanceCondition(btl::EnhanceEffect& OutEnhanceEffec
 
 			break;
 		}
+		case btl::EnhanceType_CriticalDamageUpHitHealParty:
+		{
+			if (InParamInt != 0)
+			{
+				HealFriendByRate(InParamInt, mm::Math::FNext(OutEnhanceEffect.Value / 100.0f), btl::DirectDamageType_Hp, this);
+			}
+
+			break;
+		}
 		case btl::EnhanceType_BladeChangeComboBufferTimeAdd:
 		{
 			btl::GroupData* Group = GetGroup();
@@ -29906,7 +30000,7 @@ bool btl::Character::SatisfyEnhanceCondition(btl::EnhanceEffect& OutEnhanceEffec
 			}
 
 			GfDataObjAcc DriverDataAcc(Group->GetObjHandle());
-			uint32 BladeSlot = DriverDataAcc.GetActiveBladeSlot();
+			uint32 BladeSlot = DriverDataAcc.GetCurrentBladeSlot();
 			btl::Character* DriverCharacter = btl::CharacterManager::GetCharacter(Group->GetObjHandle());
 
 			if (not DriverCharacter)

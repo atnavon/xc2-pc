@@ -20,6 +20,7 @@
 #include "GfGameScene.h"
 #include "GfGameUtil.h"
 #include "GfInfo.h"
+#include "GfMomoManager.h"
 #include "GfMountManager.h"
 #include "GfObj.h"
 #include "GfObjAcc.h"
@@ -588,15 +589,26 @@ void GfGameObjManager::RemoveGameObj(GfObjHandle InObjHandle)
 		{
 			GfDataObjAcc DriverDataAcc(GfGameParty::GetHandleDriver(PartyIndex));
 			uint32 BladeSlot = DriverDataAcc.GetActiveBladeSlot();
+			GfObjHandle BladeObjHandle;
+			bool bStaying = false;
 
 			if (ObjAcc.GetType() == GfObjType_Blade)
 			{
-				ObjAcc.SetFlag(GfObjFlag_Staying, GfObjUtil::GetSetupBlade(ObjAcc.GetHandle())->BladeSlot == BladeSlot);
+				BladeObjHandle = ObjAcc.GetHandle();
+				bStaying = GfObjUtil::GetSetupBlade(ObjAcc.GetHandle())->BladeSlot == BladeSlot;
 			}
 			else if (ObjAcc.GetType() == GfObjType_DriverWeapon)
 			{
-				ObjAcc.SetFlag(GfObjFlag_Staying, GfObjUtil::GetSetupWeapon(ObjAcc.GetHandle())->BladeSlot == BladeSlot);
+				BladeObjHandle = GfObjUtil::GetSetupWeapon(ObjAcc.GetHandle())->Params.MasterObjHandle;
+				bStaying = GfObjUtil::GetSetupWeapon(ObjAcc.GetHandle())->BladeSlot == BladeSlot;
 			}
+
+			if (GfMomoManager::GetCurrentObjHandle(BladeObjHandle) != BladeObjHandle)
+			{
+				bStaying = false;
+			}
+
+			ObjAcc.SetFlag(GfObjFlag_Staying, bStaying);
 		}
 	}
 

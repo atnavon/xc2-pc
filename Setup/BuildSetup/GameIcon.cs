@@ -5,6 +5,7 @@
 		private const string IMAGE_FILE = "menu/image/face.wilay";
 		private const string ICON_FILE = "XC2/XC2.ico";
 
+		private const int IMAGE_WIDTH = 1024;
 		private const int PORTRAIT_X = 0;
 		private const int PORTRAIT_Y = 128;
 		private const int PORTRAIT_SIZE = 128;
@@ -16,7 +17,9 @@
 		protected override void Execute()
 		{
 			var image = new MenuImage(Context.GameFiles.Read(IMAGE_FILE));
-			var icon = IconFile.Create(image.GetPixels(PORTRAIT_X, PORTRAIT_Y, PORTRAIT_SIZE, PORTRAIT_SIZE), PORTRAIT_SIZE, _iconSizes);
+			var scale = image.Width / IMAGE_WIDTH;
+			var size = PORTRAIT_SIZE * scale;
+			var icon = IconFile.Create(image.GetPixels(PORTRAIT_X * scale, PORTRAIT_Y * scale, size, size), size, _iconSizes);
 			var path = Context.GetSourcePath(ICON_FILE);
 
 			if (!File.Exists(path) || !File.ReadAllBytes(path).AsSpan().SequenceEqual(icon))

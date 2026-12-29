@@ -6,6 +6,9 @@ layout (binding = 0, std140) uniform _U_POST
 	vec4 zcoeff;
 	vec4 deppam;
 	vec4 ratio;
+#ifdef SWITCH2_EDITION
+	vec4 hdrpam;
+#endif
 	vec4 hdrParm;
 } U_POST;
 

@@ -105,7 +105,9 @@ struct PipelineVkState
 	grlib::PipelineVkIndexBufferState IndexBuffer;
 	grlib::PipelineVkBufferState VertexBuffers[grlib::VERTEX_BUFFER_MAX] = {};
 	grlib::PipelineVkVertexInputState VertexInput;
+#ifndef SWITCH2_EDITION
 	grlib::PipelineVkBufferState StreamOutBuffers[grlib::STREAM_OUT_BUFFER_MAX] = {};
+#endif
 	uint64 UniformBlockPushValues[grlib::UNIFORM_BLOCK_MAX] = {};
 	uint64 StorageBufferPushValues[grlib::STORAGE_BUFFER_MAX] = {};
 	uint32 TexturePushValues[grlib::TEXTURE_MAX] = {};
@@ -142,7 +144,9 @@ struct PipelineVkDirtyBitmap
 	uint32 IndexBuffer : 2;
 	uint32 VertexBuffers : 2;
 	uint32 VertexInput : 2;
+#ifndef SWITCH2_EDITION
 	uint32 StreamOutBuffers : 2;
+#endif
 	uint32 UniformBlocks : 2;
 	uint32 StorageBuffers : 2;
 	uint32 Textures : 2;
@@ -278,7 +282,9 @@ public:
 	static void SetVertexInput(uint32 InAttributeCount, const uint32* InAttributeLocations, const uint32* InAttributeBindings, const VkFormat* InAttributeFormats, const uint32* InAttributeOffsets, uint8 InBindingsBitmap);
 	static void SetUniformBlock(uint32 InIndex, uint64 InAddress);
 	static void SetStorageBuffer(uint32 InIndex, uint64 InAddress);
+#ifndef SWITCH2_EDITION
 	static void SetStreamOutBuffer(uint32 InIndex, uint64 InAddress, uint64 InSize, uint64 InAddressFlags);
+#endif
 	static void SetTexture(uint32 InIndex, uint32 InDescriptorIndex);
 	static void SetSampler(uint32 InIndex, uint32 InDescriptorIndex);
 	static void SetImage(uint32 InIndex, uint32 InDescriptorIndex);
@@ -291,8 +297,10 @@ public:
 	static void BarrierByRegion(VkPipelineStageFlags2 InSrcStage, VkPipelineStageFlags2 InDstStage);
 	static void BarrierColorRead(VkImage InImageVk, uint32 InLayerCount, uint32 InLevelCount);
 	static void BarrierDepthStencilRead(VkImage InImageVk, bool bInDepth, bool bInStencil);
+#ifndef SWITCH2_EDITION
 	static void BeginStreamOut();
 	static void EndStreamOut();
+#endif
 	static void BeginQuery(uint32 InQueryIndex, bool bInPrecise);
 	static void EndQuery(uint32 InQueryIndex);
 	static void CopyGpuQueryResult(uint32 InQueryIndex, uint32 InOffset);

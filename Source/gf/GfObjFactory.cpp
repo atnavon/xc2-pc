@@ -71,6 +71,7 @@
 #include "GfManager.h"
 #include "GfMapManager.h"
 #include "GfMenuForceCalculator.h"
+#include "GfMomoManager.h"
 #include "GfMountManager.h"
 #include "GfObj.h"
 #include "GfObjAcc.h"
@@ -223,6 +224,16 @@ static void SetupDriverWeapons(GfObjParamsDriver& InParams)
 				WeaponInfo.TypeId = BladeDataAcc.GetWeaponTypeId(i);
 				WeaponInfo.Attribute = GfDataBlade::GetAttribute(BladeId);
 				WeaponInfo.BladeId = BladeId;
+
+				if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(BladeId))
+				{
+					GfDataObjAcc OtherBladeDataAcc(GfObjType_Blade, OtherBladeId);
+					GfObjParamsDriverWeaponInfo& OtherWeaponInfo = InParams.WeaponInfos.Add();
+
+					OtherWeaponInfo.TypeId = OtherBladeDataAcc.GetWeaponTypeId();
+					OtherWeaponInfo.Attribute = GfDataBlade::GetAttribute(OtherBladeId);
+					OtherWeaponInfo.BladeId = OtherBladeId;
+				}
 			}
 		}
 	}
@@ -254,7 +265,15 @@ static void SetupDriverAppend(GfObjParamsDriver& InParams, GfObjHandle InObjHand
 
 	if (GfObjUseIsParty(InParams.Use) or GfObjUseIsChainAttack(InParams.Use))
 	{
-		GfAppendUtil::SetupPartyBlade(GfObjMountSlot_Weapon, InObjHandle, DataAcc.GetWeaponItemId(), DataAcc.GetId(), DataAcc.GetBladeId());
+		uint32 WeaponItemId = DataAcc.GetWeaponItemId();
+		uint32 BladeId = GfMomoManager::GetCurrentBladeId(DataAcc.GetBladeId());
+
+		if (GfMomoManager::IsMomo(BladeId))
+		{
+			WeaponItemId = GfDataObjAcc(GfObjType_Blade, BladeId).GetWeaponItemId();
+		}
+
+		GfAppendUtil::SetupPartyBlade(GfObjMountSlot_Weapon, InObjHandle, WeaponItemId, DataAcc.GetId(), BladeId);
 
 		if (not InParams.bHideJiji)
 		{
@@ -425,7 +444,10 @@ static GfObjHandle CreateWeapon(GfObjParamsWeapon& InParams, GfObjHandle InParty
 
 	if (InParams.MasterObjHandle)
 	{
-		if (GfObjUseIsParty(InParams.Use) or GfObjUseIsTrinityAttack(InParams.Use) or GfObjUseIsUI(InParams.Use))
+		if (GfObjUseIsParty(InParams.Use)
+			or GfObjUseIsPartyMomo(InParams.Use)
+			or GfObjUseIsTrinityAttack(InParams.Use)
+			or GfObjUseIsUI(InParams.Use))
 		{
 			GfObjHandle OwnerObjHandle = InParams.MasterObjHandle;
 
@@ -584,6 +606,8 @@ static void CreatePartyDriverBladeAndWeapon(GfObjParamsDriver& InParams, GfObjHa
 					GfGameObjManager::SetupEnterGameObjMount(BladeObjHandle, GfObjMountSlot_Weapon, 0.5f);
 					GfMountManager::SetMountAlpha(BladeObjHandle, GfObjMountSlot_Weapon, 1.0f);
 				}
+
+				GfMomoManager::CreateExtraBlade(InParams.PartyIndex, i, BladeId, InObjHandle, InParams.bModelCameraClip);
 			}
 		}
 	}
@@ -609,6 +633,13 @@ static void CreateChainAttackDriverWeapon(GfObjHandle InObjHandle)
 
 	GfObjSetup* DriverObjSetup = GfObjUtil::GetSetup(InObjHandle);
 	uint32 WeaponItemId = DriverDataAcc.GetWeaponItemId();
+	uint32 BladeId = GfMomoManager::GetCurrentBladeId(DriverDataAcc.GetBladeId());
+
+	if (GfMomoManager::IsMomo(BladeId))
+	{
+		WeaponItemId = GfDataObjAcc(GfObjType_Blade, BladeId).GetWeaponItemId();
+	}
+
 	GfObjParamsWeapon Params;
 
 	Params.Use = GfObjUse_ChainAttack;
@@ -1926,7 +1957,10 @@ GfObjHandle GfObjFactory::CreateBlade(GfObjParamsBlade& InParams)
 		uint32 BladeId = DataAcc.GetId();
 		uint32 DriverId = MasterDataAcc.GetId();
 
-		if (GfObjUseIsParty(InParams.Use) or GfObjUseIsTrinityAttack(InParams.Use) or GfObjUseIsEvent(InParams.Use))
+		if (GfObjUseIsParty(InParams.Use)
+			or GfObjUseIsPartyMomo(InParams.Use)
+			or GfObjUseIsTrinityAttack(InParams.Use)
+			or GfObjUseIsEvent(InParams.Use))
 		{
 			uint32 WeaponItemId = DataAcc.GetWeaponItemId();
 

@@ -98,7 +98,7 @@ void ui::ObjPluginTime::Update(ui::ObjAcc InObjAcc)
 			{
 				fw::LanguageType LanguageType = fw::Language::GetTextLanguage();
 
-				if (mm::OneOf(LanguageType, fw::LanguageType_JP, fw::LanguageType_CN, fw::LanguageType_TW))
+				if (mm::OneOf(LanguageType, fw::LanguageType_JP, fw::LanguageType_CN, fw::LanguageType_KO, fw::LanguageType_TW))
 				{
 					Text = mm::Str128::Format(FormatStr, DateTime.Year, DateTime.Month, DateTime.Day);
 				}
@@ -113,7 +113,7 @@ void ui::ObjPluginTime::Update(ui::ObjAcc InObjAcc)
 			{
 				fw::LanguageType LanguageType = fw::Language::GetTextLanguage();
 
-				if (mm::OneOf(LanguageType, fw::LanguageType_JP, fw::LanguageType_CN, fw::LanguageType_TW))
+				if (mm::OneOf(LanguageType, fw::LanguageType_JP, fw::LanguageType_CN, fw::LanguageType_KO, fw::LanguageType_TW))
 				{
 					Text = mm::Str128::Format(FormatStr, DateTime.Month, DateTime.Day);
 				}

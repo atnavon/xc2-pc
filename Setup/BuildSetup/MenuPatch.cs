@@ -3,6 +3,11 @@
 	public class MenuPatch(SetupContext context) : SetupStep(context)
 	{
 		private const string OPTIONS_FILE = "menu/object/mnu080_option.uio";
+		private const string TITLE_FILE = "menu/object/mnu001_title.uio";
+		private const string SYSTEM_FILE = "menu/object/mnu094_submenu_system.uio";
+
+		private const string INFORMATION_ITEM = "TXT_information";
+		private const string AMIIBO_ITEM = "LAY_item@06";
 
 		private const string DISPLAY_PAGE = "dis";
 		private const string GAME_PAGE = "gam";
@@ -29,13 +34,17 @@
 
 		protected override void Execute()
 		{
-			var file = ReadPatched(Context.GameFiles, OPTIONS_FILE);
-			var outputPath = Context.GetWorkPath(OPTIONS_FILE);
+			string[] paths = Context.Version == GameVersion.Switch2 ? [OPTIONS_FILE, TITLE_FILE, SYSTEM_FILE] : [OPTIONS_FILE];
 
-			Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
-			File.WriteAllBytes(outputPath, file.Save());
+			foreach (var path in paths)
+			{
+				var outputPath = Context.GetWorkPath(path);
 
-			Context.Log(SetupMessageType.Info, $"Patched menus: {OPTIONS_FILE}");
+				Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
+				File.WriteAllBytes(outputPath, ReadPatched(Context.GameFiles, path).Save());
+			}
+
+			Context.Log(SetupMessageType.Info, $"Patched menus: {string.Join(", ", paths)}");
 		}
 
 		public static UiObjectFile ReadPatched(GameFiles gameFiles, string path)
@@ -46,12 +55,23 @@
 			{
 				PatchOptions(file);
 			}
+			else if (path.Equals(TITLE_FILE, StringComparison.OrdinalIgnoreCase))
+			{
+				RemoveItem(file, INFORMATION_ITEM);
+			}
+			else if (path.Equals(SYSTEM_FILE, StringComparison.OrdinalIgnoreCase))
+			{
+				RemoveItem(file, AMIIBO_ITEM);
+			}
 
 			return file;
 		}
 
 		private static void PatchOptions(UiObjectFile file)
 		{
+			RemoveItem(file, $"LAY_{GAME_PAGE}_item@{GAME_ITEM_COUNT + 1:D2}");
+			RemoveItem(file, $"LAY_{GAME_DLC_PAGE}_item@{GAME_DLC_ITEM_COUNT + 1:D2}");
+
 			var brightnessPage = CopyTree(file, "LAY_dis", DISPLAY_PAGE, BRIGHTNESS_PAGE);
 			var hdrPage = CreateHdrPage(file);
 
@@ -94,6 +114,17 @@
 
 			AddGameItem(file, GAME_PAGE, GAME_ITEM_COUNT, GAME_WINDOW_SCALE);
 			AddGameItem(file, GAME_DLC_PAGE, GAME_DLC_ITEM_COUNT, GAME_DLC_WINDOW_SCALE);
+		}
+
+		private static void RemoveItem(UiObjectFile file, string name)
+		{
+			if (file.Objects.Any(obj => obj.Name == name))
+			{
+				foreach (var obj in file.GetTree(name))
+				{
+					file.Objects.Remove(obj);
+				}
+			}
 		}
 
 		private static void AddGameItem(UiObjectFile file, string page, int itemCount, float windowScale)

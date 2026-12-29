@@ -8,7 +8,6 @@ namespace BuildSetupGUI
 	{
 		private readonly SetupOptions _options;
 		private readonly FolderField _rootField;
-		private readonly FolderField _switch2Field;
 		private readonly ConcurrentQueue<(SetupMessageType Type, string Text)> _messages = [];
 
 		private bool _isRunning;
@@ -24,16 +23,12 @@ namespace BuildSetupGUI
 			DoubleBuffered = true;
 
 			_options = options;
-			_rootField = new FolderField(rootTextBox, rootStatusLabel, GameVersion.Switch);
-			_switch2Field = new FolderField(switch2TextBox, switch2StatusLabel, GameVersion.Switch2);
-
-			_rootField.Changed += UpdateControls;
-			_switch2Field.Changed += Switch2Field_Changed;
+			_rootField = new FolderField(rootTextBox, rootStatusLabel);
+			_rootField.Changed += RootField_Changed;
 
 			var settings = SetupSettings.Load();
 
 			rootTextBox.Text = options.Directories.Root != "" ? options.Directories.Root : settings.Root;
-			switch2TextBox.Text = options.Directories.Switch2Root ?? settings.Switch2Root;
 			streamlineCheckBox.Checked = options.IsStreamlineEnabled && settings.IsStreamlineEnabled;
 			fidelityFXCheckBox.Checked = options.IsFidelityFXEnabled && settings.IsFidelityFXEnabled;
 			shortcutsCheckBox.Checked = options.AreShortcutsEnabled && settings.AreShortcutsEnabled;
@@ -47,12 +42,10 @@ namespace BuildSetupGUI
 		{
 			rootTextBox.ReadOnly = _isRunning;
 			browseButton.Enabled = !_isRunning;
-			switch2TextBox.ReadOnly = _isRunning;
-			switch2BrowseButton.Enabled = !_isRunning;
 			streamlineCheckBox.Enabled = !_isRunning;
 			fidelityFXCheckBox.Enabled = !_isRunning;
 			shortcutsCheckBox.Enabled = !_isRunning;
-			startButton.Enabled = !_isRunning && _rootField.IsValid && (_switch2Field.IsEmpty || _switch2Field.IsValid);
+			startButton.Enabled = !_isRunning && _rootField.Version != null;
 		}
 
 		private void UpdateLogButton()
@@ -89,8 +82,10 @@ namespace BuildSetupGUI
 			SetLogVisible(!logPanel.Visible);
 		}
 
-		private void Switch2Field_Changed()
+		private void RootField_Changed()
 		{
+			activityLabel.Text = "Ready";
+
 			ResetSteps("");
 			UpdateControls();
 		}
@@ -112,12 +107,17 @@ namespace BuildSetupGUI
 
 		private void SaveSettings()
 		{
-			new SetupSettings(_rootField.Folder, streamlineCheckBox.Checked, fidelityFXCheckBox.Checked, shortcutsCheckBox.Checked, _switch2Field.Folder).Save();
+			new SetupSettings(_rootField.Folder, streamlineCheckBox.Checked, fidelityFXCheckBox.Checked, shortcutsCheckBox.Checked).Save();
 		}
 
 		private bool IsStepEnabled(StepInfo step)
 		{
-			return (step != SetupOptions.StreamlineStep || streamlineCheckBox.Checked) && (step != SetupOptions.FidelityFXStep || fidelityFXCheckBox.Checked) && (step != SetupOptions.ShortcutsStep || shortcutsCheckBox.Checked) && ((step != SetupOptions.Switch2MenusStep && step != SetupOptions.Switch2MoviesStep) || !_switch2Field.IsEmpty);
+			return (step != SetupOptions.StreamlineStep || streamlineCheckBox.Checked) && (step != SetupOptions.FidelityFXStep || fidelityFXCheckBox.Checked) && (step != SetupOptions.ShortcutsStep || shortcutsCheckBox.Checked);
+		}
+
+		private StepInfo[] GetSteps()
+		{
+			return [.. _options.Steps.Where(step => step.Version == null || step.Version == _rootField.Version)];
 		}
 
 		private void ResetSteps(string status)
@@ -125,7 +125,7 @@ namespace BuildSetupGUI
 			stepsListView.BeginUpdate();
 			stepsListView.Items.Clear();
 
-			foreach (var step in _options.Steps.Where(IsStepEnabled))
+			foreach (var step in GetSteps().Where(IsStepEnabled))
 			{
 				stepsListView.Items.Add(new ListViewItem([step.Title, status]) { Tag = step });
 			}
@@ -140,21 +140,11 @@ namespace BuildSetupGUI
 
 		private void browseButton_Click(object sender, EventArgs e)
 		{
-			BrowseFolder(rootTextBox);
-		}
-
-		private void switch2BrowseButton_Click(object sender, EventArgs e)
-		{
-			BrowseFolder(switch2TextBox);
-		}
-
-		private void BrowseFolder(TextBox textBox)
-		{
-			folderBrowserDialog.SelectedPath = textBox.Text;
+			folderBrowserDialog.SelectedPath = rootTextBox.Text;
 
 			if (folderBrowserDialog.ShowDialog(this) == DialogResult.OK)
 			{
-				textBox.Text = folderBrowserDialog.SelectedPath;
+				rootTextBox.Text = folderBrowserDialog.SelectedPath;
 			}
 		}
 
@@ -173,7 +163,8 @@ namespace BuildSetupGUI
 			UpdateLogButton();
 			updateTimer.Start();
 
-			var isSuccess = await RunSteps(_rootField.Folder, _switch2Field.Folder);
+			var version = _rootField.Version!.Value;
+			var isSuccess = await RunSteps(_rootField.Folder);
 
 			updateTimer.Stop();
 			ShowMessages();
@@ -186,20 +177,21 @@ namespace BuildSetupGUI
 
 			if (isSuccess)
 			{
-				Process.Start(new ProcessStartInfo(Path.GetFullPath(_options.Directories.Game)) { UseShellExecute = true });
+				Process.Start(new ProcessStartInfo(Path.GetFullPath(_options.Directories.GetGame(version))) { UseShellExecute = true });
 				Close();
 			}
 		}
 
-		private async Task<bool> RunSteps(string rootDir, string switch2Dir)
+		private async Task<bool> RunSteps(string rootDir)
 		{
 			try
 			{
 				activityLabel.Text = "Opening the game files";
 
-				using var context = await Task.Run(() => new SetupContext(_options.Directories with { Root = rootDir, Switch2Root = switch2Dir != "" ? switch2Dir : null }, AddMessage));
+				using var context = await Task.Run(() => new SetupContext(_options.Directories with { Root = rootDir }, AddMessage));
 
-				var steps = _options.Steps.Select(step => (IsStepEnabled(step) ? step : step.TurnedOffStep!).Create(context)).ToArray();
+				var stepInfos = GetSteps();
+				var steps = stepInfos.Select(step => (IsStepEnabled(step) ? step : step.TurnedOffStep!).Create(context)).ToArray();
 
 				if (await Task.Run(() => steps.Count(step => !step.Prepare())) > 0)
 				{
@@ -213,7 +205,7 @@ namespace BuildSetupGUI
 					var step = steps[i];
 
 					_step = step;
-					_stepItem = FindStepItem(_options.Steps[i]);
+					_stepItem = FindStepItem(stepInfos[i]);
 
 					if (_stepItem != null)
 					{
@@ -236,9 +228,9 @@ namespace BuildSetupGUI
 
 					if (!isStepSuccess)
 					{
-						for (int j = i + 1; j < _options.Steps.Count; ++j)
+						for (int j = i + 1; j < stepInfos.Length; ++j)
 						{
-							if (FindStepItem(_options.Steps[j]) is { } item)
+							if (FindStepItem(stepInfos[j]) is { } item)
 							{
 								item.SubItems[1].Text = "Skipped";
 							}

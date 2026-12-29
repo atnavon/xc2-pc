@@ -26,6 +26,10 @@ layer::FontIconSet::FontIconSet(const void* InBinData, layer::Type InType)
 	const layer::bin::DefInfoData* BinInfoData = mm::Mem::Offset<layer::bin::DefInfoData>(BinData, BinData->InfoDataOffset);
 
 	Size = mm::Vec2(BinInfoData->PixelWidth, BinInfoData->PixelHeight);
+
+#ifdef SWITCH2_EDITION
+	Size *= 0.75f;
+#endif
 }
 
 layer::FontIconSet::~FontIconSet()

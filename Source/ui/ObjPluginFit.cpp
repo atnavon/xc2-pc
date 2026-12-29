@@ -35,10 +35,20 @@ void ui::ObjPluginFit::Update(ui::ObjAcc InObjAcc)
 	if (FitFlags & ui::ObjFitFlag_Additive)
 	{
 		TargetBorder += Size / 2;
+
+		if (BorderReduction != 0)
+		{
+			TargetBorder.X = mm::Math::Max(TargetBorder.X - BorderReduction, 0);
+		}
 	}
 
 	TargetRect.Pos -= TargetBorder;
 	TargetRect.Size += TargetBorder * 2;
+
+	if (FitFlags & ui::ObjFitFlag_LargeHeight)
+	{
+		Size.Y = (int16)(Size.Y * 1.5f);
+	}
 
 	if (TargetRect.Size.X < SizeMin.X)
 	{
@@ -95,6 +105,11 @@ void ui::ObjPluginFit::SetSizeMin(const mm::Vec2i16 InSize)
 void ui::ObjPluginFit::SetSizeAdd(const mm::Vec2i16 InSize)
 {
 	SizeAdd = InSize;
+}
+
+void ui::ObjPluginFit::SetBorderReduction(uint16 InReduction)
+{
+	BorderReduction = InReduction;
 }
 
 void ui::ObjPluginFit::SetFlags(ui::ObjFitFlags InFlags)

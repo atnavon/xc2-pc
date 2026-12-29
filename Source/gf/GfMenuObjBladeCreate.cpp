@@ -2218,6 +2218,12 @@ void GfMenuObjBladeCreate::CreationListener::ReceiveEvent(const ui::ObjEvent& In
 			if (BladeCreate.IsRareBlade())
 			{
 				This->CreatedBladeId = GfGameUtil::AddRareBlade(CreatedBladeData);
+
+				if (CreatedBladeData.Id == GfBladeId_Momo)
+				{
+					GfDataBlade::SetMomoImaginaryCurrent(false);
+					GfDataBlade::SetCreatorDriverId(GfBladeId_Momo, CreatedBladeData.CreatorDriverId);
+				}
 			}
 			else if (CoreCrystalItemId == GfCoreCrystalItemId_Initial and not GfDataBlade::IsActivateUnuse(GfDataBlade::GetRexDefaultCommonBladeId()))
 			{

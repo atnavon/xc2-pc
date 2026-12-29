@@ -41,14 +41,23 @@ uint32 GfDataWeapon::GetStability(uint32 InWeaponItemId)
 
 uint32 GfDataWeapon::GetNewWeapon(uint32 InWeaponItemId, uint32 InChipItemId)
 {
-	uint32 WeaponTypeId = GetTypeId(InWeaponItemId);
+	uint32 TableNumber = 0;
 
-	if (not WeaponTypeId)
+#ifdef SWITCH2_EDITION
+	TableNumber = ITM_PcWpn_ChipTableNumber(InWeaponItemId);
+#endif
+
+	if (TableNumber == 0)
+	{
+		TableNumber = GetTypeId(InWeaponItemId);
+	}
+
+	if (TableNumber == 0)
 	{
 		return 0;
 	}
 
-	return ITM_PcWpnChip_CreateWpn(InChipItemId, WeaponTypeId - 1);
+	return ITM_PcWpnChip_CreateWpn(InChipItemId, TableNumber - 1);
 }
 
 ui::Str GfDataWeapon::GetName(uint32 InWeaponItemId)

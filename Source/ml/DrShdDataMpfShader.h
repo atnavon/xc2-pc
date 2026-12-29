@@ -54,6 +54,7 @@ public:
 	void BindShader(uint32 InFetchIndex);
 	void SetUniformBlockMode(uint32 InMode);
 	void SetDitherMode(uint32 InMode);
+	grlib::ShaderProgram* GetActiveProgram();
 	uint32 GetMpfUniformBlockLocation();
 	uint32 GetMaterialUniformBlockLocation();
 	uint32 GetAlphaTestUniformBlockLocation();

@@ -10,6 +10,7 @@ namespace ShaderTranslator.Translation
 {
     class EmitterContext
     {
+
         public DecodedProgram Program { get; }
         public TranslatorContext TranslatorContext { get; }
         public ResourceManager ResourceManager { get; }

@@ -22,6 +22,7 @@
 			RecreateDirectory(outputDir);
 
 			var files = new ShaderFinder(Context.GameFiles).FindFiles();
+
 			var keys = new HashSet<string>();
 			var keyMap = new SortedDictionary<string, string>(StringComparer.Ordinal);
 
@@ -31,6 +32,11 @@
 			{
 				foreach (var (path, key, permutation, readsStencil) in shaders)
 				{
+					if (permutation.Programs.Any(program => program.Type == ShaderProgramType.Compute))
+					{
+						continue;
+					}
+
 					keyMap.TryAdd(path, key);
 
 					if (keys.Add(key))
@@ -103,6 +109,19 @@
 		{
 			try
 			{
+				if (Context.Version == GameVersion.Switch2)
+				{
+					if (ParticleShadowPatch.IsNeeded(path))
+					{
+						ParticleShadowPatch.Apply(permutation);
+					}
+
+					if (AmbientOcclusionPatch.IsNeeded(path))
+					{
+						AmbientOcclusionPatch.Apply(permutation);
+					}
+				}
+
 				var messages = new HashSet<string>();
 				var programs = ShaderTranslation.TranslateSpirv(permutation, readsStencil, messages);
 

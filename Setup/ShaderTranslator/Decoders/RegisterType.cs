@@ -5,5 +5,7 @@ namespace ShaderTranslator.Decoders
         Flag,
         Gpr,
         Predicate,
+        Uniform,
+        UniformPredicate,
     }
 }

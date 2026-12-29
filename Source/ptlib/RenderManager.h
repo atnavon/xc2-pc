@@ -183,6 +183,7 @@ private:
 	grlib::Sampler LinearSamplers[ptlib::TextureAddressType_COUNT][ptlib::TextureAddressType_COUNT][ptlib::TextureAddressType_COUNT];
 	grlib::Sampler PointSampler;
 	grlib::Sampler ComparisonSampler;
+	grlib::Sampler ShadowSampler;
 	grlib::Buffer2 ParticlesBuffer;
 	grlib::Buffer2 EmittersBuffer;
 	grlib::Buffer2 CommonUniformBlock[2];

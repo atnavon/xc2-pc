@@ -166,6 +166,47 @@ namespace BuildSetup
 			};
 		}
 
+		public ShaderPermutation WithUniformBlock(string name, ShaderProgramType stage, byte location, ushort size, ShaderValue[] values)
+		{
+			if (UniformBlocks.Any(uniformBlock => uniformBlock.Location == location))
+			{
+				throw new InvalidDataException($"Uniform block location {location} is already used");
+			}
+
+			var slots = new sbyte[Math.Max(UniformBlockSlots.Length, location + 1)];
+
+			Array.Fill(slots, (sbyte)-1);
+			UniformBlockSlots.CopyTo(slots, 0);
+			slots[location] = (sbyte)UniformBlocks.Length;
+
+			return new ShaderPermutation
+			{
+				Programs = Programs,
+				UniformBlocks = [.. UniformBlocks, new ShaderBuffer
+				{
+					Name = name,
+					ValueCount = (short)values.Length,
+					FirstValueIndex = (ushort)Values.Length,
+					Location = location,
+					Size = size,
+					Bindings = [new() { Stage = (byte)stage, Register = location }],
+				}],
+				UniformBlockSlots = slots,
+				StorageBuffers = StorageBuffers,
+				StorageBufferSlots = StorageBufferSlots,
+				Textures = Textures,
+				TextureSlots = TextureSlots,
+				Images = Images,
+				ImageSlots = ImageSlots,
+				Inputs = Inputs,
+				Values = [.. Values, .. values],
+				BinaryData1 = BinaryData1,
+				BinaryData2 = BinaryData2,
+				BinaryMagic = BinaryMagic,
+				BinaryVersion = BinaryVersion,
+			};
+		}
+
 		public byte[] SaveCacheFile()
 		{
 			var controlWriter = new StructWriter();

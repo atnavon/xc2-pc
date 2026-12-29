@@ -52,7 +52,7 @@
 				}
 
 				programs[(int)ShaderProgramType.Vertex] = vulkanSdk.OptimizeSpirv(programs[(int)ShaderProgramType.Vertex]!);
-				programs[(int)ShaderProgramType.Fragment] = vulkanSdk.CompileGlsl(SHADER_NAME, source, ShaderProgramType.Fragment, declarations.Select((declaration, index) => (declaration.Name, values[index] + 1)));
+				programs[(int)ShaderProgramType.Fragment] = vulkanSdk.CompileGlsl(SHADER_NAME, source, ShaderProgramType.Fragment, [.. declarations.Select((declaration, index) => (declaration.Name, values[index] + 1)), .. PostShaderPatch.GetVersionDefines(Context.Version)]);
 
 				permutations[i] = basePermutation.WithSpirv(programs);
 

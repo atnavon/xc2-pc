@@ -8,6 +8,8 @@ namespace ShaderTranslator.Translation
     static class Ssa
     {
         private const int GprsAndPredsCount = RegisterConsts.GprsCount + RegisterConsts.PredsCount;
+        private const int GprsPredsAndFlagsCount = GprsAndPredsCount + RegisterConsts.FlagsCount;
+        private const int GprsPredsFlagsAndUniformsCount = GprsPredsAndFlagsCount + RegisterConsts.UniformsCount;
 
         private class DefMap
         {
@@ -344,9 +346,17 @@ namespace ShaderTranslator.Translation
             {
                 return RegisterConsts.GprsCount + reg.Index;
             }
-            else
+            else if (reg.Type == RegisterType.Flag)
             {
                 return GprsAndPredsCount + reg.Index;
+            }
+            else if (reg.Type == RegisterType.Uniform)
+            {
+                return GprsPredsAndFlagsCount + reg.Index;
+            }
+            else
+            {
+                return GprsPredsFlagsAndUniformsCount + reg.Index;
             }
         }
 
@@ -360,9 +370,17 @@ namespace ShaderTranslator.Translation
             {
                 return new Register(key - RegisterConsts.GprsCount, RegisterType.Predicate);
             }
-            else
+            else if (key < GprsPredsAndFlagsCount)
             {
                 return new Register(key - GprsAndPredsCount, RegisterType.Flag);
+            }
+            else if (key < GprsPredsFlagsAndUniformsCount)
+            {
+                return new Register(key - GprsPredsAndFlagsCount, RegisterType.Uniform);
+            }
+            else
+            {
+                return new Register(key - GprsPredsFlagsAndUniformsCount, RegisterType.UniformPredicate);
             }
         }
     }

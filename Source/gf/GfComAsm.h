@@ -83,6 +83,7 @@ public:
 	void ExecCallbacks();
 	void SetCallback(uint32 InLayerIndex, const char* InName, const GfAsmCallback& InCallback);
 	bool SetState(const char* InState, GfAnimLayer InLayer = GfAnimLayer_Main);
+	bool BlendState(const char* InState, const anm::AsmBlendParams& InBlendParams, GfAnimLayer InLayer = GfAnimLayer_Main);
 	const char* GetState(GfAnimLayer InLayer = GfAnimLayer_Main);
 	bool HasState(const char* InName) const;
 	bool ExecCommand(const char* InCommand, GfAnimLayer InLayer = GfAnimLayer_Main);

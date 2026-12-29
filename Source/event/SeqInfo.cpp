@@ -69,7 +69,7 @@ void event::SeqInfo::Setup(const bdat::Sheet* InSheet, const char* InEventName, 
 	bValid = true;
 	EventName = InEventName;
 	EventId = InEventId;
-	
+
 	StartChangeId = EVT_list_chgStID(InEventId, InSheet);
 	EndChangeId = EVT_list_chgEdID(InEventId, InSheet);
 	Category = event::SeqCategory(EVT_list_category(InEventId, InSheet));

@@ -10,6 +10,19 @@
 #include "ui/ObjAcc.h"
 #include "ui/Str.h"
 
+static constexpr ui::Name BackgroundNames[] =
+{
+#ifdef SWITCH2_EDITION
+	IMG_bg_landmark,
+	IMG_bg_secret,
+	IMG_bg_area,
+#else
+	IMG_bg,
+	IMG_bg,
+	IMG_bg,
+#endif
+};
+
 void GfMenuObjLocationTelop::Open(uint32 InTextId, gmk::LandmarkCategory InCategory)
 {
 	ui::ObjAcc MainLayAcc(GetAttachedObj(GfMenuCallContextType_LocationTelop));
@@ -131,9 +144,17 @@ void GfMenuObjLocationTelop::MainListener::ReceiveEvent(const ui::ObjEvent& InEv
 					break;
 			}
 
-			MainLayAcc[IMG_bg].StartAnimation(AnimationName);
+			for (const ui::Name& BackgroundName : BackgroundNames)
+			{
+				MainLayAcc[BackgroundName].SetDisp(false);
+			}
 
-			HookAnimationEvent(MainLayAcc, MainLayAcc[IMG_bg], 0);
+			ui::ObjAcc BackgroundImgAcc = MainLayAcc[BackgroundNames[Event.Category]];
+
+			BackgroundImgAcc.SetDisp(true);
+			BackgroundImgAcc.StartAnimation(AnimationName);
+
+			HookAnimationEvent(MainLayAcc, BackgroundImgAcc, 0);
 
 			StartControl(MainLayAcc[LAY_index], GfMenuControlBuilder()
 				.Motion("cmn_fade_motion_lr", "fade_in_r")
@@ -164,7 +185,10 @@ void GfMenuObjLocationTelop::MainListener::ReceiveEvent(const ui::ObjEvent& InEv
 					.FadeOut()
 					.EventParam(2));
 
-				MainLayAcc[IMG_bg].StopAnimation();
+				for (const ui::Name& BackgroundName : BackgroundNames)
+				{
+					MainLayAcc[BackgroundName].StopAnimation();
+				}
 
 				bOpen = false;
 			}

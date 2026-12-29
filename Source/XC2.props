@@ -25,8 +25,14 @@
 		<XC2FidelityFX Condition="Exists('$(SolutionDir)External\FidelityFX\lib\amd_fidelityfx_loader_vk.lib')">True</XC2FidelityFX>
 	</PropertyGroup>
 
+	<PropertyGroup>
+		<XC2BuildType>Release</XC2BuildType>
+		<XC2BuildType Condition="$(Configuration.StartsWith('Debug'))">Debug</XC2BuildType>
+	</PropertyGroup>
+
 	<ItemDefinitionGroup>
 		<ClCompile>
+			<PreprocessorDefinitions Condition="$(Configuration.EndsWith('NS2'))">SWITCH2_EDITION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
 			<DisableSpecificWarnings>4200;4244;26451;26495;%(DisableSpecificWarnings)</DisableSpecificWarnings>
 		</ClCompile>
 	</ItemDefinitionGroup>
@@ -46,7 +52,7 @@
 	</PropertyGroup>
 	<Target Name="CopyStreamlineBinaries" AfterTargets="Build" Condition="'$(XC2Streamline)'=='True' And '$(ConfigurationType)' == 'Application'">
 		<ItemGroup Condition="">
-			<StreamlineBinaries Include="$(SolutionDir)External\Streamline\bin\$(Configuration)\*" />
+			<StreamlineBinaries Include="$(SolutionDir)External\Streamline\bin\$(XC2BuildType)\*" />
 		</ItemGroup>
 		<Copy SourceFiles="@(StreamlineBinaries)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
 	</Target>

@@ -75,6 +75,7 @@ void grlib::Buffer1::BindVertexBufferInstanced(uint32 InLocation, uint32 InOffse
 	BindBaseVertexBufferInstanced(InLocation, InOffset, InStride);
 }
 
+#ifndef SWITCH2_EDITION
 void grlib::Buffer1::BindStreamOut(uint32 InLocation) const
 {
 	BindBaseStreamOut(InLocation, 0, Size);
@@ -84,6 +85,7 @@ void grlib::Buffer1::BindStreamOut(uint32 InLocation, uint32 InOffset, uint32 In
 {
 	BindBaseStreamOut(InLocation, InOffset, InSize);
 }
+#endif
 
 void* grlib::Buffer1::GetBuffer()
 {

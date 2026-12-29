@@ -115,7 +115,7 @@ void btl::GroupBladeData::FinishCoolTime()
 	}
 }
 
-void btl::GroupBladeData::SyncHomuraData(const btl::GroupBladeData& InSource)
+void btl::GroupBladeData::SyncData(const btl::GroupBladeData& InSource)
 {
 	KizunaGauge = InSource.KizunaGauge;
 	CoolTime = InSource.CoolTime;

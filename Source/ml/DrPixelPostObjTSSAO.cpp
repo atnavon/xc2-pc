@@ -278,6 +278,10 @@ void ml::DrPixelPostObjTSSAO::RenderSSAO()
 		UniformUtil.SetValueVec4("gScreenToViewPos", TanHalfFov * Aspect, TanHalfFov, 0.0f, 0.0f);
 		UniformUtil.SetValueMat44("gDither", ViewManager.GetTSSAODitherMatrix());
 
+#ifdef SWITCH2_EDITION
+		UniformUtil.SetValueVec4("gCoordToDepthUV", PostManager->GetDepthSimilarityTarget()->GetWidth(), PostManager->GetDepthSimilarityTarget()->GetHeight(), 0.0f, 0.0f);
+#endif
+
 		UniformUtil.EndUniformBlock();
 	}
 

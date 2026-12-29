@@ -5,8 +5,7 @@ namespace BuildSetup
 	[SupportedOSPlatform("windows")]
 	public class ShortcutInstall(SetupContext context) : SetupStep(context)
 	{
-		private const string PROGRAM_NAME = "XC2.exe";
-		private const string SHORTCUT_NAME = "Xenoblade Chronicles 2.lnk";
+		private const string SHORTCUT_EXTENSION = ".lnk";
 
 		private static readonly Environment.SpecialFolder[] _folders = [Environment.SpecialFolder.DesktopDirectory, Environment.SpecialFolder.Programs];
 
@@ -42,7 +41,7 @@ namespace BuildSetup
 
 		private void UpdateShortcuts()
 		{
-			var programPath = Context.GetOutputPath(PROGRAM_NAME);
+			var programPath = Context.GetOutputPath(Context.Version.GetProgramName());
 
 			if (IsWanted && !File.Exists(programPath))
 			{
@@ -51,7 +50,7 @@ namespace BuildSetup
 
 			foreach (var folder in _folders)
 			{
-				var path = Path.Combine(Environment.GetFolderPath(folder), SHORTCUT_NAME);
+				var path = Path.Combine(Environment.GetFolderPath(folder), $"{Context.Version.GetGameName()}{SHORTCUT_EXTENSION}");
 
 				if (IsWanted)
 				{

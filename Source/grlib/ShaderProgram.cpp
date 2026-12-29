@@ -18,6 +18,14 @@ void grlib::ShaderProgram::Initialize(const grlib::bin::ShaderProgram* InBinShad
 	Finalize();
 
 	BinShaderProgram = InBinShaderProgram;
+
+	const grlib::bin::ShaderProgramStage* BinStage = mm::Mem::Offset<grlib::bin::ShaderProgramStage>(BinShaderProgram, BinShaderProgram->StagesOffset);
+
+	if (BinStage->Type == grlib::ShaderStage_Compute)
+	{
+		return;
+	}
+
 	CompiledProgram = grlib::ShaderCompiler::Get().Request(InBinShaderProgram, InBinControlData, InBinProgramData);
 }
 

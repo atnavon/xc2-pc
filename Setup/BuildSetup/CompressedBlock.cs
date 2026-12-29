@@ -41,6 +41,11 @@ namespace BuildSetup
 			return HEADER_SIZE + ReadHeader(data).CompressedSize;
 		}
 
+		public static bool IsZlib(ReadOnlySpan<byte> data)
+		{
+			return ReadHeader(data).Version == ZLIB_VERSION;
+		}
+
 		public static byte[] Compress(byte[] data, string name)
 		{
 			using var output = new MemoryStream();

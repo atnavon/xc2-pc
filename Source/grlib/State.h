@@ -45,8 +45,10 @@ public:
 	static void SetColorWrite(bool bInEnable);
 	static void SetColorWrite(bool bInRed, bool bInGreen, bool bInBlue, bool bInAlpha);
 	static void SetColorWrite(uint32 InBuffer, bool bInRed, bool bInGreen, bool bInBlue, bool bInAlpha);
+#ifndef SWITCH2_EDITION
 	static void BeginStreamOut(grlib::PrimitiveType InPrimitiveType);
 	static void EndStreamOut();
+#endif
 	static void Draw(grlib::PrimitiveType InPrimitiveType, uint32 InCount);
 	static void DrawIndexed(grlib::PrimitiveType InPrimitiveType, uint32 InStart, uint32 InCount);
 	static void DrawInstanced(grlib::PrimitiveType InPrimitiveType, uint32 InCount, uint32 InInstanceCount);

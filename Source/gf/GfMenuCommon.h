@@ -6,6 +6,12 @@
 
 MM_NAMESPACE(gf)
 
+#ifdef SWITCH2_EDITION
+inline constexpr uint32 GF_MENU_UNKNOWN_NAME_TEXT_ID = 1662;
+#else
+inline constexpr uint32 GF_MENU_UNKNOWN_NAME_TEXT_ID = 1660;
+#endif
+
 struct GfMenuOffset
 {
 	mm::Vec3 Offset = mm::Vec3::Zero;
@@ -162,6 +168,8 @@ enum GfMenuCommonWindowId : uint16
 	GfMenuCommonWindowId_ToraIdeaCompassion = 302,
 	GfMenuCommonWindowId_ToraIdeaJustice = 303,
 	GfMenuCommonWindowId_AdvancedDifficultyUnable = 304,
+	GfMenuCommonWindowId_ChangeMomoToImaginary = 317,
+	GfMenuCommonWindowId_ChangeMomoToReal = 318,
 };
 
 enum GfMenuErrorId : uint16
@@ -525,6 +533,7 @@ enum GfMenuPcMsgId : uint16
 	GfMenuPcMsgId_HUDScale = 72,
 	GfMenuPcMsgId_HUDScaleCaption = 73,
 	GfMenuPcMsgId_FrameRateUnlimited = 74,
+	GfMenuPcMsgId_LanguageKorean = 75,
 };
 
 MM_NAMESPACE_END()

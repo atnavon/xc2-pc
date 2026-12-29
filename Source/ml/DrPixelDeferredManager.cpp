@@ -386,6 +386,33 @@ bool ml::DrPixelDeferredManager::RenderShadowMapBuffer()
 
 		UniformUtil.SetValueFloatArray("gOfs2[0]", Table2Offsets);
 
+#ifdef SWITCH2_EDITION
+		float Table3Offsets[16];
+		float Table3SamplingOffset = 0.5f / ShadowCacheManager.GetTextureSize(2);
+		float Table3DepthBias = ShadowCacheManager.GetDepthBias(2);
+
+		Table3Offsets[0] = Table3SamplingOffset;
+		Table3Offsets[1] = Table3SamplingOffset;
+		Table3Offsets[2] = -Table3DepthBias;
+		Table3Offsets[3] = 0.0f;
+
+		Table3Offsets[4] = Table3SamplingOffset;
+		Table3Offsets[5] = -Table3SamplingOffset;
+		Table3Offsets[6] = -Table3DepthBias;
+		Table3Offsets[7] = 0.0f;
+
+		Table3Offsets[8] = -Table3SamplingOffset;
+		Table3Offsets[9] = -Table3SamplingOffset;
+		Table3Offsets[10] = -Table3DepthBias;
+		Table3Offsets[11] = 0.0f;
+
+		Table3Offsets[12] = -Table3SamplingOffset;
+		Table3Offsets[13] = Table3SamplingOffset;
+		Table3Offsets[14] = -Table3DepthBias;
+		Table3Offsets[15] = 0.0f;
+
+		UniformUtil.SetValueFloatArray("gOfs3[0]", Table3Offsets);
+#else
 		float Table3Offsets[4];
 		float Table3DepthBias = ShadowCacheManager.GetDepthBias(2);
 
@@ -395,6 +422,7 @@ bool ml::DrPixelDeferredManager::RenderShadowMapBuffer()
 		Table3Offsets[3] = 0.0f;
 
 		UniformUtil.SetValueFloatArray("gOfs3", Table3Offsets);
+#endif
 
 		if (PostParams.bIBLShadowHalfRes)
 		{

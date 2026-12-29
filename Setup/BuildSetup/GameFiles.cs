@@ -6,6 +6,24 @@
 		Switch2,
 	}
 
+	public static class GameVersionExtensions
+	{
+		public static string GetName(this GameVersion version)
+		{
+			return version == GameVersion.Switch2 ? "NS2" : "NS1";
+		}
+
+		public static string GetGameName(this GameVersion version)
+		{
+			return version == GameVersion.Switch2 ? "Xenoblade Chronicles 2 NS2" : "Xenoblade Chronicles 2";
+		}
+
+		public static string GetProgramName(this GameVersion version)
+		{
+			return version == GameVersion.Switch2 ? "XC2_NS2.exe" : "XC2.exe";
+		}
+	}
+
 	public sealed class GameFiles : IDisposable
 	{
 		public const string ARCHIVE_HEADER_NAME = "bf2.arh";
@@ -104,6 +122,11 @@
 		public byte[] Read(string path)
 		{
 			return IsArchived(path) ? _archive!.Read(path) : File.ReadAllBytes(Path.Combine(_rootDir, path));
+		}
+
+		public Stream OpenRead(string path)
+		{
+			return IsArchived(path) ? new MemoryStream(_archive!.Read(path)) : File.OpenRead(Path.Combine(_rootDir, path));
 		}
 
 		public long GetStoredSize(string path)

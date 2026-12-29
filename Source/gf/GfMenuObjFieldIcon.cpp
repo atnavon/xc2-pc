@@ -7,6 +7,12 @@
 
 #include "ui/ObjAcc.h"
 
+#ifdef SWITCH2_EDITION
+static constexpr float FIELD_ICON_SCALE = 0.5f;
+#else
+static constexpr float FIELD_ICON_SCALE = 1.0f;
+#endif
+
 void GfMenuObjFieldIcon::Open(GfMenuCallContext* InCallContext, const GfMenuFieldIconParams& InParams)
 {
 	if (not InParams.IconId)
@@ -25,7 +31,10 @@ void GfMenuObjFieldIcon::Open(GfMenuCallContext* InCallContext, const GfMenuFiel
 
 		ui::ObjAcc IconLayAcc(MainLayAcc.DuplicateChild(LAY_icon));
 
-		IconLayAcc[IMG_icon].SetImageIndex(GfDataMenu::GetIconImageIndex(InParams.IconId));
+		ui::ObjAcc IconImgAcc = IconLayAcc[IMG_icon];
+
+		IconImgAcc.SetImageIndex(GfDataMenu::GetIconImageIndex(InParams.IconId));
+		IconImgAcc.SetScale(mm::Vec2(FIELD_ICON_SCALE));
 		IconLayAcc.SetDisp(true);
 
 		if (GfMenuPositionAdapter* Adapter = GfMenuPositionAdapter::CreateFixed(IconLayAcc, InParams.Position + InParams.Offset.Offset, false))

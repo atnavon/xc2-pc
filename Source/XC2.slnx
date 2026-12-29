@@ -1,5 +1,9 @@
 <Solution>
   <Configurations>
+    <BuildType Name="DebugNS1" />
+    <BuildType Name="DebugNS2" />
+    <BuildType Name="ReleaseNS1" />
+    <BuildType Name="ReleaseNS2" />
     <Platform Name="x64" />
   </Configurations>
   <Project Path="ai/ai.vcxproj" Id="da1771ed-7679-47f8-9d5c-06ec9343a02e" />

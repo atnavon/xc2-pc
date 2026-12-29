@@ -4,9 +4,9 @@
 #include "GfMenuObjUtil.h"
 #include "UIO_mnu025_fade.h"
 
-#include "ui/ObjAcc.h"
-
 #include "layer/Obj.h"
+
+#include "ui/ObjAcc.h"
 
 static constexpr ui::Name FadeImgNames[] =
 {

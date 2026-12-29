@@ -10,6 +10,8 @@ namespace ShaderTranslator.Translation
     {
         private const int ThreadsPerWarp = 32;
         private const int HeaderSize = 0x50;
+        private const int AmpereHeaderSize = 0x80;
+        private const int AmpereControlSize = 0xD8;
 
         internal readonly struct FunctionCode
         {
@@ -21,8 +23,18 @@ namespace ShaderTranslator.Translation
             }
         }
 
+        public static bool IsAmpereProgram(byte[] control)
+        {
+            return control.Length == AmpereControlSize;
+        }
+
         public static TranslatorContext CreateContext(byte[] code, byte[] control, IGpuAccessor gpuAccessor, TranslationOptions options)
         {
+            if (IsAmpereProgram(control))
+            {
+                return CreateAmpereContext(code, control, gpuAccessor, options);
+            }
+
             NvnProgram nvnProgram = new(code, control);
             int localMemorySize;
             ShaderDefinitions definitions;
@@ -44,13 +56,29 @@ namespace ShaderTranslator.Translation
                     throw new NotSupportedException($"The shader header is for stage {header.Stage}, the control data for {nvnProgram.Stage}.");
                 }
 
-                definitions = CreateGraphicsDefinitions(gpuAccessor, header, nvnProgram);
+                definitions = CreateGraphicsDefinitions(gpuAccessor, header, nvnProgram.ImmediateConstants, nvnProgram.TransformFeedback);
                 localMemorySize = GetLocalMemorySize(header);
 
                 program = Decoder.Decode(definitions, gpuAccessor, nvnProgram, (ulong)(nvnProgram.CodeStart + HeaderSize));
             }
 
             return new TranslatorContext(localMemorySize, definitions, gpuAccessor, options, program, nvnProgram.EarlyFragmentTests);
+        }
+
+        private static TranslatorContext CreateAmpereContext(byte[] code, byte[] control, IGpuAccessor gpuAccessor, TranslationOptions options)
+        {
+            ShaderHeader header = new(code.AsSpan(0, AmpereHeaderSize));
+
+            if (header.Stage != ShaderStage.Vertex && header.Stage != ShaderStage.Fragment && header.Stage != ShaderStage.Geometry)
+            {
+                throw new NotSupportedException($"Stage {header.Stage} isn't supported.");
+            }
+
+            int[] immediateConstants = NvnProgram.ReadAmpereImmediateConstants(code, control);
+            ShaderDefinitions definitions = CreateGraphicsDefinitions(gpuAccessor, header, immediateConstants, null);
+            DecodedProgram program = AmpereDecoder.Decode(gpuAccessor, code.AsSpan(AmpereHeaderSize), immediateConstants);
+
+            return new TranslatorContext(GetLocalMemorySize(header), definitions, gpuAccessor, options, program, NvnProgram.ReadAmpereEarlyFragmentTests(control));
         }
 
         private static ShaderDefinitions CreateComputeDefinitions(IGpuAccessor gpuAccessor, NvnProgram nvnProgram)
@@ -65,14 +93,14 @@ namespace ShaderTranslator.Translation
                 nvnProgram.ImmediateConstants);
         }
 
-        private static ShaderDefinitions CreateGraphicsDefinitions(IGpuAccessor gpuAccessor, ShaderHeader header, NvnProgram nvnProgram)
+        private static ShaderDefinitions CreateGraphicsDefinitions(IGpuAccessor gpuAccessor, ShaderHeader header, int[] immediateConstants, TransformFeedbackLayout transformFeedback)
         {
-            TransformFeedbackOutput[] transformFeedbackOutputs = GetTransformFeedbackOutputs(nvnProgram.TransformFeedback, out ulong transformFeedbackVecMap);
+            TransformFeedbackOutput[] transformFeedbackOutputs = GetTransformFeedbackOutputs(transformFeedback, out ulong transformFeedbackVecMap);
 
             return new ShaderDefinitions(
                 gpuAccessor,
                 header.Stage,
-                nvnProgram.ImmediateConstants,
+                immediateConstants,
                 header.Stage == ShaderStage.Geometry && header.GpPassthrough,
                 header.ThreadsPerInputPrimitive,
                 header.OutputTopology,

@@ -39,7 +39,16 @@
 			var language = GetLanguage(path);
 			var rows = MenuTextList.Texts.Select(text => (text.Style, text.Get(language))).ToArray();
 
-			return BdatFile.AddSheet(data, MenuTextList.SHEET_NAME, BdatTextSheet.Create(MenuTextList.SHEET_NAME, rows));
+			var file = new BdatFile(data);
+
+			if (file.HasSheet(MenuTextList.SHEET_NAME))
+			{
+				throw new InvalidDataException($"{path} already has the sheet {MenuTextList.SHEET_NAME}");
+			}
+
+			file.WriteTable(BdatTextSheet.Create(MenuTextList.SHEET_NAME, rows));
+
+			return file.ToArray();
 		}
 
 		private static bool IsTextFile(string path)

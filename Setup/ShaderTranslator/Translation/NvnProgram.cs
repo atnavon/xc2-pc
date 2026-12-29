@@ -28,6 +28,11 @@ namespace ShaderTranslator.Translation
         private const int XfbMaxVaryings = 128;
         private const int XfbUserAttributeBase = 0x20;
 
+        private const int AmpereConstantDataSizeOffset = 0x3C;
+        private const int AmpereConstantDataStartOffset = 0x40;
+        private const int AmpereConstantDataEndOffset = 0x44;
+        private const int AmpereEarlyFragmentTestsOffset = 0x5B;
+
         private const int ThreadsPerWarp = 32;
 
         public byte[] Code { get; }
@@ -88,6 +93,20 @@ namespace ShaderTranslator.Translation
         public ulong ReadInstruction(ulong offset)
         {
             return BinaryPrimitives.ReadUInt64LittleEndian(Code.AsSpan(checked((int)offset)));
+        }
+
+        public static int[] ReadAmpereImmediateConstants(byte[] code, byte[] control)
+        {
+            return ReadImmediateConstants(
+                code,
+                ReadInt32(control, AmpereConstantDataStartOffset),
+                ReadInt32(control, AmpereConstantDataEndOffset),
+                ReadInt32(control, AmpereConstantDataSizeOffset));
+        }
+
+        public static bool ReadAmpereEarlyFragmentTests(byte[] control)
+        {
+            return control[AmpereEarlyFragmentTestsOffset] != 0;
         }
 
         private static int ReadInt32(ReadOnlySpan<byte> data, int offset)

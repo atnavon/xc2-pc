@@ -605,7 +605,7 @@ void btl::UIManager::UpdateMenuData()
 				}
 			}
 
-			for (uint32 j = 0; j < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++j)
+			for (uint32 j = 0; j < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++j)
 			{
 				btl::GroupData& Group = btl::DataManager::Get().GetGroup(i);
 				btl::GroupBladeData& GroupBlade = Group.GetBlade(j);
@@ -615,7 +615,7 @@ void btl::UIManager::UpdateMenuData()
 					bool bFightComboOpportunity = false;
 					bool bElementalComboOpportunity = false;
 
-					GfObjHandle BladeObjHandle = GfGameParty::GetHandleBlade(i, j);
+					GfObjHandle BladeObjHandle = GfGameParty::GetHandleBlade(i, j, false);
 
 					if (GfObjPropertyBlade* PropertyBlade = GfObjUtil::GetPropertyBlade(BladeObjHandle))
 					{

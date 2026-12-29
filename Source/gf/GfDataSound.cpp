@@ -117,6 +117,8 @@ const char* GfDataSound::GetWeaponSePackFile(uint32 InWeaponTypeId)
 		nullptr,
 		nullptr,
 		nullptr,
+		nullptr,
+		nullptr,
 	};
 
 	static_assert(mm::CountOf(WeaponTypeSoundPacks) == GF_WEAPON_TYPE_MAX);

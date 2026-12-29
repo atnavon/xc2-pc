@@ -65,6 +65,11 @@ static bool IsSecretBlade(uint32 InBladeId)
 	}
 	else if (GfDataBlade::IsRareBlade(InBladeId))
 	{
+		if (InBladeId == GfBladeId_MomoImaginary)
+		{
+			InBladeId = GfBladeId_Momo;
+		}
+
 		switch (InBladeId)
 		{
 			case GfBladeId_Hanabuster:

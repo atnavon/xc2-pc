@@ -323,6 +323,17 @@ void GfMenuObjTargetInfo::StartOpen(ui::ObjHandle InObjHandle, ui::ObjHandle InD
 	}
 }
 
+static mm::Vec2 GetActiveScale(int32 InInfoWidth, int32 InActiveWidth)
+{
+#ifdef SWITCH2_EDITION
+	static constexpr float IMAGE_SCALE = 0.5f;
+#else
+	static constexpr float IMAGE_SCALE = 1.0f;
+#endif
+
+	return mm::Vec2(mm::Math::Max(mm::Math::FDiv(InInfoWidth, (int32)(InActiveWidth * IMAGE_SCALE)), 1.0f), 1.0f) * IMAGE_SCALE;
+}
+
 GfMenuObjTargetInfo::GfMenuObjTargetInfo(ui::ObjHandle InRootHandle)
 	: GfMenuObj(InRootHandle)
 {
@@ -421,7 +432,7 @@ void GfMenuObjTargetInfo::OtherListener::ReceiveEvent(const ui::ObjEvent& InEven
 
 				mm::Vec2i16 InfoSize = InfoTextLayAcc.GetSize(true);
 				mm::Vec2i16 ActiveImgSize = ActiveImgAcc.GetSize(false);
-				mm::Vec2 Scale = mm::Vec2(mm::Math::Max(mm::Math::FDiv(InfoSize.X, ActiveImgSize.X - BaseImgSize.X), 1.0f), 1.0f);
+				mm::Vec2 Scale = GetActiveScale(InfoSize.X, ActiveImgSize.X - BaseImgSize.X);
 
 				ActiveImgAcc.SetScale(Scale);
 				AccessImgAcc.SetScale(Scale);
@@ -477,7 +488,7 @@ void GfMenuObjTargetInfo::SymbolListener::ReceiveEvent(const ui::ObjEvent& InEve
 				ui::ObjAcc AccessImgAcc = MainLayAcc[IMG_symbol_access];
 				mm::Vec2i16 InfoSize = NameTxtAcc.GetSize(true);
 				mm::Vec2i16 ActiveImgSize = ActiveImgAcc.GetSize(false);
-				mm::Vec2 Scale = mm::Vec2(mm::Math::Max(mm::Math::FDiv(InfoSize.X, ActiveImgSize.X - BaseImgSize.X), 1.0f), 1.0f);
+				mm::Vec2 Scale = GetActiveScale(InfoSize.X, ActiveImgSize.X - BaseImgSize.X);
 
 				ActiveImgAcc.SetScale(Scale);
 				AccessImgAcc.SetScale(Scale);

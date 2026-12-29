@@ -51,6 +51,7 @@
 #include "GfMenuCommon.h"
 #include "GfMenuObjExpGet.h"
 #include "GfMessage.h"
+#include "GfMomoManager.h"
 #include "GfMountManager.h"
 #include "GfObj.h"
 #include "GfObjAcc.h"
@@ -1864,7 +1865,7 @@ void GfGameScene::UpdateParty()
 			{
 				uint32 BattleStartBladeSlot = GfGameParty::GetBattleStartBladeSlot(i);
 
-				if (BattleStartBladeSlot == NO_INDEX or BattleStartBladeSlot == GfDataObjAcc(DriverObjHandle).GetActiveBladeSlot())
+				if (BattleStartBladeSlot == NO_INDEX or BattleStartBladeSlot == GfDataObjAcc(DriverObjHandle).GetCurrentBladeSlot())
 				{
 					if (This->bPartyMemberBattle[i] and not GfPlayComResetBlade::IsPlaying(i) and IsEnableRideCondition(i))
 					{
@@ -1975,7 +1976,24 @@ void GfGameScene::UpdateBladeChangeForBattle()
 			{
 				uint32 BattleStartBladeSlot = GfGameParty::GetBattleStartBladeSlot(i);
 
-				if (BattleStartBladeSlot != NO_INDEX and BattleStartBladeSlot != DriverDataAcc.GetActiveBladeSlot())
+				bool bReset = false;
+
+				if (BattleStartBladeSlot != NO_INDEX)
+				{
+					bReset = BattleStartBladeSlot != DriverDataAcc.GetCurrentBladeSlot();
+
+					for (uint32 j = 0; j < GF_DRIVER_BLADE_SLOT_MAX; ++j)
+					{
+						GfObjHandle BladeObjHandle = GfGameParty::GetHandleBlade(i, j, false);
+
+						if (j != BattleStartBladeSlot and GfMomoManager::GetCurrentObjHandle(BladeObjHandle) != BladeObjHandle)
+						{
+							bReset = true;
+						}
+					}
+				}
+
+				if (bReset)
 				{
 					if (IsEnableRideCondition(i))
 					{
@@ -2947,7 +2965,7 @@ bool GfGameScene::IsNeedFieldBladeChange(uint32 InPartyIndex)
 
 	GfDataObjAcc DriverDataAcc(DriverObjAcc.GetHandle());
 
-	return BattleStartBladeSlot != DriverDataAcc.GetActiveBladeSlot();
+	return BattleStartBladeSlot != DriverDataAcc.GetCurrentBladeSlot();
 }
 
 void GfGameScene::UpdateFullscreenMenuAfter(const fw::UpdateInfo& InUpdateInfo)
@@ -3272,7 +3290,7 @@ bool GfGameScene::IsNeedResetBladeForMenuOpen()
 		{
 			GfDataObjAcc DriverDataAcc(GfGameParty::GetHandleDriver(i));
 
-			if (BattleStartBladeSlot != DriverDataAcc.GetActiveBladeSlot())
+			if (BattleStartBladeSlot != DriverDataAcc.GetCurrentBladeSlot())
 			{
 				return true;
 			}

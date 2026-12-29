@@ -13,6 +13,12 @@
 #include "ui/StreamManager.h"
 #include "ui/Util.h"
 
+#ifdef SWITCH2_EDITION
+static constexpr float MAP_ICON_SCALE = 0.5f;
+#else
+static constexpr float MAP_ICON_SCALE = 1.0f;
+#endif
+
 void GfMenuObjMinimap::Open()
 {
 	ui::ObjAcc MainLayAcc(GetAttachedObj(GfMenuCallContextType_Minimap));
@@ -276,6 +282,7 @@ void GfMenuObjMinimap::CreateIconTable(ui::ObjAcc InMainAcc, GfMenuMinimapIconTa
 			IconImgAcc.SetDisp(false);
 			IconImgAcc.SetSuspend(true);
 			IconImgAcc.SetIgnoreSize(true);
+			IconImgAcc.SetScale(mm::Vec2(MAP_ICON_SCALE));
 			IconImgAcc.SetMaskObj(MaskImgAcc);
 
 			InIconTable.Add(IconImgAcc);
@@ -295,6 +302,7 @@ void GfMenuObjMinimap::CreateIconTable2(ui::ObjAcc InMainAcc, GfMenuMinimapIconT
 			Icon2ImgAcc.SetDisp(false);
 			Icon2ImgAcc.SetSuspend(true);
 			Icon2ImgAcc.SetIgnoreSize(true);
+			Icon2ImgAcc.SetScale(mm::Vec2(MAP_ICON_SCALE));
 			Icon2ImgAcc.SetMaskObj(MaskImgAcc);
 
 			InIconTable.Add(Icon2ImgAcc);

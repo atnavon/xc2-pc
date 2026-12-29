@@ -159,6 +159,8 @@ namespace BuildSetup
 		public required ISet<string> Messages { get; init; }
 
 		private const int DESCRIPTOR_SET = 0;
+		private const int FIRST_UNIFORM_SLOT = 3;
+		private const string FUR_LAYER_INPUT = "vFurAlpha";
 
 		void ILogger.Log(string message)
 		{
@@ -191,6 +193,40 @@ namespace BuildSetup
 			}
 
 			throw new NotSupportedException($"Constant buffer {slot} isn't one of the game's uniform blocks.");
+		}
+
+		bool IGpuAccessor.QueryInputAttributeInstanceIndex(int index)
+		{
+			return Permutation.Inputs.Any(input => input.Name == FUR_LAYER_INPUT && input.Location == index);
+		}
+
+		bool IGpuAccessor.QueryInputAttributeConstantBuffer(int index, out int slot, out int offset)
+		{
+			slot = 0;
+			offset = 0;
+
+			var name = Permutation.Inputs.FirstOrDefault(input => input.Location == index).Name;
+
+			if (name == null)
+			{
+				return false;
+			}
+
+			foreach (var uniformBlock in Permutation.UniformBlocks)
+			{
+				foreach (var value in Permutation.Values.AsSpan(uniformBlock.FirstValueIndex, uniformBlock.ValueCount))
+				{
+					if (value.Name == name)
+					{
+						slot = uniformBlock.Bindings.First(binding => binding.Stage == (byte)Program.Type).Register + FIRST_UNIFORM_SLOT;
+						offset = (int)value.Offset;
+
+						return true;
+					}
+				}
+			}
+
+			return false;
 		}
 
 		SetBindingPair IGpuAccessor.CreateConstantBufferBinding(int index)
@@ -262,7 +298,7 @@ namespace BuildSetup
 				{
 					if (binding.Stage == (byte)Program.Type && binding.Register == register)
 					{
-						if (isStore)
+						if (isStore || Translator.IsAmpereProgram(Program.ControlData))
 						{
 							return new SetBindingPair(DESCRIPTOR_SET, image.Location * 2 + 1);
 						}

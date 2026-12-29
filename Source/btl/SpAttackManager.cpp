@@ -1130,7 +1130,7 @@ bool btl::SpAttackManager::Register(GfObjHandle InDriverObjHandle, GfObjHandle I
 		{
 			if (btl::GroupData* Group = DriverCharacter->GetGroup())
 			{
-				for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+				for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 				{
 					btl::GroupBladeData& GroupBlade = Group->GetBlade(i);
 

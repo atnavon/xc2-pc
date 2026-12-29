@@ -230,6 +230,11 @@ void ml::DrShdDataMpfShader::SetDitherMode(uint32 InMode)
 	Shader->SetDeclaration(DitherDeclarationIndex, InMode);
 }
 
+grlib::ShaderProgram* ml::DrShdDataMpfShader::GetActiveProgram()
+{
+	return Shader->GetActiveProgram();
+}
+
 uint32 ml::DrShdDataMpfShader::GetMpfUniformBlockLocation()
 {
 	return MpfUniformBlockLocation;

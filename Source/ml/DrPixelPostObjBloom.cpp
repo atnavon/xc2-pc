@@ -18,6 +18,12 @@
 
 #include "mm/InlineString.h"
 
+#ifdef SWITCH2_EDITION
+static constexpr float SAMPLE_WEIGHT = 1.0f;
+#else
+static constexpr float SAMPLE_WEIGHT = 0.25f;
+#endif
+
 ml::DrPixelPostObjBloom::DrPixelPostObjBloom(ml::DrManager* InDrawManager, ml::DrPixelManager* InPixelManager, ml::DrPixelPostManager* InPixelPostManager)
 	: ml::DrPixelPostObj(InDrawManager, InPixelManager, InPixelPostManager)
 {
@@ -387,7 +393,7 @@ void ml::DrPixelPostObjBloom::RenderSource()
 
 		Params[0] = PostParams.BloomBorderThreshold / ExposureScale;
 		Params[1] = (PostParams.BloomBorderStrength / 3.0f) * ExposureScale;
-		Params[2] = 0.25f;
+		Params[2] = SAMPLE_WEIGHT;
 		Params[3] = ColorScale;
 		Params[7] = 1.0f / (ColorScale * PostParams.BloomEmissiveStrength);
 
@@ -428,7 +434,7 @@ void ml::DrPixelPostObjBloom::RenderDownscaleSource()
 
 		if (UniformUtil.BeginUniformBlock())
 		{
-			float Params[8] = { 0.0f, 0.0f, 0.25f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+			float Params[8] = { 0.0f, 0.0f, SAMPLE_WEIGHT, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 
 			UniformUtil.SetValueVec4("gScal", 1.0f, 1.0f, 0.0f, 0.0f);
 			UniformUtil.SetValueFloatArray("ratio[0]", Params);

@@ -23,6 +23,7 @@
 #include "GfManager.h"
 #include "GfMapManager.h"
 #include "GfMenuObjFade.h"
+#include "GfMomoManager.h"
 #include "GfMountManager.h"
 #include "GfObjAcc.h"
 #include "GfObjFactory.h"
@@ -575,11 +576,6 @@ GfReqHandle GfReqCommand::ReqChangeParty(const GfPartySetupParams& InParams)
 
 static void ExecChangeBlade(uint32 InPartyIndex, uint32 InBladeSlot)
 {
-	if (GfGameParty::GetActiveBladeSlot(InPartyIndex) == InBladeSlot)
-	{
-		return;
-	}
-
 	GfObjHandle DriverObjHandle = GfGameParty::GetHandleDriver(InPartyIndex);
 
 	if (not GfObjUtil::IsValid(DriverObjHandle))
@@ -587,7 +583,12 @@ static void ExecChangeBlade(uint32 InPartyIndex, uint32 InBladeSlot)
 		return;
 	}
 
-	GfObjHandle BladeObjHandle = GfGameParty::GetHandleBlade(InPartyIndex, InBladeSlot);
+	if (GfDataObjAcc(DriverObjHandle).GetCurrentBladeSlot() == InBladeSlot)
+	{
+		return;
+	}
+
+	GfObjHandle BladeObjHandle = GfGameParty::GetHandleBlade(InPartyIndex, InBladeSlot, false);
 
 	if (not GfObjUtil::IsValid(BladeObjHandle))
 	{
@@ -615,6 +616,7 @@ static void ExecChangeBlade(uint32 InPartyIndex, uint32 InBladeSlot)
 	GfObjUtil::CopyTransformToSetup(CurrentBladeObjHandle, BladeObjHandle);
 	GfGameObjManager::SetupLeaveGameObj(CurrentBladeObjHandle, 0.5f);
 	GfGameObjManager::SetupLeaveGameObjMount(CurrentBladeObjHandle, GfObjMountSlot_Weapon, 0.5f);
+	GfMomoManager::ResetCurrent(BladeObjHandle);
 	GfGameUtil::SetActiveBladeSlot(DriverObjHandle, InBladeSlot);
 	GfGameParty::ResetBattleStartBladeSlot(InPartyIndex);
 
@@ -674,6 +676,21 @@ static void ExecChangeBladeSlot(void* InParams)
 	}
 
 	ExecChangeBlade(Params.PartyIndex, Params.BladeSlot);
+
+	GfObjHandle DriverObjHandle = GfGameParty::GetHandleDriver(Params.PartyIndex);
+
+	if (GfObjUtil::IsValid(DriverObjHandle))
+	{
+		uint32 BladeSlot = GfDataObjAcc(DriverObjHandle).GetCurrentBladeSlot();
+
+		for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX; ++i)
+		{
+			if (i != BladeSlot)
+			{
+				GfMomoManager::ResetCurrent(GfGameParty::GetHandleBlade(Params.PartyIndex, i, false));
+			}
+		}
+	}
 }
 
 GfReqHandle GfReqCommand::ReqChangeBladeSlot(uint32 InPartyIndex, uint32 InBladeSlot, bool bInImmediate)

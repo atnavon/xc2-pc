@@ -6,6 +6,7 @@
 #include "GfDataItem.h"
 #include "GfDataObjAcc.h"
 #include "GfEventManager.h"
+#include "GfMomoManager.h"
 #include "GfObjAcc.h"
 #include "GfObjSetup.h"
 #include "GfObjSetupDriver.h"
@@ -85,6 +86,11 @@ GfAttribute GfDataObjDriver::GetAttribute(bool bInVirtual, uint32 InBladeSlot) c
 	if (InBladeSlot != NO_INDEX)
 	{
 		BladeId = GfDataDriver::GetBladeId(GetDriverData(bInVirtual), InBladeSlot);
+	}
+
+	if (InBladeSlot != GF_DRIVER_BLADE_SLOT_MOMO)
+	{
+		BladeId = GfMomoManager::GetCurrentBladeId(BladeId);
 	}
 
 	return GfDataBlade::GetAttribute(BladeId);
@@ -255,7 +261,7 @@ uint32 GfDataObjDriver::GetPhysicalArmor(bool bInVirtual) const
 {
 	uint32 PhysicalArmor = GetDriverData(bInVirtual).PhysicalArmor;
 
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 		uint32 ActiveBladeSlot = GetActiveBladeSlot(bInVirtual);
@@ -275,7 +281,7 @@ uint32 GfDataObjDriver::GetEtherArmor(bool bInVirtual) const
 {
 	uint32 EtherArmor = GetDriverData(bInVirtual).EtherArmor;
 
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 		uint32 ActiveBladeSlot = GetActiveBladeSlot(bInVirtual);
@@ -295,7 +301,7 @@ uint32 GfDataObjDriver::GetCriticalRate(bool bInVirtual) const
 {
 	uint32 CriticalRate = GetDriverData(bInVirtual).CriticalRate;
 
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 		uint32 ActiveBladeSlot = GetActiveBladeSlot(bInVirtual);
@@ -315,7 +321,7 @@ uint32 GfDataObjDriver::GetGuardRate(bool bInVirtual) const
 {
 	uint32 GuardRate = GetDriverData(bInVirtual).GuardRate;
 
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 		uint32 ActiveBladeSlot = GetActiveBladeSlot(bInVirtual);
@@ -333,7 +339,7 @@ uint32 GfDataObjDriver::GetGuardRate(bool bInVirtual) const
 
 uint32 GfDataObjDriver::GetAutoAttackDamageMin(bool bInVirtual) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -348,7 +354,7 @@ uint32 GfDataObjDriver::GetAutoAttackDamageMin(bool bInVirtual) const
 
 uint32 GfDataObjDriver::GetAutoAttackDamageMax(bool bInVirtual) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -363,7 +369,7 @@ uint32 GfDataObjDriver::GetAutoAttackDamageMax(bool bInVirtual) const
 
 int32 GfDataObjDriver::GetAutoHate(bool bInVirtual) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -378,7 +384,7 @@ int32 GfDataObjDriver::GetAutoHate(bool bInVirtual) const
 
 int32 GfDataObjDriver::GetArtsHate(bool bInVirtual) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -393,7 +399,7 @@ int32 GfDataObjDriver::GetArtsHate(bool bInVirtual) const
 
 uint32 GfDataObjDriver::GetWeaponDamage(bool bInVirtual) const
 {
-	if (uint32 WeaponItemId = GetWeaponItemId(bInVirtual, NO_INDEX))
+	if (uint32 WeaponItemId = GetCurrentWeaponItemId(bInVirtual))
 	{
 		return ITM_PcWpn_Damage(WeaponItemId);
 	}
@@ -403,7 +409,7 @@ uint32 GfDataObjDriver::GetWeaponDamage(bool bInVirtual) const
 
 uint32 GfDataObjDriver::GetWeaponStability(bool bInVirtual) const
 {
-	if (uint32 WeaponItemId = GetWeaponItemId(bInVirtual, NO_INDEX))
+	if (uint32 WeaponItemId = GetCurrentWeaponItemId(bInVirtual))
 	{
 		return ITM_PcWpn_Stability(WeaponItemId);
 	}
@@ -469,7 +475,7 @@ uint32 GfDataObjDriver::GetClass(bool bInVirtual) const
 
 uint32 GfDataObjDriver::GetBladeArtsId(bool bInVirtual, uint32 InIndex) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -481,7 +487,7 @@ uint32 GfDataObjDriver::GetBladeArtsId(bool bInVirtual, uint32 InIndex) const
 
 uint32 GfDataObjDriver::GetBladeArtsEnhance(bool bInVirtual, uint32 InSlot) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -493,7 +499,7 @@ uint32 GfDataObjDriver::GetBladeArtsEnhance(bool bInVirtual, uint32 InSlot) cons
 
 uint8 GfDataObjDriver::GetBladeArtsLevel(bool bInVirtual, uint32 InIndex) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -505,7 +511,7 @@ uint8 GfDataObjDriver::GetBladeArtsLevel(bool bInVirtual, uint32 InIndex) const
 
 uint8 GfDataObjDriver::GetBladeArtsRev(bool bInVirtual, uint32 InIndex) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -517,7 +523,7 @@ uint8 GfDataObjDriver::GetBladeArtsRev(bool bInVirtual, uint32 InIndex) const
 
 uint32 GfDataObjDriver::GetBladeArtsExId(bool bInVirtual) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -529,7 +535,7 @@ uint32 GfDataObjDriver::GetBladeArtsExId(bool bInVirtual) const
 
 uint8 GfDataObjDriver::GetBladeArtsExRev(bool bInVirtual) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -541,7 +547,7 @@ uint8 GfDataObjDriver::GetBladeArtsExRev(bool bInVirtual) const
 
 uint32 GfDataObjDriver::GetBladeArtsEx2Id(bool bInVirtual) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -553,7 +559,7 @@ uint32 GfDataObjDriver::GetBladeArtsEx2Id(bool bInVirtual) const
 
 uint8 GfDataObjDriver::GetBladeArtsEx2Rev(bool bInVirtual) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -565,7 +571,7 @@ uint8 GfDataObjDriver::GetBladeArtsEx2Rev(bool bInVirtual) const
 
 uint32 GfDataObjDriver::GetBladeSupportArtsId(bool bInVirtual, uint32 InIndex) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -577,7 +583,7 @@ uint32 GfDataObjDriver::GetBladeSupportArtsId(bool bInVirtual, uint32 InIndex) c
 
 uint8 GfDataObjDriver::GetBladeSupportArtsRev(bool bInVirtual, uint32 InIndex) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -589,7 +595,7 @@ uint8 GfDataObjDriver::GetBladeSupportArtsRev(bool bInVirtual, uint32 InIndex) c
 
 uint32 GfDataObjDriver::GetBladeSkillId(bool bInVirtual, uint32 InIndex) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -603,7 +609,7 @@ uint32 GfDataObjDriver::GetBladeSkillId(bool bInVirtual, uint32 InIndex) const
 
 uint8 GfDataObjDriver::GetBladeSkillLevel(bool bInVirtual, uint32 InIndex) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -615,7 +621,7 @@ uint8 GfDataObjDriver::GetBladeSkillLevel(bool bInVirtual, uint32 InIndex) const
 
 uint32 GfDataObjDriver::GetBladeFieldSkillId(bool bInVirtual, uint32 InIndex) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -627,7 +633,7 @@ uint32 GfDataObjDriver::GetBladeFieldSkillId(bool bInVirtual, uint32 InIndex) co
 
 uint8 GfDataObjDriver::GetBladeFieldSkillLevel(bool bInVirtual, uint32 InIndex) const
 {
-	if (uint32 BladeId = GetBladeId(bInVirtual, NO_INDEX))
+	if (uint32 BladeId = GetCurrentBladeId(bInVirtual))
 	{
 		GfDataObjAcc BladeDataAcc(GfObjType_Blade, BladeId);
 
@@ -808,6 +814,31 @@ void GfDataObjDriver::SetupVirtualData()
 		VirtualDriverData = mm::New<GfDriverData>(MM_TAG_ALLOC(GfMem_Program), *DriverData);
 		DriverData = VirtualDriverData;
 	}
+}
+
+uint32 GfDataObjDriver::GetCurrentBladeId(bool bInVirtual) const
+{
+	return GfMomoManager::GetCurrentBladeId(GetBladeId(bInVirtual, NO_INDEX));
+}
+
+uint32 GfDataObjDriver::GetCurrentWeaponItemId(bool bInVirtual) const
+{
+	uint32 BladeId = GetCurrentBladeId(bInVirtual);
+
+	if (not GfMomoManager::IsMomo(BladeId))
+	{
+		return GetWeaponItemId(bInVirtual, NO_INDEX);
+	}
+
+	if (bInVirtual)
+	{
+		if (uint32 WeaponItemId = VirtualWeaponItemIds[GetActiveBladeSlot(bInVirtual)])
+		{
+			return WeaponItemId;
+		}
+	}
+
+	return GfDataBlade::GetWeaponItemId(BladeId);
 }
 
 GfDriverData& GfDataObjDriver::GetDriverData(bool bInVirtual) const

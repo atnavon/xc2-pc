@@ -4,11 +4,10 @@
 #include "Helpers.h"
 
 #include "mm/InlineVector.h"
+#include "mm/Lock.h"
 
 #include <vma/vk_mem_alloc.h>
 #include <Volk/volk.h>
-
-#include "mm/Lock.h"
 
 template <typename TType, uint32 TSize>
 static bool CacheUpdate(TType(&InBoundState)[TSize], const TType(&InState)[TSize], uint32 InDirtyFlag)
@@ -853,6 +852,7 @@ void grlib::PipelineVk::BeginRendering()
 		vkCmdBindShadersEXT(RenderCommandBufferVk, grlib::ShaderStage_COUNT, StagesVk, BoundState.ShadersVK);
 	}
 
+#ifndef SWITCH2_EDITION
 	for (uint32 i = 0; i < grlib::STREAM_OUT_BUFFER_MAX; ++i)
 	{
 		grlib::PipelineVkBufferState& BoundStreamOutBuffer = BoundState.StreamOutBuffers[i];
@@ -872,6 +872,7 @@ void grlib::PipelineVk::BeginRendering()
 			}
 		}
 	}
+#endif
 
 	bool bPushDataChanged = false;
 
@@ -1424,6 +1425,7 @@ void grlib::PipelineVk::SetStorageBuffer(uint32 InIndex, uint64 InAddress)
 	DirtyState.StorageBuffers |= 1;
 }
 
+#ifndef SWITCH2_EDITION
 void grlib::PipelineVk::SetStreamOutBuffer(uint32 InIndex, uint64 InAddress, uint64 InSize, uint64 InAddressFlags)
 {
 	MM_ASSERT(InIndex < grlib::STREAM_OUT_BUFFER_MAX);
@@ -1434,6 +1436,7 @@ void grlib::PipelineVk::SetStreamOutBuffer(uint32 InIndex, uint64 InAddress, uin
 
 	DirtyState.StreamOutBuffers |= 1;
 }
+#endif
 
 void grlib::PipelineVk::SetTexture(uint32 InIndex, uint32 InDescriptorIndex)
 {
@@ -1629,6 +1632,7 @@ void grlib::PipelineVk::BarrierDepthStencilRead(VkImage InImageVk, bool bInDepth
 	vkCmdPipelineBarrier2(RenderCommandBufferVk, &DependencyInfo);
 }
 
+#ifndef SWITCH2_EDITION
 void grlib::PipelineVk::BeginStreamOut()
 {
 	PushGroup("Stream out");
@@ -1644,6 +1648,7 @@ void grlib::PipelineVk::EndStreamOut()
 	EndRendering();
 	PopGroup();
 }
+#endif
 
 void grlib::PipelineVk::BeginQuery(uint32 InQueryIndex, bool bInPrecise)
 {

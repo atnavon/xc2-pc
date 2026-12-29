@@ -69,12 +69,14 @@ void grlib::BaseBuffer::InitializeBase(const void* InData, uint32 InSize, grlib:
 		BufferCreateInfo.usage |= VK_BUFFER_USAGE_INDEX_BUFFER_BIT;
 	}
 
+#ifndef SWITCH2_EDITION
 	if (InUsageFlags & grlib::BufferUsageFlag_StreamOut)
 	{
 		BufferCreateInfo.usage |= VK_BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT;
 
 		DeviceAddressFlagsVk |= VK_ADDRESS_COMMAND_TRANSFORM_FEEDBACK_BUFFER_USAGE_BIT_KHR;
 	}
+#endif
 
 	if (InUsageFlags & grlib::BufferUsageFlag_TextureRead)
 	{
@@ -269,6 +271,7 @@ void grlib::BaseBuffer::BindBaseIndexBuffer(uint32 InOffset, grlib::IndexType In
 	grlib::PipelineVk::SetIndexBuffer(DeviceAddressVk + InOffset, Size - InOffset, DeviceAddressFlagsVk, grlib::GetIndexTypeVk(InIndexType));
 }
 
+#ifndef SWITCH2_EDITION
 void grlib::BaseBuffer::BindBaseStreamOut(uint32 InLocation, uint32 InOffset, uint32 InSize) const
 {
 	if (InLocation == NO_INDEX)
@@ -282,6 +285,7 @@ void grlib::BaseBuffer::BindBaseStreamOut(uint32 InLocation, uint32 InOffset, ui
 
 	grlib::PipelineVk::SetStreamOutBuffer(InLocation, DeviceAddressVk + InOffset, Size - InOffset, DeviceAddressFlagsVk);
 }
+#endif
 
 void grlib::BaseBuffer::SetDebugName(const char* InName)
 {

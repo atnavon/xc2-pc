@@ -361,13 +361,28 @@ void ml::DrPixelPostObjDepthOfField::RenderDownscale()
 	{
 		float RenderWidth = DrawManager->GetView().RenderWidth;
 		float RenderHeight = DrawManager->GetView().RenderHeight;
+#ifdef SWITCH2_EDITION
+		float OffsetX = (RenderWidth - 1.0f) / mm::Math::Sqr(RenderWidth);
+		float OffsetY = (RenderHeight - 1.0f) / mm::Math::Sqr(RenderHeight);
+#else
 		float OffsetX = 1.0f / RenderWidth;
 		float OffsetY = 1.0f / RenderHeight;
+#endif
 		mm::Vec3 DepthChange = ViewManager.GetDepthChange();
 		float Distance = -((PostParams.DepthOfFieldDistance / DepthChange.X) + DepthChange.Y);
 		float Range = -1.0f / (PostParams.DepthOfFieldRange / DepthChange.X);
 		float Offsets[8];
 
+#ifdef SWITCH2_EDITION
+		Offsets[0] = OffsetX;
+		Offsets[1] = -OffsetY;
+		Offsets[2] = OffsetX * 3.0f;
+		Offsets[3] = -OffsetY;
+		Offsets[4] = OffsetX * 3.0f;
+		Offsets[5] = -OffsetY * 3.0f;
+		Offsets[6] = OffsetX;
+		Offsets[7] = -OffsetY * 3.0f;
+#else
 		Offsets[0] = -OffsetX;
 		Offsets[1] = -OffsetY;
 		Offsets[2] = OffsetX;
@@ -376,6 +391,7 @@ void ml::DrPixelPostObjDepthOfField::RenderDownscale()
 		Offsets[5] = OffsetY;
 		Offsets[6] = -OffsetX;
 		Offsets[7] = OffsetY;
+#endif
 
 		UniformUtil.SetValueVec4("gScal", 1.0f, 1.0f, 0.0f, 0.0f);
 		UniformUtil.SetValueVec4("ratio", Distance, Range, PostParams.DepthOfFieldBlend, PostParams.DepthOfFieldStrength);
@@ -470,6 +486,13 @@ void ml::DrPixelPostObjDepthOfField::RenderPass1()
 
 	APCache.BeginTextureSampling(ml::DrAPTextureAddress_Clamp, ml::DrAPTextureFilter_Linear);
 	APCache.SetTexture(DownTarget, InputTexLocation);
+
+#ifdef SWITCH2_EDITION
+	uint32 BaseTexLocation = Program->GetTextureLocation("base");
+
+	APCache.BeginTextureSampling(ml::DrAPTextureAddress_Clamp, ml::DrAPTextureFilter_Point);
+	APCache.SetTexture(DownTarget, BaseTexLocation);
+#endif
 
 	ShaderDataManager.BindScreenTriangleTex();
 	ShaderDataManager.DrawScreenTriangle();

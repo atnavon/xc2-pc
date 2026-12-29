@@ -134,7 +134,7 @@ public:
 	static void Scale(ui::ObjAcc InObjAcc, float InScale);
 	static ui::ObjPluginDisp* CreateFollowDispPlugin(ui::ObjHandle InObjHandle, ui::ObjHandle InFollowObjHandle);
 	static ui::ObjPluginDock* CreateDockPlugin(ui::ObjHandle InObjHandle, ui::ObjHandle InTargetHandle, ui::ObjDockMode InDockMode, ui::ObjDockOffsetMode InOffsetMode = ui::ObjDockOffsetMode_Center, const mm::Vec2i16& InOffset = mm::Vec2i16::Zero, const mm::Recti16& InClampRect = mm::Recti16::Zero);
-	static ui::ObjPluginFit* CreateFitPlugin(ui::ObjHandle InObjHandle, ui::ObjHandle InTargetHandle, ui::ObjFitFlags InFlags, const mm::Vec2i16& InBorder = mm::Vec2i16::Zero, const mm::Vec2i16& InSizeMin = mm::Vec2i16::Zero, const mm::Vec2i16& InSizeAdd = mm::Vec2i16::Zero);
+	static ui::ObjPluginFit* CreateFitPlugin(ui::ObjHandle InObjHandle, ui::ObjHandle InTargetHandle, ui::ObjFitFlags InFlags, const mm::Vec2i16& InBorder = mm::Vec2i16::Zero, const mm::Vec2i16& InSizeMin = mm::Vec2i16::Zero, const mm::Vec2i16& InSizeAdd = mm::Vec2i16::Zero, uint16 InBorderReduction = 0);
 	static ui::ObjPluginSync* CreateSyncPlugin(ui::ObjHandle InObjHandle, ui::ObjHandle InTargetHandle, ui::ObjSyncFlags InFlags);
 	static ui::ObjPluginScrollbar* CreateScrollbarPlugin(ui::ObjHandle InObjHandle, const ui::ListInfoBase* InList, const ui::Name& InBaseObjName, bool bInScale);
 	static ui::ObjPluginNumber* CreateNumberPlugin(ui::ObjHandle InObjHandle, int32 InValue);

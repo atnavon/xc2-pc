@@ -731,7 +731,7 @@ ui::Str GfMenuObjMainMenu::GetContentsText(uint32 InItemId)
 	}
 	else
 	{
-		return ui::Str(menu_ms, 1660);
+		return ui::Str(menu_ms, GF_MENU_UNKNOWN_NAME_TEXT_ID);
 	}
 }
 

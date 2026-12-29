@@ -62,7 +62,10 @@ namespace BuildSetup
 	{
 		[FieldOffset(0x0)] public BdatMemberType Type;
 		[FieldOffset(0x1)] public BdatValueType ValueType;
+		[FieldOffset(0x1)] public byte FlagShift;
 		[FieldOffset(0x2)] public ushort ValueOffset;
+		[FieldOffset(0x2)] public uint FlagMask;
+		[FieldOffset(0x4)] public ushort ValueCount;
 		[FieldOffset(0x6)] public ushort FlagMemberOffset;
 	}
 }

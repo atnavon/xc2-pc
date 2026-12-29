@@ -155,7 +155,11 @@ static void CreateAppCallback(ml::WorkObj* InParent)
 
 int32 main()
 {
+#ifdef SWITCH2_EDITION
+	constexpr const char* AppName = "Xenoblade Chronicles 2 NS2";
+#else
 	constexpr const char* AppName = "Xenoblade Chronicles 2";
+#endif
 
 	::SetUnhandledExceptionFilter(ExceptionHandler);
 
@@ -199,7 +203,11 @@ int32 main()
 	ml::WorkRootParam Param;
 
 	Param.ApplicationName = AppName;
+#ifdef SWITCH2_EDITION
+	Param.SystemMemorySize = 0xCBE48000;
+#else
 	Param.SystemMemorySize = 0xC0248000;
+#endif
 	Param.DebugMemorySize = 0xD800000;
 	Param.GraphicsMemorySize = 0x2500000;
 	Param.TempMemorySize = 0x2000000;

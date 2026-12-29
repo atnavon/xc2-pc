@@ -11,11 +11,18 @@ ml::DrVertexFetch::~DrVertexFetch()
 void ml::DrVertexFetch::InitializeModel(uint32 InInputCount, const ml::bin::DrMdoFetchInput* InBinInputs)
 {
 	grlib::VertexFetchInput Inputs[64];
+	uint32 InputCount = 0;
 
 	for (uint32 i = 0; i < InInputCount; ++i)
 	{
 		const ml::bin::DrMdoFetchInput* BinInput = &InBinInputs[i];
-		grlib::VertexFetchInput& Input = Inputs[i];
+
+		if (BinInput->Type == 52)
+		{
+			continue;
+		}
+
+		grlib::VertexFetchInput& Input = Inputs[InputCount++];
 
 		Input.Index = i;
 		Input.Offset = BinInput->Offset;
@@ -126,6 +133,8 @@ void ml::DrVertexFetch::InitializeModel(uint32 InInputCount, const ml::bin::DrMd
 			case 47:
 			case 48:
 			case 49:
+			case 50:
+			case 51:
 				Input.Format = grlib::Format_RG16SN;
 				Input.Stream = 0;
 				break;
@@ -134,7 +143,7 @@ void ml::DrVertexFetch::InitializeModel(uint32 InInputCount, const ml::bin::DrMd
 		}
 	}
 
-	VertexFetch.Initialize(Inputs, InInputCount);
+	VertexFetch.Initialize(Inputs, InputCount);
 }
 
 void ml::DrVertexFetch::InitializeLight()

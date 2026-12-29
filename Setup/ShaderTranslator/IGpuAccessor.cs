@@ -71,5 +71,17 @@ namespace ShaderTranslator
             name = null;
             return false;
         }
+
+        bool QueryInputAttributeInstanceIndex(int index)
+        {
+            return false;
+        }
+
+        bool QueryInputAttributeConstantBuffer(int index, out int slot, out int offset)
+        {
+            slot = 0;
+            offset = 0;
+            return false;
+        }
     }
 }

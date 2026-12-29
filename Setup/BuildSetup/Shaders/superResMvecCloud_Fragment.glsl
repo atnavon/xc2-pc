@@ -27,5 +27,9 @@ void main()
 	if (prev.w > 0.0)
 	{
 		outVelocity = (prev.xy / prev.w) * vec2(0.5, -0.5) + 0.5 - uv;
+
+#ifdef SWITCH2_EDITION
+		outVelocity *= 2.0;
+#endif
 	}
 }

@@ -2,6 +2,7 @@
 
 #include "GfDataBlade.h"
 #include "GfGameUtil.h"
+#include "GfMomoManager.h"
 #include "GfReqSmallComManager.h"
 
 #include "mm/InlineVector.h"
@@ -34,6 +35,7 @@ bool GfSmallComAddTrust::Update(const fw::UpdateInfo& InUpdateInfo)
 		GfBladeIdList PartyBladeIds;
 
 		GfDataBlade::GetListPartyAll(PartyBladeIds);
+		GfMomoManager::AddOtherBladeId(PartyBladeIds);
 
 		for (uint16 PartyBladeId : PartyBladeIds)
 		{

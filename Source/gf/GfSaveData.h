@@ -811,6 +811,7 @@ struct GfGameData
 	MM_UNUSED_FIELD(uint8);
 	bool bEndGameSave = false;
 	uint8 CameraSide = 1;
+	bool bMomoImaginaryCurrent = false;
 	GfEventData Events[500];
 	uint32 EventCount;
 	GfSaveAchievementPopupData SaveAchievementPopups[100];

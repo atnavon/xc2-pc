@@ -207,6 +207,12 @@ static void DebugCallbackFFX(uint32 Type, const wchar_t* Message)
 }
 #endif
 
+#ifdef SWITCH2_EDITION
+static constexpr float MOTION_VECTOR_SCALE = 0.5f;
+#else
+static constexpr float MOTION_VECTOR_SCALE = 1.0f;
+#endif
+
 ml::DrPixelPostObjSuperResolution::DrPixelPostObjSuperResolution(ml::DrManager* InDrawManager, ml::DrPixelManager* InPixelManager, ml::DrPixelPostManager* InPixelPostManager)
 	: ml::DrPixelPostObj(InDrawManager, InPixelManager, InPixelPostManager)
 {
@@ -235,7 +241,10 @@ ml::DrPixelPostObjSuperResolution::DrPixelPostObjSuperResolution(ml::DrManager* 
 		return;
 	}
 
+#ifndef SWITCH2_EDITION
 	MotionVectorsTarget = mm::New<grlib::ColorTarget>(MM_TAG_ALLOC(InDrawManager->GetSysMem()));
+#endif
+
 	ResolveTarget = mm::New<grlib::ColorTarget>(MM_TAG_ALLOC(InDrawManager->GetSysMem()));
 	HudlessTarget = mm::New<grlib::ColorTarget>(MM_TAG_ALLOC(InDrawManager->GetSysMem()));
 	HudlessSceneTarget = mm::New<grlib::ColorTarget>(MM_TAG_ALLOC(InDrawManager->GetSysMem()));
@@ -246,7 +255,10 @@ ml::DrPixelPostObjSuperResolution::~DrPixelPostObjSuperResolution()
 	ReleaseFrameGeneration();
 	ReleaseUpscale();
 
+#ifndef SWITCH2_EDITION
 	mm::Delete(DrawManager->GetSysMem(), MotionVectorsTarget);
+#endif
+
 	mm::Delete(DrawManager->GetSysMem(), ResolveTarget);
 	mm::Delete(DrawManager->GetSysMem(), HudlessTarget);
 	mm::Delete(DrawManager->GetSysMem(), HudlessSceneTarget);
@@ -263,8 +275,10 @@ void ml::DrPixelPostObjSuperResolution::InitializeTargets(ml::DrViewResizeState 
 
 	if (InState != ml::DrViewResizeState_Odd)
 	{
+#ifndef SWITCH2_EDITION
 		MotionVectorsTarget->InitializeColorTarget(RenderView.RenderWidth, RenderView.RenderHeight, grlib::Format_RG16F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture);
 		MotionVectorsTarget->SetDebugName("Upscale motion vectors");
+#endif
 
 		ResolveTarget->InitializeColorTarget(RenderView.OutputWidth, RenderView.OutputHeight, grlib::Format_R11G11B10F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture | grlib::TextureUsageFlag_Image | grlib::TextureUsageFlag_Transfer);
 		ResolveTarget->SetDebugName("Upscale resolve");
@@ -371,8 +385,8 @@ void ml::DrPixelPostObjSuperResolution::Update()
 		or UpscaleQuality != NewUpscaleQuality
 		or UpscaleOutputWidth != ResolveTarget->GetWidth()
 		or UpscaleOutputHeight != ResolveTarget->GetHeight()
-		or UpscaleRenderWidth != MotionVectorsTarget->GetWidth()
-		or UpscaleRenderHeight != MotionVectorsTarget->GetHeight())
+		or UpscaleRenderWidth != GetMotionVectorsTarget()->GetWidth()
+		or UpscaleRenderHeight != GetMotionVectorsTarget()->GetHeight())
 	{
 		ReleaseFrameGeneration();
 		ReleaseUpscale();
@@ -381,8 +395,8 @@ void ml::DrPixelPostObjSuperResolution::Update()
 		UpscaleQuality = NewUpscaleQuality;
 		UpscaleOutputWidth = ResolveTarget->GetWidth();
 		UpscaleOutputHeight = ResolveTarget->GetHeight();
-		UpscaleRenderWidth = MotionVectorsTarget->GetWidth();
-		UpscaleRenderHeight = MotionVectorsTarget->GetHeight();
+		UpscaleRenderWidth = GetMotionVectorsTarget()->GetWidth();
+		UpscaleRenderHeight = GetMotionVectorsTarget()->GetHeight();
 
 		if (UpscaleMethod == ml::DrUpscaleMethod_DLSS)
 		{
@@ -481,8 +495,8 @@ void ml::DrPixelPostObjSuperResolution::Update()
 		bFrameGeneration = bNewFrameGeneration;
 		FrameGenerationOutputWidth = View.OutputWidth;
 		FrameGenerationOutputHeight = View.OutputHeight;
-		FrameGenerationRenderWidth = MotionVectorsTarget->GetWidth();
-		FrameGenerationRenderHeight = MotionVectorsTarget->GetHeight();
+		FrameGenerationRenderWidth = GetMotionVectorsTarget()->GetWidth();
+		FrameGenerationRenderHeight = GetMotionVectorsTarget()->GetHeight();
 
 		if (bFrameGeneration and bSupportFrameGenerationDLSS)
 		{
@@ -550,7 +564,7 @@ void ml::DrPixelPostObjSuperResolution::Update()
 		ConstantsSl.clipToPrevClip = MatrixSl(ProjToPrevProjMatrixNoJitter);
 		ConstantsSl.prevClipToClip = MatrixSl(mm::Mat44::Invert(ProjToPrevProjMatrixNoJitter));
 		ConstantsSl.jitterOffset = VectorSl(ViewManager.GetHalfPixelJitter() * mm::Vec2(-View.RenderWidth, View.RenderHeight));
-		ConstantsSl.mvecScale = VectorSl(mm::Vec2::One);
+		ConstantsSl.mvecScale = VectorSl(mm::Vec2(MOTION_VECTOR_SCALE));
 		ConstantsSl.cameraPinholeOffset = VectorSl(mm::Vec2::Zero);
 		ConstantsSl.cameraPos = VectorSl(ViewManager.GetCameraPos());
 		ConstantsSl.cameraUp = VectorSl(CameraUp);
@@ -577,7 +591,10 @@ void ml::DrPixelPostObjSuperResolution::Render()
 {
 	if (IsEnableUpscale() or IsEnableFrameGeneration())
 	{
+#ifndef SWITCH2_EDITION
 		RenderMotionVectors();
+#endif
+
 		RenderCloudMotionVectors();
 	}
 
@@ -585,7 +602,7 @@ void ml::DrPixelPostObjSuperResolution::Render()
 	if (UpscaleMethod == ml::DrUpscaleMethod_DLSS or (bSupportFrameGenerationDLSS and IsEnableFrameGeneration()))
 	{
 		TagResourceSL(PixelManager->GetDepthStencilTarget(), sl::kBufferTypeDepth, ViewIndex);
-		TagResourceSL(MotionVectorsTarget, sl::kBufferTypeMotionVectors, DrawManager->GetActiveViewIndex());
+		TagResourceSL(GetMotionVectorsTarget(), sl::kBufferTypeMotionVectors, DrawManager->GetActiveViewIndex());
 	}
 
 	if (UpscaleMethod == ml::DrUpscaleMethod_DLSS)
@@ -686,9 +703,9 @@ void ml::DrPixelPostObjSuperResolution::RenderFrameGenerationEnd()
 		DispatchDesc.frameID = FrameGenerationFrameId;
 		DispatchDesc.commandList = grlib::PipelineVk::GetRenderCommandBuffer();
 		DispatchDesc.depth = ResourceFFX(PixelManager->GetDepthStencilTarget());
-		DispatchDesc.motionVectors = ResourceFFX(MotionVectorsTarget);
+		DispatchDesc.motionVectors = ResourceFFX(GetMotionVectorsTarget());
 		DispatchDesc.jitterOffset = VectorFFX(ViewManager.GetHalfPixelJitter() * mm::Vec2(-FrameGenerationRenderWidth, FrameGenerationRenderHeight));
-		DispatchDesc.motionVectorScale = VectorFFX(mm::Vec2(FrameGenerationRenderWidth, FrameGenerationRenderHeight));
+		DispatchDesc.motionVectorScale = VectorFFX(mm::Vec2(FrameGenerationRenderWidth, FrameGenerationRenderHeight) * MOTION_VECTOR_SCALE);
 		DispatchDesc.frameTimeDelta = ml::WorkCpu::GetFrameElapsedTime() * 1000.0f;
 		DispatchDesc.reset = ViewManager.IsSceneReset();
 		DispatchDesc.renderSize.width = FrameGenerationRenderWidth;
@@ -711,13 +728,14 @@ void ml::DrPixelPostObjSuperResolution::RenderFrameGenerationEnd()
 #endif
 }
 
+#ifndef SWITCH2_EDITION
 void ml::DrPixelPostObjSuperResolution::RenderMotionVectors()
 {
 	grlib::State::SetBlendStateOff();
 	grlib::State::SetCullModeOff();
 	grlib::State::SetDepthStateOff();
 	grlib::State::SetStencilState(true, grlib::ComparisonFunc_NotEqual, 0x20, 0x20, 0, grlib::StencilOp_Keep, grlib::StencilOp_Keep, grlib::StencilOp_Keep);
-	grlib::State::SetTargets(MotionVectorsTarget, PixelManager->GetDepthStencilTarget(), true);
+	grlib::State::SetTargets(GetMotionVectorsTarget(), PixelManager->GetDepthStencilTarget(), true);
 
 	ml::DrAPCache& APCache = DrawManager->GetAPCache();
 	ml::DrShdDataManager& ShaderDataManager = DrawManager->GetShaderManager().GetDataManager();
@@ -736,6 +754,7 @@ void ml::DrPixelPostObjSuperResolution::RenderMotionVectors()
 	ShaderDataManager.BindScreenQuadTex();
 	ShaderDataManager.DrawScreenQuad();
 }
+#endif
 
 void ml::DrPixelPostObjSuperResolution::RenderCloudMotionVectors()
 {
@@ -743,7 +762,7 @@ void ml::DrPixelPostObjSuperResolution::RenderCloudMotionVectors()
 	grlib::State::SetCullModeOff();
 	grlib::State::SetDepthStateOff();
 	grlib::State::SetStencilState(true, grlib::ComparisonFunc_Equal, 0x20, 0x20, 0, grlib::StencilOp_Keep, grlib::StencilOp_Keep, grlib::StencilOp_Keep);
-	grlib::State::SetTargets(MotionVectorsTarget, PixelManager->GetDepthStencilTarget(), true);
+	grlib::State::SetTargets(GetMotionVectorsTarget(), PixelManager->GetDepthStencilTarget(), true);
 
 	ml::DrAPCache& APCache = DrawManager->GetAPCache();
 	ml::DrShdDataManager& ShaderDataManager = DrawManager->GetShaderManager().GetDataManager();
@@ -759,8 +778,8 @@ void ml::DrPixelPostObjSuperResolution::RenderCloudMotionVectors()
 
 	if (UniformUtil.BeginUniformBlock())
 	{
-		uint16 TargetWidth = MotionVectorsTarget->GetWidth();
-		uint16 TargetHeight = MotionVectorsTarget->GetHeight();
+		uint16 TargetWidth = GetMotionVectorsTarget()->GetWidth();
+		uint16 TargetHeight = GetMotionVectorsTarget()->GetHeight();
 
 		UniformUtil.SetValueVec4("gFragToUV", 1.0f / TargetWidth, 1.0f / TargetHeight, 0.0f, 0.0f);
 		UniformUtil.SetValueMat44("gProjInv", ViewManager.GetInvProjMatrix(true));
@@ -777,6 +796,10 @@ void ml::DrPixelPostObjSuperResolution::RenderCloudMotionVectors()
 
 	ShaderDataManager.BindScreenQuadTex();
 	ShaderDataManager.DrawScreenQuad();
+
+#ifdef SWITCH2_EDITION
+	grlib::State::BarrierColorRead(GetMotionVectorsTarget());
+#endif
 }
 
 void ml::DrPixelPostObjSuperResolution::RenderResolve()
@@ -788,7 +811,7 @@ void ml::DrPixelPostObjSuperResolution::RenderResolve()
 		const sl::BaseStructure* Inputs[] = { &ViewportHandle };
 
 		grlib::PipelineVk::EndRendering();
-		grlib::State::BarrierColorRead(MotionVectorsTarget);
+		grlib::State::BarrierColorRead(GetMotionVectorsTarget());
 		grlib::State::BarrierDepthStencilRead(PixelManager->GetDepthStencilTarget());
 
 #pragma region NVIDIA_CRAP_DRIVERS
@@ -855,10 +878,10 @@ void ml::DrPixelPostObjSuperResolution::RenderResolve()
 		DispatchDesc.commandList = grlib::PipelineVk::GetRenderCommandBuffer();
 		DispatchDesc.color = ResourceFFX(PixelManager->GetColorTarget(ml::DrPixelColorTargetType_HDR));
 		DispatchDesc.depth = ResourceFFX(PixelManager->GetDepthStencilTarget());
-		DispatchDesc.motionVectors = ResourceFFX(MotionVectorsTarget);
+		DispatchDesc.motionVectors = ResourceFFX(GetMotionVectorsTarget());
 		DispatchDesc.output = ResourceFFX(ResolveTarget);
 		DispatchDesc.jitterOffset = VectorFFX(ViewManager.GetHalfPixelJitter() * mm::Vec2(-UpscaleRenderWidth, UpscaleRenderHeight));
-		DispatchDesc.motionVectorScale = VectorFFX(mm::Vec2(UpscaleRenderWidth, UpscaleRenderHeight));
+		DispatchDesc.motionVectorScale = VectorFFX(mm::Vec2(UpscaleRenderWidth, UpscaleRenderHeight) * MOTION_VECTOR_SCALE);
 		DispatchDesc.reset = ViewManager.IsSceneReset();
 		DispatchDesc.enableSharpening = false;
 		DispatchDesc.frameTimeDelta = ml::WorkCpu::GetFrameElapsedTime() * 1000.0f;
@@ -953,6 +976,15 @@ bool ml::DrPixelPostObjSuperResolution::GetRenderResolution(uint16 InOutputWidth
 	}
 
 	return false;
+}
+
+grlib::ColorTarget* ml::DrPixelPostObjSuperResolution::GetMotionVectorsTarget() const
+{
+#ifdef SWITCH2_EDITION
+	return PixelManager->GetColorTarget(ml::DrPixelColorTargetType_Velocity);
+#else
+	return MotionVectorsTarget;
+#endif
 }
 
 grlib::ColorTarget* ml::DrPixelPostObjSuperResolution::GetFrameGenerationTarget() const

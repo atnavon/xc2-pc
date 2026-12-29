@@ -90,7 +90,7 @@ struct GfMenuOptionsListInfo
 	uint16 CaptionId;
 	uint8 DefaultLevel;
 	uint8 MaxLevel;
-	uint16 ValueIds[8];
+	uint16 ValueIds[9];
 };
 
 struct GfMenuOptionsSliderInfo
@@ -126,7 +126,7 @@ static constexpr GfMenuOptionsListInfo HDRCalibrationInfo =
 
 static constexpr GfMenuOptionsListInfo LanguageInfo =
 {
-	GfMenuPcMsgId_Language, GfMenuPcMsgId_LanguageCaption, 1, 8, { GfMenuPcMsgId_LanguageEnglish, GfMenuPcMsgId_LanguageFrench, GfMenuPcMsgId_LanguageGerman, GfMenuPcMsgId_LanguageItalian, GfMenuPcMsgId_LanguageSpanish, GfMenuPcMsgId_LanguageJapanese, GfMenuPcMsgId_LanguageChineseSimplified, GfMenuPcMsgId_LanguageChineseTraditional }
+	GfMenuPcMsgId_Language, GfMenuPcMsgId_LanguageCaption, 1, 9, { GfMenuPcMsgId_LanguageEnglish, GfMenuPcMsgId_LanguageFrench, GfMenuPcMsgId_LanguageGerman, GfMenuPcMsgId_LanguageItalian, GfMenuPcMsgId_LanguageSpanish, GfMenuPcMsgId_LanguageJapanese, GfMenuPcMsgId_LanguageChineseSimplified, GfMenuPcMsgId_LanguageChineseTraditional, GfMenuPcMsgId_LanguageKorean }
 };
 
 static constexpr GfMenuOptionsSliderInfo HUDScaleInfo =
@@ -153,6 +153,7 @@ static constexpr fw::LanguageType LanguageValues[] =
 	fw::LanguageType_JP,
 	fw::LanguageType_CN,
 	fw::LanguageType_TW,
+	fw::LanguageType_KO,
 };
 
 template <typename TType, uint32 TCount>

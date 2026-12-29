@@ -1743,7 +1743,7 @@ uint32 btl::TalkManager::DecideVoId(btl::CharacterHandle InCharacterHandle, uint
 					bConditionResult = btl::Utility::IsSatisfyCondition(btl::ConditionType_ChainAttack);
 					break;
 				case 15:
-					bConditionResult = InParam1 != 0 and (InParam1 < 60 or InParam1 > 500);
+					bConditionResult = InParam1 != 0 and (InParam1 < 60 or InParam1 > 500 or mm::OneOf(InParam1, 231, 232));
 					break;
 				case 16:
 					bConditionResult = InParam1 == 0 or (InParam1 > 60 and InParam1 < 100);

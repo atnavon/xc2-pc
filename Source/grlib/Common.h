@@ -10,7 +10,9 @@ constexpr uint32 VERTEX_BUFFER_MAX = 4;
 constexpr uint32 VERTEX_ATTRIBUTE_MAX = 16;
 constexpr uint32 UNIFORM_BLOCK_MAX = 10;
 constexpr uint32 STORAGE_BUFFER_MAX = 10;
+#ifndef SWITCH2_EDITION
 constexpr uint32 STREAM_OUT_BUFFER_MAX = 4;
+#endif
 constexpr uint32 TEXTURE_MAX = 32;
 constexpr uint32 IMAGE_MAX = 10;
 constexpr uint32 GPU_QUERY_MAX = 2048;
@@ -124,7 +126,9 @@ enum BufferUsageFlags : uint32
 	BufferUsageFlag_Storage = 0x2,
 	BufferUsageFlag_Vertex = 0x4,
 	BufferUsageFlag_Index = 0x8,
+#ifndef SWITCH2_EDITION
 	BufferUsageFlag_StreamOut = 0x10,
+#endif
 	BufferUsageFlag_TextureRead = 0x20,
 };
 

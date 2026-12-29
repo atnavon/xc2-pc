@@ -332,7 +332,11 @@ void GfMenuObjShop::Initialize()
 	GfMenuReferenceAdapter::Create(InnLayAcc[TXT_inn_action_money$02], InnLongRestPriceRef, true);
 
 	GfMenuObjUtil::CreateSyncPlugin(InnLayAcc[IMG_inn_action_cursor_base], InnLayAcc[LAY_inn_action_cursor], ui::ObjSyncFlag_PositionCenter | ui::ObjSyncFlag_Disp);
+#ifdef SWITCH2_EDITION
+	GfMenuObjUtil::CreateFitPlugin(InnLayAcc[IMG_inn_bg], InnLayAcc[LAY_inn_action], ui::ObjFitFlag_Additive | ui::ObjFitFlag_KeepWidth | ui::ObjFitFlag_LargeHeight, mm::Vec2i16(0, 28));
+#else
 	GfMenuObjUtil::CreateFitPlugin(InnLayAcc[IMG_inn_bg], InnLayAcc[LAY_inn_action], ui::ObjFitFlag_Additive | ui::ObjFitFlag_KeepWidth);
+#endif
 
 	ui::ObjAcc OrbLayAcc = MainLayAcc[LAY_orb];
 	ui::ObjAcc OrbItemListLayAcc = OrbLayAcc[LAY_orb_item_list];

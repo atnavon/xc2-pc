@@ -15,6 +15,7 @@
 #include "GfMenuCommon.h"
 #include "GfMenuManager.h"
 #include "GfMenuObjUtil.h"
+#include "GfMomoManager.h"
 #include "GfObjCommon.h"
 
 #include "bdat/Sheet.h"
@@ -149,6 +150,11 @@ void GfMenuBladeList::SetupFromDriver(const GfMenuBladeListDriverParams& InParam
 			return true;
 		}
 		else if (IterBladeId == GfBladeId_Zantetsu_Metsu)
+		{
+			return true;
+		}
+
+		if (GfDataBlade::IsDisableMomo(IterBladeId))
 		{
 			return true;
 		}
@@ -304,7 +310,7 @@ void GfMenuBladeList::SetupFromTeam(const GfMenuBladeListTeamParams& InParams)
 					return not GfGameUtil::IsEnableBladeDlc(GfBladeId_Elma) or not GfGameManager::IsEnableElmaField();
 				}
 
-				return false;
+				return GfDataBlade::IsDisableMomo(IterBladeId);
 			});
 
 			if (InParams.bEmptySpots)
@@ -381,7 +387,7 @@ void GfMenuBladeList::SetupFromReleasable(const GfMenuBladeListReleasableParams&
 			return true;
 		}
 
-		return false;
+		return GfDataBlade::IsDisableMomo(IterBladeId);
 	});
 
 	Initialize(GfMem_Program, InParams);
@@ -414,6 +420,10 @@ void GfMenuBladeList::SetupFromBook(const GfMenuBladeListBookParams& InParams)
 		{
 			return true;
 		}
+		else if (GfMomoManager::IsMomo(IterBladeId))
+		{
+			return true;
+		}
 		else if (GfDataBlade::IsIraBlade(IterBladeId))
 		{
 			if (not GfGameUtil::IsEnableIraBlade())
@@ -441,6 +451,12 @@ void GfMenuBladeList::SetupFromBook(const GfMenuBladeListBookParams& InParams)
 		BladeIds.Add(GfBladeId_Hibana);
 		BladeIds.Add(GfBladeId_Kamuya);
 		BladeIds.Add(GfBladeId_Elma);
+	}
+
+	if (GfMomoManager::IsEnable())
+	{
+		BladeIds.Add(GfBladeId_Momo);
+		BladeIds.Add(GfBladeId_MomoImaginary);
 	}
 
 	Initialize(GfMem_Program, InParams);

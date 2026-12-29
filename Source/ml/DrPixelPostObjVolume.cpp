@@ -16,6 +16,12 @@
 #include "grlib/State.h"
 #include "grlib/UniformUtility.h"
 
+#ifdef SWITCH2_EDITION
+static constexpr float GOD_RAY_STEP_COUNT = 64.0f;
+#else
+static constexpr float GOD_RAY_STEP_COUNT = 32.0f;
+#endif
+
 ml::DrPixelPostObjVolume::DrPixelPostObjVolume(ml::DrManager* InDrawManager, ml::DrPixelManager* InPixelManager, ml::DrPixelPostManager* InPixelPostManager)
 	: ml::DrPixelPostObj(InDrawManager, InPixelManager, InPixelPostManager)
 {
@@ -189,7 +195,7 @@ void ml::DrPixelPostObjVolume::RenderVolume()
 		ScreenPos.Y = mm::Math::Sat(0.5f - (ScreenPos.Y * 0.5f));
 
 		UniformUtil.SetValueVec4("tarUV", ScreenPos.X, ScreenPos.Y, 0.0f, 0.0f);
-		UniformUtil.SetValueVec4("ratio", PostParams.GodRayWeight, PostParams.GodRayDecay, PostParams.GodRayStrength / 32.0f, 0.0f);
+		UniformUtil.SetValueVec4("ratio", PostParams.GodRayWeight, PostParams.GodRayDecay, PostParams.GodRayStrength / GOD_RAY_STEP_COUNT, 0.0f);
 
 		UniformUtil.EndUniformBlock();
 	}

@@ -18,6 +18,7 @@
 #include "gf/GfDataObjAcc.h"
 #include "gf/GfGameParty.h"
 #include "gf/GfGameUtil.h"
+#include "gf/GfMomoManager.h"
 #include "gf/GfObjUtil.h"
 
 btl::PlayerParameter::PlayerParameter()
@@ -62,7 +63,7 @@ void btl::PlayerParameter::Initialize(GfObjHandle InObjHandle, btl::CharacterPar
 	}
 	else
 	{
-		ArtsPaletteCount = GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE;
+		ArtsPaletteCount = GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO;
 	}
 
 	ArtsPalettes = mm::NewN<btl::ArtsPaletteData>(MM_TAG_ALLOC(GfMem_Program), ArtsPaletteCount);
@@ -323,6 +324,29 @@ void btl::PlayerParameter::UpdateBuddy()
 				}
 			}
 		}
+
+		if (GfMomoManager::IsMomo(NewBuddyObjHandle))
+		{
+			uint32 CurrentBladeSlot = GfDataObjAcc(ObjHandle).GetCurrentBladeSlot();
+			btl::ArtsPaletteData& SrcArtsPalette = GetArtsPalette(CurrentBladeSlot);
+
+			for (uint32 i = 0; i < GfMomoManager::MODE_COUNT; ++i)
+			{
+				uint32 ModeBladeSlot = GfMomoManager::GetModeInfoByIndex(i).BladeSlot;
+
+				if (ModeBladeSlot == CurrentBladeSlot)
+				{
+					continue;
+				}
+
+				btl::ArtsPaletteData& DstArtsPalette = GetArtsPalette(ModeBladeSlot);
+
+				for (uint32 j = 0; j < btl::ARTS_SLOT_MAX; ++j)
+				{
+					DstArtsPalette.GetSlot(j).SetRecastRate(SrcArtsPalette.GetSlot(j).GetRecastRate());
+				}
+			}
+		}
 	}
 
 	bool bDummyBuddy = false;
@@ -376,6 +400,18 @@ uint32 btl::PlayerParameter::GetWeaponId(uint32 InBladeSlot) const
 {
 	GfDataObjAcc DriverDataAcc(IsBlade() ? BuddyObjHandle : ObjHandle);
 
+	uint32 BladeId = DriverDataAcc.GetBladeId(InBladeSlot);
+
+	if (InBladeSlot != GF_DRIVER_BLADE_SLOT_MOMO)
+	{
+		BladeId = GfMomoManager::GetCurrentBladeId(BladeId);
+	}
+
+	if (GfMomoManager::IsMomo(BladeId))
+	{
+		return GfDataBlade::GetWeaponItemId(BladeId);
+	}
+
 	return DriverDataAcc.GetWeaponItemId(InBladeSlot);
 }
 
@@ -408,7 +444,7 @@ btl::ArtsPaletteData& btl::PlayerParameter::GetArtsPalette(uint32 InIndex)
 		}
 		else
 		{
-			InIndex = GetActiveBladeSlot();
+			InIndex = GfDataObjAcc(ObjHandle).GetCurrentBladeSlot();
 		}
 	}
 

@@ -400,7 +400,7 @@ void ui::StreamManager::Start(uint32 InListHandle, ui::ObjHandle InObjHandle, ui
 	{
 		ImageObj->SetStreaming(true);
 
-		if (not PrevResource)
+		if (PrevResource)
 		{
 			ImageObj->SetImageData(FallbackResource->GetAssetData());
 		}

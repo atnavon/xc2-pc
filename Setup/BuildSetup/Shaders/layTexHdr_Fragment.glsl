@@ -12,6 +12,16 @@
 #define SECOND_INPUT_COUNT 0
 #endif
 
+#ifdef SWITCH2_EDITION
+#define SECOND_INPUT_LOCATION (MASK_INPUT_COUNT + 2)
+#define UV_INPUT_LOCATION (MASK_INPUT_COUNT + 1)
+#define COLOR_INPUT_LOCATION MASK_INPUT_COUNT
+#else
+#define SECOND_INPUT_LOCATION MASK_INPUT_COUNT
+#define UV_INPUT_LOCATION (MASK_INPUT_COUNT + SECOND_INPUT_COUNT)
+#define COLOR_INPUT_LOCATION (MASK_INPUT_COUNT + SECOND_INPUT_COUNT + 1)
+#endif
+
 layout (binding = 0, std140) uniform _U_MENU
 {
 	vec4 gPosCalc[2];
@@ -33,7 +43,7 @@ layout (binding = 3, std140) uniform _U_SETX
 
 layout (binding = 2) uniform sampler2D sect;
 
-layout (location = MASK_INPUT_COUNT) in vec4 inSecondUV;
+layout (location = SECOND_INPUT_LOCATION) in vec4 inSecondUV;
 #endif
 
 #if MENU_MASKOBJ_TYPE == 2
@@ -42,8 +52,8 @@ layout (binding = 3) uniform sampler2D mskt;
 layout (location = 0) in vec4 inMaskUV;
 #endif
 
-layout (location = MASK_INPUT_COUNT + SECOND_INPUT_COUNT) in vec4 inUV;
-layout (location = MASK_INPUT_COUNT + SECOND_INPUT_COUNT + 1) in vec4 inColor;
+layout (location = UV_INPUT_LOCATION) in vec4 inUV;
+layout (location = COLOR_INPUT_LOCATION) in vec4 inColor;
 
 layout (location = 0) out vec4 outColor;
 

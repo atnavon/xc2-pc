@@ -50,6 +50,7 @@
 #include "grlib/ImmediateUniformBlock.h"
 #include "grlib/State.h"
 #include "grlib/Texture.h"
+#include "grlib/UniformUtility.h"
 #include "grlib/VertexBuffer.h"
 
 #include "mm/Function.h"
@@ -2723,6 +2724,41 @@ void ml::DrMdoCtlRender::RenderMeshShadow(const ml::bin::DrMdoMesh* InBinMesh, b
 	DrawMesh(InBinMesh, true);
 }
 
+void ml::DrMdoCtlRender::RenderMpfStreamOut(ml::DrShdDataMpfType InMpfType, uint32 InVertexCount, uint32 InInstanceCount)
+{
+	ml::DrShdDataManager& ShaderDataManager = DrawManager->GetShaderManager().GetDataManager();
+	grlib::Buffer1* StreamOutBuffer = ShaderDataManager.GetStreamOutBuffer(0);
+
+	grlib::State::BarrierOrderPrimitives();
+	grlib::State::SetRasterizerDiscard(true);
+
+#ifdef SWITCH2_EDITION
+	grlib::UniformUtility UniformUtility(ShaderDataManager.GetMpfShader(InMpfType).GetActiveProgram(), "U_MpfVtx");
+
+	if (grlib::BufferWriter Writer = UniformUtility.BeginUniformBlock())
+	{
+		Writer.UInt32(InVertexCount);
+
+		UniformUtility.EndUniformBlock();
+	}
+
+	StreamOutBuffer->BindStorageBuffer(0);
+
+	ShaderDataManager.DrawPoints(InVertexCount, InInstanceCount);
+#else
+	StreamOutBuffer->BindStreamOut(0);
+
+	grlib::State::BeginStreamOut(grlib::PrimitiveType_PointList);
+
+	ShaderDataManager.DrawPoints(InVertexCount, InInstanceCount);
+
+	grlib::State::EndStreamOut();
+#endif
+
+	grlib::State::SetRasterizerDiscard(false);
+	grlib::State::BarrierOrderPrimitives();
+}
+
 void ml::DrMdoCtlRender::RenderMeshMpf(const ml::bin::DrMdoMesh* InBinMesh, const ml::DrMdoMpfObjectRenderData& InObjectRenderData, grlib::InstanceBuffer2* InInstanceBuffer)
 {
 	ml::DrAPCache& APCache = DrawManager->GetAPCache();
@@ -2802,17 +2838,7 @@ void ml::DrMdoCtlRender::RenderMeshMpf(const ml::bin::DrMdoMesh* InBinMesh, cons
 			StreamOutStride = GetMpfStreamOutSize();
 		}
 
-		StreamOutBuffer->BindStreamOut(0);
-
-		grlib::State::BarrierOrderPrimitives();
-		grlib::State::SetRasterizerDiscard(true);
-		grlib::State::BeginStreamOut(grlib::PrimitiveType_PointList);
-
-		ShaderDataManager.DrawPoints(VertexCount, InObjectRenderData.ClusterCount);
-
-		grlib::State::EndStreamOut();
-		grlib::State::SetRasterizerDiscard(false);
-		grlib::State::BarrierOrderPrimitives();
+		RenderMpfStreamOut(ml::DrShdDataMpfType(BinMaterial->StreamOutType), VertexCount, InObjectRenderData.ClusterCount);
 
 		SetupMpfRender(BinMaterial, SamplerData, false, ml::DrShdDataMpfType(BinMaterial->DrawType));
 
@@ -2926,17 +2952,7 @@ void ml::DrMdoCtlRender::RenderMeshDepthMpf(const ml::bin::DrMdoMesh* InBinMesh,
 			StreamOutStride = GetMpfStreamOutSize();
 		}
 
-		StreamOutBuffer->BindStreamOut(0);
-
-		grlib::State::BarrierOrderPrimitives();
-		grlib::State::SetRasterizerDiscard(true);
-		grlib::State::BeginStreamOut(grlib::PrimitiveType_PointList);
-
-		ShaderDataManager.DrawPoints(VertexCount, InObjectRenderData.ClusterCount);
-
-		grlib::State::EndStreamOut();
-		grlib::State::SetRasterizerDiscard(false);
-		grlib::State::BarrierOrderPrimitives();
+		RenderMpfStreamOut(ml::DrShdDataMpfType(BinMaterial->StreamOutType), VertexCount, InObjectRenderData.ClusterCount);
 
 		SetupMpfRender(BinMaterial, SamplerData, false, ml::DrShdDataMpfType(BinMaterial->DepthType));
 

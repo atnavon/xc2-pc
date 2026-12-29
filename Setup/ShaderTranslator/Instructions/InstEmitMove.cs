@@ -71,9 +71,14 @@ namespace ShaderTranslator.Instructions
         {
             InstS2r op = context.GetOp<InstS2r>();
 
+            EmitS2r(context, op.SReg, op.Dest);
+        }
+
+        private static void EmitS2r(EmitterContext context, SReg register, int rd)
+        {
             Operand src;
 
-            switch (op.SReg)
+            switch (register)
             {
                 case SReg.LaneId:
                     src = EmitLoadSubgroupLaneId(context);
@@ -162,7 +167,7 @@ namespace ShaderTranslator.Instructions
                     break;
             }
 
-            context.Copy(GetDest(op.Dest), src);
+            context.Copy(GetDest(rd), src);
         }
 
         private static Operand EmitLoadSubgroupLaneId(EmitterContext context)

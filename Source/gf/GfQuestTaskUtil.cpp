@@ -34,6 +34,7 @@
 #include "GfGameObjManager.h"
 #include "GfItemBox.h"
 #include "GfItemUtil.h"
+#include "GfMomoManager.h"
 #include "GfObjAcc.h"
 #include "GfObjSetup.h"
 #include "GfObjUtil.h"
@@ -749,6 +750,7 @@ void GfQuestTaskUtil::UpdateUseItemTask(uint32 InItemId, uint32 InDriverId)
 	GfBladeIdList BladeIdList;
 
 	GfDataBlade::GetListDriver(BladeIdList, InDriverId);
+	GfMomoManager::AddOtherBladeId(BladeIdList);
 
 	for (uint32 i = 0; i < GfQuestManager::GetOrderAchievementQuestCount(); ++i)
 	{

@@ -470,6 +470,7 @@ GfObjHandle GfObjManager::CreateHandle(uint32 InIndex, uint32 InFixedIndex)
 GfObjHandle GfObjManager::CreateObj(GfObjType InType, const GfObjParams& InParams)
 {
 	if (not GfObjUseIsParty(InParams.Use)
+		and not GfObjUseIsPartyMomo(InParams.Use)
 		and not GfObjUseIsSalvage(InParams.Use)
 		and not GfObjUseIsEvent(InParams.Use)
 		and not GfObjUseIsUI(InParams.Use))

@@ -18,7 +18,9 @@ inline constexpr uint32 GF_DRIVER_MAX = 16;
 inline constexpr uint32 GF_DRIVER_BLADE_SLOT_MAX = 3;
 inline constexpr uint32 GF_DRIVER_BLADE_SLOT_HIKARI = 3;
 inline constexpr uint32 GF_DRIVER_BLADE_SLOT_PNEUMA = 4;
+inline constexpr uint32 GF_DRIVER_BLADE_SLOT_MOMO = 5;
 inline constexpr uint32 GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE = 5;
+inline constexpr uint32 GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO = 6;
 inline constexpr uint32 GF_BLADE_WEAPON_SLOT_MAX = 4;
 inline constexpr uint32 GF_DRIVER_LEVEL_MAX = 99;
 inline constexpr uint32 GF_DRIVER_HP_MAX = 9999;
@@ -65,7 +67,7 @@ inline constexpr uint32 GF_ENEMY_AGI_MAX = 999;
 inline constexpr uint32 GF_ENEMY_LUK_MAX = 999;
 inline constexpr uint32 GF_ENEMY_ARTS_MAX = 16;
 
-inline constexpr uint32 GF_WEAPON_TYPE_MAX = 36;
+inline constexpr uint32 GF_WEAPON_TYPE_MAX = 38;
 inline constexpr uint32 GF_WEAPON_TYPE_ARTS_MAX = 4;
 
 inline constexpr uint32 GF_ITEM_STACK_MAX = 999;
@@ -239,6 +241,8 @@ enum GfBladeId : uint16
 	GfBladeId_Hibana = 1109,
 	GfBladeId_ShinDummy_Challenge = 1110,
 	GfBladeId_Elma = 1111,
+	GfBladeId_Momo = 1113,
+	GfBladeId_MomoImaginary = 1114,
 	GfBladeId_END = 1999,
 };
 
@@ -628,6 +632,23 @@ enum GfIconId : uint16
 	GfIconId_CommonBladeBrute4 = 277,
 	GfIconId_CommonBladeAnimal1 = 278,
 	GfIconId_CommonBladeAnimal2 = 279,
+#ifdef SWITCH2_EDITION
+	GfIconId_Treasure = 413,
+	GfIconId_Scenario = 416,
+	GfIconId_Quest = 417,
+	GfIconId_Objective = 418,
+	GfIconId_ShopMercenaries = 420,
+	GfIconId_ShopExchangeQuest = 421,
+	GfIconId_ShopExchangeCook = 427,
+	GfIconId_ShopExchangeCraft = 428,
+	GfIconId_ShopWeaponChip = 431,
+	GfIconId_ShopInn = 432,
+	GfIconId_ShopOrb = 433,
+	GfIconId_Access = 454,
+	GfIconId_ScenarioMini = 456,
+	GfIconId_QuestMini = 457,
+	GfIconId_ObjectiveMini = 458,
+#else
 	GfIconId_Treasure = 412,
 	GfIconId_Scenario = 415,
 	GfIconId_Quest = 416,
@@ -643,6 +664,7 @@ enum GfIconId : uint16
 	GfIconId_ScenarioMini = 455,
 	GfIconId_QuestMini = 456,
 	GfIconId_ObjectiveMini = 457,
+#endif
 };
 
 enum GfMountId : uint16

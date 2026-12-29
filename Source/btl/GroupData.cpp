@@ -81,7 +81,7 @@ void btl::GroupData::Update(const btl::GroupDataUpdateParams& InParams)
 
 			Flags.Clear(btl::GroupFlag_BladeChange);
 
-			for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+			for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 			{
 				if (btl::Character* BladeCharacter = btl::CharacterManager::GetCharacter(GfGameParty::GetHandleBlade(Index, i)))
 				{
@@ -98,7 +98,7 @@ void btl::GroupData::Update(const btl::GroupDataUpdateParams& InParams)
 			}
 		}
 
-		for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+		for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 		{
 			Blades[i].GetKizunaGauge().SetLockAdd(i == BuddyBladeIndex and bShackleBlade);
 		}
@@ -131,7 +131,7 @@ void btl::GroupData::Update(const btl::GroupDataUpdateParams& InParams)
 
 					if (btl::BattleGlobal::IsAlwaysHikari())
 					{
-						for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+						for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 						{
 							if (Blades[i].GetBladeId() == GfBladeId_Hikari)
 							{
@@ -143,7 +143,7 @@ void btl::GroupData::Update(const btl::GroupDataUpdateParams& InParams)
 					Flags.Set(btl::GroupFlag_KizunaUpdate);
 				}
 
-				for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+				for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 				{
 					btl::GroupBladeData& GroupBlade = Blades[i];
 
@@ -169,7 +169,7 @@ void btl::GroupData::Update(const btl::GroupDataUpdateParams& InParams)
 	}
 	else
 	{
-		for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+		for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 		{
 			Blades[i].ResetElapsed();
 		}
@@ -193,7 +193,7 @@ void btl::GroupData::Reset(GfObjHandle InObjHandle)
 	{
 		uint32 DriverId = GfGameParty::GetDriverId(Index);
 
-		for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+		for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 		{
 			uint32 BladeId = GfGameParty::GetBladeId(Index, i);
 
@@ -324,7 +324,7 @@ void btl::GroupData::ResetArtsPermit()
 
 void btl::GroupData::ProgressCoolTime(float InDeltaTime)
 {
-	for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+	for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 	{
 		if (i != BuddyBladeIndex)
 		{
@@ -335,7 +335,7 @@ void btl::GroupData::ProgressCoolTime(float InDeltaTime)
 
 void btl::GroupData::FinishCoolTime()
 {
-	for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++i)
+	for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++i)
 	{
 		Blades[i].FinishCoolTime();
 	}
@@ -368,8 +368,13 @@ void btl::GroupData::SyncHomuraData(uint32 InBladeSlot, uint32 InHomuraSlot)
 
 	const btl::GroupBladeData& SourceBlade = Blades[InBladeSlot];
 
-	Blades[SyncSlot1].SyncHomuraData(SourceBlade);
-	Blades[SyncSlot2].SyncHomuraData(SourceBlade);
+	Blades[SyncSlot1].SyncData(SourceBlade);
+	Blades[SyncSlot2].SyncData(SourceBlade);
+}
+
+void btl::GroupData::SyncMomoData(uint32 InBladeSlot, uint32 InOtherBladeSlot)
+{
+	Blades[InOtherBladeSlot].SyncData(Blades[InBladeSlot]);
 }
 
 GfObjHandle btl::GroupData::GetObjHandle() const

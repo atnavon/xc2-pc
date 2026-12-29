@@ -43,6 +43,7 @@
 #include "GfMenuReference.h"
 #include "GfMenuSoundManager.h"
 #include "GfMercenariesCommon.h"
+#include "GfMomoManager.h"
 #include "GfObjAcc.h"
 #include "GfObjCommon.h"
 #include "GfObjPropertyCharacter.h"
@@ -124,7 +125,7 @@ ui::ObjPluginDock* GfMenuObjUtil::CreateDockPlugin(ui::ObjHandle InObjHandle, ui
 	return Plugin;
 }
 
-ui::ObjPluginFit* GfMenuObjUtil::CreateFitPlugin(ui::ObjHandle InObjHandle, ui::ObjHandle InTargetHandle, ui::ObjFitFlags InFlags, const mm::Vec2i16& InBorder, const mm::Vec2i16& InSizeMin, const mm::Vec2i16& InSizeAdd)
+ui::ObjPluginFit* GfMenuObjUtil::CreateFitPlugin(ui::ObjHandle InObjHandle, ui::ObjHandle InTargetHandle, ui::ObjFitFlags InFlags, const mm::Vec2i16& InBorder, const mm::Vec2i16& InSizeMin, const mm::Vec2i16& InSizeAdd, uint16 InBorderReduction)
 {
 	ui::ObjPluginFit* Plugin = ui::ObjPluginFit::Create(InObjHandle);
 
@@ -137,6 +138,7 @@ ui::ObjPluginFit* GfMenuObjUtil::CreateFitPlugin(ui::ObjHandle InObjHandle, ui::
 	Plugin->SetBorder(InBorder);
 	Plugin->SetSizeMin(InSizeMin);
 	Plugin->SetSizeAdd(InSizeAdd);
+	Plugin->SetBorderReduction(InBorderReduction);
 	Plugin->SetFlags(InFlags);
 
 	return Plugin;
@@ -928,7 +930,7 @@ uint32 GfMenuObjUtil::GetBladeIdFromPartySlot(uint32 InPartyIndex, uint32 InSlot
 		{
 			GfDataObjAcc DriverDataAcc(GfObjType_Driver, GfDataParty::GetDriverId(InPartyIndex));
 
-			return DriverDataAcc.GetBladeId(BladeSlot);
+			return GfMomoManager::GetCurrentBladeId(DriverDataAcc.GetBladeId(BladeSlot));
 		}
 	}
 
@@ -1151,6 +1153,11 @@ void GfMenuObjUtil::SetFavorite(uint32 InBladeId, bool bInEnable)
 		GfDataBlade::SetFavorite(GfBladeId_HanaJK, bInEnable);
 		GfDataBlade::SetFavorite(GfBladeId_HanaJD, bInEnable);
 	}
+	else if (GfMomoManager::IsMomo(InBladeId))
+	{
+		GfDataBlade::SetFavorite(GfBladeId_Momo, bInEnable);
+		GfDataBlade::SetFavorite(GfBladeId_MomoImaginary, bInEnable);
+	}
 	else
 	{
 		GfDataBlade::SetFavorite(InBladeId, bInEnable);
@@ -1348,7 +1355,8 @@ bool GfMenuObjUtil::IsLastBlade(uint32 InBladeId, const GfMenuBladeList* InExclu
 	uint32 CreatorDriverId = GfDataBlade::GetCreatorDriverId(InBladeId);
 	uint32 BladeCount = BladeIds.CountWhere([&](uint32 IterBladeId)
 	{
-		if (IterBladeId != GfBladeId_Suzaku and GfDataBlade::IsReleaseLock(IterBladeId))
+		if (not mm::OneOf(IterBladeId, GfBladeId_Suzaku, GfBladeId_Momo, GfBladeId_MomoImaginary)
+			and GfDataBlade::IsReleaseLock(IterBladeId))
 		{
 			return false;
 		}

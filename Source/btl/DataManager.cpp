@@ -30,6 +30,7 @@
 #include "gf/GfGameParty.h"
 #include "gf/GfMenuObjBuff.h"
 #include "gf/GfMenuObjPartyStatus.h"
+#include "gf/GfMomoManager.h"
 #include "gf/GfObj.h"
 #include "gf/GfObjUtil.h"
 #include "gf/GfSaveData.h"
@@ -325,6 +326,8 @@ static constexpr EnhanceEffectInfo EnhanceEffectTable[] =
 	{ btl::EnhanceType_COUNT },
 	{ btl::EnhanceType_COUNT },
 	{ btl::EnhanceType_KizunaMaxDamageUpAvoidUp, 1, 2, false, OffsetMode_None, btl::EnhanceRateMode_Percent, btl::EnhanceCombineMode_Add },
+	{ btl::EnhanceType_COUNT },
+	{ btl::EnhanceType_CriticalDamageUpHitHealParty, 1, 2, false, OffsetMode_None, btl::EnhanceRateMode_Percent, btl::EnhanceCombineMode_Add },
 };
 
 void btl::DataManager::PreUpdate(const fw::UpdateInfo& InUpdateInfo)
@@ -535,7 +538,7 @@ void btl::DataManager::Update(const fw::UpdateInfo& InUpdateInfo)
 			{
 				GfDataObjAcc DriverDataAcc(DriverObjHandle);
 
-				Group.SetBuddyBladeIndex(DriverDataAcc.GetActiveBladeSlot());
+				Group.SetBuddyBladeIndex(DriverDataAcc.GetCurrentBladeSlot());
 			}
 			else
 			{
@@ -707,6 +710,21 @@ void btl::DataManager::Update(const fw::UpdateInfo& InUpdateInfo)
 						Group.SyncHomuraData(DriverDataAcc.GetActiveBladeSlot(), HomuraSlot);
 					}
 				}
+
+				if (bPlayerGroup and DriverCharacter->IsBattle() and GfMomoManager::IsMomo(BladeObjHandle))
+				{
+					uint32 CurrentBladeSlot = GfDataObjAcc(DriverObjHandle).GetCurrentBladeSlot();
+
+					for (uint32 j = 0; j < GfMomoManager::MODE_COUNT; ++j)
+					{
+						uint32 ModeBladeSlot = GfMomoManager::GetModeInfoByIndex(j).BladeSlot;
+
+						if (ModeBladeSlot != CurrentBladeSlot)
+						{
+							Group.SyncMomoData(CurrentBladeSlot, ModeBladeSlot);
+						}
+					}
+				}
 			}
 
 			if (not bDummy and DriverCharacter->IsBattle() and Group.GetBlade().GetKizunaGauge().IsNowMin())
@@ -714,7 +732,7 @@ void btl::DataManager::Update(const fw::UpdateInfo& InUpdateInfo)
 				DriverCharacter->SetReaction(btl::ReactionType_Break, 1, nullptr, true, nullptr, nullptr, true);
 			}
 
-			for (uint32 j = 0; j < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++j)
+			for (uint32 j = 0; j < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++j)
 			{
 				Group.GetBlade(j).GetKizunaGauge().ResetTimingFlag();
 			}
@@ -1376,7 +1394,7 @@ void btl::DataManager::SetupItemPouchEffect()
 		btl::PouchBuffData& PouchBuffData = This->PouchBuffs[i];
 		btl::PouchSlotBuffData NewSlots[GF_DRIVER_POUCH_MAX];
 
-		GetPouchBuffInfo(NewSlots, GfGameParty::GetDriverId(i), GfGameParty::GetBladeId(i));
+		GetPouchBuffInfo(NewSlots, GfGameParty::GetDriverId(i), GfMomoManager::GetCurrentBladeId(GfGameParty::GetBladeId(i)));
 
 		if (not mm::Mem::UpdateN(PouchBuffData.Slots, NewSlots, GF_DRIVER_POUCH_MAX))
 		{
@@ -1817,7 +1835,7 @@ void btl::DataManager::SetKizunaStage(uint32 InStage, bool bInBuddyOnly)
 		}
 		else
 		{
-			for (uint32 j = 0; j < GF_DRIVER_BLADE_SLOT_MAX_WITH_RULE; ++j)
+			for (uint32 j = 0; j < GF_DRIVER_BLADE_SLOT_MAX_WITH_MOMO; ++j)
 			{
 				Group.GetBlade(j).GetKizunaGauge().SetStage(InStage, 0.5f);
 			}

@@ -81,8 +81,8 @@ public:
 	static GfObjHandle GetHandleDriver(uint32 InPartyIndex);
 	static GfObjHandle GetHandleDriverById(uint32 InDriverId);
 	static GfObjHandle GetHandleBladeById(uint32 InBladeId);
-	static GfObjHandle GetHandleBlade(uint32 InPartyIndex, uint32 InBladeSlot = NO_INDEX);
-	static GfAppendHandles* GetWeaponAppendHandles(uint32 InPartyIndex, uint32 InBladeSlot = NO_INDEX);
+	static GfObjHandle GetHandleBlade(uint32 InPartyIndex, uint32 InBladeSlot = NO_INDEX, bool bInMomoCurrent = true);
+	static GfAppendHandles* GetWeaponAppendHandles(uint32 InPartyIndex, uint32 InBladeSlot = NO_INDEX, bool bInMomoCurrent = true);
 	static GfStatusProperty* GetStatusProperty(uint32 InPartyIndex);
 	static GfObjHandle GetLeader();
 	static uint32 GetPartyMemberCount();

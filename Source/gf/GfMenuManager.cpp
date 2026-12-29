@@ -1300,6 +1300,9 @@ GfMenuManager::GfMenuManager()
 			case fw::LanguageType_CN:
 				FontPath = "MNU_FontSet01_cn";
 				break;
+			case fw::LanguageType_KO:
+				FontPath = "MNU_FontSet01_kr";
+				break;
 			case fw::LanguageType_TW:
 				FontPath = "MNU_FontSet01_tw";
 				break;

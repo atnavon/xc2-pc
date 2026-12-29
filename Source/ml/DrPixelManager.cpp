@@ -44,7 +44,11 @@ static constexpr ColorTargetInfo ColorTargets[] =
 	{ "LDR color", grlib::Format_RGBA8, 1, false, grlib::TextureUsageFlag_Image | grlib::TextureUsageFlag_Clear },
 	{ "Etc", grlib::Format_RGBA8, 1, false, grlib::TextureUsageFlag_Image | grlib::TextureUsageFlag_Clear },
 	{ "Normals AO", grlib::Format_RGB10A2, 1, false, grlib::TextureUsageFlag_Image | grlib::TextureUsageFlag_Clear },
+#ifdef SWITCH2_EDITION
+	{ "Velocity", grlib::Format_RG16F, 1, false, grlib::TextureUsageFlag_Image | grlib::TextureUsageFlag_Clear },
+#else
 	{ "Velocity", grlib::Format_RGB10A2, 1, false, grlib::TextureUsageFlag_Image | grlib::TextureUsageFlag_Clear },
+#endif
 	{ "Packed depth", grlib::Format_RGBA8, 1, false, grlib::TextureUsageFlag_Image | grlib::TextureUsageFlag_Clear | grlib::TextureUsageFlag_Copy },
 	{ "HDR color", grlib::Format_R11G11B10F, 1, false, grlib::TextureUsageFlag_Clear },
 	{ "Bloom", grlib::Format_R11G11B10F, 1, false, grlib::TextureUsageFlag_Clear },

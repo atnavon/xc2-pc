@@ -69,7 +69,11 @@ mm::Vec2 layer::FontStyleSet::GetScale(uint32 InIndex) const
 {
 	MM_ASSERT(InIndex < StyleCount);
 
+#ifdef SWITCH2_EDITION
+	return mm::Vec2(BinStyles[InIndex].Scale) * (1.0f / 1.444f);
+#else
 	return BinStyles[InIndex].Scale;
+#endif
 }
 
 bool layer::FontStyleSet::GetColor(const char* InName, mm::Col3& OutColor) const

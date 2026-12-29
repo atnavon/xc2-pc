@@ -18,6 +18,7 @@
 #include "GfGameParty.h"
 #include "GfGameUtil.h"
 #include "GfMercenariesCommon.h"
+#include "GfMomoManager.h"
 #include "GfQuestListAcc.h"
 #include "GfQuestManager.h"
 #include "GfQuestTaskUtil.h"
@@ -603,6 +604,12 @@ bool GfGameMercenaries::AddTeamMember(uint32 InTeamId, uint32 InBladeId)
 
 	GfGameUtil::ExecBladeActivateMercenaryTeam(InBladeId);
 
+	if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(InBladeId))
+	{
+		GfDataDriver::UnsetBlade(OtherBladeId);
+		GfDataBlade::SetActivateUnuse(OtherBladeId);
+	}
+
 	return true;
 }
 
@@ -615,6 +622,11 @@ void GfGameMercenaries::ClearTeamMember(uint32 InTeamId)
 			if (uint32 BladeId = TeamData->BladeIds[i])
 			{
 				GfGameUtil::ExecBladeActivateReserve(BladeId);
+
+				if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(BladeId))
+				{
+					GfGameUtil::ExecBladeActivateReserve(OtherBladeId);
+				}
 
 				TeamData->BladeIds[i] = 0;
 			}
@@ -631,6 +643,11 @@ void GfGameMercenaries::ClearTeamMemberForHana(uint32 InTeamId)
 			if (uint32 BladeId = TeamData->BladeIds[i])
 			{
 				GfGameUtil::ExecBladeActivateReserve(BladeId);
+
+				if (uint32 OtherBladeId = GfMomoManager::GetOtherBladeId(BladeId))
+				{
+					GfGameUtil::ExecBladeActivateReserve(OtherBladeId);
+				}
 
 				TeamData->BladeIds[i] = 0;
 			}

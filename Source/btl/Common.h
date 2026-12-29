@@ -10,11 +10,11 @@ MM_NAMESPACE(btl)
 #define BTL_ACTION_PARAM_REACT_TYPE(param) ((param) >> 16)
 #define BTL_ACTION_PARAM_REACT_LEVEL(param) ((param) & 0xFFFF)
 
-static constexpr uint32 CHARACTER_MAX = 90;
+static constexpr uint32 CHARACTER_MAX = 93;
 static constexpr uint32 PLAYER_CHARACTER_START = 0;
-static constexpr uint32 PLAYER_CHARACTER_END = 19;
-static constexpr uint32 ENEMY_CHARACTER_START = 20;
-static constexpr uint32 ENEMY_CHARACTER_END = 89;
+static constexpr uint32 PLAYER_CHARACTER_END = 22;
+static constexpr uint32 ENEMY_CHARACTER_START = 23;
+static constexpr uint32 ENEMY_CHARACTER_END = 92;
 static constexpr uint32 PLAYER_GROUP_MAX = 3;
 static constexpr uint32 ENEMY_GROUP_MAX = 35;
 static constexpr uint32 GROUP_MAX = PLAYER_GROUP_MAX + ENEMY_GROUP_MAX;
@@ -443,6 +443,7 @@ enum EnhanceType : uint16
 	EnhanceType_KizunaMaxDamageCriticalRateUp,
 	EnhanceType_TerrainDamageDown,
 	EnhanceType_KizunaMaxDamageUpAvoidUp,
+	EnhanceType_CriticalDamageUpHitHealParty,
 	EnhanceType_COUNT,
 };
 
@@ -496,7 +497,11 @@ enum SeType : uint8
 	SeType_CommonAttribute = 3,
 	SeType_Attribute_Start = 4,
 	SeType_Weapon_Start = 12,
+#ifdef SWITCH2_EDITION
+	SeType_OCG = 225,
+#else
 	SeType_OCG = 223,
+#endif
 };
 
 enum CommonSystemSe : uint32

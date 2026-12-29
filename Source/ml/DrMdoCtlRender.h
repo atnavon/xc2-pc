@@ -175,6 +175,7 @@ public:
 	void RenderMeshDepthInstanced(const ml::bin::DrMdoMesh* InBinMesh, uint32 InInstanceOffset, uint32 InInstanceStride, uint32 InOpacityInstanceCount, uint32 InAlphaInstanceCount, uint32 InLodBlendInstanceCount, bool bInLodBlend, ml::DrMdoRenderDepthPassType InPassType);
 	void RenderMeshBillboardDepthInstanced(const ml::bin::DrMdoMesh* InBinMesh, uint32 InInstanceOffset, uint32 InInstanceStride, uint32 InOpacityInstanceCount, uint32 InAlphaInstanceCount, uint32 InLodBlendInstanceCount, ml::DrMdoRenderDepthPassType InPassType);
 	void RenderMeshShadow(const ml::bin::DrMdoMesh* InBinMesh, bool bInMotion);
+	void RenderMpfStreamOut(ml::DrShdDataMpfType InMpfType, uint32 InVertexCount, uint32 InInstanceCount);
 	void RenderMeshMpf(const ml::bin::DrMdoMesh* InBinMesh, const ml::DrMdoMpfObjectRenderData& InObjectRenderData, grlib::InstanceBuffer2* InInstanceBuffer);
 	void RenderMeshDepthMpf(const ml::bin::DrMdoMesh* InBinMesh, const ml::DrMdoMpfObjectRenderData& InObjectRenderData, grlib::InstanceBuffer2* InInstanceBuffer);
 	void RenderModelShadow(const ml::bin::DrMdoModel* InBinModel);

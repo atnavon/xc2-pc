@@ -7,6 +7,7 @@
 #include "GfDataObjEnemyBlade.h"
 #include "GfDataObjMob.h"
 #include "GfDataObjNpc.h"
+#include "GfMomoManager.h"
 #include "GfObjUtil.h"
 #include "IGfDataObj.h"
 
@@ -331,6 +332,21 @@ uint32 GfDataObjAcc::GetActiveBladeSlot(bool bInVirtual) const
 	{
 		return NO_INDEX;
 	}
+}
+
+uint32 GfDataObjAcc::GetCurrentBladeSlot(uint32 InBladeSlot) const
+{
+	if (InBladeSlot == GF_DRIVER_BLADE_SLOT_MOMO)
+	{
+		return InBladeSlot;
+	}
+
+	if (InBladeSlot == NO_INDEX)
+	{
+		InBladeSlot = GetActiveBladeSlot();
+	}
+
+	return GfMomoManager::GetCurrentBladeSlot(GetBladeId(InBladeSlot), InBladeSlot);
 }
 
 void GfDataObjAcc::SetActiveBladeSlot(uint32 InBladeSlot) const
