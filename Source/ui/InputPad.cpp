@@ -108,12 +108,12 @@ bool ui::InputPad::Update()
 	{
 		if (PadData.Down.TestAny(LineNextButtonBitmap) or (bRepeat and PadData.Repeat.TestAny(LineNextButtonBitmap)))
 		{
-			MoveSize = SelectCount / LineSize;
+			MoveSize = LineSize;
 			bForward = true;
 		}
 		else if (PadData.Down.TestAny(LinePrevButtonBitmap) or (bRepeat and PadData.Repeat.TestAny(LinePrevButtonBitmap)))
 		{
-			MoveSize = SelectCount / LineSize;
+			MoveSize = LineSize;
 		}
 	}
 	else if (PageSize)
