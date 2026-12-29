@@ -841,7 +841,6 @@ void ml::DrPixelManager::AddView(uint8 InViewIndex)
 		PostParams.bBloom = true;
 		PostParams.bShadowCharacter = true;
 		PostParams.bIBLShadowHalfRes = false;
-		PostParams.bIBLShadowTemporal = false;
 	}
 
 	SetTonemapStrength(1.0f, 1.0f, 0.0f);

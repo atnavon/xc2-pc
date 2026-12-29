@@ -28,6 +28,7 @@
 			var lutShader = FindShader(shaderList, "LutSRGBBldDep");
 			var resolveShader = FindShader(shaderList, "tmaaResolve");
 			var raytraceShader = FindShader(shaderList, "swRaytrace");
+			var raytraceBlurShader = FindShader(shaderList, "swRaytraceBlur");
 
 			Shader[] motionVectorShaders = Context.Version == GameVersion.Switch2 ? [] : [CreateShader("superResMvec", [], 0)];
 
@@ -44,7 +45,7 @@
 
 			var streamOutShaders = shaderList.Shaders.Where(shader => shader.Permutations.Any(permutation => permutation.Inputs.Any(input => input.Name == VERTEX_COUNT_INPUT))).ToArray();
 
-			_totalCount = newShaders.Concat(streamOutShaders).Sum(shader => shader.Permutations.Length) + raytraceShader.Permutations.Length;
+			_totalCount = newShaders.Concat(streamOutShaders).Sum(shader => shader.Permutations.Length) + raytraceShader.Permutations.Length + raytraceBlurShader.Permutations.Length;
 
 			foreach (var shader in newShaders)
 			{
@@ -53,6 +54,7 @@
 			}
 
 			Compile(vulkanSdk, raytraceShader, "swRaytrace_Vertex.glsl", "swRaytrace_Fragment.glsl");
+			Compile(vulkanSdk, raytraceBlurShader, "Screen_Vertex.glsl", "swRaytraceBlur_Fragment.glsl");
 
 			foreach (var shader in streamOutShaders)
 			{
@@ -64,7 +66,7 @@
 			Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
 			File.WriteAllBytes(outputPath, shaderList.Save());
 
-			Context.Log(SetupMessageType.Info, $"Post shaders: {newShaders.Length} added, {streamOutShaders.Length + 1} replaced");
+			Context.Log(SetupMessageType.Info, $"Post shaders: {newShaders.Length} added, {streamOutShaders.Length + 2} replaced");
 		}
 
 		private void PatchVertexCount(VulkanSdk vulkanSdk, Shader shader)

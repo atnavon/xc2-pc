@@ -294,13 +294,14 @@ void ml::DrPixelPostObjShadowRaytrace::RenderBlur(uint32 InAxis, grlib::ColorTar
 	{
 		uint16 InputWidth = InInputTarget->GetWidth();
 		uint16 InputHeight = InInputTarget->GetHeight();
-		uint16 HalfRenderWidth = DrawManager->GetView().RenderWidth / 2;
-		uint16 HalfRenderHeight = DrawManager->GetView().RenderHeight / 2;
+		mm::Vec2ui16 ReferenceSize = GetReferenceSize();
+		uint16 HalfReferenceWidth = ReferenceSize.X / 2;
+		uint16 HalfReferenceHeight = ReferenceSize.Y / 2;
 		mm::Vec3 ViewUp = mm::Mat44::GetUp(ViewManager.GetViewMatrix());
 
 		UniformUtil.SetValueVec4("gParam", 0.5f, 0.0f, PostParams.ShadowRaytraceDistance * 0.5f, 0.0f);
 		UniformUtil.SetValueVec4("gViewUp", ViewUp.X, ViewUp.Y, ViewUp.Z, 0.0f);
-		UniformUtil.SetValueVec4("gCoordToUV", 1.0f / HalfRenderWidth, 1.0f / HalfRenderHeight, 0.5f / HalfRenderWidth, 0.5f / HalfRenderHeight);
+		UniformUtil.SetValueVec4("gCoordToUV", 1.0f / HalfReferenceWidth, 1.0f / HalfReferenceHeight, 0.5f / HalfReferenceWidth, 0.5f / HalfReferenceHeight);
 		UniformUtil.SetValueVec4("gScal", 1.0f - (1.0f / InputWidth), 1.0f - (1.0f / InputHeight), 0.5f / InputWidth, 0.5f / InputHeight);
 
 		UniformUtil.EndUniformBlock();
