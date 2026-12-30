@@ -902,7 +902,7 @@ void GfMenuObjMainMenu::MainListener::ReceiveEvent(const ui::ObjEvent& InEvent, 
 		case ui::ObjEvent_Terminate::EventType:
 		{
 			This->Sequence.Clear();
-			This->Sequence.Wait(16);
+			This->Sequence.Wait(FS_FADE_DURATION + 1);
 			This->Sequence.Call(&GfMenuObjMainMenu::SeqTerminate);
 
 			break;

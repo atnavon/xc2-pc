@@ -49,6 +49,7 @@
 #include "GfManager.h"
 #include "GfMapManager.h"
 #include "GfMenuCommon.h"
+#include "GfMenuFullscreen.h"
 #include "GfMenuObjExpGet.h"
 #include "GfMessage.h"
 #include "GfMomoManager.h"
@@ -2640,7 +2641,7 @@ void GfGameScene::UpdateQuestFollow()
 
 void GfGameScene::UpdatePortalFade()
 {
-	if (not This->bPortalFade or not GfGameManager::IsControlFree() or This->FullscreenAfterElapsed < 6.0f)
+	if (not This->bPortalFade or not GfGameManager::IsControlFree() or This->FullscreenAfterElapsed < 0.2f)
 	{
 		return;
 	}
@@ -2914,7 +2915,7 @@ bool GfGameScene::IsEnableRideCondition(uint32 InPartyIndex)
 
 bool GfGameScene::IsDisableJumpForRide()
 {
-	if (This->FullscreenAfterElapsed < 30.0f)
+	if (IsFullscreenMenuAfter())
 	{
 		return true;
 	}
@@ -2976,13 +2977,13 @@ void GfGameScene::UpdateFullscreenMenuAfter(const fw::UpdateInfo& InUpdateInfo)
 	}
 	else
 	{
-		This->FullscreenAfterElapsed += ml::TimeToFrame(InUpdateInfo.ElapsedRealTime);
+		This->FullscreenAfterElapsed += InUpdateInfo.ElapsedRealTime;
 	}
 }
 
 bool GfGameScene::IsFullscreenMenuAfter()
 {
-	return This->FullscreenAfterElapsed < 30.0f;
+	return This->FullscreenAfterElapsed < ml::FrameToTime(FS_FADE_DURATION * 2);
 }
 
 bool GfGameScene::IsOpenPreciousMenu()
