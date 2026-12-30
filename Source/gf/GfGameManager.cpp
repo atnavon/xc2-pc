@@ -1683,6 +1683,16 @@ void GfGameManager::IGfEvent_EquipHanaSkill(uint32 InBladeId, uint32 InSlotIndex
 	GfGameScene::Event_EquipHanaSkill(InBladeId, InSlotIndex, bInEx);
 }
 
+void GfGameManager::IGfEvent_EquipDriverOutfit(uint32 InDriverId)
+{
+	GfGameScene::Event_EquipDriverOutfit(InDriverId);
+}
+
+void GfGameManager::IGfEvent_EquipBladeOutfit(uint32 InBladeId)
+{
+	GfGameScene::Event_EquipBladeOutfit(InBladeId);
+}
+
 void GfGameManager::IGfEvent_MercenariesMissionState(uint32 InMissionId, GfMercenariesMissionState InState, GfMercenariesMissionState InPrevState)
 {
 	GfGameAchievement::Event_MercenariesMissionState(InMissionId, InState, InPrevState);

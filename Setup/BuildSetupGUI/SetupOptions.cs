@@ -36,6 +36,7 @@ namespace BuildSetupGUI
 			new("CopyStream", "Copy streaming files", context => new StreamCopy(context)),
 			new("ConvertSounds", "Convert sounds", context => new Switch2Sounds(context), Version: GameVersion.Switch2),
 			new("DisableFeatures", "Disable unsupported features", context => new Switch2FeaturePatch(context), Version: GameVersion.Switch2),
+			new("OutfitMenu", "Add outfit menu", context => new OutfitMenu(context)),
 			new("PackFiles", "Pack files", context => new ArchivePack(context)),
 			ShortcutsStep,
 		];

@@ -95,6 +95,7 @@
 #include "GfMenuObjOperationInfo.h"
 #include "GfMenuObjOptions.h"
 #include "GfMenuObjOtherCursor.h"
+#include "GfMenuObjOutfit.h"
 #include "GfMenuObjPartyFormation.h"
 #include "GfMenuObjPartyGauge.h"
 #include "GfMenuObjPartyStatus.h"
@@ -1883,6 +1884,9 @@ void GfMenuManager::IGameEventListener_ReceiveEvent(const ui::GameEvent& InEvent
 					break;
 				case mnu076_char_menu.NameHash:
 					MenuObj = mm::New<GfMenuObjCharSelect>(MM_TAG_ALLOC(GfMem_Program), InObjHandle);
+					break;
+				case mnu076_outfit.NameHash:
+					MenuObj = mm::New<GfMenuObjOutfit>(MM_TAG_ALLOC(GfMem_Program), InObjHandle);
 					break;
 				case mnu077_main_menu_bg.NameHash:
 					MenuObj = mm::New<GfMenuObjMainMenuBackground>(MM_TAG_ALLOC(GfMem_Program), InObjHandle);

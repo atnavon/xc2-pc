@@ -11,14 +11,15 @@ namespace BuildSetup
 
 		protected override void Generate()
 		{
-			var paths = Context.GameFiles.Find(".uio", MENU_DIR).Where(path => !Path.GetFileName(path).StartsWith(IGNORED_PREFIX)).OrderBy(Path.GetFileName, StringComparer.OrdinalIgnoreCase).ToArray();
-			var menus = paths.Select(path => Path.GetFileNameWithoutExtension(path)).ToArray();
+			var paths = Context.GameFiles.Find(".uio", MENU_DIR).Where(path => !Path.GetFileName(path).StartsWith(IGNORED_PREFIX));
+			var files = paths.Select(path => (Name: Path.GetFileNameWithoutExtension(path), File: MenuPatch.ReadPatched(Context.GameFiles, path))).Append((Name: OutfitMenu.MENU, File: OutfitMenu.CreateMenu(Context.GameFiles))).OrderBy(menu => menu.Name, StringComparer.OrdinalIgnoreCase).ToArray();
+			var menus = files.Select(menu => menu.Name).ToArray();
 
 			CheckNames("The menus", menus);
 
-			foreach (var (path, menu) in paths.Zip(menus))
+			foreach (var (menu, file) in files)
 			{
-				AddFile($"{FILE_PREFIX}{menu}.h", CreateMenuHeader(menu, MenuPatch.ReadPatched(Context.GameFiles, path).Objects));
+				AddFile($"{FILE_PREFIX}{menu}.h", CreateMenuHeader(menu, file.Objects));
 			}
 
 			AddFile($"{FILE_PREFIX}root.h", CreateHeader(text =>

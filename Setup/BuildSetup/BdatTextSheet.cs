@@ -20,12 +20,33 @@ namespace BuildSetup
 
 			foreach (var (style, text) in rows)
 			{
-				table.AddRow();
-				table.SetInteger(table.LastRowId, STYLE_MEMBER, style);
-				table.SetString(table.LastRowId, TEXT_MEMBER, Utils.StringEncoding.GetString(Encoding.UTF8.GetBytes(text)));
+				AddRow(table, style, text);
 			}
 
 			return table;
+		}
+
+		public static void AddRow(BdatTable table, int style, string text)
+		{
+			table.AddRow();
+			table.SetInteger(table.LastRowId, STYLE_MEMBER, style);
+
+			SetText(table, table.LastRowId, text);
+		}
+
+		public static int GetStyle(BdatTable table, int rowId)
+		{
+			return (int)table.GetInteger(rowId, STYLE_MEMBER);
+		}
+
+		public static string GetText(BdatTable table, int rowId)
+		{
+			return Encoding.UTF8.GetString(Utils.StringEncoding.GetBytes(table.GetString(rowId, TEXT_MEMBER)));
+		}
+
+		public static void SetText(BdatTable table, int rowId, string text)
+		{
+			table.SetString(rowId, TEXT_MEMBER, Utils.StringEncoding.GetString(Encoding.UTF8.GetBytes(text)));
 		}
 	}
 }

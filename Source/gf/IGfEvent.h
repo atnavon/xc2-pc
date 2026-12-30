@@ -110,6 +110,14 @@ public:
 	{
 	}
 
+	virtual void IGfEvent_EquipDriverOutfit(uint32 InDriverId)
+	{
+	}
+
+	virtual void IGfEvent_EquipBladeOutfit(uint32 InBladeId)
+	{
+	}
+
 	virtual void IGfEvent_MercenariesMissionState(uint32 InMissionId, GfMercenariesMissionState InState, GfMercenariesMissionState InPrevState)
 	{
 	}

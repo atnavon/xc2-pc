@@ -101,9 +101,11 @@ void GfAssetSetupDriver_UI::Initialize(GfAssetHandle InAssetHandle, const GfObjP
 		}
 	}
 
-	if (GfGameUtil::IsNeedRetargetDriver(InParams.Id, false, false))
+	const char* ModelFileName = GetModelFileName(GetAssetType());
+
+	if (GfGameUtil::IsNeedRetargetDriverResource(ModelFileName))
 	{
-		mm::Str128 RetargetMotionFileName = mm::Str128::Format("%s_%d", GfGameUtil::GetDriverModel(InParams.Id, false, false), GF_ASSET_POSTFIX_UI);
+		mm::Str128 RetargetMotionFileName = mm::Str128::Format("%s_%d", ModelFileName, GF_ASSET_POSTFIX_UI);
 
 		FilesInfo.SetAssetName(RetargetMotionFileName);
 		FilesInfo.AddAssetName("DR");

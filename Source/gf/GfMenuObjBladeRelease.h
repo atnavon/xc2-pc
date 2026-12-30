@@ -31,6 +31,7 @@ public:
 	bool SeqSubMenuOpenCustomize();
 	bool SeqSubMenuWaitLoadCustomize();
 	bool SeqSubMenuWaitEndCustomize();
+	bool SeqSubMenuOutfit(uint32& InOutState);
 	bool SeqSubMenuErrorOverrideLastEngaged(uint32& InOutState);
 	bool SeqSubMenuErrorOverrideLast(uint32& InOutState);
 	bool SeqSubMenuOverride(uint32& InOutState);

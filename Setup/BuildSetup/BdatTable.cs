@@ -105,6 +105,35 @@ namespace BuildSetup
 			return _rows[rowIndex].AsSpan(offset + index * member.ValueSize, member.ValueSize);
 		}
 
+		public long GetInteger(int rowId, string memberName, int index = 0)
+		{
+			var data = GetData(rowId, memberName, index);
+
+			return GetMember(memberName).ValueType switch
+			{
+				BdatValueType.UInt8 => data[0],
+				BdatValueType.UInt16 => BinaryPrimitives.ReadUInt16LittleEndian(data),
+				BdatValueType.UInt32 => BinaryPrimitives.ReadUInt32LittleEndian(data),
+				BdatValueType.Int8 => (sbyte)data[0],
+				BdatValueType.Int16 => BinaryPrimitives.ReadInt16LittleEndian(data),
+				BdatValueType.Int32 => BinaryPrimitives.ReadInt32LittleEndian(data),
+				_ => throw new InvalidDataException($"{Sheet.Name}: {memberName} is not an integer"),
+			};
+		}
+
+		public int FindRow(string memberName, string value)
+		{
+			for (int rowId = FirstRowId; rowId <= LastRowId; ++rowId)
+			{
+				if (GetString(rowId, memberName) == value)
+				{
+					return rowId;
+				}
+			}
+
+			throw new InvalidDataException($"{Sheet.Name} has no row with {value}");
+		}
+
 		public void SetInteger(int rowId, string memberName, long value, int index = 0)
 		{
 			var data = GetData(rowId, memberName, index);

@@ -58,6 +58,7 @@ public:
 	void SetupCharSubMenu(ui::ObjAcc InSubMenuLayAcc);
 	void RefreshCharSelect(uint32 InDriverId);
 	void RefreshDriver(uint32 InDriverId);
+	void RefreshPartyIndex(uint32 InDriverId);
 	void MoveCharSubMenuIn(uint32 InIndex, bool bInFade, bool bInSolo);
 	void MoveCharSubMenuOut(uint32 InIndex, bool bInAll);
 	void SetDriverPos(ui::ObjAcc InMainLayAcc, uint32 InDriverId);
@@ -65,6 +66,8 @@ public:
 	void SetPartyData();
 	void AdjustBladeList(uint32 InDriverId);
 	void UpdateSpecialOperation();
+	void UpdateOutfitOperation();
+	uint32 GetSelectCharId() const;
 	uint32 GetEquipBladeCount(uint32 InDriverId);
 	uint32 GetEquipBladeCount(const GfMenuCharSelectCharInfo& InCharInfo);
 	bool SeqStreamWait();
@@ -106,6 +109,7 @@ private:
 	bool bSingleCharBlade = false;
 	bool bSelectSkipAnim = false;
 	uint32 SingleCharId = 0;
+	uint32 ReturnDriverId = 0;
 	uint32 SelectCharIndex = 0;
 	uint32 SelectOrderIndex = 0;
 	uint32 SelectOrderCount = 0;

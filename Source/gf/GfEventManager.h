@@ -31,6 +31,8 @@ public:
 	static void CallEquipDriverAccessory(uint32 InDriverId, uint32 InSlotIndex);
 	static void CallEquipBladeOrb(uint32 InBladeId, uint32 InSlotIndex);
 	static void CallEquipHanaSkill(uint32 InBladeId, uint32 InSlotIndex, bool bInEx);
+	static void CallEquipDriverOutfit(uint32 InDriverId);
+	static void CallEquipBladeOutfit(uint32 InBladeId);
 	static void CallMercenariesMissionState(uint32 InMissionId, GfMercenariesMissionState InState, GfMercenariesMissionState InPrevState);
 	static void CallDriverLevel(uint32 InDriverId, uint32 InLevel, uint32 InPrevLevel);
 	static void CallDriverActivate(uint32 InDriverId, GfActivateType InPrevType, GfActivateType InType);

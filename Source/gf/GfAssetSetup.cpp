@@ -326,7 +326,7 @@ void GfAssetSetup::SetupParams(GfAssetHandle InAssetHandle, const GfObjParams& I
 
 void GfAssetSetup::AddResourceRef(uint32 InFileIndex, const char* InPath, void* InData, uint32 InSize)
 {
-	const char* AccessoryModelName = nullptr;
+	const char* OutfitModelName = nullptr;
 
 	if (mm::String::Contains(InPath, ".wimdo"))
 	{
@@ -334,24 +334,24 @@ void GfAssetSetup::AddResourceRef(uint32 InFileIndex, const char* InPath, void* 
 		{
 			if (GfDataDriver::IsAttachedParty(i) and mm::String::Contains(InPath, CHR_Dr_Model(i)))
 			{
-				AccessoryModelName = GfGameUtil::GetDriverAccessoryModel(i, true, ObjParams->Use == GfObjUse_EventCutscene);
+				OutfitModelName = GfGameUtil::GetDriverOutfitModel(i, true, ObjParams and ObjParams->Use == GfObjUse_EventCutscene);
 
-				if (AccessoryModelName)
+				if (OutfitModelName)
 				{
 					break;
 				}
 			}
 		}
 
-		if (not AccessoryModelName)
+		if (not OutfitModelName)
 		{
 			for (uint32 IterBladeId : CHR_Bl)
 			{
 				if (GfDataBlade::IsAttachedParty(IterBladeId) and mm::String::Contains(InPath, CHR_Bl_Model(IterBladeId)))
 				{
-					AccessoryModelName = GfGameUtil::GetBladeAccessoryModel(IterBladeId);
+					OutfitModelName = GfGameUtil::GetBladeOutfitModel(IterBladeId);
 
-					if (AccessoryModelName)
+					if (OutfitModelName)
 					{
 						break;
 					}
@@ -370,9 +370,9 @@ void GfAssetSetup::AddResourceRef(uint32 InFileIndex, const char* InPath, void* 
 		ResourceRefs.Add(ResourceRef);
 	}
 
-	if (AccessoryModelName)
+	if (OutfitModelName)
 	{
-		ResourceRef->Path = mm::Str128::Format("model/%s.wimdo", AccessoryModelName);
+		ResourceRef->Path = mm::Str128::Format("model/%s.wimdo", OutfitModelName);
 	}
 	else
 	{

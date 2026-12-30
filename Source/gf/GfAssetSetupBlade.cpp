@@ -27,6 +27,11 @@ const char* GfAssetSetupBlade::GetModelFileName(GfAssetType InType)
 		return ResourceRef->Path;
 	}
 
+	if (ObjParams->ModelResource)
+	{
+		return ObjParams->ModelResource;
+	}
+
 	const char* Path = GfGameUtil::GetBladeModel(ObjId, false);
 
 	if (mm::String::IsNullOrEmpty(Path))
@@ -44,6 +49,11 @@ const char* GfAssetSetupBlade::GetArchiveFileName(GfAssetType InType)
 	if (ResourceRef)
 	{
 		return ResourceRef->Path;
+	}
+
+	if (ObjParams->ModelResource)
+	{
+		return ObjParams->ModelResource;
 	}
 
 	const char* FileName = GfGameUtil::GetBladeModel(ObjId, false);

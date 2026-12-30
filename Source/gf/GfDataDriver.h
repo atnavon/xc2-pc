@@ -35,6 +35,8 @@ public:
 	static uint32 GetAccessoryItemId(const GfDriverData& InDriverData, uint32 InSlot);
 	static GfItemHandle GetAccessoryItemHandle(uint32 InDriverId, uint32 InSlot);
 	static GfItemHandle GetAccessoryItemHandle(const GfDriverData& InDriverData, uint32 InSlot);
+	static void SetOutfitItemId(uint32 InDriverId, uint32 InItemId);
+	static uint32 GetOutfitItemId(uint32 InDriverId);
 	static bool GetAccessoryEnhance(mm::InlineVector<uint16, 64>& OutEnhanceIds, uint32 InDriverId);
 	static bool GetAccessoryEnhance(mm::InlineVector<uint16, 64>& OutEnhanceIds, const GfDriverData& InDriverData);
 	static bool GetSkillEnhance(mm::InlineVector<uint16, 64>& OutEnhanceIds, uint32 InDriverId);

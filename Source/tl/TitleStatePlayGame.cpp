@@ -65,6 +65,8 @@ void tl::TitleStatePlayGame::OnEnter(tl::TitleMain* InTitleMain, tl::TitleStateB
 
 			EventState = 0;
 
+			GfGameUtil::ClearClothes(GfDataManager::GetGameData());
+
 			InTitleMain->PlayTitleEvent(10001);
 
 			while (EventState != 2)

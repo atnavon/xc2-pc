@@ -7,6 +7,7 @@
 
 #include "gf/GfDataBlade.h"
 #include "gf/GfDataDifficulty.h"
+#include "gf/GfDataManager.h"
 #include "gf/GfDataUtil.h"
 #include "gf/GfEventManager.h"
 #include "gf/GfGameLoad.h"
@@ -181,6 +182,11 @@ void tl::TitleStateMainScreen::PlayTitleEvent(tl::TitleMain* InTitleMain)
 		};
 
 		EventId = ChapterEventIds[mm::Math::Min(InTitleMain->GetChapterIndexFromSaveData(), mm::CountOf(ChapterEventIds) - 1)];
+	}
+
+	if (EventId != 10001)
+	{
+		GfGameUtil::CopyClothes(GfDataManager::GetGameData(), InTitleMain->GetSaveBuffer()->Game);
 	}
 
 	InTitleMain->PlayTitleEvent(EventId);

@@ -94,6 +94,8 @@ public:
 	static void Event_EquipDriverAccessory(uint32 InDriverId, uint32 InSlotIndex);
 	static void Event_EquipBladeOrb(uint32 InBladeId, uint32 InSlotIndex);
 	static void Event_EquipHanaSkill(uint32 InBladeId, uint32 InSlotIndex, bool bInEx);
+	static void Event_EquipDriverOutfit(uint32 InDriverId);
+	static void Event_EquipBladeOutfit(uint32 InBladeId);
 	static void Event_MercenariesMissionState(uint32 InMissionId, GfMercenariesMissionState InState, GfMercenariesMissionState InPrevState);
 	static void Event_DriverLevel(uint32 InDriverId, uint32 InLevel, uint32 InPrevLevel);
 	static void Event_DriverActivate(uint32 InDriverId, GfActivateType InPrevType, GfActivateType InType);

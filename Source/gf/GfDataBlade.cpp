@@ -22,6 +22,7 @@
 #include "GfBdat_FLD_VoiceTableRare.h"
 #include "GfBdat_FLD_wildcardData.h"
 #include "GfBdat_ITM_OrbEquip.h"
+#include "GfBdat_ITM_Outfit.h"
 #include "GfBdat_ITM_PcWpn.h"
 #include "GfBdat_ITM_PcWpnChip.h"
 #include "GfBdat_ITM_PcWpnType.h"
@@ -1715,6 +1716,18 @@ GfItemHandle GfDataBlade::GetOrbItemHandle(uint32 InBladeId, uint32 InSlot)
 	}
 
 	return BladeData.OrbItemHandles[InSlot];
+}
+
+void GfDataBlade::SetOutfitItemId(uint32 InBladeId, uint32 InItemId)
+{
+	GetBladeData(InBladeId).OutfitItemId = InItemId;
+}
+
+uint32 GfDataBlade::GetOutfitItemId(uint32 InBladeId)
+{
+	uint32 ItemId = GetBladeData(InBladeId).OutfitItemId;
+
+	return ITM_Outfit->IsValidRowId(ItemId) ? ItemId : 0;
 }
 
 bool GfDataBlade::GetOrbEnhance(mm::InlineVector<uint16, 64>& OutEnhanceIds, uint32 InBladeId)

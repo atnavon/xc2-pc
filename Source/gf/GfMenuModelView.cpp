@@ -253,11 +253,11 @@ void GfMenuModelView::Update()
 	}
 }
 
-void GfMenuModelView::AddDriver(uint32 InDriverId, const fw::Transform& InTransform)
+GfObjHandle GfMenuModelView::AddDriver(uint32 InDriverId, const fw::Transform& InTransform, const char* InModelResource, bool bInFadeIn)
 {
 	if (ObjInfos.IsFull())
 	{
-		return;
+		return GfObjHandle();
 	}
 
 	GfObjParamsDriver ObjParams;
@@ -266,22 +266,25 @@ void GfMenuModelView::AddDriver(uint32 InDriverId, const fw::Transform& InTransf
 	ObjParams.Layer = GfObjLayer_UI1;
 	ObjParams.ViewIndex = ViewIndex;
 	ObjParams.Id = InDriverId;
+	ObjParams.ModelResource = InModelResource;
 	ObjParams.Position = InTransform.Position;
 	ObjParams.Rotation = mm::Quat::ToRollPitchYaw(InTransform.Rotation);
 	ObjParams.bPosition = true;
-	ObjParams.bFadeIn = false;
+	ObjParams.bFadeIn = bInFadeIn;
 	ObjParams.bModelCameraFade = false;
 
 	GfMenuModelViewObj& ObjInfo = ObjInfos.Add();
 
 	ObjInfo.ObjHandle = GfObjFactory::CreateDriver(ObjParams);
+
+	return ObjInfo.ObjHandle;
 }
 
-void GfMenuModelView::AddBlade(uint32 InBladeId, const fw::Transform& InTransform)
+GfObjHandle GfMenuModelView::AddBlade(uint32 InBladeId, const fw::Transform& InTransform, const char* InModelResource, bool bInFadeIn)
 {
 	if (ObjInfos.IsFull())
 	{
-		return;
+		return GfObjHandle();
 	}
 
 	GfObjParamsBlade ObjParams;
@@ -290,15 +293,18 @@ void GfMenuModelView::AddBlade(uint32 InBladeId, const fw::Transform& InTransfor
 	ObjParams.Layer = GfObjLayer_UI1;
 	ObjParams.ViewIndex = ViewIndex;
 	ObjParams.Id = InBladeId;
+	ObjParams.ModelResource = InModelResource;
 	ObjParams.Scale = GfDataBlade::GetScale(InBladeId);
 	ObjParams.Position = InTransform.Position;
 	ObjParams.Rotation = mm::Quat::ToRollPitchYaw(InTransform.Rotation);
 	ObjParams.bPosition = true;
-	ObjParams.bFadeIn = true;
+	ObjParams.bFadeIn = bInFadeIn;
 
 	GfMenuModelViewObj& ObjInfo = ObjInfos.Add();
 
 	ObjInfo.ObjHandle = GfObjFactory::CreateBlade(ObjParams);
+
+	return ObjInfo.ObjHandle;
 }
 
 void GfMenuModelView::SendObjCommand(GfObjHandle InObjHandle, const char* InCommand)
@@ -329,6 +335,23 @@ void GfMenuModelView::DeleteObj(GfObjType InObjType, uint32 InObjId)
 		GfObjAcc ObjAcc(ObjInfo.ObjHandle);
 
 		if (ObjAcc.GetType() == InObjType and ObjAcc.GetId() == InObjId)
+		{
+			GfObjUtil::Destroy(ObjInfo.ObjHandle);
+
+			Iter.RemoveCurrent();
+
+			break;
+		}
+	}
+}
+
+void GfMenuModelView::DeleteObj(GfObjHandle InObjHandle)
+{
+	for (auto Iter = ObjInfos.Iter(); Iter; ++Iter)
+	{
+		const GfMenuModelViewObj& ObjInfo = *Iter;
+
+		if (ObjInfo.ObjHandle == InObjHandle)
 		{
 			GfObjUtil::Destroy(ObjInfo.ObjHandle);
 

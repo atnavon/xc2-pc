@@ -1400,6 +1400,9 @@
     <ClCompile Include="GfBdat_ITM_OrbRecipe.cpp">
       <Filter>Data\Bdat</Filter>
     </ClCompile>
+    <ClCompile Include="GfBdat_ITM_Outfit.cpp">
+      <Filter>Data\Bdat</Filter>
+    </ClCompile>
     <ClCompile Include="GfBdat_ITM_PcEquip.cpp">
       <Filter>Data\Bdat</Filter>
     </ClCompile>
@@ -2275,6 +2278,9 @@
     </ClCompile>
     <ClCompile Include="GfSmallComPartyChange.cpp">
       <Filter>Req\Scom</Filter>
+    </ClCompile>
+    <ClCompile Include="GfMenuObjOutfit.cpp">
+      <Filter>Menu\Object</Filter>
     </ClCompile>
     <ClCompile Include="GfMenuObjPartyFormation.cpp">
       <Filter>Menu\Object</Filter>
@@ -4951,6 +4957,9 @@
     <ClInclude Include="GfBdat_ITM_OrbRecipe.h">
       <Filter>Data\Bdat</Filter>
     </ClInclude>
+    <ClInclude Include="GfBdat_ITM_Outfit.h">
+      <Filter>Data\Bdat</Filter>
+    </ClInclude>
     <ClInclude Include="GfBdat_ITM_PcEquip.h">
       <Filter>Data\Bdat</Filter>
     </ClInclude>
@@ -5834,6 +5843,9 @@
     <ClInclude Include="GfSmallComPartyChange.h">
       <Filter>Req\Scom</Filter>
     </ClInclude>
+    <ClInclude Include="GfMenuObjOutfit.h">
+      <Filter>Menu\Object</Filter>
+    </ClInclude>
     <ClInclude Include="GfMenuObjPartyFormation.h">
       <Filter>Menu\Object</Filter>
     </ClInclude>
@@ -6267,6 +6279,9 @@
       <Filter>Menu\Name</Filter>
     </ClInclude>
     <ClInclude Include="UIO_mnu076_hana_submenu.h">
+      <Filter>Menu\Name</Filter>
+    </ClInclude>
+    <ClInclude Include="UIO_mnu076_outfit.h">
       <Filter>Menu\Name</Filter>
     </ClInclude>
     <ClInclude Include="UIO_mnu077_main_menu_bg.h">

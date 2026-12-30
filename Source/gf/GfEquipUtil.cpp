@@ -106,6 +106,28 @@ void GfEquipUtil::EquipWeaponChip(uint32 InBladeId, uint32 InItemId)
 	GfReqCommand::ReqRebuildPartyWeapon(InBladeId);
 }
 
+void GfEquipUtil::EquipDriverOutfit(uint32 InDriverId, uint32 InItemId)
+{
+	if (GfDataDriver::GetOutfitItemId(InDriverId) == InItemId)
+	{
+		return;
+	}
+
+	GfDataDriver::SetOutfitItemId(InDriverId, InItemId);
+	GfEventManager::CallEquipDriverOutfit(InDriverId);
+}
+
+void GfEquipUtil::EquipBladeOutfit(uint32 InBladeId, uint32 InItemId)
+{
+	if (GfDataBlade::GetOutfitItemId(InBladeId) == InItemId)
+	{
+		return;
+	}
+
+	GfDataBlade::SetOutfitItemId(InBladeId, InItemId);
+	GfEventManager::CallEquipBladeOutfit(InBladeId);
+}
+
 GfEquipResult GfEquipUtil::GetEquipAccessoryResult(uint32 InDriverId, uint32 InSlot, uint32 InItemId)
 {
 	if (GfItemUtil::GetType(InItemId) != GfItemType_Accessory)

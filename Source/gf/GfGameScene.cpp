@@ -8,6 +8,8 @@
 #include "GfBdat_CHR_EnArrange.h"
 #include "GfBdat_FLD_wildcardData.h"
 #include "GfBdat_ITM_CrystalList.h"
+#include "GfBdat_ITM_Outfit.h"
+#include "GfBdat_MNU_Tutorial.h"
 #include "GfChainAttack.h"
 #include "GfComAsm.h"
 #include "GfComCollider.h"
@@ -474,6 +476,14 @@ void GfGameScene::Event_ItemAdd(uint32 InItemId, int32 InCount)
 				GfSmallComAchievement::CreateTotal(StatsId, 1);
 			}
 		}
+
+		if (ITM_Outfit->IsValidRowId(InItemId) and not GfGameUtil::IsTutorialFlag(GfTutorialId_Outfit))
+		{
+			if (GfPlayFactory::CreateTutorialScript(MNU_Tutorial_script_file(GfTutorialId_Outfit), MNU_Tutorial_start_id(GfTutorialId_Outfit)))
+			{
+				GfGameUtil::SetTutorialFlag(GfTutorialId_Outfit, true);
+			}
+		}
 	}
 
 	for (uint32 i = 0; i < GfQuestManager::GetOrderQuestCount(); ++i)
@@ -528,6 +538,22 @@ void GfGameScene::Event_EquipBladeOrb(uint32 InBladeId, uint32 InSlotIndex)
 }
 
 void GfGameScene::Event_EquipHanaSkill(uint32 InBladeId, uint32 InSlotIndex, bool bInEx)
+{
+	GfObjHandle ObjHandle = GfGameParty::GetHandleBladeById(InBladeId);
+	const char* ResourceName = GfGameUtil::GetBladeModel(InBladeId, false);
+
+	ProcessModelChange(ObjHandle, ResourceName);
+}
+
+void GfGameScene::Event_EquipDriverOutfit(uint32 InDriverId)
+{
+	GfObjHandle ObjHandle = GfGameParty::GetHandleDriverById(InDriverId);
+	const char* ResourceName = GfGameUtil::GetDriverModel(InDriverId, false, false);
+
+	ProcessModelChange(ObjHandle, ResourceName);
+}
+
+void GfGameScene::Event_EquipBladeOutfit(uint32 InBladeId)
 {
 	GfObjHandle ObjHandle = GfGameParty::GetHandleBladeById(InBladeId);
 	const char* ResourceName = GfGameUtil::GetBladeModel(InBladeId, false);

@@ -11,6 +11,7 @@
 #include "GfBdat_CHR_Dr.h"
 #include "GfBdat_CHR_DriverParam.h"
 #include "GfBdat_FLD_VoiceTable.h"
+#include "GfBdat_ITM_Outfit.h"
 #include "GfBdat_ITM_PcEquip.h"
 #include "GfBdat_MSG_chr_dr_ms.h"
 #include "GfDataBlade.h"
@@ -326,6 +327,18 @@ GfItemHandle GfDataDriver::GetAccessoryItemHandle(const GfDriverData& InDriverDa
 	{
 		return InDriverData.AccessoryExItemHandle;
 	}
+}
+
+void GfDataDriver::SetOutfitItemId(uint32 InDriverId, uint32 InItemId)
+{
+	GetDriverData(InDriverId).OutfitItemId = InItemId;
+}
+
+uint32 GfDataDriver::GetOutfitItemId(uint32 InDriverId)
+{
+	uint32 ItemId = GetDriverData(InDriverId).OutfitItemId;
+
+	return ITM_Outfit->IsValidRowId(ItemId) ? ItemId : 0;
 }
 
 bool GfDataDriver::GetAccessoryEnhance(mm::InlineVector<uint16, 64>& OutEnhanceIds, uint32 InDriverId)

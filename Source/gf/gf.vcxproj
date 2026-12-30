@@ -410,6 +410,7 @@
     <ClInclude Include="GfBdat_ITM_Orb.h" />
     <ClInclude Include="GfBdat_ITM_OrbEquip.h" />
     <ClInclude Include="GfBdat_ITM_OrbRecipe.h" />
+    <ClInclude Include="GfBdat_ITM_Outfit.h" />
     <ClInclude Include="GfBdat_ITM_PcEquip.h" />
     <ClInclude Include="GfBdat_ITM_PcWpn.h" />
     <ClInclude Include="GfBdat_ITM_PcWpnChip.h" />
@@ -935,6 +936,7 @@
     <ClInclude Include="GfMenuObjOCG.h" />
     <ClInclude Include="GfMenuObjOpeningTelop.h" />
     <ClInclude Include="GfMenuObjOtherCursor.h" />
+    <ClInclude Include="GfMenuObjOutfit.h" />
     <ClInclude Include="GfMenuObjPartyFormation.h" />
     <ClInclude Include="GfMenuObjPartyGauge.h" />
     <ClInclude Include="GfMenuObjPartyStatus.h" />
@@ -1392,6 +1394,7 @@
     <ClInclude Include="UIO_mnu075_main_menu.h" />
     <ClInclude Include="UIO_mnu076_char_menu.h" />
     <ClInclude Include="UIO_mnu076_hana_submenu.h" />
+    <ClInclude Include="UIO_mnu076_outfit.h" />
     <ClInclude Include="UIO_mnu077_main_menu_bg.h" />
     <ClInclude Include="UIO_mnu079_event_theater.h" />
     <ClInclude Include="UIO_mnu080_option.h" />
@@ -1716,6 +1719,7 @@
     <ClCompile Include="GfBdat_ITM_Orb.cpp" />
     <ClCompile Include="GfBdat_ITM_OrbEquip.cpp" />
     <ClCompile Include="GfBdat_ITM_OrbRecipe.cpp" />
+    <ClCompile Include="GfBdat_ITM_Outfit.cpp" />
     <ClCompile Include="GfBdat_ITM_PcEquip.cpp" />
     <ClCompile Include="GfBdat_ITM_PcWpn.cpp" />
     <ClCompile Include="GfBdat_ITM_PcWpnChip.cpp" />
@@ -2236,6 +2240,7 @@
     <ClCompile Include="GfMenuObjMainRoot.cpp" />
     <ClCompile Include="GfMenuObjMainSubmenu.cpp" />
     <ClCompile Include="GfMenuObjMinimap.cpp" />
+    <ClCompile Include="GfMenuObjOutfit.cpp" />
     <ClCompile Include="GfMenuObjPartyFormation.cpp" />
     <ClCompile Include="GfMenuObjPartyGauge.cpp" />
     <ClCompile Include="GfMenuObjPartyStatus.cpp" />

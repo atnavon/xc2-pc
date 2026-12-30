@@ -34,6 +34,7 @@ enum GfMenuLayerId : uint16
 	GfMenuLayerId_Staffroll = 14,
 	GfMenuLayerId_Status = 15,
 	GfMenuLayerId_BladeCreate = 20,
+	GfMenuLayerId_Outfit = 21,
 	GfMenuLayerId_Options = 26,
 	GfMenuLayerId_CharSelect = 39,
 	GfMenuLayerId_PartyFormation = 40,
@@ -293,6 +294,11 @@ enum GfMenuOperationGuideId : uint16
 	GfMenuOperationGuideId_ExchangeCraft = 68,
 	GfMenuOperationGuideId_ChangeLevel = 71,
 	GfMenuOperationGuideId_GameSettings = 72,
+#ifdef SWITCH2_EDITION
+	GfMenuOperationGuideId_OutfitSelect = 84,
+#else
+	GfMenuOperationGuideId_OutfitSelect = 79,
+#endif
 };
 
 enum GfMenuSelectTitleMsgId : uint16
@@ -306,6 +312,7 @@ enum GfMenuSelectMsgId : uint16
 	GfMenuSelectMsgId_DifficultyEasy = 5,
 	GfMenuSelectMsgId_DifficultyNormal = 6,
 	GfMenuSelectMsgId_DifficultyHard = 7,
+	GfMenuSelectMsgId_ChangeOutfit = 8,
 };
 
 enum GfMenuDescMsgId : uint16

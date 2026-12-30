@@ -13,6 +13,7 @@ struct GfObjParams
 	GfObjType Type = GfObjType_None;
 	GfObjUse Use = GfObjUse_None;
 	uint32 Id = 0;
+	const char* ModelResource = nullptr;
 	GfObjLayer Layer = GfObjLayer_Field;
 	GfObjHandle OwnerObjHandle;
 	GfObjHandle MasterObjHandle;

@@ -44,8 +44,9 @@ public:
 private:
 	mm::Ref<anm::AsmState> ActiveState;
 	mm::Ref<anm::AsmState> TransitionState;
-	const anm::AsmBlendParams* TransitionBlendParams = nullptr;
+	anm::AsmBlendParams TransitionBlendParams;
 	float TransitionBlendTime = 0.0f;
+	bool bTransitionBlend = false;
 	mm::MemHandle MemHandle;
 	mm::Map<const char*, mm::Ref<anm::AsmState>> StateMap;
 	mm::Map<const char*, anm::AsmAdditiveState> AdditiveStateMap;

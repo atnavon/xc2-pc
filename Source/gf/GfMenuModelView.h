@@ -48,10 +48,11 @@ public:
 	explicit GfMenuModelView(ui::ObjHandle InObjHandle, uint32 InId);
 	~GfMenuModelView();
 	void Update();
-	void AddDriver(uint32 InDriverId, const fw::Transform& InTransform);
-	void AddBlade(uint32 InBladeId, const fw::Transform& InTransform);
+	GfObjHandle AddDriver(uint32 InDriverId, const fw::Transform& InTransform, const char* InModelResource = nullptr, bool bInFadeIn = false);
+	GfObjHandle AddBlade(uint32 InBladeId, const fw::Transform& InTransform, const char* InModelResource = nullptr, bool bInFadeIn = true);
 	void SendObjCommand(GfObjHandle InObjHandle, const char* InCommand);
 	void DeleteObj(GfObjType InObjType, uint32 InObjId);
+	void DeleteObj(GfObjHandle InObjHandle);
 	void AttachObj(GfObjHandle InObjHandle, GfObjHandle InAttachObjHandle, const char* InBoneName);
 	void SetObjDisp(GfObjHandle InGfObjHandle, bool bInEnable);
 	void SetObjScale(GfObjHandle InGfObjHandle, const mm::Vec3& InScale);

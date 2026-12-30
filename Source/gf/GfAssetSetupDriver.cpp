@@ -27,6 +27,11 @@ const char* GfAssetSetupDriver::GetModelFileName(GfAssetType InType)
 		return ResourceRef->Path;
 	}
 
+	if (ObjParams->ModelResource)
+	{
+		return ObjParams->ModelResource;
+	}
+
 	const char* FileName = GfGameUtil::GetDriverModel(ObjId, GfObjUseIsEvent(ObjParams->Use), ObjParams->Use == GfObjUse_EventCutscene);
 
 	if (mm::String::IsNullOrEmpty(FileName))
@@ -44,6 +49,11 @@ const char* GfAssetSetupDriver::GetArchiveFileName(GfAssetType InType)
 	if (ResourceRef)
 	{
 		return ResourceRef->Path;
+	}
+
+	if (ObjParams->ModelResource)
+	{
+		return ObjParams->ModelResource;
 	}
 
 	const char* FileName = GfGameUtil::GetDriverModel(ObjId, GfObjUseIsEvent(ObjParams->Use), ObjParams->Use == GfObjUse_EventCutscene);

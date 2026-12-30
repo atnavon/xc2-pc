@@ -152,6 +152,8 @@ public:
 	virtual void IGfEvent_EquipDriverAccessory(uint32 InDriverId, uint32 InSlotIndex) override;
 	virtual void IGfEvent_EquipBladeOrb(uint32 InBladeId, uint32 InSlotIndex) override;
 	virtual void IGfEvent_EquipHanaSkill(uint32 InBladeId, uint32 InSlotIndex, bool bInEx) override;
+	virtual void IGfEvent_EquipDriverOutfit(uint32 InDriverId) override;
+	virtual void IGfEvent_EquipBladeOutfit(uint32 InBladeId) override;
 	virtual void IGfEvent_MercenariesMissionState(uint32 InMissionId, GfMercenariesMissionState InState, GfMercenariesMissionState InPrevState) override;
 	virtual void IGfEvent_DriverLevel(uint32 InDriverId, uint32 InLevel, uint32 InPrevLevel) override;
 	virtual void IGfEvent_DriverActivate(uint32 InDriverId, GfActivateType InPrevType, GfActivateType InType) override;

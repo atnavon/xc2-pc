@@ -163,7 +163,8 @@ struct GfDriverData
 	uint32 SkillPoint = 0;
 	uint32 SkillPointTotal = 0;
 	GfDriverWeaponData Weapons[27];
-	MM_UNUSED_FIELD(uint32);
+	uint16 OutfitItemId = 0;
+	MM_UNUSED_FIELD(uint16);
 	MM_UNUSED_FIELD(uint32);
 	MM_UNUSED_FIELD(uint32);
 	uint16 AccessoryExItemId = 0;
@@ -325,7 +326,7 @@ struct GfBladeData
 	GfBladeAchievementData KeyAchievement;
 	uint16 KeyAchievementReleaseLevel = 0;
 	GfBladeFavoriteData Favorites[GF_BLADE_FAVORITE_MAX];
-	MM_UNUSED_FIELD(uint16);
+	uint16 OutfitItemId = 0;
 	uint16 OrbItemIds[GF_BLADE_ORB_MAX] = {};
 	GfItemHandle OrbItemHandles[GF_BLADE_ORB_MAX];
 	GfHanaEquipData HanaEquip;

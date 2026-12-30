@@ -124,6 +124,8 @@ public:
 	static uint32 GetOrbItemId(uint32 InBladeId, uint32 InSlot);
 	static void SetOrbItemHandle(uint32 InBladeId, uint32 InSlot, GfItemHandle InItemHandle);
 	static GfItemHandle GetOrbItemHandle(uint32 InBladeId, uint32 InSlot);
+	static void SetOutfitItemId(uint32 InBladeId, uint32 InItemId);
+	static uint32 GetOutfitItemId(uint32 InBladeId);
 	static bool GetOrbEnhance(mm::InlineVector<uint16, 64>& OutEnhanceIds, uint32 InBladeId);
 	static bool GetOrbEnhance(mm::InlineVector<uint16, 64>& OutEnhanceIds, const GfBladeData& InBladeData);
 	static bool GetWeaponEnhance(mm::InlineVector<uint16, 64>& OutEnhanceIds, uint32 InBladeId);

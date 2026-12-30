@@ -22,6 +22,8 @@ public:
 	static void EquipAccessory(uint32 InDriverId, uint32 InSlot, uint32 InItemId, GfItemHandle InItemHandle = GfItemHandle());
 	static void EquipOrb(uint32 InBladeId, uint32 InSlot, uint32 InItemId, GfItemHandle InItemHandle = GfItemHandle());
 	static void EquipWeaponChip(uint32 InBladeId, uint32 InItemId);
+	static void EquipDriverOutfit(uint32 InDriverId, uint32 InItemId);
+	static void EquipBladeOutfit(uint32 InBladeId, uint32 InItemId);
 	static GfEquipResult GetEquipAccessoryResult(uint32 InDriverId, uint32 InSlot, uint32 InItemId);
 	static GfEquipResult GetEquipOrbResult(uint32 InBladeId, uint32 InSlot, uint32 InItemId);
 };

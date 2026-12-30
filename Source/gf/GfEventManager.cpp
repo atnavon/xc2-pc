@@ -156,6 +156,22 @@ void GfEventManager::CallEquipHanaSkill(uint32 InBladeId, uint32 InSlotIndex, bo
 	}
 }
 
+void GfEventManager::CallEquipDriverOutfit(uint32 InDriverId)
+{
+	for (uint32 i = 0; i < This->Listeners.GetSize(); ++i)
+	{
+		This->Listeners[i]->IGfEvent_EquipDriverOutfit(InDriverId);
+	}
+}
+
+void GfEventManager::CallEquipBladeOutfit(uint32 InBladeId)
+{
+	for (uint32 i = 0; i < This->Listeners.GetSize(); ++i)
+	{
+		This->Listeners[i]->IGfEvent_EquipBladeOutfit(InBladeId);
+	}
+}
+
 void GfEventManager::CallMercenariesMissionState(uint32 InMissionId, GfMercenariesMissionState InState, GfMercenariesMissionState InPrevState)
 {
 	for (uint32 i = 0; i < This->Listeners.GetSize(); ++i)

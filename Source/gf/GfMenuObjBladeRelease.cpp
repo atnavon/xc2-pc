@@ -20,6 +20,7 @@
 #include "GfMenuObjCommonText.h"
 #include "GfMenuObjMainMenu.h"
 #include "GfMenuObjOperationInfo.h"
+#include "GfMenuObjOutfit.h"
 #include "GfMenuObjPopup.h"
 #include "GfMenuObjSort.h"
 #include "GfMenuObjUtil.h"
@@ -103,7 +104,7 @@ void GfMenuObjBladeRelease::Initialize()
 	GfMenuObjUtil::CreateScrollbarPlugin(ListLayAcc[IMG_list_bl_scroll_bar], BladeList, IMG_list_bl_scroll_bar_base, true);
 
 	SetFSInputObj(FS_INPUT, ListLayAcc);
-	SendEvent(ListLayAcc, GfMenuObjEvent_BladeReleaseListOpen());
+	SendEvent(ListLayAcc, GfMenuObjEvent_BladeReleaseListOpen(false));
 
 	ui::ObjAcc BladeImgAcc = MainLayAcc[IMG_bl_img];
 
@@ -135,7 +136,7 @@ void GfMenuObjBladeRelease::Initialize()
 
 	ui::ListInfoParams SubMenuIdListParams;
 
-	SubMenuIdListParams.PageRowSize = 2;
+	SubMenuIdListParams.PageRowSize = 3;
 
 	SubMenuIdList->Initialize(GfMem_Program, SubMenuIdListParams);
 
@@ -459,6 +460,11 @@ bool GfMenuObjBladeRelease::SeqSubMenuOpen(uint32& InOutState)
 		SubMenuIdList->Clear();
 		SubMenuIdList->AddId(1);
 
+		if (GfMenuObjOutfit::HasOutfit(BladeInfo.Id))
+		{
+			SubMenuIdList->AddId(GfMenuSelectMsgId_ChangeOutfit);
+		}
+
 		if (not GfMenuObjUtil::IsScenarioBlade(BladeInfo.Id)
 			and BladeInfo.Id != GfDataBlade::GetRexDefaultCommonBladeId()
 			and not DriverIdList.IsEmpty()
@@ -521,6 +527,12 @@ bool GfMenuObjBladeRelease::SeqSubMenuOpen(uint32& InOutState)
 				{
 					Sequence.Call(&GfMenuObjBladeRelease::SeqSubMenuOverride);
 				}
+
+				break;
+			}
+			case GfMenuSelectMsgId_ChangeOutfit:
+			{
+				Sequence.Call(&GfMenuObjBladeRelease::SeqSubMenuOutfit);
 
 				break;
 			}
@@ -588,6 +600,58 @@ bool GfMenuObjBladeRelease::SeqSubMenuWaitEndCustomize()
 
 	GfMenuObjOperationInfo::SetGuideText(GfMenuOperationGuideId_SelectBlade, GfMenuOperationInfoGuideType_MainMenu);
 	GfMenuObjMainMenu::SetSubIndexText(GfMenuMainSubContentsId_ManageBlades);
+
+	Sequence.Wait(5);
+	Sequence.Call(&GfMenuObjBladeRelease::SeqSubMenuEnd);
+
+	return true;
+}
+
+bool GfMenuObjBladeRelease::SeqSubMenuOutfit(uint32& InOutState)
+{
+	ui::ObjAcc MainLayAcc = RootAcc[LAY_main];
+
+	if (InOutState == 0)
+	{
+		SetCommonFadeOut(MainLayAcc[LAY_bl_img], GfMenuCommonFadeType_Alpha);
+		SetCommonFadeOut(MainLayAcc[LAY_list_bl], GfMenuCommonFadeType_Alpha);
+		SetCommonFadeOut(MainLayAcc[LAY_index], GfMenuCommonFadeType_Alpha);
+
+		GfMenuObjCommonStatus::CloseBlade();
+
+		RegisterFSLayerParam(GfMenuLayerId_Outfit, BladeList->GetSelectId());
+		ChangeFSLayer(MainLayAcc, GfMenuFullscreen::GetLayerIndex(LayerId) + 1, GfMenuLayerId_Outfit, true);
+
+		InOutState++;
+
+		return false;
+	}
+
+	if (GfMenuManager::IsSwitchingFullscreen())
+	{
+		return false;
+	}
+
+	if (InOutState == 1)
+	{
+		if (GfMenuFullscreen::GetLayerIndex(GfMenuLayerId_Outfit) != NO_INDEX)
+		{
+			InOutState++;
+		}
+
+		return false;
+	}
+
+	if (GfMenuFullscreen::GetLayerIndex(GfMenuLayerId_Outfit) != NO_INDEX)
+	{
+		return false;
+	}
+
+	SetCommonFadeIn(MainLayAcc[LAY_bl_img], GfMenuCommonFadeType_Alpha);
+	SetCommonFadeIn(MainLayAcc[LAY_list_bl], GfMenuCommonFadeType_Alpha);
+	SetCommonFadeIn(MainLayAcc[LAY_index], GfMenuCommonFadeType_Alpha);
+
+	GfMenuObjCommonStatus::OpenBlade(GfMenuCommonStatusAlign_Right);
 
 	Sequence.Wait(5);
 	Sequence.Call(&GfMenuObjBladeRelease::SeqSubMenuEnd);

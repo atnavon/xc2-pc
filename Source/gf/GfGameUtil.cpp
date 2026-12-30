@@ -28,9 +28,7 @@
 #include "GfBdat_FLD_WarpGimmick.h"
 #include "GfBdat_FLD_wildcardData.h"
 #include "GfBdat_ITM_BoosterList.h"
-#include "GfBdat_ITM_HanaAssist.h"
-#include "GfBdat_ITM_OrbEquip.h"
-#include "GfBdat_ITM_PcEquip.h"
+#include "GfBdat_ITM_Outfit.h"
 #include "GfBdat_MNU_Tutorial.h"
 #include "GfBdat_MSG_fld_actionwindow.h"
 #include "GfBdat_MSG_fld_gmkname.h"
@@ -321,25 +319,30 @@ bool GfGameUtil::IsCondBladeModel(uint32 InBladeId)
 
 const char* GfGameUtil::GetDriverModel(uint32 InDriverId, bool bInEvent, bool bInEventCutscene)
 {
-	const char* ModelName = GetDriverAccessoryModel(InDriverId, bInEvent, bInEventCutscene);
+	const char* ModelName = GetDriverOutfitModel(InDriverId, bInEvent, bInEventCutscene);
 
 	if (not ModelName)
 	{
-		ModelName = CHR_Dr_Model(InDriverId);
-
-		if (not mm::String::IsNullOrEmpty(CHR_Dr_Model2(InDriverId)))
-		{
-			if (IsCondDriverModel(InDriverId))
-			{
-				ModelName = CHR_Dr_Model2(InDriverId);
-			}
-		}
+		ModelName = GetDriverDefaultModel(InDriverId);
 	}
 
 	return ModelName;
 }
 
-const char* GfGameUtil::GetDriverAccessoryModel(uint32 InDriverId, bool bInEvent, bool bInEventCutscene)
+const char* GfGameUtil::GetDriverDefaultModel(uint32 InDriverId)
+{
+	if (not mm::String::IsNullOrEmpty(CHR_Dr_Model2(InDriverId)))
+	{
+		if (IsCondDriverModel(InDriverId))
+		{
+			return CHR_Dr_Model2(InDriverId);
+		}
+	}
+
+	return CHR_Dr_Model(InDriverId);
+}
+
+const char* GfGameUtil::GetDriverOutfitModel(uint32 InDriverId, bool bInEvent, bool bInEventCutscene)
 {
 	bool bInvalidMelefRetarget = bInEventCutscene;
 
@@ -348,27 +351,14 @@ const char* GfGameUtil::GetDriverAccessoryModel(uint32 InDriverId, bool bInEvent
 		bInvalidMelefRetarget |= GfDataEvent::IsInvalidMelefRetarget(GfGameEvent::GetStartEventId());
 	}
 
-	const char* ModelName = nullptr;
+	uint32 OutfitItemId = GfDataDriver::GetOutfitItemId(InDriverId);
 
-	for (uint32 i = 0; i < GF_DRIVER_ACCESSORY_MAX; ++i)
-	{
-		if (uint32 AccessoryItemId = GfDataDriver::GetAccessoryItemId(InDriverId, i))
-		{
-			const char* EquipModelName = ITM_PcEquip_Model(AccessoryItemId);
-
-			if (not mm::String::IsNullOrEmpty(EquipModelName) and ITM_PcEquip_Driver(AccessoryItemId) == InDriverId)
-			{
-				ModelName = EquipModelName;
-
-				break;
-			}
-		}
-	}
-
-	if (not ModelName)
+	if (not OutfitItemId)
 	{
 		return nullptr;
 	}
+
+	const char* ModelName = ITM_Outfit_Model(OutfitItemId);
 
 	if (InDriverId == GfDriverId_Melef and bInvalidMelefRetarget and mm::String::Equals(ModelName, "pc/pc110601"))
 	{
@@ -395,6 +385,18 @@ const char* GfGameUtil::GetDriverSalvageModel(uint32 InDriverId)
 	}
 }
 
+const char* GfGameUtil::GetBladeDefaultModel(uint32 InBladeId)
+{
+	const GfBladeData& BladeData = GfDataBlade::GetBladeData(InBladeId);
+
+	if (not BladeData.Model2Resource.IsEmpty() and IsCondBladeModel(InBladeId))
+	{
+		return BladeData.Model2Resource;
+	}
+
+	return BladeData.ModelResource;
+}
+
 const char* GfGameUtil::GetBladeModel(uint32 InBladeId, bool bInForceMain)
 {
 	const GfBladeData& BladeData = GfDataBlade::GetBladeData(InBladeId);
@@ -407,9 +409,9 @@ const char* GfGameUtil::GetBladeModel(uint32 InBladeId, bool bInForceMain)
 		}
 	}
 
-	if (const char* BladeAccessoryModel = GfGameUtil::GetBladeAccessoryModel(InBladeId))
+	if (const char* BladeOutfitModel = GfGameUtil::GetBladeOutfitModel(InBladeId))
 	{
-		return BladeAccessoryModel;
+		return BladeOutfitModel;
 	}
 
 	return BladeData.ModelResource;
@@ -430,58 +432,16 @@ const char* GfGameUtil::GetBladeMotion(uint32 InBladeId, bool bInForceMain)
 	return BladeData.MotionResource;
 }
 
-const char* GfGameUtil::GetBladeAccessoryModel(uint32 InBladeId)
+const char* GfGameUtil::GetBladeOutfitModel(uint32 InBladeId)
 {
-	if (GfDataHana::IsValid(InBladeId))
-	{
-		const GfHanaEquipData& EquipData = GfDataHana::GetHanaEquipData(InBladeId);
+	uint32 OutfitItemId = GfDataBlade::GetOutfitItemId(InBladeId);
 
-		for (uint16 ItemId : EquipData.SkillItemIds)
-		{
-			if (ItemId)
-			{
-				if (const char* Model = mm::String::NullIfEmpty(ITM_HanaAssist_Model(ItemId)))
-				{
-					if (InBladeId == ITM_HanaAssist_Blade(ItemId))
-					{
-						return Model;
-					}
-				}
-			}
-		}
-
-		for (uint16 ItemId : EquipData.SkillExItemIds)
-		{
-			if (ItemId)
-			{
-				if (const char* Model = mm::String::NullIfEmpty(ITM_HanaAssist_Model(ItemId)))
-				{
-					if (InBladeId == ITM_HanaAssist_Blade(ItemId))
-					{
-						return Model;
-					}
-				}
-			}
-		}
-	}
-	else
+	if (not OutfitItemId)
 	{
-		for (uint32 i = 0; i < GF_BLADE_ORB_MAX; ++i)
-		{
-			if (uint32 ItemId = GfDataBlade::GetOrbItemId(InBladeId, i))
-			{
-				if (const char* Model = mm::String::NullIfEmpty(ITM_OrbEquip_Model(ItemId)))
-				{
-					if (InBladeId == ITM_OrbEquip_Blade(ItemId))
-					{
-						return Model;
-					}
-				}
-			}
-		}
+		return nullptr;
 	}
 
-	return nullptr;
+	return ITM_Outfit_Model(OutfitItemId);
 }
 
 static void AddDlcItems(const uint32* InItemIds, uint32 InCount)
@@ -692,6 +652,32 @@ void GfGameUtil::SetChangeClothes(GfGameData& InDestGameData, const GfGameData& 
 		{
 			BladeData.WeaponItemId = GfDataBlade::GetDefaultWeaponId(BladeData.Id);
 		}
+	}
+}
+
+void GfGameUtil::CopyClothes(GfGameData& InDestGameData, const GfGameData& InSrcGameData)
+{
+	for (uint32 i = 0; i < GF_DRIVER_MAX; ++i)
+	{
+		InDestGameData.Drivers[i].OutfitItemId = InSrcGameData.Drivers[i].OutfitItemId;
+	}
+
+	for (uint32 i = 0; i < GF_BLADE_MAX; ++i)
+	{
+		InDestGameData.Blades[i].OutfitItemId = InSrcGameData.Blades[i].OutfitItemId;
+	}
+}
+
+void GfGameUtil::ClearClothes(GfGameData& InGameData)
+{
+	for (GfDriverData& DriverData : InGameData.Drivers)
+	{
+		DriverData.OutfitItemId = 0;
+	}
+
+	for (GfBladeData& BladeData : InGameData.Blades)
+	{
+		BladeData.OutfitItemId = 0;
 	}
 }
 

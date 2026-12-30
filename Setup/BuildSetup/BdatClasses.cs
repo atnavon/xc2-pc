@@ -13,7 +13,14 @@ namespace BuildSetup
 		{
 			foreach (var fileInfo in BdatClassList.Files)
 			{
-				var sheets = new BdatFile(MenuTextPatch.ReadPatched(Context.GameFiles, fileInfo.Path)).Sheets.ToDictionary(sheet => sheet.Name);
+				var file = new BdatFile(MenuTextPatch.ReadPatched(Context.GameFiles, fileInfo.Path));
+
+				if (fileInfo.Path == OutfitMenu.COMMON_FILE)
+				{
+					OutfitMenu.AddOutfitSheet(file);
+				}
+
+				var sheets = file.Sheets.ToDictionary(sheet => sheet.Name);
 
 				foreach (var sheet in sheets.Values.Where(sheet => BdatClassList.IsNeeded(sheet.Name)))
 				{

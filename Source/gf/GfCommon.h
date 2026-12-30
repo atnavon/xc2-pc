@@ -842,6 +842,7 @@ enum GfTutorialId : uint16
 	GfTutorialId_BattleChallengeScoreAttack = 33,
 	GfTutorialId_BattleChallengeLevelUp = 34,
 	GfTutorialId_BattleChallengeThirdParty = 35,
+	GfTutorialId_Outfit = 36,
 };
 
 enum GfBgmId : uint16

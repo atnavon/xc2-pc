@@ -29,6 +29,7 @@
 #include "GfMenuObjCommonText.h"
 #include "GfMenuObjMainMenu.h"
 #include "GfMenuObjOperationInfo.h"
+#include "GfMenuObjOutfit.h"
 #include "GfMenuObjPartyStatus.h"
 #include "GfMenuObjUtil.h"
 #include "GfMenuReference.h"
@@ -121,6 +122,8 @@ struct GfMenuCharSelectOpenParam
 {
 	uint32 ObjId = 0;
 	bool bBlade = false;
+	bool bReturn = false;
+	uint32 SelectCharIndex = 0;
 };
 
 void GfMenuObjCharSelect::SetDriver(uint32 InDriverId)
@@ -391,9 +394,18 @@ void GfMenuObjCharSelect::Initialize()
 
 	if (PopFSLayerParam(LayerId, OpenParam))
 	{
-		bSingleCharMode = true;
-		bSingleCharBlade = OpenParam.bBlade;
-		SingleCharId = OpenParam.ObjId;
+		if (OpenParam.bReturn)
+		{
+			bSingleCharMode = false;
+			ReturnDriverId = OpenParam.ObjId;
+			SelectCharIndex = OpenParam.SelectCharIndex;
+		}
+		else
+		{
+			bSingleCharMode = true;
+			bSingleCharBlade = OpenParam.bBlade;
+			SingleCharId = OpenParam.ObjId;
+		}
 	}
 	else
 	{
@@ -471,7 +483,16 @@ void GfMenuObjCharSelect::SetupCharSelect(ui::ObjAcc InMainLayAcc)
 
 	if (not DriverList->IsEmpty())
 	{
-		GfMenuReference::SetDriver(0, DriverList->GetId(0));
+		uint32 DriverIndex = ReturnDriverId ? DriverList->FindId(ReturnDriverId) : NO_INDEX;
+
+		if (DriverIndex != NO_INDEX)
+		{
+			DriverList->SetIndex(DriverIndex);
+
+			RefreshPartyIndex(ReturnDriverId);
+		}
+
+		GfMenuReference::SetDriver(0, DriverList->GetSelectId());
 	}
 
 	for (uint32 i = 0; i < GF_DRIVER_BLADE_SLOT_MAX; ++i)
@@ -606,17 +627,7 @@ void GfMenuObjCharSelect::RefreshCharSelect(uint32 InDriverId)
 
 	SendEvent(MainLayAcc[LAY_char], GfMenuObjEvent_CharSelectSetupDriverFadeIn(GetEquipBladeCount(CharInfo)));
 
-	ui::ObjAcc StatusImgAcc = MainLayAcc[LAY_status_dr][IMG_status_dr_icon];
-
-	if (GfDataParty::IsPartyBattleMember(DriverId))
-	{
-		StatusImgAcc.SetImageIndex(GfDataParty::GetDriverPartyIndex(DriverId));
-		StatusImgAcc.SetDisp(true);
-	}
-	else
-	{
-		StatusImgAcc.SetDisp(false);
-	}
+	RefreshPartyIndex(DriverId);
 
 	GfMenuReference::SetDriver(0, DriverId);
 
@@ -651,6 +662,21 @@ void GfMenuObjCharSelect::RefreshDriver(uint32 InDriverId)
 			MainLayAcc[LAY_char_bl$(i)].SetDisp(false);
 			MainLayAcc[LAY_status_bl$(i)].SetDisp(false);
 		}
+	}
+}
+
+void GfMenuObjCharSelect::RefreshPartyIndex(uint32 InDriverId)
+{
+	ui::ObjAcc StatusImgAcc = RootAcc[LAY_main][LAY_status_dr][IMG_status_dr_icon];
+
+	if (GfDataParty::IsPartyBattleMember(InDriverId))
+	{
+		StatusImgAcc.SetImageIndex(GfDataParty::GetDriverPartyIndex(InDriverId));
+		StatusImgAcc.SetDisp(true);
+	}
+	else
+	{
+		StatusImgAcc.SetDisp(false);
 	}
 }
 
@@ -910,6 +936,23 @@ void GfMenuObjCharSelect::UpdateSpecialOperation()
 	}
 }
 
+void GfMenuObjCharSelect::UpdateOutfitOperation()
+{
+	GfMenuObjOperationInfo::SetActionEnable(RootAcc[LAY_char], ui::InputActionType_Action6, GfMenuObjOutfit::HasOutfit(GetSelectCharId()));
+}
+
+uint32 GfMenuObjCharSelect::GetSelectCharId() const
+{
+	if (SelectCharIndex == 0)
+	{
+		return DriverList->GetSelectId();
+	}
+	else
+	{
+		return BladeList[SelectCharIndex - 1]->GetSelectId();
+	}
+}
+
 uint32 GfMenuObjCharSelect::GetEquipBladeCount(uint32 InDriverId)
 {
 	for (uint32 i = 0; i < CHARACTER_MAX + 1; ++i)
@@ -1070,6 +1113,7 @@ bool GfMenuObjCharSelect::SeqWaitSelect()
 	GfMenuObjOperationInfo::SetActionText(CharLayAcc, ui::InputActionType_Action1, GfMenuObjUtil::CheckMenuCondition(GfMenuConditionId_PartyFormChangeEnable) ? 0 : 1);
 
 	UpdateSpecialOperation();
+	UpdateOutfitOperation();
 
 	return true;
 }
@@ -1425,6 +1469,7 @@ void GfMenuObjCharSelect::MainListener::ReceiveEvent(const ui::ObjEvent& InEvent
 			GfMenuAdapterManager::EndAddAfterUpdate();
 
 			This->SetPartyData();
+			This->AdjustBladeList(GfMenuReference::GetDriver(0));
 
 			GfMenuObjOperationInfo::SetGuideText(GfMenuOperationGuideId_Characters, GfMenuOperationInfoGuideType_MainMenu);
 			GfMenuObjMainMenu::SetSubIndexText(GfMenuMainSubContentsId_Characters);
@@ -1508,6 +1553,7 @@ void GfMenuObjCharSelect::MainListener::ReceiveEvent(const ui::ObjEvent& InEvent
 					GfMenuObjOperationInfo::SetActionText(CharLayAcc, ui::InputActionType_Action1, GfMenuObjUtil::CheckMenuCondition(GfMenuConditionId_PartyFormChangeEnable) ? 0 : 1);
 
 					This->UpdateSpecialOperation();
+					This->UpdateOutfitOperation();
 				}
 			}
 			else if (Event.Param == 2)
@@ -1652,6 +1698,7 @@ void GfMenuObjCharSelect::CharListener::ReceiveEvent(const ui::ObjEvent& InEvent
 				}
 
 				This->UpdateSpecialOperation();
+				This->UpdateOutfitOperation();
 
 				for (uint32 i = 0; i <= CHARACTER_MAX; ++i)
 				{
@@ -1814,6 +1861,30 @@ void GfMenuObjCharSelect::CharListener::ReceiveEvent(const ui::ObjEvent& InEvent
 						GfMenuObjMainMenu::SetCancelKeyEnable(false);
 					}
 				}
+				else if (Event.Action == ui::InputActionType_Action6)
+				{
+					uint32 CharId = This->GetSelectCharId();
+
+					if (GfMenuObjOutfit::HasOutfit(CharId))
+					{
+						GfMenuCharSelectOpenParam ReturnParam;
+
+						ReturnParam.ObjId = This->DriverList->GetSelectId();
+						ReturnParam.bReturn = true;
+						ReturnParam.SelectCharIndex = This->SelectCharIndex;
+
+						RegisterFSLayerParam(This->LayerId, ReturnParam);
+						RegisterFSLayerParam(GfMenuLayerId_Outfit, CharId);
+
+						GfMenuObjMainMenu::SetSubLayer(GfMenuLayerId_Outfit);
+
+						ChangeFSLayer(This->RootAcc, 1, GfMenuLayerId_Outfit, true);
+
+						GfMenuObjMainMenu::SetCancelKeyEnable(false);
+						GfMenuObjOperationInfo::Remove(CharLayAcc);
+						GfMenuObjUtil::PlaySeConfirm();
+					}
+				}
 			}
 
 			break;
@@ -1903,6 +1974,7 @@ void GfMenuObjCharSelect::CharListener::ReceiveEvent(const ui::ObjEvent& InEvent
 			else
 			{
 				This->UpdateSpecialOperation();
+				This->UpdateOutfitOperation();
 			}
 
 			if (not This->bSingleCharMode)
@@ -1949,6 +2021,7 @@ void GfMenuObjCharSelect::CharListener::ReceiveEvent(const ui::ObjEvent& InEvent
 
 			This->RefreshCharSelect(Event.Id);
 			This->UpdateSpecialOperation();
+			This->UpdateOutfitOperation();
 
 			ui::ObjAcc DriverLayAcc;
 

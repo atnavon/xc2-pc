@@ -74,11 +74,11 @@ void anm::StateMachine::UpdateFirst(float InDeltaTime)
 {
 	if (ActiveState)
 	{
-		if (TransitionBlendParams)
+		if (bTransitionBlend)
 		{
 			TransitionBlendTime += InDeltaTime;
 
-			float TransitionAlpha = TransitionBlendTime / TransitionBlendParams->Duration;
+			float TransitionAlpha = TransitionBlendTime / TransitionBlendParams.Duration;
 
 			if (TransitionAlpha >= 1.0f)
 			{
@@ -88,11 +88,11 @@ void anm::StateMachine::UpdateFirst(float InDeltaTime)
 				ActiveState->SetWeight(1.0f);
 
 				TransitionBlendTime = 0.0f;
-				TransitionBlendParams = nullptr;
+				bTransitionBlend = false;
 			}
 			else
 			{
-				TransitionAlpha = anm::Util::CalcBlendCurve(TransitionAlpha, TransitionBlendParams->Curve);
+				TransitionAlpha = anm::Util::CalcBlendCurve(TransitionAlpha, TransitionBlendParams.Curve);
 
 				ActiveState->SetWeight(TransitionAlpha);
 				TransitionState->SetWeight(1.0f - TransitionAlpha);
@@ -128,7 +128,7 @@ void anm::StateMachine::UpdateLast(float InDeltaTime)
 
 	if (TransitionState)
 	{
-		if (TransitionBlendParams->Mode == anm::AsmBlendMode_Crossfade)
+		if (TransitionBlendParams.Mode == anm::AsmBlendMode_Crossfade)
 		{
 			TransitionState->Update(InDeltaTime, Listener);
 		}
@@ -265,7 +265,7 @@ void anm::StateMachine::ClearState()
 		ActiveState = nullptr;
 	}
 
-	TransitionBlendParams = nullptr;
+	bTransitionBlend = false;
 	TransitionBlendTime = 0.0f;
 }
 
@@ -450,14 +450,15 @@ bool anm::StateMachine::Transition(const char* InState, const anm::AsmTransition
 
 		ActiveState->SetWeight(1.0f);
 
-		TransitionBlendParams = nullptr;
+		bTransitionBlend = false;
 	}
 	else
 	{
 		ActiveState->SetWeight(0.0f);
 		TransitionState->SetWeight(1.0f);
 
-		TransitionBlendParams = &InBlendParams;
+		TransitionBlendParams = InBlendParams;
+		bTransitionBlend = true;
 	}
 
 	TransitionBlendTime = 0.0f;
@@ -598,5 +599,5 @@ bool anm::StateMachine::IsLoop() const
 
 bool anm::StateMachine::IsBlend() const
 {
-	return TransitionBlendParams != nullptr;
+	return bTransitionBlend;
 }
