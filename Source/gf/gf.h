@@ -1216,7 +1216,6 @@ class GfMenuFieldSkillAdapter;
 class GfMenuFieldSkillList;
 class GfMenuFieldSkillStateBase;
 class GfMenuFlags;
-class GfMenuForceCalculator;
 class GfMenuFullscreen;
 class GfMenuGameAdapter;
 class GfMenuGameObjAdapter;

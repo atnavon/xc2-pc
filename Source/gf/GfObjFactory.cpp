@@ -70,7 +70,6 @@
 #include "GfGameUtil.h"
 #include "GfManager.h"
 #include "GfMapManager.h"
-#include "GfMenuForceCalculator.h"
 #include "GfMomoManager.h"
 #include "GfMountManager.h"
 #include "GfObj.h"
@@ -1464,26 +1463,6 @@ static void SetupDynamics(GfObj* InObj, uint32 InDynamicsFileIndex, bool bInCuts
 	}
 
 	InObj->GetDynamicsComponent()->Setup(Params);
-}
-
-static void SetupMenuDynamics(GfObj* InObj, uint32 InDynamicsFileIndex)
-{
-	GfAssetHandle AssetHandle = GfObjUtil::GetAssetHandle(InObj->GetObjHandle());
-	GfMenuForceCalculator* MenuForceCalculator = GfMenuForceCalculator::Create();
-	GfComDynamicsParams Params;
-
-	if (GfAssetResource* Resource = GfAssetManager::GetResource(AssetHandle, InDynamicsFileIndex))
-	{
-		mm::Str32 DynamicsPath = mm::Str32::Concat(GfAssetManager::GetModelResourceName(AssetHandle), ".skd");
-		arc::ArcData ArcData(Resource->GetAssetData());
-
-		Params.ResDynamics = skd::ResDynamics::Import(ArcData.GetFileAddress(DynamicsPath));
-		Params.ForceCalculator = MenuForceCalculator;
-	}
-
-	InObj->GetDynamicsComponent()->Setup(Params);
-
-	mm::SafeRelease(MenuForceCalculator);
 }
 
 static void SetupWind(GfObj* InObj, bool bInPlayer)
@@ -3059,7 +3038,7 @@ void GfObjFactory::CreateComponent(GfObjHandle InObjHandle)
 				Obj->GetPropertyComponent()->SetupAlphaProperty(ObjSetup->bFadeIn);
 
 				SetupEffectCaster(Obj, GfComEffectCasterType_Driver, ObjSetup->Scale.X);
-				SetupMenuDynamics(Obj, GfAssetFileIndex_Pc_Archive);
+				SetupDynamics(Obj, GfAssetFileIndex_Pc_Archive, false);
 				SetupSound(Obj, false);
 
 				ObjAcc.SetAlphaNormal(ObjSetup->Alpha);
@@ -3226,7 +3205,7 @@ void GfObjFactory::CreateComponent(GfObjHandle InObjHandle)
 
 				ObjAcc.SetAlphaNormal(ObjSetup->Alpha);
 
-				SetupMenuDynamics(Obj, GfAssetFileIndex_Pc_Archive);
+				SetupDynamics(Obj, GfAssetFileIndex_Pc_Archive, false);
 				SetupEffectCaster(Obj, GfComEffectCasterType_Blade, ObjSetup->Scale.X);
 				SetupSound(Obj, false);
 				SetupBehaviorUI(Obj, not GfObjUseIsChainAttack(ObjSetup->Use));

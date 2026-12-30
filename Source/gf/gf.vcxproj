@@ -1046,7 +1046,6 @@
     <ClInclude Include="GfGameScene.h" />
     <ClInclude Include="GfMapCollision.h" />
     <ClInclude Include="GfMapEffect.h" />
-    <ClInclude Include="GfMenuForceCalculator.h" />
     <ClInclude Include="GfMenuObjMovieLayer.h" />
     <ClInclude Include="GfMomoManager.h" />
     <ClInclude Include="GfMountManager.h" />
@@ -2345,7 +2344,6 @@
     <ClCompile Include="GfGameScene.cpp" />
     <ClCompile Include="GfMapCollision.cpp" />
     <ClCompile Include="GfMapEffect.cpp" />
-    <ClCompile Include="GfMenuForceCalculator.cpp" />
     <ClCompile Include="GfMenuObjMovieLayer.cpp" />
     <ClCompile Include="GfMomoManager.cpp" />
     <ClCompile Include="GfMountManager.cpp" />

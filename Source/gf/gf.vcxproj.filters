@@ -257,9 +257,6 @@
     <ClCompile Include="GfComDynamics.cpp">
       <Filter>Obj\Com\Dynamics</Filter>
     </ClCompile>
-    <ClCompile Include="GfMenuForceCalculator.cpp">
-      <Filter>Obj\Com\Dynamics</Filter>
-    </ClCompile>
     <ClCompile Include="GfFieldWeather.cpp">
       <Filter>Field</Filter>
     </ClCompile>
@@ -3769,9 +3766,6 @@
       <Filter>Data\Obj</Filter>
     </ClInclude>
     <ClInclude Include="GfComDynamics.h">
-      <Filter>Obj\Com\Dynamics</Filter>
-    </ClInclude>
-    <ClInclude Include="GfMenuForceCalculator.h">
       <Filter>Obj\Com\Dynamics</Filter>
     </ClInclude>
     <ClInclude Include="GfFieldWeather.h">
