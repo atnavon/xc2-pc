@@ -364,17 +364,24 @@ void GfMenuObjOptions::InitOptionsData(GfOptionsData& InOutOptionsData)
 	GetDefaultSettings(GfMenuOptionsCategory_Brightness, Settings, false);
 	ConvertSettingsToSaveData(GfMenuOptionsCategory_Brightness, Settings, InOutOptionsData);
 
-	GetDefaultSettings(GfMenuOptionsCategory_Display, Settings, false);
-	ConvertSettingsToSaveData(GfMenuOptionsCategory_Display, Settings, InOutOptionsData);
-
-	GetDefaultSettings(GfMenuOptionsCategory_HDR, Settings, false);
-	ConvertSettingsToSaveData(GfMenuOptionsCategory_HDR, Settings, InOutOptionsData);
+	InitDisplayOptions(InOutOptionsData);
 
 	GetDefaultSettings(GfMenuOptionsCategory_GameDLC, Settings, false);
 	ConvertSettingsToSaveData(GfMenuOptionsCategory_GameDLC, Settings, InOutOptionsData);
 
 	GetDefaultSettings(GfMenuOptionsCategory_Difficulty, Settings, true);
 	ConvertSettingsToSaveData(GfMenuOptionsCategory_Difficulty, Settings, InOutOptionsData);
+}
+
+void GfMenuObjOptions::InitDisplayOptions(GfOptionsData& InOutOptionsData)
+{
+	mm::InlineVector<GfMenuOptionsSettingInfo, 32> Settings;
+
+	GetDefaultSettings(GfMenuOptionsCategory_Display, Settings, false);
+	ConvertSettingsToSaveData(GfMenuOptionsCategory_Display, Settings, InOutOptionsData);
+
+	GetDefaultSettings(GfMenuOptionsCategory_HDR, Settings, false);
+	ConvertSettingsToSaveData(GfMenuOptionsCategory_HDR, Settings, InOutOptionsData);
 }
 
 void GfMenuObjOptions::ApplyWindowOptions(const GfOptionsData& InOptionsData)

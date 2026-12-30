@@ -42,6 +42,7 @@ class GfMenuObjOptions : public GfMenuObj
 public:
 	static bool Attach(GfMenuCallContext* InCallContext);
 	static void InitOptionsData(GfOptionsData& InOutOptionsData);
+	static void InitDisplayOptions(GfOptionsData& InOutOptionsData);
 	static void ApplyWindowOptions(const GfOptionsData& InOptionsData);
 	static void ApplyDisplayOptions(const GfOptionsData& InOptionsData);
 	static void ApplyQualityOptions(const GfOptionsData& InOptionsData);

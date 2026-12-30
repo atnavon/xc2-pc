@@ -96,6 +96,11 @@ void tl::TitleStateMainScreen::LoadSaveDataForTitle(tl::TitleMain* InTitleMain)
 		GameSave.SaveOptions(GfGameSaveMode_MicroThread);
 	}
 
+	if (OptionsData->FrameRate == 0)
+	{
+		GfMenuObjOptions::InitDisplayOptions(*OptionsData);
+	}
+
 	if (not GfGameUtil::IsAdvancedGameOption())
 	{
 		GfGameUtil::ClearAdvancedGameOption(*OptionsData);
