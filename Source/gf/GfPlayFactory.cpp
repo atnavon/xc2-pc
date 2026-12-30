@@ -448,7 +448,7 @@ bool GfPlayFactory::CreateReturnTitle(const GfReturnTitleParams& InParams)
 		return false;
 	}
 
-	GfSequentialPlay::BeginCommand(false);
+	GfSequentialPlay::BeginCommand(not GfManager::IsExecModeTheater());
 	GfSequentialPlay::PushState(GfGameStateType_Menu);
 	GfSequentialPlay::AddReturnTitle(InParams);
 	GfSequentialPlay::PopState();

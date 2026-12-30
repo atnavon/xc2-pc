@@ -447,6 +447,7 @@ void GfManager::Initialize()
 void GfManager::Finalize()
 {
 	GfGameManager::LeaveGame();
+	GfMenuManager::LeaveGame();
 
 	GfSleepFrame(30.0f);
 

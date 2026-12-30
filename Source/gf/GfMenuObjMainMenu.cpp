@@ -1,10 +1,8 @@
 #include "GfMenuObjMainMenu.h"
 
-#include "GfBdat_MNU_CmnWindow.h"
 #include "GfBdat_MNU_MainOrder.h"
 #include "GfBdat_MNU_Msg_OperationGuide.h"
 #include "GfBdat_MNU_Msg_SubContents.h"
-#include "GfBdat_MSG_menu_cmnwindow.h"
 #include "GfBdat_MSG_menu_main_contents_ms.h"
 #include "GfBdat_MSG_menu_ms.h"
 #include "GfBdat_MSG_menu_operation_guide.h"
@@ -29,6 +27,8 @@
 #include "GfMenuObjUtil.h"
 #include "GfMenuReference.h"
 #include "GfMenuSoundManager.h"
+#include "GfPlayComReturnTitle.h"
+#include "GfPlayFactory.h"
 #include "UIO_mnu075_main_menu.h"
 
 #include "bdat/Sheet.h"
@@ -838,11 +838,12 @@ bool GfMenuObjMainMenu::SeqConfirmQuit(uint32& InOutState)
 	{
 		GfMenuCommonTextWindowParams Params;
 
-		Params.DialogType = GfMenuCommonTextDialogType_OkCancel;
+		Params.DialogType = GfMenuCommonTextDialogType_OkCancelLong;
 		Params.Text = ui::Str(menu_pc_ms, GfMenuPcMsgId_MainMenuQuitGameConfirm);
-		Params.OkText = ui::Str(menu_cmnwindow, MNU_CmnWindow_select_ok_txt(GfMenuCommonWindowId_ConfirmSaveGame));
-		Params.CancelText = ui::Str(menu_cmnwindow, MNU_CmnWindow_select_cancel_txt(GfMenuCommonWindowId_ConfirmSaveGame));
-		Params.InitialIndex = 1;
+		Params.OkText = ui::Str(menu_pc_ms, GfMenuPcMsgId_MainMenuQuitGameSelectTitle);
+		Params.Title = ui::Str(menu_pc_ms, GfMenuPcMsgId_MainMenuQuitGameSelectQuit);
+		Params.CancelText = ui::Str(menu_pc_ms, GfMenuPcMsgId_MainMenuQuitGameSelectCancel);
+		Params.InitialIndex = 2;
 
 		GfMenuManager::OpenCommonWindow(Params);
 
@@ -856,9 +857,24 @@ bool GfMenuObjMainMenu::SeqConfirmQuit(uint32& InOutState)
 		return false;
 	}
 
-	if (GfMenuManager::GetCommonWindowResult() == 0)
+	switch (GfMenuManager::GetCommonWindowResult())
 	{
-		ml::Device::Get().Close();
+		case 0:
+		{
+			GfMenuSoundManager::FadeInFieldBgm(1.0f);
+
+			CloseFSLayer(RootAcc, true, true);
+
+			GfPlayFactory::CreateReturnTitle(GfReturnTitleParams());
+
+			break;
+		}
+		case 2:
+		{
+			ml::Device::Get().Close();
+
+			break;
+		}
 	}
 
 	return true;

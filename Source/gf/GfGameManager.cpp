@@ -257,7 +257,6 @@ void GfGameManager::LeaveGame()
 	GfGameEvent::FinishNewGameWait();
 	GfGameEvent::Stop();
 	GfGameScene::SetForceStopBattle(true);
-	GfMenuManager::LeaveGame();
 }
 
 void GfGameManager::EnterBattle(bool bInEnable)

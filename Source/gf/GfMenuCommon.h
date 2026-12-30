@@ -536,6 +536,9 @@ enum GfMenuPcMsgId : uint16
 	GfMenuPcMsgId_LanguageKorean = 75,
 	GfMenuPcMsgId_RestartNotice = 76,
 	GfMenuPcMsgId_TitleOnly = 77,
+	GfMenuPcMsgId_MainMenuQuitGameSelectTitle = 78,
+	GfMenuPcMsgId_MainMenuQuitGameSelectQuit = 79,
+	GfMenuPcMsgId_MainMenuQuitGameSelectCancel = 80,
 };
 
 MM_NAMESPACE_END()
