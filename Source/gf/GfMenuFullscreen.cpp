@@ -508,7 +508,7 @@ void GfMenuFullscreen::MainLayerStart()
 
 	if (bFadeOut)
 	{
-		GfMenuFade::SetFade(2, 15, mm::Col4::Black);
+		GfMenuFade::SetFade(2, FS_FADE_DURATION, mm::Col4::Black);
 	}
 
 	bFadeOut = true;
@@ -593,7 +593,7 @@ void GfMenuFullscreen::MainLayerWaitOpen()
 
 	if (bFadeIn)
 	{
-		GfMenuFade::SetFade(2, 15, mm::Col4::Transparent);
+		GfMenuFade::SetFade(2, FS_FADE_DURATION, mm::Col4::Transparent);
 	}
 
 	bFadeIn = true;

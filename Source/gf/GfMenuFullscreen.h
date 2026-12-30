@@ -12,6 +12,12 @@
 
 MM_NAMESPACE(gf)
 
+#ifdef SWITCH2_EDITION
+static constexpr uint32 FS_FADE_DURATION = 5;
+#else
+static constexpr uint32 FS_FADE_DURATION = 15;
+#endif
+
 enum GfMenuFullscreenType : uint32
 {
 	GfMenuFullscreenType_None,
