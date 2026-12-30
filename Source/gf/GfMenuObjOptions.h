@@ -48,6 +48,7 @@ public:
 	static void GetDefaultSettings(GfMenuOptionsCategory InCategory, mm::InlineVector<GfMenuOptionsSettingInfo, 32>& OutSettings, bool bInIgnoreCondition);
 	static void ConvertSettingsToSaveData(GfMenuOptionsCategory InCategory, const mm::InlineVector<GfMenuOptionsSettingInfo, 32>& InSettings, GfOptionsData& OutSaveData);
 	static void ConvertSaveDataToSettings(GfMenuOptionsCategory InCategory, const GfOptionsData& InSaveData, mm::InlineVector<GfMenuOptionsSettingInfo, 32>& OutSettings);
+	static grlib::FrameGenerationMethod GetFrameGenerationMethod(const GfOptionsData& InOptionsData);
 	static fw::LanguageType GetTextLanguage(const GfOptionsData& InOptionsData);
 	static GfGameDifficulty GetDifficultyFromIndex(uint32 InIndex);
 	static uint32 GetDifficultyIndex(GfGameDifficulty InDifficulty);
@@ -57,12 +58,15 @@ public:
 	virtual ~GfMenuObjOptions() override;
 	virtual void Initialize() override;
 	virtual void Update() override;
+	bool IsRestartPending(GfMenuOptionsCategory InCategory) const;
+	void ShowRestartNotice(GfMenuOptionsCategory InCategory);
 	void UpdateInfo(GfMenuOptionsCategory InCategory, uint32 InIndex);
 	void UpdateSettings(GfMenuOptionsCategory InCategory);
 	void UpdateAdvancedDifficultySetting();
 	void UpdateHDRDetail();
 	void UpdateHDRItems();
 	void SetItemBaseDisp(GfMenuOptionsCategory InCategory, uint32 InIndex, bool bInEnable);
+	bool SeqRestartNotice();
 	bool SeqSave();
 	bool SeqSaveWait();
 
@@ -74,6 +78,7 @@ private:
 	bool bTitle = false;
 	bool bAdvancedGameOption = false;
 	bool bAdvancedDifficulty = false;
+	bool bRestartNotice = false;
 	GfMenuOperationInfoGuideType GuideType;
 	const bdat::Sheet* InfoSheet = nullptr;
 	ui::ObjHandle InfoTxtHandle;

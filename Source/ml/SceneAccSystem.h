@@ -40,7 +40,6 @@ public:
 	void SetGlassBreak(bool bInEnable, bool bInWait);
 	void SetGamma(float InGamma);
 	void SetUpscaleParams(const ml::DrUpscaleParams& InParams);
-	void SetFrameGeneration(bool bInEnable);
 	void SetHDRParams(const ml::DrHDRParams& InParams);
 	void SetColorFilterOverride(bool bInEnable);
 	void SetColorFilterNear(uint32 InNearId);
@@ -77,8 +76,6 @@ public:
 	bool IsGlassBreak() const;
 	ml::DrUpscaleParams GetUpscaleParams() const;
 	bool IsSupportUpscaleMethod(ml::DrUpscaleMethod InMethod) const;
-	bool IsFrameGeneration() const;
-	bool IsSupportFrameGeneration() const;
 	ml::DrHDRParams GetHDRParams() const;
 	bool IsSeamActive() const;
 	bool IsSeamRead() const;

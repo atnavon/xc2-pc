@@ -8,22 +8,27 @@
 #include "gf/GfMenuObjOptions.h"
 #include "gf/GfSaveData.h"
 
+#include "grlib/Device.h"
+
 #include "layer/AccManager.h"
 #include "layer/AccMemObj.h"
 #include "layer/Manager.h"
 
+#include "ml/App.h"
 #include "ml/DeviceFile.h"
+#include "ml/DeviceGraphics.h"
 #include "ml/MicroThread.h"
 #include "ml/Scene.h"
 #include "ml/SceneAccSystem.h"
 #include "ml/WorkCpu.h"
+#include "ml/WorkUtil.h"
 
 static fw::Applet* CreateApplet(mm::MemHandle InMemHandle, ml::Scene* InScene)
 {
 	return mm::New<tl::TitleApplet>(MM_TAG_ALLOC(InMemHandle), InScene);
 }
 
-static fw::LanguageType LoadTextLanguage()
+static GfOptionsData LoadOptionsData()
 {
 	GfOptionsData OptionsData;
 	ml::DeviceFileReadParams ReadParams;
@@ -35,7 +40,23 @@ static fw::LanguageType LoadTextLanguage()
 
 	ml::DeviceFile::ReadSync(GfDataSave::GetOptionsPath(), ReadParams, nullptr);
 
-	return GfMenuObjOptions::GetTextLanguage(OptionsData);
+	return OptionsData;
+}
+
+static void CreateApp(ml::WorkObj* InParent)
+{
+	ml::WorkUtil::CreateWork<tl::TitleApp>("Title", InParent);
+}
+
+static void SetupDevice(grlib::DeviceParams& OutParams)
+{
+	OutParams.FrameGenerationMethod = GfMenuObjOptions::GetFrameGenerationMethod(LoadOptionsData());
+}
+
+void tl::TitleApp::Setup()
+{
+	ml::App::SetCreateAppCallback(CreateApp);
+	ml::DeviceGraphics::SetCreateDeviceCallback(SetupDevice);
 }
 
 tl::TitleApp::TitleApp(const char* InName, ml::WorkObj* InParent)
@@ -48,7 +69,7 @@ bool tl::TitleApp::StandbyLogin()
 {
 	SetLoadingScreen(false);
 
-	static const fw::LanguageType TextLanguage = LoadTextLanguage();
+	static const fw::LanguageType TextLanguage = GfMenuObjOptions::GetTextLanguage(LoadOptionsData());
 	fw::FrameworkLauncherParams Params;
 
 	Params.Framework.ProcMemSize = 0x1D00000;

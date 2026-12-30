@@ -534,6 +534,8 @@ enum GfMenuPcMsgId : uint16
 	GfMenuPcMsgId_HUDScaleCaption = 73,
 	GfMenuPcMsgId_FrameRateUnlimited = 74,
 	GfMenuPcMsgId_LanguageKorean = 75,
+	GfMenuPcMsgId_RestartNotice = 76,
+	GfMenuPcMsgId_TitleOnly = 77,
 };
 
 MM_NAMESPACE_END()

@@ -2,6 +2,8 @@
 
 #include "grlib.h"
 
+#include "Common.h"
+
 #include "mm/InlineVector.h"
 #include "mm/PtrSingleton.h"
 
@@ -20,6 +22,7 @@ struct DeviceParams
 	const char* ApplicationName = nullptr;
 	bool bStreamline = false;
 	bool bFidelityFX = false;
+	grlib::FrameGenerationMethod FrameGenerationMethod = grlib::FrameGenerationMethod_None;
 };
 
 using ScreenshotCallback = void (*)(const void*, uint32, uint32);
@@ -55,6 +58,9 @@ public:
 	uint32 GetPresentQueueFamilyIndex() const;
 	uint32 GetImageAcquireQueueFamilyIndex() const;
 #endif
+	grlib::FrameGenerationMethod GetFrameGenerationMethod() const;
+	bool IsSupportFrameGeneration(grlib::FrameGenerationMethod InMethod) const;
+
 	MM_FORCEINLINE bool IsStreamlineEnable() const
 	{
 		return bStreamlineEnable;
@@ -90,6 +96,9 @@ private:
 #endif
 	bool bStreamlineEnable = false;
 	bool bFidelityFXEnable = false;
+	bool bSupportFrameGenerationDLSS = false;
+	bool bSupportFrameGenerationFSR = false;
+	grlib::FrameGenerationMethod FrameGenerationMethod = grlib::FrameGenerationMethod_None;
 	grlib::ScreenshotInfo PendingScreenshots_Dbl[2];
 };
 

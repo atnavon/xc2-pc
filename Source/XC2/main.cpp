@@ -1,8 +1,6 @@
-#include "ml/App.h"
 #include "ml/DeviceFile.h"
 #include "ml/WorkCpu.h"
 #include "ml/WorkRootState.h"
-#include "ml/WorkUtil.h"
 
 #include "mm/CallStackManager.h"
 #include "mm/MemManager.h"
@@ -148,11 +146,6 @@ static ::LONG __stdcall ExceptionHandler(::_EXCEPTION_POINTERS* ExceptionInfo)
 	return EXCEPTION_EXECUTE_HANDLER;
 }
 
-static void CreateAppCallback(ml::WorkObj* InParent)
-{
-	ml::WorkUtil::CreateWork<tl::TitleApp>("Title", InParent);
-}
-
 int32 main()
 {
 #ifdef SWITCH2_EDITION
@@ -198,7 +191,8 @@ int32 main()
 	ml::DeviceFile::Setup(SetupParams);
 	ml::WorkCpu::SetRenderOnSubCpu(true);
 	ml::WorkRootState::SetThreadedRender(true);
-	ml::App::SetCreateAppCallback(CreateAppCallback);
+
+	tl::TitleApp::Setup();
 
 	ml::WorkRootParam Param;
 

@@ -2,6 +2,7 @@
 
 #include "GfBdat_BTL_DifSetting.h"
 #include "GfBdat_CAM_MaxLevel.h"
+#include "GfBdat_MNU_CmnWindow.h"
 #include "GfBdat_MNU_Msg_MenuDescription.h"
 #include "GfBdat_MNU_Msg_OptList.h"
 #include "GfBdat_MNU_Option_All.h"
@@ -11,6 +12,7 @@
 #include "GfBdat_MNU_OptionGameDif.h"
 #include "GfBdat_MNU_OptionGameDlc.h"
 #include "GfBdat_MNU_OptionSound.h"
+#include "GfBdat_MSG_menu_cmnwindow.h"
 #include "GfBdat_MSG_menu_option_cap_ms.h"
 #include "GfBdat_MSG_menu_option_name_ms.h"
 #include "GfBdat_MSG_menu_pc_ms.h"
@@ -35,6 +37,8 @@
 #include "bdat/Sheet.h"
 
 #include "fw/Language.h"
+
+#include "grlib/Device.h"
 
 #include "ml/Device.h"
 #include "ml/DeviceGraphics.h"
@@ -107,15 +111,15 @@ struct GfMenuOptionsSliderInfo
 static constexpr GfMenuOptionsListInfo DisplayListInfos[] =
 {
 	{ GfMenuPcMsgId_HDR, GfMenuPcMsgId_HDRCaption, 1, 2, { GfMenuPcMsgId_Off, GfMenuPcMsgId_On } },
-	{ GfMenuPcMsgId_WindowMode, GfMenuPcMsgId_WindowModeCaption, 1, 2, { GfMenuPcMsgId_Windowed, GfMenuPcMsgId_Borderless } },
-	{ GfMenuPcMsgId_FrameRateLimit, GfMenuPcMsgId_FrameRateLimitCaption, 1, 5, { GfMenuPcMsgId_FrameRate30, GfMenuPcMsgId_FrameRate60, GfMenuPcMsgId_FrameRate120, GfMenuPcMsgId_FrameRate144, GfMenuPcMsgId_FrameRateUnlimited } },
+	{ GfMenuPcMsgId_WindowMode, GfMenuPcMsgId_WindowModeCaption, 2, 2, { GfMenuPcMsgId_Windowed, GfMenuPcMsgId_Borderless } },
+	{ GfMenuPcMsgId_FrameRateLimit, GfMenuPcMsgId_FrameRateLimitCaption, 2, 5, { GfMenuPcMsgId_FrameRate30, GfMenuPcMsgId_FrameRate60, GfMenuPcMsgId_FrameRate120, GfMenuPcMsgId_FrameRate144, GfMenuPcMsgId_FrameRateUnlimited } },
 	{ GfMenuPcMsgId_UpscalingMethod, GfMenuPcMsgId_UpscalingMethodCaption, 1, 4, { GfMenuPcMsgId_TAA, GfMenuPcMsgId_DLSS, GfMenuPcMsgId_FSR, GfMenuPcMsgId_Off } },
-	{ GfMenuPcMsgId_UpscalingQuality, GfMenuPcMsgId_UpscalingQualityCaption, 5, 5, { GfMenuPcMsgId_UltraPerformance, GfMenuPcMsgId_Performance, GfMenuPcMsgId_Balanced, GfMenuPcMsgId_Quality, GfMenuPcMsgId_Native } },
-	{ GfMenuPcMsgId_FrameGeneration, GfMenuPcMsgId_FrameGenerationCaption, 1, 2, { GfMenuPcMsgId_Off, GfMenuPcMsgId_On } },
+	{ GfMenuPcMsgId_UpscalingQuality, GfMenuPcMsgId_UpscalingQualityCaption, 3, 5, { GfMenuPcMsgId_UltraPerformance, GfMenuPcMsgId_Performance, GfMenuPcMsgId_Balanced, GfMenuPcMsgId_Quality, GfMenuPcMsgId_Native } },
+	{ GfMenuPcMsgId_FrameGeneration, GfMenuPcMsgId_FrameGenerationCaption, 1, 3, { GfMenuPcMsgId_Off, GfMenuPcMsgId_DLSS, GfMenuPcMsgId_FSR } },
 	{ GfMenuPcMsgId_ShadowQuality, GfMenuPcMsgId_ShadowQualityCaption, 2, 4, { GfMenuPcMsgId_Low, GfMenuPcMsgId_Medium, GfMenuPcMsgId_High, GfMenuPcMsgId_Ultra } },
 	{ GfMenuPcMsgId_ReflectionQuality, GfMenuPcMsgId_ReflectionQualityCaption, 2, 4, { GfMenuPcMsgId_Low, GfMenuPcMsgId_Medium, GfMenuPcMsgId_High, GfMenuPcMsgId_Ultra } },
-	{ GfMenuPcMsgId_PostProcessingQuality, GfMenuPcMsgId_PostProcessingQualityCaption, 3, 4, { GfMenuPcMsgId_Low, GfMenuPcMsgId_Medium, GfMenuPcMsgId_High, GfMenuPcMsgId_Ultra } },
-	{ GfMenuPcMsgId_EnvironmentQuality, GfMenuPcMsgId_EnvironmentQualityCaption, 1, 4, { GfMenuPcMsgId_Low, GfMenuPcMsgId_Medium, GfMenuPcMsgId_High, GfMenuPcMsgId_Ultra } },
+	{ GfMenuPcMsgId_PostProcessingQuality, GfMenuPcMsgId_PostProcessingQualityCaption, 2, 4, { GfMenuPcMsgId_Low, GfMenuPcMsgId_Medium, GfMenuPcMsgId_High, GfMenuPcMsgId_Ultra } },
+	{ GfMenuPcMsgId_EnvironmentQuality, GfMenuPcMsgId_EnvironmentQualityCaption, 2, 4, { GfMenuPcMsgId_Low, GfMenuPcMsgId_Medium, GfMenuPcMsgId_High, GfMenuPcMsgId_Ultra } },
 	{ GfMenuPcMsgId_CloudQuality, GfMenuPcMsgId_CloudQualityCaption, 2, 4, { GfMenuPcMsgId_Low, GfMenuPcMsgId_Medium, GfMenuPcMsgId_High, GfMenuPcMsgId_Ultra } },
 };
 
@@ -142,6 +146,13 @@ static constexpr GfMenuOptionsSliderInfo HDRSliderInfos[] =
 };
 
 static constexpr uint32 FrameRateValues[] = { 30, 60, 120, 144, 0 };
+
+static constexpr grlib::FrameGenerationMethod FrameGenerationValues[] =
+{
+	grlib::FrameGenerationMethod_None,
+	grlib::FrameGenerationMethod_DLSS,
+	grlib::FrameGenerationMethod_FSR,
+};
 
 static constexpr fw::LanguageType LanguageValues[] =
 {
@@ -188,6 +199,16 @@ static uint32 GetLanguageIndex(GfMenuOptionsCategory InCategory)
 	}
 
 	return NO_INDEX;
+}
+
+static uint32 GetRestartItemIndex(GfMenuOptionsCategory InCategory)
+{
+	if (InCategory == GfMenuOptionsCategory_Display)
+	{
+		return GfMenuOptionsDisplayItem_FrameGeneration;
+	}
+
+	return GetLanguageIndex(InCategory);
 }
 
 static const GfMenuOptionsListInfo* GetListInfo(GfMenuOptionsCategory InCategory, uint32 InIndex)
@@ -368,11 +389,6 @@ void GfMenuObjOptions::ApplyDisplayOptions(const GfOptionsData& InOptionsData)
 {
 	ml::SceneAccSystem SystemAcc;
 
-	if (const uint32* FrameRate = GetLevelValue(FrameRateValues, InOptionsData.FrameRate))
-	{
-		ml::DeviceGraphics::SetMaxFrameRate(*FrameRate);
-	}
-
 	ml::DrUpscaleParams UpscaleParams = SystemAcc.GetUpscaleParams();
 
 	if (mm::Math::IsWithin(InOptionsData.UpscalingMethod, 1, 4))
@@ -387,9 +403,13 @@ void GfMenuObjOptions::ApplyDisplayOptions(const GfOptionsData& InOptionsData)
 
 	SystemAcc.SetUpscaleParams(UpscaleParams);
 
-	if (SystemAcc.IsSupportFrameGeneration() and mm::OneOf(InOptionsData.FrameGeneration, 1, 2))
+	if (grlib::Device::Get().GetFrameGenerationMethod() != grlib::FrameGenerationMethod_None)
 	{
-		SystemAcc.SetFrameGeneration(InOptionsData.FrameGeneration == 2);
+		ml::DeviceGraphics::SetMaxFrameRate(0);
+	}
+	else if (const uint32* FrameRate = GetLevelValue(FrameRateValues, InOptionsData.FrameRate))
+	{
+		ml::DeviceGraphics::SetMaxFrameRate(*FrameRate);
 	}
 
 	ml::DrHDRParams HDRParams = SystemAcc.GetHDRParams();
@@ -518,8 +538,6 @@ void GfMenuObjOptions::GetDefaultSettings(GfMenuOptionsCategory InCategory, mm::
 		}
 		case GfMenuOptionsCategory_Display:
 		{
-			ml::SceneAccSystem SystemAcc;
-
 			for (const GfMenuOptionsListInfo& ListInfo : DisplayListInfos)
 			{
 				GfMenuOptionsSettingInfo& SettingInfo = OutSettings.Add();
@@ -532,7 +550,7 @@ void GfMenuObjOptions::GetDefaultSettings(GfMenuOptionsCategory InCategory, mm::
 
 			AddSliderSetting(OutSettings, HUDScaleInfo);
 
-			OutSettings[GfMenuOptionsDisplayItem_FrameGeneration].bEnable = SystemAcc.IsSupportFrameGeneration();
+			OutSettings[GfMenuOptionsDisplayItem_FrameGeneration].bEnable = grlib::Device::Get().IsSupportFrameGeneration(grlib::FrameGenerationMethod_DLSS) or grlib::Device::Get().IsSupportFrameGeneration(grlib::FrameGenerationMethod_FSR);
 
 			break;
 		}
@@ -835,14 +853,16 @@ void GfMenuObjOptions::ConvertSaveDataToSettings(GfMenuOptionsCategory InCategor
 				}
 			}
 
+			SetValidLevel(OutSettings[GfMenuOptionsDisplayItem_FrameRate], InSaveData.FrameRate);
+
 			ml::DrUpscaleParams UpscaleParams = SystemAcc.GetUpscaleParams();
 
 			SetValidLevel(OutSettings[GfMenuOptionsDisplayItem_UpscalingMethod], UpscaleParams.Method + 1);
 			SetValidLevel(OutSettings[GfMenuOptionsDisplayItem_UpscalingQuality], UpscaleParams.Quality);
 
-			if (OutSettings[GfMenuOptionsDisplayItem_FrameGeneration].bEnable)
+			if (grlib::Device::Get().IsSupportFrameGeneration(GetFrameGenerationMethod(InSaveData)))
 			{
-				OutSettings[GfMenuOptionsDisplayItem_FrameGeneration].Level = SystemAcc.IsFrameGeneration() ? 2 : 1;
+				SetValidLevel(OutSettings[GfMenuOptionsDisplayItem_FrameGeneration], InSaveData.FrameGeneration);
 			}
 
 			OutSettings[GfMenuOptionsDisplayItem_HDR].Level = SystemAcc.GetHDRParams().bEnable ? 2 : 1;
@@ -913,6 +933,16 @@ void GfMenuObjOptions::ConvertSaveDataToSettings(GfMenuOptionsCategory InCategor
 			break;
 		}
 	}
+}
+
+grlib::FrameGenerationMethod GfMenuObjOptions::GetFrameGenerationMethod(const GfOptionsData& InOptionsData)
+{
+	if (const grlib::FrameGenerationMethod* Method = GetLevelValue(FrameGenerationValues, InOptionsData.FrameGeneration))
+	{
+		return *Method;
+	}
+
+	return grlib::FrameGenerationMethod_None;
 }
 
 fw::LanguageType GfMenuObjOptions::GetTextLanguage(const GfOptionsData& InOptionsData)
@@ -1162,6 +1192,7 @@ void GfMenuObjOptions::Initialize()
 	if (bTitle)
 	{
 		GfMenuObjOperationInfo::Open();
+		GfMenuObjOperationInfo::SetGuideDisp(false);
 
 		GuideType = GfMenuOperationInfoGuideType_Bottom;
 	}
@@ -1192,13 +1223,50 @@ void GfMenuObjOptions::Update()
 	}
 }
 
+bool GfMenuObjOptions::IsRestartPending(GfMenuOptionsCategory InCategory) const
+{
+	if (InCategory == GfMenuOptionsCategory_Display)
+	{
+		return GetFrameGenerationMethod(NewOptionsData) != grlib::Device::Get().GetFrameGenerationMethod();
+	}
+
+	return GetTextLanguage(NewOptionsData) != fw::Language::GetTextLanguage();
+}
+
+void GfMenuObjOptions::ShowRestartNotice(GfMenuOptionsCategory InCategory)
+{
+	if (bRestartNotice)
+	{
+		return;
+	}
+
+	ConvertSettingsToSaveData(InCategory, Settings, NewOptionsData);
+
+	if (IsRestartPending(InCategory))
+	{
+		bRestartNotice = true;
+
+		Sequence.Clear();
+		Sequence.Call(&GfMenuObjOptions::SeqRestartNotice);
+	}
+}
+
 void GfMenuObjOptions::UpdateInfo(GfMenuOptionsCategory InCategory, uint32 InIndex)
 {
 	ui::ObjAcc InfoTxtAcc(InfoTxtHandle);
 
 	if (const GfMenuOptionsListInfo* ListInfo = GetListInfo(InCategory, InIndex))
 	{
-		InfoTxtAcc.SetText(ui::Str(menu_pc_ms, ListInfo->CaptionId));
+		if (not bTitle and InIndex == GetRestartItemIndex(InCategory))
+		{
+			mm::Str256 InfoText = mm::Str256::Format("%s\n%s", menu_pc_ms_name(ListInfo->CaptionId), menu_pc_ms_name(GfMenuPcMsgId_TitleOnly));
+
+			InfoTxtAcc.SetText(ui::Str(InfoText, true));
+		}
+		else
+		{
+			InfoTxtAcc.SetText(ui::Str(menu_pc_ms, ListInfo->CaptionId));
+		}
 	}
 	else if (const GfMenuOptionsSliderInfo* SliderInfo = GetSliderInfo(InCategory, InIndex))
 	{
@@ -1218,11 +1286,19 @@ void GfMenuObjOptions::UpdateSettings(GfMenuOptionsCategory InCategory)
 
 	if (InCategory == GfMenuOptionsCategory_Display)
 	{
+		Settings[GfMenuOptionsDisplayItem_FrameRate].bEnable = Settings[GfMenuOptionsDisplayItem_FrameGeneration].Level == grlib::FrameGenerationMethod_None + 1;
 		Settings[GfMenuOptionsDisplayItem_UpscalingQuality].bEnable = Settings[GfMenuOptionsDisplayItem_UpscalingMethod].Level != ml::DrUpscaleMethod_Off + 1;
 	}
 	else if (InCategory == GfMenuOptionsCategory_HDR)
 	{
 		UpdateHDRItems();
+	}
+
+	uint32 RestartItemIndex = GetRestartItemIndex(InCategory);
+
+	if (not bTitle and RestartItemIndex != NO_INDEX)
+	{
+		Settings[RestartItemIndex].bEnable = false;
 	}
 
 	for (uint32 i = 0; i < Settings.GetSize(); ++i)
@@ -1287,15 +1363,37 @@ void GfMenuObjOptions::UpdateSettings(GfMenuOptionsCategory InCategory)
 				ui::ObjAcc ItemLayAcc(SettingObjList->GetObj(i));
 				ui::ObjAcc ListTxtAcc = ItemLayAcc[TXT_gam_dlc_item_param_list$(0)];
 
-				ListTxtAcc.SetText(ui::Str(menu_pc_ms, ListInfo->ValueIds[SettingInfo.Level - 1]));
+				uint8 Level = SettingInfo.Level;
+
+				if (InCategory == GfMenuOptionsCategory_Display and i == GfMenuOptionsDisplayItem_FrameRate and not SettingInfo.bEnable)
+				{
+					Level = mm::CountOf(FrameRateValues);
+				}
+
+				ListTxtAcc.SetText(ui::Str(menu_pc_ms, ListInfo->ValueIds[Level - 1]));
 				ListTxtAcc.SetDisp(true);
 
-				if (InCategory == GfMenuOptionsCategory_Display)
+				ui::ObjAcc ArrowLayAcc;
+
+				switch (InCategory)
+				{
+					case GfMenuOptionsCategory_Display:
+						ArrowLayAcc = ItemLayAcc[LAY_dis_item_arrow$(i)];
+						break;
+					case GfMenuOptionsCategory_Game:
+						ArrowLayAcc = ItemLayAcc[LAY_gam_item_arrow$(MNU_OptionGame->GetRowCount())];
+						break;
+					case GfMenuOptionsCategory_GameDLC:
+						ArrowLayAcc = ItemLayAcc[LAY_gam_dlc_item_arrow$(i)];
+						break;
+				}
+
+				if (ArrowLayAcc)
 				{
 					const char* ColorName = SettingInfo.bEnable ? "txt_normal" : "txt_disable";
 
 					ItemLayAcc[TXT_gam_dlc_item_name$(0)].SetColor(ColorName);
-					ItemLayAcc[LAY_dis_item_arrow$(i)].SetDisp(SettingInfo.bEnable);
+					ArrowLayAcc.SetDisp(SettingInfo.bEnable);
 
 					ListTxtAcc.SetColor(ColorName);
 				}
@@ -1445,6 +1543,24 @@ void GfMenuObjOptions::SetItemBaseDisp(GfMenuOptionsCategory InCategory, uint32 
 	}
 
 	RootAcc[Name].SetAlpha(bInEnable ? 1.0f : 0.0f);
+}
+
+bool GfMenuObjOptions::SeqRestartNotice()
+{
+	if (ResetDefaultCallContext->IsActive())
+	{
+		return false;
+	}
+
+	GfMenuCommonTextWindowParams Params;
+
+	Params.DialogType = GfMenuCommonTextDialogType_Ok;
+	Params.Text = ui::Str(menu_pc_ms, GfMenuPcMsgId_RestartNotice);
+	Params.OkText = ui::Str(menu_cmnwindow, MNU_CmnWindow_select_ok_txt(GfMenuCommonWindowId_AdvancedDifficultyUnable));
+
+	GfMenuManager::OpenCommonWindow(Params);
+
+	return true;
 }
 
 bool GfMenuObjOptions::SeqSave()
@@ -1713,6 +1829,8 @@ void GfMenuObjOptions::SubMenuListener::ReceiveEvent(const ui::ObjEvent& InEvent
 
 			SubMenuLayAcc.SetDisp(true);
 
+			This->bRestartNotice = false;
+
 			break;
 		}
 		case GfMenuObjEvent_Close::EventType:
@@ -1854,6 +1972,18 @@ void GfMenuObjOptions::ListListener::ReceiveEvent(const ui::ObjEvent& InEvent, u
 					This->InvalidListSettingItems.Add(ml::DrUpscaleMethod_FSR + 1);
 				}
 			}
+			else if (Category == GfMenuOptionsCategory_Display and Event.Index == GfMenuOptionsDisplayItem_FrameGeneration)
+			{
+				if (not grlib::Device::Get().IsSupportFrameGeneration(grlib::FrameGenerationMethod_DLSS))
+				{
+					This->InvalidListSettingItems.Add(grlib::FrameGenerationMethod_DLSS + 1);
+				}
+
+				if (not grlib::Device::Get().IsSupportFrameGeneration(grlib::FrameGenerationMethod_FSR))
+				{
+					This->InvalidListSettingItems.Add(grlib::FrameGenerationMethod_FSR + 1);
+				}
+			}
 
 			if (Event.PrevIndex != NO_INDEX and Event.Index != Event.PrevIndex)
 			{
@@ -1966,6 +2096,11 @@ void GfMenuObjOptions::ListListener::ReceiveEvent(const ui::ObjEvent& InEvent, u
 
 						This->UpdateSettings(Category);
 
+						if (Event.SelectIndex == GetRestartItemIndex(Category))
+						{
+							This->ShowRestartNotice(Category);
+						}
+
 						GfMenuObjUtil::PlaySe(GfMenuSeId_ChangeAmount);
 					}
 				}
@@ -2037,6 +2172,11 @@ void GfMenuObjOptions::ListListener::ReceiveEvent(const ui::ObjEvent& InEvent, u
 						SettingInfo.Level = NewLevel;
 
 						This->UpdateSettings(Category);
+
+						if (Event.SelectIndex == GetRestartItemIndex(Category))
+						{
+							This->ShowRestartNotice(Category);
+						}
 
 						GfMenuObjUtil::PlaySe(GfMenuSeId_ChangeAmount);
 					}
@@ -2308,7 +2448,22 @@ void GfMenuObjOptions::ListListener::ReceiveEvent(const ui::ObjEvent& InEvent, u
 			{
 				if (Event.Id == This->ResetDefaultCallContext->GetId())
 				{
+					uint32 RestartItemIndex = GetRestartItemIndex(Category);
+					uint8 RestartItemLevel = RestartItemIndex != NO_INDEX ? This->Settings[RestartItemIndex].Level : 0;
+
 					GetDefaultSettings(Category, This->Settings, false);
+
+					if (RestartItemIndex != NO_INDEX and This->Settings[RestartItemIndex].Level != RestartItemLevel)
+					{
+						if (This->bTitle)
+						{
+							This->ShowRestartNotice(Category);
+						}
+						else
+						{
+							This->Settings[RestartItemIndex].Level = RestartItemLevel;
+						}
+					}
 
 					This->UpdateSettings(Category);
 				}

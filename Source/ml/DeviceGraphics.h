@@ -8,9 +8,12 @@
 
 MM_NAMESPACE(ml)
 
+using CreateDeviceCallback = void(*)(grlib::DeviceParams& OutParams);
+
 class DeviceGraphics : public ml::WorkObj, public mm::PtrSingleton<ml::DeviceGraphics>
 {
 public:
+	static void SetCreateDeviceCallback(ml::CreateDeviceCallback InCallback);
 	static void SetMaxFrameRate(uint32 InFrameRate);
 	static uint32 GetMaxFrameRate();
 	static uint32 GetScreenWidth();
@@ -34,6 +37,7 @@ public:
 	const mm::Col4& GetClearColor() const;
 
 private:
+	static inline ml::CreateDeviceCallback CreateDeviceCallback = nullptr;
 	static inline uint32 MaxFrameRate = 0;
 
 	mm::Col4 ClearColor = mm::Col4::Black;

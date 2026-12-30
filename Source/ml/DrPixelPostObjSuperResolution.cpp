@@ -224,7 +224,6 @@ ml::DrPixelPostObjSuperResolution::DrPixelPostObjSuperResolution(ml::DrManager* 
 		AdapterInfoSl.vkPhysicalDevice = grlib::PipelineVk::GetPhysicalDevice();
 
 		bSupportUpscaleDLSS = slIsFeatureSupported(sl::kFeatureDLSS, AdapterInfoSl) == sl::Result::eOk;
-		bSupportFrameGenerationDLSS = slIsFeatureSupported(sl::kFeatureDLSS_G, AdapterInfoSl) == sl::Result::eOk;
 	}
 #endif
 
@@ -232,11 +231,12 @@ ml::DrPixelPostObjSuperResolution::DrPixelPostObjSuperResolution(ml::DrManager* 
 	if (grlib::Device::Get().IsFidelityFXEnable())
 	{
 		bSupportUpscaleFSR = true;
-		bSupportFrameGenerationFSR = grlib::Device::Get().GetPresentQueueVk() != nullptr;
 	}
 #endif
 
-	if (not IsSupportUpscale() and not IsSupportFrameGeneration())
+	FrameGenerationMethod = grlib::Device::Get().GetFrameGenerationMethod();
+
+	if (not IsSupportUpscale() and FrameGenerationMethod == grlib::FrameGenerationMethod_None)
 	{
 		return;
 	}
@@ -266,7 +266,7 @@ ml::DrPixelPostObjSuperResolution::~DrPixelPostObjSuperResolution()
 
 void ml::DrPixelPostObjSuperResolution::InitializeTargets(ml::DrViewResizeState InState)
 {
-	if (not IsSupportUpscale() and not IsSupportFrameGeneration())
+	if (not IsSupportUpscale() and FrameGenerationMethod == grlib::FrameGenerationMethod_None)
 	{
 		return;
 	}
@@ -325,7 +325,7 @@ void ml::DrPixelPostObjSuperResolution::ReleaseUpscale()
 void ml::DrPixelPostObjSuperResolution::ReleaseFrameGeneration()
 {
 #if GRLIB_STREAMLINE
-	if (bFrameGeneration and bSupportFrameGenerationDLSS)
+	if (bFrameGeneration and FrameGenerationMethod == grlib::FrameGenerationMethod_DLSS)
 	{
 		sl::DLSSGOptions DLSSGOptionsSl;
 
@@ -359,7 +359,7 @@ void ml::DrPixelPostObjSuperResolution::ReleaseFrameGeneration()
 
 void ml::DrPixelPostObjSuperResolution::Update()
 {
-	if (not IsSupportUpscale() and not IsSupportFrameGeneration())
+	if (not IsSupportUpscale() and FrameGenerationMethod == grlib::FrameGenerationMethod_None)
 	{
 		return;
 	}
@@ -409,7 +409,7 @@ void ml::DrPixelPostObjSuperResolution::Update()
 			DLSSOptionsSl.colorBuffersHDR = sl::eTrue;
 			DLSSOptionsSl.useAutoExposure = sl::eTrue;
 
-			if (not bSupportFrameGenerationDLSS)
+			if (not grlib::Device::Get().IsSupportFrameGeneration(grlib::FrameGenerationMethod_DLSS))
 			{
 				DLSSOptionsSl.performancePreset = sl::DLSSPreset::ePresetK;
 				DLSSOptionsSl.ultraPerformancePreset = sl::DLSSPreset::ePresetK;
@@ -450,103 +450,103 @@ void ml::DrPixelPostObjSuperResolution::Update()
 		}
 	}
 
-	bool bNewFrameGeneration = false;
-
-	if (IsSupportFrameGeneration() and PostParams.bFrameGeneration and grlib::Display::Get().IsAcquired())
+	if (FrameGenerationMethod != grlib::FrameGenerationMethod_None)
 	{
-		if (DrawManager->IsOutputView(ViewIndex))
+		bool bNewFrameGeneration = false;
+
+		if (grlib::Display::Get().IsAcquired() and DrawManager->IsOutputView(ViewIndex))
 		{
 			bNewFrameGeneration = true;
 		}
-	}
 
-	bool bHDR = grlib::Display::Get().IsHDREnable();
-	grlib::Format HudlessFormat = bHDR ? grlib::Format_RGB10A2 : grlib::Format_RGBA8;
-	bool bHudlessChange = false;
+		bool bHDR = grlib::Display::Get().IsHDREnable();
+		grlib::Format HudlessFormat = bHDR ? grlib::Format_RGB10A2 : grlib::Format_RGBA8;
+		bool bHudlessChange = false;
 
-	if (HudlessTarget->GetFormat() != HudlessFormat
-		or HudlessTarget->GetWidth() != View.OutputWidth
-		or HudlessTarget->GetHeight() != View.OutputHeight)
-	{
-		HudlessTarget->InitializeColorTarget(View.OutputWidth, View.OutputHeight, HudlessFormat, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture | grlib::TextureUsageFlag_Image | grlib::TextureUsageFlag_Transfer | grlib::TextureUsageFlag_Copy);
-		HudlessTarget->SetDebugName("Upscale hudless");
-
-		if (bHDR)
+		if (HudlessTarget->GetFormat() != HudlessFormat
+			or HudlessTarget->GetWidth() != View.OutputWidth
+			or HudlessTarget->GetHeight() != View.OutputHeight)
 		{
-			HudlessSceneTarget->InitializeColorTarget(View.OutputWidth, View.OutputHeight, grlib::Format_RGBA16F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture | grlib::TextureUsageFlag_Image | grlib::TextureUsageFlag_Transfer | grlib::TextureUsageFlag_Copy);
-			HudlessSceneTarget->SetDebugName("Upscale hudless scene");
-		}
-
-		bHudlessChange = true;
-	}
-
-	if (bSupportFrameGenerationFSR and not grlib::Display::Get().IsFidelityFXSwapchain())
-	{
-		bNewFrameGeneration = false;
-	}
-
-	if (bFrameGeneration != bNewFrameGeneration
-		or bHudlessChange
-		or FrameGenerationOutputWidth != View.OutputWidth
-		or FrameGenerationOutputHeight != View.OutputHeight)
-	{
-		ReleaseFrameGeneration();
-
-		bFrameGeneration = bNewFrameGeneration;
-		FrameGenerationOutputWidth = View.OutputWidth;
-		FrameGenerationOutputHeight = View.OutputHeight;
-		FrameGenerationRenderWidth = GetMotionVectorsTarget()->GetWidth();
-		FrameGenerationRenderHeight = GetMotionVectorsTarget()->GetHeight();
-
-		if (bFrameGeneration and bSupportFrameGenerationDLSS)
-		{
-#if GRLIB_STREAMLINE
-			sl::DLSSGOptions DLSSGOptionsSl;
-
-			DLSSGOptionsSl.mode = sl::DLSSGMode::eOn;
-
-			slDLSSGSetOptions(sl::ViewportHandle(ViewIndex), DLSSGOptionsSl);
-#endif
-		}
-		else if (bFrameGeneration and bSupportFrameGenerationFSR)
-		{
-#if GRLIB_FIDELITYFX
-			ffx::CreateBackendVKDesc BackendDesc = BackendDescFFX();
-			ffx::CreateContextDescFrameGeneration ContextDesc = {};
-
-			ContextDesc.backBufferFormat = bHDR ? FFX_API_SURFACE_FORMAT_R10G10B10A2_UNORM : FFX_API_SURFACE_FORMAT_R8G8B8A8_UNORM;
-			ContextDesc.displaySize.width = FrameGenerationOutputWidth;
-			ContextDesc.displaySize.height = FrameGenerationOutputHeight;
-			ContextDesc.maxRenderSize.width = FrameGenerationRenderWidth;
-			ContextDesc.maxRenderSize.height = FrameGenerationRenderHeight;
+			HudlessTarget->InitializeColorTarget(View.OutputWidth, View.OutputHeight, HudlessFormat, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture | grlib::TextureUsageFlag_Image | grlib::TextureUsageFlag_Transfer | grlib::TextureUsageFlag_Copy);
+			HudlessTarget->SetDebugName("Upscale hudless");
 
 			if (bHDR)
 			{
-				ContextDesc.flags |= FFX_FRAMEGENERATION_ENABLE_HIGH_DYNAMIC_RANGE;
+				HudlessSceneTarget->InitializeColorTarget(View.OutputWidth, View.OutputHeight, grlib::Format_RGBA16F, grlib::TextureUsageFlag_ColorTarget | grlib::TextureUsageFlag_Texture | grlib::TextureUsageFlag_Image | grlib::TextureUsageFlag_Transfer | grlib::TextureUsageFlag_Copy);
+				HudlessSceneTarget->SetDebugName("Upscale hudless scene");
 			}
+
+			bHudlessChange = true;
+		}
+
+		if (FrameGenerationMethod == grlib::FrameGenerationMethod_FSR and not grlib::Display::Get().IsFidelityFXSwapchain())
+		{
+			bNewFrameGeneration = false;
+		}
+
+		if (bFrameGeneration != bNewFrameGeneration
+			or bHudlessChange
+			or FrameGenerationOutputWidth != View.OutputWidth
+			or FrameGenerationOutputHeight != View.OutputHeight)
+		{
+			ReleaseFrameGeneration();
+
+			bFrameGeneration = bNewFrameGeneration;
+			FrameGenerationOutputWidth = View.OutputWidth;
+			FrameGenerationOutputHeight = View.OutputHeight;
+			FrameGenerationRenderWidth = GetMotionVectorsTarget()->GetWidth();
+			FrameGenerationRenderHeight = GetMotionVectorsTarget()->GetHeight();
+
+			if (bFrameGeneration and FrameGenerationMethod == grlib::FrameGenerationMethod_DLSS)
+			{
+#if GRLIB_STREAMLINE
+				sl::DLSSGOptions DLSSGOptionsSl;
+
+				DLSSGOptionsSl.mode = sl::DLSSGMode::eOn;
+
+				slDLSSGSetOptions(sl::ViewportHandle(ViewIndex), DLSSGOptionsSl);
+#endif
+			}
+			else if (bFrameGeneration and FrameGenerationMethod == grlib::FrameGenerationMethod_FSR)
+			{
+#if GRLIB_FIDELITYFX
+				ffx::CreateBackendVKDesc BackendDesc = BackendDescFFX();
+				ffx::CreateContextDescFrameGeneration ContextDesc = {};
+
+				ContextDesc.backBufferFormat = bHDR ? FFX_API_SURFACE_FORMAT_R10G10B10A2_UNORM : FFX_API_SURFACE_FORMAT_R8G8B8A8_UNORM;
+				ContextDesc.displaySize.width = FrameGenerationOutputWidth;
+				ContextDesc.displaySize.height = FrameGenerationOutputHeight;
+				ContextDesc.maxRenderSize.width = FrameGenerationRenderWidth;
+				ContextDesc.maxRenderSize.height = FrameGenerationRenderHeight;
+
+				if (bHDR)
+				{
+					ContextDesc.flags |= FFX_FRAMEGENERATION_ENABLE_HIGH_DYNAMIC_RANGE;
+				}
 
 #if MM_DEBUG
-			ContextDesc.flags |= FFX_FRAMEGENERATION_ENABLE_DEBUG_CHECKING;
+				ContextDesc.flags |= FFX_FRAMEGENERATION_ENABLE_DEBUG_CHECKING;
 #endif
 
-			ffx::CreateContextDescFrameGenerationVersion VersionDesc = {};
+				ffx::CreateContextDescFrameGenerationVersion VersionDesc = {};
 
-			VersionDesc.version = FFX_FRAMEGENERATION_VERSION;
+				VersionDesc.version = FFX_FRAMEGENERATION_VERSION;
 
-			ffx::CreateContext(FrameGenerationContext, nullptr, ContextDesc, VersionDesc, BackendDesc);
+				ffx::CreateContext(FrameGenerationContext, nullptr, ContextDesc, VersionDesc, BackendDesc);
 
-			FrameGenerationFrameId = 0;
+				FrameGenerationFrameId = 0;
 
-			if (FrameGenerationContext)
-			{
-				LogVersionFFX(FrameGenerationContext, "Frame generation");
+				if (FrameGenerationContext)
+				{
+					LogVersionFFX(FrameGenerationContext, "Frame generation");
+				}
+#endif
 			}
-#endif
 		}
 	}
 
 #if GRLIB_STREAMLINE
-	if (UpscaleMethod == ml::DrUpscaleMethod_DLSS or (bSupportFrameGenerationDLSS and IsEnableFrameGeneration()))
+	if (UpscaleMethod == ml::DrUpscaleMethod_DLSS or (FrameGenerationMethod == grlib::FrameGenerationMethod_DLSS and IsEnableFrameGeneration()))
 	{
 		const ml::DrCalcViewManager& ViewManager = DrawManager->GetCalcManager().GetViewManager();
 
@@ -599,7 +599,7 @@ void ml::DrPixelPostObjSuperResolution::Render()
 	}
 
 #if GRLIB_STREAMLINE
-	if (UpscaleMethod == ml::DrUpscaleMethod_DLSS or (bSupportFrameGenerationDLSS and IsEnableFrameGeneration()))
+	if (UpscaleMethod == ml::DrUpscaleMethod_DLSS or (FrameGenerationMethod == grlib::FrameGenerationMethod_DLSS and IsEnableFrameGeneration()))
 	{
 		TagResourceSL(PixelManager->GetDepthStencilTarget(), sl::kBufferTypeDepth, ViewIndex);
 		TagResourceSL(GetMotionVectorsTarget(), sl::kBufferTypeMotionVectors, DrawManager->GetActiveViewIndex());
@@ -659,14 +659,14 @@ void ml::DrPixelPostObjSuperResolution::RenderFrameGenerationEnd()
 	PixelManager->SetOutputTarget();
 
 #if GRLIB_STREAMLINE
-	if (bSupportFrameGenerationDLSS)
+	if (FrameGenerationMethod == grlib::FrameGenerationMethod_DLSS)
 	{
 		TagResourceSL(HudlessTarget, sl::kBufferTypeHUDLessColor, ViewIndex);
 	}
 #endif
 
 #if GRLIB_FIDELITYFX
-	if (bSupportFrameGenerationFSR)
+	if (FrameGenerationMethod == grlib::FrameGenerationMethod_FSR)
 	{
 		const ml::DrCalcViewManager& ViewManager = DrawManager->GetCalcManager().GetViewManager();
 		mm::Vec3 CameraRight = mm::Vec3::Normalize(mm::Mat44::TransformDir(ViewManager.GetInvViewMatrix(), mm::Vec3::UnitX));
@@ -1058,7 +1058,7 @@ bool ml::DrPixelPostObjSuperResolution::IsEnableFrameGeneration() const
 		return false;
 	}
 
-	if (bSupportFrameGenerationFSR)
+	if (FrameGenerationMethod == grlib::FrameGenerationMethod_FSR)
 	{
 #if GRLIB_FIDELITYFX
 		if (not FrameGenerationContext)
@@ -1074,9 +1074,4 @@ bool ml::DrPixelPostObjSuperResolution::IsEnableFrameGeneration() const
 bool ml::DrPixelPostObjSuperResolution::IsSupportUpscale() const
 {
 	return bSupportUpscaleDLSS or bSupportUpscaleFSR;
-}
-
-bool ml::DrPixelPostObjSuperResolution::IsSupportFrameGeneration() const
-{
-	return bSupportFrameGenerationDLSS or bSupportFrameGenerationFSR;
 }

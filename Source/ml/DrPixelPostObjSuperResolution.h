@@ -31,7 +31,6 @@ public:
 	bool IsEnableUpscale() const;
 	bool IsEnableFrameGeneration() const;
 	bool IsSupportUpscale() const;
-	bool IsSupportFrameGeneration() const;
 
 private:
 #ifndef SWITCH2_EDITION
@@ -48,8 +47,7 @@ private:
 	uint16 UpscaleOutputHeight = 0;
 	uint16 UpscaleRenderWidth = 0;
 	uint16 UpscaleRenderHeight = 0;
-	bool bSupportFrameGenerationDLSS = false;
-	bool bSupportFrameGenerationFSR = false;
+	grlib::FrameGenerationMethod FrameGenerationMethod = grlib::FrameGenerationMethod(0);
 	bool bFrameGeneration = false;
 	uint16 FrameGenerationOutputWidth = 0;
 	uint16 FrameGenerationOutputHeight = 0;

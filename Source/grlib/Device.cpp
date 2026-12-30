@@ -705,11 +705,6 @@ void grlib::Device::Initialize(const grlib::DeviceParams& InParams)
 
 	AddQueue(GraphicsQueueFamilyIndex);
 
-#if GRLIB_FIDELITYFX
-	uint32 PresentQueueIndex = 0;
-	uint32 ImageAcquireQueueIndex = 0;
-	bool bFidelityFXFrameGeneration = IsFidelityFXEnable();
-
 #if GRLIB_STREAMLINE
 	if (IsStreamlineEnable())
 	{
@@ -717,14 +712,16 @@ void grlib::Device::Initialize(const grlib::DeviceParams& InParams)
 
 		AdapterInfoSl.vkPhysicalDevice = PhysicalDeviceVk;
 
-		if (slIsFeatureSupported(sl::kFeatureDLSS_G, AdapterInfoSl) == sl::Result::eOk)
-		{
-			bFidelityFXFrameGeneration = false;
-		}
+		bSupportFrameGenerationDLSS = slIsFeatureSupported(sl::kFeatureDLSS_G, AdapterInfoSl) == sl::Result::eOk;
 	}
 #endif
 
-	if (bFidelityFXFrameGeneration)
+#if GRLIB_FIDELITYFX
+	mm::InlineVector<VkDeviceQueueCreateInfo, 3> BaseQueueCreateInfos = QueueCreateInfos;
+	uint32 PresentQueueIndex = 0;
+	uint32 ImageAcquireQueueIndex = 0;
+
+	if (IsFidelityFXEnable())
 	{
 		PresentQueueFamilyIndex = FindQueueFamily(PhysicalDeviceVk, QueueFamilyProperties, VK_QUEUE_GRAPHICS_BIT | VK_QUEUE_COMPUTE_BIT, 0, true);
 
@@ -760,10 +757,28 @@ void grlib::Device::Initialize(const grlib::DeviceParams& InParams)
 			}
 		}
 
-		if (ImageAcquireQueueFamilyIndex == NO_INDEX)
+		if (ImageAcquireQueueFamilyIndex != NO_INDEX)
+		{
+			bSupportFrameGenerationFSR = true;
+		}
+		else
 		{
 			mm::Log::Warning("FFX", "The graphics card has not enough queues for frame generation");
 		}
+	}
+#endif
+
+	if (IsSupportFrameGeneration(InParams.FrameGenerationMethod))
+	{
+		FrameGenerationMethod = InParams.FrameGenerationMethod;
+	}
+
+#if GRLIB_FIDELITYFX
+	if (FrameGenerationMethod != grlib::FrameGenerationMethod_FSR)
+	{
+		QueueCreateInfos = BaseQueueCreateInfos;
+		PresentQueueFamilyIndex = NO_INDEX;
+		ImageAcquireQueueFamilyIndex = NO_INDEX;
 	}
 #endif
 
@@ -780,6 +795,13 @@ void grlib::Device::Initialize(const grlib::DeviceParams& InParams)
 	vkCreateDevice(PhysicalDeviceVk, &DeviceCreateInfo, nullptr, &DeviceVk);
 
 	volkLoadDevice(DeviceVk);
+
+#if GRLIB_STREAMLINE
+	if (bSupportFrameGenerationDLSS and FrameGenerationMethod != grlib::FrameGenerationMethod_DLSS)
+	{
+		slSetFeatureLoaded(sl::kFeatureDLSS_G, false);
+	}
+#endif
 
 	VmaAllocatorCreateInfo AllocatorCreateInfo = {};
 
@@ -981,3 +1003,21 @@ uint32 grlib::Device::GetImageAcquireQueueFamilyIndex() const
 	return ImageAcquireQueueFamilyIndex;
 }
 #endif
+
+grlib::FrameGenerationMethod grlib::Device::GetFrameGenerationMethod() const
+{
+	return FrameGenerationMethod;
+}
+
+bool grlib::Device::IsSupportFrameGeneration(grlib::FrameGenerationMethod InMethod) const
+{
+	switch (InMethod)
+	{
+		case grlib::FrameGenerationMethod_DLSS:
+			return bSupportFrameGenerationDLSS;
+		case grlib::FrameGenerationMethod_FSR:
+			return bSupportFrameGenerationFSR;
+	}
+
+	return true;
+}

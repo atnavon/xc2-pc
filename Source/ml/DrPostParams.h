@@ -180,7 +180,6 @@ struct DrPostParams
 	uint32 DepthOfFieldFocusIndex = 0;
 	float DepthOfFieldFocusRatio = 0.5f;
 	float DepthOfFieldFocusMin = 6.0f;
-	bool bFrameGeneration = false;
 	bool bTMAA = true;
 	bool bTMAASampleBloom = false;
 	bool bTMAAReset = false;

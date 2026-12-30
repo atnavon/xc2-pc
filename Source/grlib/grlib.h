@@ -67,6 +67,7 @@ enum CompiledProgramState : uint8;
 enum CubeFace : uint32;
 enum CullMode : uint32;
 enum Format : uint32;
+enum FrameGenerationMethod : uint8;
 enum IndexType : uint32;
 enum LogicOp : uint32;
 enum OcclusionQueryFlags : uint8;

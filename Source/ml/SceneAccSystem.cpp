@@ -191,13 +191,6 @@ void ml::SceneAccSystem::SetUpscaleParams(const ml::DrUpscaleParams& InParams)
 	DrawManager->SetUpscaleParams(InParams);
 }
 
-void ml::SceneAccSystem::SetFrameGeneration(bool bInEnable)
-{
-	PostParams->bFrameGeneration = bInEnable;
-
-	DrawManager->GetIniManager().GetDefaultPostParams().bFrameGeneration = bInEnable;
-}
-
 void ml::SceneAccSystem::SetHDRParams(const ml::DrHDRParams& InParams)
 {
 	DrawManager->SetHDRParams(InParams);
@@ -387,16 +380,6 @@ ml::DrUpscaleParams ml::SceneAccSystem::GetUpscaleParams() const
 bool ml::SceneAccSystem::IsSupportUpscaleMethod(ml::DrUpscaleMethod InMethod) const
 {
 	return DrawManager->GetPixelManager().GetPostManager(0).GetSuperResolution().GetValidUpscaleMethod(InMethod) == InMethod;
-}
-
-bool ml::SceneAccSystem::IsFrameGeneration() const
-{
-	return PostParams->bFrameGeneration;
-}
-
-bool ml::SceneAccSystem::IsSupportFrameGeneration() const
-{
-	return DrawManager->GetPixelManager().GetPostManager(0).GetSuperResolution().IsSupportFrameGeneration();
 }
 
 ml::DrHDRParams ml::SceneAccSystem::GetHDRParams() const

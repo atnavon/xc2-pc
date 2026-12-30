@@ -11,6 +11,8 @@ MM_NAMESPACE(tl)
 class TitleApp : public ml::WorkObj, public mm::PtrSingleton<tl::TitleApp>
 {
 public:
+	static void Setup();
+
 	explicit TitleApp(const char* InName, ml::WorkObj* InParent);
 	virtual bool StandbyLogin() override;
 	virtual bool StandbyLogout() override;

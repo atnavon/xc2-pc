@@ -328,4 +328,11 @@ enum TextureSwizzle : uint8
 	TextureSwizzle_One,
 };
 
+enum FrameGenerationMethod : uint8
+{
+	FrameGenerationMethod_None,
+	FrameGenerationMethod_DLSS,
+	FrameGenerationMethod_FSR,
+};
+
 MM_NAMESPACE_END()

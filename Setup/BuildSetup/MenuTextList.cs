@@ -39,7 +39,7 @@
 			new(25, "Adjust the maximum frame rate.", "Ajustez le nombre maximal d'images\npar seconde.", "Bestimme die maximale Bildrate.", "Regola la frequenza massima dei\nfotogrammi.", "Ajusta la frecuencia máxima\nde fotogramas.", "フレームレートの上限を調整できます", "能够调整帧率的上限", "能夠調整影格率的上限", "프레임 레이트의 상한을\n조정할 수 있습니다"),
 			new(25, "Select the method used for anti-aliasing\nand upscaling.", "Choisissez la méthode d'anticrénelage\net d'upscaling.", "Wähle die Methode für Kantenglättung\nund Upscaling.", "Scegli il metodo di anti-aliasing\ne upscaling.", "Elige el método de suavizado de bordes\ny reescalado.", "アンチエイリアスとアップスケールの\n方式を設定できます", "能够设定抗锯齿和\n超分辨率的方式", "能夠設定反鋸齒和\n超解析度的方式", "안티에일리어싱과 업스케일링의\n방식을 설정할 수 있습니다"),
 			new(25, "Render at a lower resolution and upscale\nthe image to improve performance.", "Réduisez la résolution de rendu pour\naméliorer les performances.", "Berechne das Bild in niedrigerer Auf-\nlösung, um die Leistung zu verbessern.", "Riduci la risoluzione di rendering per\nmigliorare le prestazioni.", "Reduce la resolución de renderizado\npara mejorar el rendimiento.", "低い解像度で描画した画像を拡大して\nパフォーマンスを向上させます", "以较低的分辨率渲染并放大画面\n从而提升性能", "以較低的解析度繪製並放大畫面\n藉此提升效能", "낮은 해상도로 그린 화면을 확대하여\n성능을 향상시킵니다"),
-			new(25, "Toggle the generation of additional\nframes for smoother motion.", "Activez ou désactivez la génération\nd'images pour plus de fluidité.", "Schalte zusätzlich generierte Bilder für\nflüssigere Bewegungen ein oder aus.", "Attiva o disattiva i fotogrammi generati\nper movimenti più fluidi.", "Activa o desactiva los fotogramas\ngenerados para mayor fluidez.", "フレームを追加で生成して\n動きを滑らかにします", "生成额外的帧\n让动作更加流畅", "產生額外的影格\n讓動作更加流暢", "프레임을 추가로 생성하여\n움직임을 부드럽게 합니다"),
+			new(25, "Add extra frames for smoother motion.", "Ajoutez des images pour la fluidité.", "Erzeuge Bilder für flüssige Bewegungen.", "Genera fotogrammi per maggiore fluidità.", "Genera fotogramas para mayor fluidez.", "フレームの追加生成を設定できます", "能够设定帧生成的方式", "能夠設定影格生成的方式", "프레임 생성 방식을 설정할 수 있습니다"),
 			new(25, "Adjust the quality of shadows.", "Ajustez la qualité des ombres.", "Bestimme die Qualität der Schatten.", "Regola la qualità delle ombre.", "Ajusta la calidad de las sombras.", "影の品質を調整できます", "能够调整阴影的质量", "能夠調整陰影的品質", "그림자의 품질을 조정할 수 있습니다"),
 			new(25, "Adjust the quality of reflections.", "Ajustez la qualité des reflets.", "Bestimme die Qualität der Reflexionen.", "Regola la qualità dei riflessi.", "Ajusta la calidad de los reflejos.", "反射の品質を調整できます", "能够调整反射的质量", "能夠調整反射的品質", "반사의 품질을 조정할 수 있습니다"),
 			new(25, "Adjust the quality of post-processing.", "Ajustez la qualité du post-traitement.", "Bestimme die Qualität der\nNachbearbeitung.", "Regola la qualità della\npost-elaborazione.", "Ajusta la calidad del posprocesado.", "ポストプロセスの品質を調整できます", "能够调整后期处理的质量", "能夠調整後處理的品質", "후처리의 품질을 조정할 수 있습니다"),
@@ -77,7 +77,7 @@
 			new(119, "Calibrate", "Calibrer", "Kalibrieren", "Calibra", "Calibrar", "調整", "校准", "校準", "조정"),
 			new(36, "Quit Game", "Quitter le jeu", "Spiel beenden", "Esci dal gioco", "Salir del juego", "Quit Game", "Quit Game", "Quit Game", "Quit Game"),
 			new(25, "Language", "Langue", "Sprache", "Lingua", "Idioma", "言語", "语言", "語言", "언어"),
-			new(25, "Select the language of the text.\nTakes effect after restarting the game.", "Choisissez la langue des textes.\nPrend effet au redémarrage du jeu.", "Wähle die Textsprache. Die Änderung\nwird nach einem Neustart wirksam.", "Scegli la lingua dei testi. Avrà effetto\ndopo il riavvio del gioco.", "Elige el idioma de los textos. Se\naplicará al reiniciar el juego.", "テキストの言語を設定できます\nゲームを再起動すると反映されます", "能够设定文字的语言\n重新启动游戏后生效", "能夠設定文字的語言\n重新啟動遊戲後生效", "텍스트의 언어를 설정할 수 있습니다\n게임을 재시작하면 적용됩니다"),
+			new(25, "Select the language of the text.", "Choisissez la langue des textes.", "Wähle die Sprache der Texte.", "Scegli la lingua dei testi.", "Elige el idioma de los textos.", "テキストの言語を設定できます", "能够设定文字的语言", "能夠設定文字的語言", "텍스트의 언어를 설정할 수 있습니다"),
 			new(35, "English"),
 			new(35, "Français", "Français", "Français", "Français", "Français", "Français", "法语", "法語", "프랑스어"),
 			new(35, "Deutsch"),
@@ -93,6 +93,8 @@
 			new(25, "Adjust the size of the HUD.", "Ajustez la taille de l'interface.", "Bestimme die Größe des HUDs.", "Regola la dimensione dell'interfaccia.", "Ajusta el tamaño de la interfaz.", "HUDの大きさを調整できます", "能够调整HUD的大小", "能夠調整HUD的大小", "HUD의 크기를 조정할 수 있습니다"),
 			new(35, "Unlimited", "Illimité", "Unbegrenzt", "Illimitato", "Ilimitado", "無制限", "无限制", "無限制", "제한 없음"),
 			new(35, "Korean", "Coréen", "Koreanisch", "Coreano", "Coreano", "韓国語", "韩语", "韓語", "한국어"),
+			new(64, "This change will take effect\nafter restarting the game.", "Cette modification prendra effet\naprès le redémarrage du jeu.", "Diese Änderung wird erst nach\neinem Neustart des Spiels wirksam.", "Questa modifica avrà effetto\ndopo il riavvio del gioco.", "Este cambio se aplicará\nal reiniciar el juego.", "この変更は\nゲームを再起動すると反映されます", "此更改将在重新启动游戏后生效", "此變更將在重新啟動遊戲後生效", "이 변경 사항은\n게임을 재시작하면 적용됩니다"),
+			new(25, "Only available from the title screen.", "Disponible uniquement à l'écran titre.", "Nur im Titelbildschirm verfügbar.", "Disponibile solo nel menu iniziale.", "Solo disponible en el menú de título.", "タイトル画面でのみ変更できます", "只能在标题画面更改", "只能在標題畫面變更", "타이틀 화면에서만 변경할 수 있습니다"),
 		];
 	}
 }

@@ -17,6 +17,11 @@
 #include "mm/Threading.h"
 #include "mm/Vector.h"
 
+void ml::DeviceGraphics::SetCreateDeviceCallback(ml::CreateDeviceCallback InCallback)
+{
+	CreateDeviceCallback = InCallback;
+}
+
 void ml::DeviceGraphics::SetMaxFrameRate(uint32 InFrameRate)
 {
 	MaxFrameRate = InFrameRate;
@@ -321,6 +326,11 @@ bool ml::DeviceGraphics::StandbyLogin()
 #if GRLIB_FIDELITYFX
 	DeviceParams.bFidelityFX = true;
 #endif
+
+	if (CreateDeviceCallback)
+	{
+		CreateDeviceCallback(DeviceParams);
+	}
 
 	grlib::Device::Create(ml::WorkUtil::GetWorkMem());
 
