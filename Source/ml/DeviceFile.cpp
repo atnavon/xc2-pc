@@ -716,9 +716,12 @@ bool ml::DeviceFile::OpenReadImpl(ml::DeviceFileHandle& InFileHandle, bool bInAs
 {
 	ml::DeviceFilePathType PathType = GamePathToPlatformPath(InFileHandle.Path);
 
+	mm::Str256 PlatformPath = mm::Str256::Concat(RootPaths[PathType], NormalizePlatformPath(InFileHandle.Path));
+	bool bLooseFile = ::GetFileAttributesA(PlatformPath) != INVALID_FILE_ATTRIBUTES;
+
 	ml::ArchiveFile ArchiveFile;
 
-	if (PathType == ml::DeviceFilePathType_Rom and ArchiveManifest and ArchiveManifest->GetFileInfo(ArchiveFile, InFileHandle.Path))
+	if (PathType == ml::DeviceFilePathType_Rom and not bLooseFile and ArchiveManifest and ArchiveManifest->GetFileInfo(ArchiveFile, InFileHandle.Path))
 	{
 		if (bInAsync)
 		{
@@ -759,7 +762,6 @@ bool ml::DeviceFile::OpenReadImpl(ml::DeviceFileHandle& InFileHandle, bool bInAs
 			FlagsAndAttributes |= FILE_FLAG_OVERLAPPED;
 		}
 
-		mm::Str256 PlatformPath = mm::Str256::Concat(RootPaths[PathType], NormalizePlatformPath(InFileHandle.Path));
 		::HANDLE PlatformHandle = ::CreateFileA(PlatformPath, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FlagsAndAttributes, nullptr);
 
 		if (PlatformHandle == INVALID_HANDLE_VALUE)
